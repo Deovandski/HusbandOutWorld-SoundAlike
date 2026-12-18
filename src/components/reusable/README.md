@@ -27,6 +27,7 @@ import StatusMatrix from './reusable/StatusMatrix.astro';
   const light = document.querySelector('.status-matrix [data-row="eori"][data-col="mantra"]');
   light.dataset.state = 'run';   // off | wait | run | pass | warn | fail
   light.dataset.note = 'lost names'; // read out after the state, and shown on hover
+  light.dataset.label = '41s';       // optional: a few characters shown under the light, and read out
 </script>
 ```
 

@@ -303,6 +303,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Trên iPhone hoặc iPad: chạm Chia sẻ, rồi Thêm vào MH chính."
  },
+ "d67f27621a1f": {
+  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
+  "t": "Giữ nguyên như bạn đã viết: lần này AI không viết lại được theo giọng của %name%."
+ },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "Câu thoại thật mà AI đã học giọng từ đó"

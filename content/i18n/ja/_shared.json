@@ -303,6 +303,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone・iPad では：共有をタップして、ホーム画面に追加。"
  },
+ "d67f27621a1f": {
+  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
+  "t": "あなたが書いたまま残しています。今回は AI が %name% の口調で書き直せませんでした。"
+ },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "話し方を学んだ本物のセリフ"

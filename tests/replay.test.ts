@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import type { Voice } from '../src/scripts/soundalike/voice.ts';
 import { replayTry, hardProblems, type ReplayFile } from '../src/scripts/soundalike/replay.ts';
+import { isNarration } from '../src/scripts/soundalike/voice.ts';
 
 const dir = new URL('./replays/', import.meta.url);
 const read = (u: URL) => JSON.parse(readFileSync(u, 'utf8'));
@@ -40,7 +41,7 @@ for (const f of files) {
         const voice = voiceOf(part.character);
         if (!voice) continue; // a character no longer on the site
         for (const raw of part.tries) {
-          const out = replayTry(raw, part, voice, run.lang, run.mode === 'reply');
+          const out = replayTry(raw, part, voice, run.lang, run.mode === 'reply', run.mode !== 'reply' && isNarration(run.input, run.lang));
           if (out.why || !out.kept) continue;
           kept++;
           const problems = run.mode === 'reply' ? [] : hardProblems(out.kept, part, voice, run.lang);

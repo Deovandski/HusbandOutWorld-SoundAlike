@@ -303,6 +303,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone이나 iPad에서는: 공유를 누른 뒤 홈 화면에 추가."
  },
+ "d67f27621a1f": {
+  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
+  "t": "쓴 그대로 두었어요: 이번에는 AI가 %name%의 말투로 다시 쓰지 못했어요."
+ },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "말투를 배운 실제 대사"

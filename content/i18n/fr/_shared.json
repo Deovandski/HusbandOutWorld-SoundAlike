@@ -303,6 +303,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Sur iPhone ou iPad : touche Partager, puis Sur l’écran d’accueil."
  },
+ "d67f27621a1f": {
+  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
+  "t": "Gardé tel que tu l'as écrit : cette fois, l'IA n'a pas réussi à le réécrire dans le style de %name%."
+ },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "Les vraies répliques d’où elle a appris la voix"

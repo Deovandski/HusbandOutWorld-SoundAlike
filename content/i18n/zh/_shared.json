@@ -303,6 +303,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "在 iPhone 或 iPad 上：点“共享”，然后“添加到主屏幕”。"
  },
+ "d67f27621a1f": {
+  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
+  "t": "按你写的原样保留：这次 AI 没能用 %name% 的风格改写它。"
+ },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "它学习口吻所用的真实台词"

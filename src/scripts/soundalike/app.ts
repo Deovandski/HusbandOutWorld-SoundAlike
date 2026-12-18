@@ -9,7 +9,7 @@ import {
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askAgainAfterEcho, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
-  dropBookScraps, madeUp, endWhole, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
+  dropBookScraps, madeUp, endWhole, isNarration, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
@@ -97,7 +97,7 @@ export function start(): void {
   let cardsMade: Made[] = [];
   let runInfo = { input: '', model: '', mode: 'rewrite' as Mode };
   // The smoke test tab (src/scripts/soundalike/smoke.ts) listens for each character's turn and card through these.
-  let hooks: { turn?: (id: string) => void; card?: (made: Made) => void } = {};
+  let hooks: { turn?: (id: string) => void; card?: (made: Made) => void; only?: string[] } = {};
 
   // ---- The log: four panes ------------------------------------------------------------------------------------------
   // The page's steps; the AI model (its own worker thread); the matching model (its own worker thread); and what the
@@ -302,7 +302,9 @@ export function start(): void {
     const said = prot.text;
     // A bare "L1" from the model is put back too, unless the reader wrote words like that themselves.
     const bare = !/\bL\d+\b/.test(text);
-    const briefText = buildMessages(voice, forModel, said, level, LANG, mode)[0].content;
+    // Round twelve: a story about other people (the fruit fight) stays told about them, not as the character's own.
+    const story = !reply && isNarration(said, LANG);
+    const briefText = buildMessages(voice, forModel, said, level, LANG, mode, {}, story)[0].content;
     // A rewrite goes one sentence at a time, so every point is kept and there's no room to make up a story. A reply
     // answers the whole text at once.
     // A long list sentence is written a few items at a time, since a small model drops items from a long sentence.
@@ -319,6 +321,10 @@ export function start(): void {
       for (const p of list) { parts.push(p.text); partRaw.push(p); partBlock.push(bi); }
     });
     const titles = layout.filter((b) => b.heading).length;
+    // Round twelve: how long this character may take on this text. Past it, no new round starts, the model is stopped
+    // mid-try, and a part not yet written is kept as written.
+    const deadline = performance.now() + timeBudget(parts.length);
+    const left = () => deadline - performance.now();
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
     // read the accent; their lines are compared by letters only, accent or not. A character with few real lines is
     // scored for voice, but only the meaning has to pass (their score swings too much to judge by).
@@ -372,7 +378,7 @@ export function start(): void {
       piece: string, pieceVec: ArrayLike<number>, label: string, place: string, lines = forModel, rounds = ROUNDS,
       near: { before?: string; after?: string } = {},
     ): Promise<Try | undefined> => {
-      const messages = buildMessages(voice, lines, piece, level, LANG, mode, near);
+      const messages = buildMessages(voice, lines, piece, level, LANG, mode, near, story);
       const nearby = [near.before, near.after].filter((n): n is string => !!n);
       // Round nine: when a round's tries only hand the reader's words back, the next round asks again with one of them.
       let asking = messages;
@@ -380,10 +386,11 @@ export function start(): void {
       const meaningMin = reply ? REPLY_MEANING_MIN : MEANING_MIN;
       let best: Try | undefined;
       for (let round = 1; round <= rounds; round++) {
+        if (left() <= 0) { say(`${label}out of time (${Math.round(timeBudget(parts.length) / 1000)}s for this text), so no new round`, 'term-amber', 'checks'); break; }
         step(`${round === 1 ? t('sa-writing') : t('sa-retrying')}${place}`);
         say(`${label}round ${round} of ${rounds}: asking for 3 tries, up to ${tokens} tokens each${reply ? ', thinking first' : ''}`, '', 'ai');
         const t0 = performance.now();
-        const raw = await e.generate(asking, 3, tokens, reply);
+        const raw = await e.generate(asking, 3, tokens, reply, Math.max(5000, left()));
         say(`${label}round ${round}: 3 tries in ${((performance.now() - t0) / 1000).toFixed(1)}s`, '', 'ai');
         const split = raw.map(splitThinking);
         split.forEach((r, i) => {
@@ -398,7 +405,7 @@ export function start(): void {
         // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
         // A rewrite that talks back to the writer, is only outcries, refuses, drops one of the reader's names or turns
         // their yes or no around is never used (rejectTry). One that lost the reader's link gets it back where it sat.
-        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply));
+        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story));
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
         const candidates = kept.map((k, i) => (why[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
@@ -422,7 +429,9 @@ export function start(): void {
         }
         const ok = verdict.ok;
         // When none passes, the try closest in meaning (the one that carries the most of the text) is kept.
-        const closest = closestInMeaning(candidates, candVecs, pieceVec);
+        // Round twelve: never a copy of a book line or of the reader's words (the voiced copy judge() may fall back on).
+        const plain = (c: string) => !c || copiesLine(c, voice.lines) || (!reply && !voice.dialect && echoesInput(c, piece));
+        const closest = closestInMeaning(candidates.map((c) => (plain(c) ? '' : c)), candVecs, pieceVec);
         const index = ok || closest < 0 ? verdict.index : closest;
         const meaning = cosine(candVecs[index], pieceVec);
         const voiceScore = centre ? cosine(candVecs[index], centre) : null;
@@ -505,7 +514,7 @@ export function start(): void {
     let secondGo = false;
     // Round seven: when the answer sounds plain, the model gets one more go with lines picked for how the character
     // sounds instead of for the topic. The new answer is kept when it sounds more like them and keeps the meaning.
-    if (centre && !thin && pass.answer && pass.weak && !pass.asWritten) {
+    if (centre && !thin && pass.answer && pass.weak && !pass.asWritten && left() > 0) {
       const typical = voiceExamples(voice.lines, vecs);
       say(`the answer sounds plain, so one more go with ${typical.length} lines picked for how ${voice.short} sounds`, 'term-amber', 'checks');
       const again = await writeParts(forModelOf(typical), 1, 'voice lines: ');
@@ -514,7 +523,7 @@ export function start(): void {
         say(`the voice-lines answer sounds more like ${voice.short} (voice ${again.voiceScore.toFixed(2)} against ${pass.voiceScore.toFixed(2)}), so it is used`, 'term-hi', 'checks');
         pass = again;
         secondGo = true;
-        base = { ...base, lines: typical, brief: buildMessages(voice, forModelOf(typical), said, level, LANG, mode)[0].content };
+        base = { ...base, lines: typical, brief: buildMessages(voice, forModelOf(typical), said, level, LANG, mode, {}, story)[0].content };
       } else say(`the first answer is kept (voice ${pass.voiceScore.toFixed(2)}, meaning ${pass.meaning.toFixed(2)})`, 'term-dim', 'checks');
     }
     const { answer, texts, thought, weak, asWritten } = pass;
@@ -522,7 +531,11 @@ export function start(): void {
       level, mode, meaning: round2(pass.meaning), voice: centre ? round2(pass.voiceScore) : null, needs: centre && !thin ? round2(fullBar) : null,
       lineCount: voice.lines.length, secondGo, like: pass.like, plain: voice.dialect ? answer : undefined,
     };
-    if (!answer || asWritten === parts.length) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, detail, note: t('sa-no-rewrite') }); return; }
+    // Round twelve: even when no part could be used, the card shows the reader's text as written (with the character's
+    // word swaps), says so in its label, and keeps the usual note, instead of an empty card.
+    if (!answer) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, detail, note: t('sa-no-rewrite') }); return; }
+    const allKept = asWritten > 0 && asWritten === parts.length;
+    if (allKept) say('no try was usable, so your text is shown as you wrote it', 'term-warn');
     // The accent goes on each line the model wrote; a title stays as the reader wrote it.
     const spoken = voice.dialect
       ? joinBlocks(layout.map((b, bi) => ({ gap: b.gap, text: b.heading || !texts[bi] ? texts[bi] : slur(texts[bi], voice.dialect!) })))
@@ -536,7 +549,7 @@ export function start(): void {
       ...base,
       text: chosen,
       thought,
-      tag: fill(t(reply ? 'sa-tag-reply' : 'sa-tag-ai'), { name: voice.short }),
+      tag: fill(t(reply ? 'sa-tag-reply' : allKept ? 'sa-tag-kept' : 'sa-tag-ai'), { name: voice.short }),
       note: asWritten ? fill(t('sa-as-written'), { n: String(asWritten), total: String(parts.length) }) : weak ? t('sa-weak') : undefined,
       parts: { asWritten, total: parts.length },
       detail,
@@ -549,7 +562,8 @@ export function start(): void {
     clearResults();
     const checked = guard(input.value, blocklist);
     if (!checked.ok) { showError(t(`sa-${checked.reason}`)); return; }
-    const order = runOrder(selected('voice'), ids);
+    // Round twelve: a smoke test picking up where it stopped runs only the characters it is missing.
+    const order = runOrder(selected('voice'), ids).filter((id) => !hooks.only || hooks.only.includes(id));
     if (!order.length) return;
     const all = order.length > 1;
     const mode: Mode = think.checked ? 'reply' : 'rewrite';
@@ -668,13 +682,13 @@ export function start(): void {
   if (document.getElementById('try')?.dataset.smoke !== undefined) {
     void import('./smoke.ts').then((m) => m.start({
       busy: () => busy,
-      runAll: async (text: string, on = {}) => {
+      runAll: async (text: string, on = {}, only?: string[]) => {
         input.value = text;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         const all = document.querySelector<HTMLInputElement>(`input[name="voice"][value="${ALL}"]`);
         if (all) { all.checked = true; all.dispatchEvent(new Event('change', { bubbles: true })); }
         if (think.checked) { think.checked = false; think.dispatchEvent(new Event('change', { bubbles: true })); }
-        hooks = on;
+        hooks = { ...on, ...(only ? { only } : {}) };
         try { await run(true); } finally { hooks = {}; }
         return { cards: cardsMade, tries: recording, model: runInfo.model, error: error.hidden ? '' : error.textContent ?? '' };
       },

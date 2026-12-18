@@ -42,6 +42,7 @@ const cols = texts.map((s, i) => ({ id: s.id, label: String(i + 1), title: s.nam
     <div class="actions">
       <button id="st-go" class="btn" type="button">Download if needed and run the smoke test</button>
       <button id="st-stop" class="btn ghost" type="button" hidden>Stop after this character</button>
+      <button id="st-resume" class="btn ghost" type="button" hidden>Resume where it stopped</button>
     </div>
     <p id="st-status" class="st-status" role="status" aria-live="polite"></p>
 
