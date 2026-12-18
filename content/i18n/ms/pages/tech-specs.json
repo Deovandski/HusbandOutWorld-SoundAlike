@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "dengan nota bahawa ia mungkin kurang tepat"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Alamat web, tanda pagar dan nama dalam huruf besar, seperti JIRA, diketepikan sebelum AI melihat teks anda dan diletakkan semula selepas itu, jadi ia keluar betul-betul seperti yang anda tulis. Cubaan juga gagal jika ia menjawab anda dan bukannya menyebut teks anda sebagai kata-katanya sendiri (disemak dalam bahasa Inggeris), atau jika ia tertinggal sebahagian daripada apa yang anda tulis."
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Memilih ayat sebenar yang paling hampir dan menyemak setiap jawapan memerlukan ayat ditukar menjadi nombor, yang cepat dan kecil (kira-kira 23 MB). Model besar hanya menulis. Pada halaman terjemahan, ia ialah model yang membaca setiap bahasa yang ditawarkan laman ini (kira-kira 120 MB), dan ayat sebenar datang daripada terjemahan buku ke dalam bahasa itu."
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "Adakah ia kedengaran seperti watak itu?"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "buang ayat yang menambah cerita, kemudian berhenti pada lebih kurang panjang teks anda"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "Adakah ia bercakap sebagai anda dan mengekalkan setiap perkara?"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "Kod ada di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. Semakan suara ada dalam <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, dan bank ayat dalam <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "berhenti pada ulangan, buang ayat yang menambah cerita atau datang daripada buku, kemudian berhenti pada lebih kurang panjang teks anda"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "Apa yang berlaku kepada setiap cubaan"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Sebelum semakan, setiap cubaan dipangkas supaya kekal pada apa yang anda tulis. Satu ayat dibuang jika ia menyebut orang atau tempat daripada cerita yang tidak disebut dalam teks anda, jika ia tidak sepadan dengan mana-mana bahagian teks anda, atau jika ia hanya mengulas bahawa teks anda terputus. Satu ayat juga dibuang jika ia memulangkan salah satu ayat anda atau sepadan dengan baris daripada buku, sependek mana pun, dan cubaan itu berhenti pada ayat pertama yang mengulang ayat sebelumnya. Kemudian cubaan itu berhenti pada lebih kurang panjang teks anda. Nama-nama cerita juga dibuang daripada baris sebenar yang ditunjukkan kepada AI, supaya ia meniru cara watak bercakap, bukan apa yang berlaku dalam buku."
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "dilabel sebagai tulisan baharu, bersama ayat yang ditunjukkan kepadanya"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "Sebelum semakan, setiap cubaan dipangkas supaya kekal pada apa yang anda tulis. Satu ayat dibuang jika ia menyebut orang atau tempat daripada cerita yang tidak disebut dalam teks anda, jika ia tidak sepadan dengan mana-mana bahagian teks anda, atau jika ia hanya mengulas bahawa teks anda terputus. Kemudian cubaan itu berhenti pada lebih kurang panjang teks anda. Nama-nama cerita juga dibuang daripada baris sebenar yang ditunjukkan kepada AI, supaya ia meniru cara watak bercakap, bukan apa yang berlaku dalam buku."
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "membuang semuanya"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "tidak menjawab balik kepada anda, tiada yang tertinggal"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "并附注说明可能不太准"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "网址、话题标签和全大写的名字（比如 JIRA）会在 AI 看到你的文字之前先放到一边，之后再放回去，所以它们会和你写的一模一样。如果一次尝试是在回应你，而不是把你的文字当成自己的话说出来（只检查英文），或者漏掉了你写的某部分，也算没通过。"
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "挑选最接近的真实台词并检查每个回答，需要把句子变成数字，这一步又快又小（约 23 MB）。大模型只负责写。在翻译页面上，它是一个能读懂本站所有语言的模型（约 120 MB），真实台词则来自该语言的书籍译本。"
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "它听起来像这个角色吗？"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "删掉添加故事内容的句子，然后在大约你的长度处停下"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "它是以你的身份说话，并保留了每个要点吗？"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "代码在 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> 上。口吻检查在 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a> 中，台词库在 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a> 中。"
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "遇到重复就停，删掉添加故事或来自书里的句子，然后在大约你文字的长度处停下"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "每次尝试会经历什么"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "检查之前，每次尝试都会按你写的内容修剪。如果一句话提到了你的文字里没有的故事人物或地点，或者和你的文字哪部分都对不上，或者只是说你的文字没写完，这句话就会被删掉。如果一句话把你的某句原样交回，或者和书里的某句台词一样，不管多短，也会被删掉；这次尝试会在第一句重复前文的句子处停下。然后，这次尝试会在大约你文字的长度处停下。给 AI 看的真实台词也会先去掉故事里的名字，这样它模仿的是角色说话的方式，而不是书里发生的事。"
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "标注为新写的内容，并附上它参考过的台词"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "检查之前，每次尝试都会按你写的内容修剪。如果一句话提到了你的文字里没有的故事人物或地点，或者和你的文字哪部分都对不上，或者只是说你的文字没写完，这句话就会被删掉。然后，这次尝试会在大约你文字的长度处停下。给 AI 看的真实台词也会先去掉故事里的名字，这样它模仿的是角色说话的方式，而不是书里发生的事。"
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "会删除以上全部"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "不顶嘴，不漏掉内容"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

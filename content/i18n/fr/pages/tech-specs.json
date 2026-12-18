@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "avec une note disant qu’il est peut-être à côté"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Les adresses web, les hashtags et les noms en majuscules, comme JIRA, sont mis de côté avant que l’IA voie ton texte, puis remis après, pour qu’ils ressortent exactement comme tu les as écrits. Un essai échoue aussi s’il te répond au lieu de dire ton texte comme le sien (vérifié en anglais), ou s’il laisse de côté une partie de ce que tu as écrit."
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Choisir les vraies répliques les plus proches et vérifier chaque réponse demande de transformer des phrases en nombres, ce qui est rapide et léger (environ 23 Mo). Le gros modèle ne fait qu’écrire. Sur une page traduite, c’est un modèle qui lit toutes les langues proposées par le site (environ 120 Mo), et les vraies répliques viennent de la traduction des livres dans cette langue."
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "Est-ce qu’il sonne comme le personnage ?"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "retire les phrases qui ajoutent de l’histoire, puis s’arrête à peu près à la longueur de ton texte"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "Est-ce qu’il parle comme toi et garde chaque point ?"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "Le code est sur <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. Le contrôle de la voix est dans <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, et la banque de répliques dans <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "s’arrête à une répétition, retire les phrases qui ajoutent de l’histoire ou viennent des livres, puis s’arrête à peu près à la longueur de ton texte"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "Ce qui arrive à chaque essai"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Avant le contrôle, chaque essai est taillé pour s’en tenir à ce que tu as écrit. Une phrase est retirée si elle nomme des personnes ou des lieux de l’histoire que ton texte ne nomme pas, si elle ne correspond à aucune partie de ton texte, ou si elle se contente de dire que ton texte s’arrête en route. Une phrase est aussi retirée si elle te rend une des tiennes ou correspond à une réplique des livres, même courte, et l’essai s’arrête à la première phrase qui en répète une précédente. Ensuite, l’essai s’arrête à peu près à la longueur de ton texte. Les vraies répliques montrées à l’IA perdent aussi leurs noms de l’histoire, pour qu’elle copie la façon de parler du personnage et non ce qui s’est passé dans les livres."
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "signalé comme un texte nouveau, avec les répliques montrées à l’IA"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "Avant le contrôle, chaque essai est taillé pour s’en tenir à ce que tu as écrit. Une phrase est retirée si elle nomme des personnes ou des lieux de l’histoire que ton texte ne nomme pas, si elle ne correspond à aucune partie de ton texte, ou si elle se contente de dire que ton texte s’arrête en route. Ensuite, l’essai s’arrête à peu près à la longueur de ton texte. Les vraies répliques montrées à l’IA perdent aussi leurs noms de l’histoire, pour qu’elle copie la façon de parler du personnage et non ce qui s’est passé dans les livres."
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "supprime tout"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "pas de réponse à toi, rien d’oublié"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

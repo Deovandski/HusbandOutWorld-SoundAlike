@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "مع ملاحظة أنها قد تكون غير دقيقة"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "عناوين الويب والوسوم والأسماء المكتوبة بالأحرف الكبيرة، مثل JIRA، تُنحّى جانبًا قبل أن يرى الذكاء الاصطناعي نصك ثم تُعاد بعد ذلك، فتظهر تمامًا كما كتبتها. وتفشل المحاولة أيضًا إذا ردّت عليك بدلًا من أن تقول نصك كأنه كلامها (يُفحص بالإنجليزية فقط)، أو إذا أسقطت جزءًا مما كتبته."
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "اختيار أقرب الجمل الحقيقية وفحص كل إجابة يحتاجان إلى تحويل الجمل إلى أرقام، وهذا سريع وصغير (نحو 23 ميغابايت). النموذج الكبير يكتب فقط. وفي الصفحة المترجمة يكون نموذجًا يقرأ كل لغة يقدّمها الموقع (نحو 120 ميغابايت)، وتأتي الجمل الحقيقية من ترجمة الكتب إلى تلك اللغة."
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "هل تبدو مثل الشخصية؟"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "حذف الجمل التي تضيف قصة، ثم التوقف عند طول نصك تقريبًا"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "هل تتكلم بلسانك وتحتفظ بكل نقطة؟"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "الشيفرة على <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. فحص الصوت في <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>، وبنك الجمل في <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "تتوقف عند التكرار، وتحذف الجمل التي تضيف قصة أو تأتي من الكتب، ثم تتوقف عند طول نصك تقريبًا"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "ما يحدث لكل محاولة"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "قبل الفحص، تُشذَّب كل محاولة لتلتزم بما كتبته. تُحذف الجملة إذا ذكرت أشخاصًا أو أماكن من القصة لا يذكرها نصك، أو إذا لم تطابق أي جزء من نصك، أو إذا اكتفت بالتعليق على أن نصك ينقطع. وتُحذف الجملة أيضًا إذا أعادت إليك إحدى جملك أو طابقت جملة من الكتب مهما كانت قصيرة، وتتوقف المحاولة عند أول جملة تكرر جملة سابقة. ثم تتوقف المحاولة عند طول نصك تقريبًا. وتُحذف أسماء القصة أيضًا من الجمل الحقيقية التي تُعرض على الذكاء الاصطناعي، حتى يقلّد طريقة كلام الشخصية لا ما حدث في الكتب."
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "موسومة على أنها كتابة جديدة، مع الجمل التي عُرضت عليه"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "قبل الفحص، تُشذَّب كل محاولة لتلتزم بما كتبته. تُحذف الجملة إذا ذكرت أشخاصًا أو أماكن من القصة لا يذكرها نصك، أو إذا لم تطابق أي جزء من نصك، أو إذا اكتفت بالتعليق على أن نصك ينقطع. ثم تتوقف المحاولة عند طول نصك تقريبًا. وتُحذف أسماء القصة أيضًا من الجمل الحقيقية التي تُعرض على الذكاء الاصطناعي، حتى يقلّد طريقة كلام الشخصية لا ما حدث في الكتب."
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "يزيل كل ذلك"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "لا ترد عليك، ولا تُسقط شيئًا"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

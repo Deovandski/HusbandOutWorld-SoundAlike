@@ -51,10 +51,6 @@
   "en": "Say it",
   "t": "Falar"
  },
- "3c769675cd0f": {
-  "en": "Pilot",
-  "t": "Piloto"
- },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
   "t": "Como funciona, passo a passo, está na página <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Especificações técnicas</a>."
@@ -106,6 +102,10 @@
  "87010b21d78f": {
   "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
   "t": "Itanema teve uma infância pobre e, com a ajuda do pai, Sinoi, se tornou criada no castelo de Sanbi."
+ },
+ "87ac1d2168a9": {
+  "en": "LLM Experiment",
+  "t": "Experimento com LLM"
  },
  "8ce6e86172f4": {
   "en": "What should they say?",
