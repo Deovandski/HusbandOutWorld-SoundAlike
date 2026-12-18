@@ -3,6 +3,10 @@
   "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
   "t": "Model dimuat turun hanya selepas anda menekan butang yang menyatakannya. Ia datang daripada <a href=\"https://huggingface.co/\">Hugging Face</a> (fail model) dan GitHub (kod yang menjalankan model AI pada kad grafik anda), jadi perkhidmatan tersebut melihat alamat IP anda semasa anda memuat turun. Pelayar menyimpan model dalam storan laman ini supaya anda tidak memuat turunnya dua kali; mengosongkan data laman ini akan membuangnya."
  },
+ "27716e5e5d87": {
+  "en": "After a run, the \"Save the AI's tries\" button downloads a file to your device with your text and everything the AI wrote, so it can be shared for testing. Nothing is saved until you press it, and the site never sends it anywhere. The smoke test on the Stats for nerds page works the same way: its report stays on your device unless you copy it.",
+  "t": "Selepas larian, butang \"Simpan cubaan AI\" memuat turun fail ke peranti anda yang mengandungi teks anda dan semua yang ditulis oleh AI, supaya boleh dikongsi untuk ujian. Tiada apa-apa disimpan sehingga anda menekannya, dan laman ini tidak pernah menghantarnya ke mana-mana. Ujian pantas pada halaman Statistik untuk nerd berfungsi dengan cara yang sama: laporannya kekal pada peranti anda melainkan anda menyalinnya."
+ },
  "5bb41caa0193": {
   "en": "Privacy · HusbandOutWorld Sound-Alike",
   "t": "Privasi · HusbandOutWorld Sound-Alike"

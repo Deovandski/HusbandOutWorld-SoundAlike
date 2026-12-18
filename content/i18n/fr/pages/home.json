@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Les vraies répliques d’où vient l’accent (l’IA ne les voit pas)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "Copier le rapport"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1 : Harry de face et de dos, pieds nus en short blanc à étoiles rouges."
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "Dis-le"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "Télécharger si besoin et lancer le test rapide"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "Ce que fait le modèle d’IA"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "Kaina : une femme blonde en chapeau de sorcière blanc et tenue blanche, portant un grand bâton vert et des sacoches de jambe."
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "Enregistrer les essais de l’IA"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia dans l'arc 1 : deux tenues d'une jeune femme aux cheveux châtains, une robe de domestique noire et bleue et un haut bleu décontracté avec une jupe violette."
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "Le test rapide fait passer quelques textes fixes par chaque personnage, l’un après l’autre, et vérifie chaque réponse pour les problèmes trouvés lors des essais précédents : noms perdus, un oui changé en non, des répliques qui vous répondent, des phrases des livres, des lettres égarées et des phrases inachevées. Avec tous les textes cochés, cela peut prendre une heure ou plus."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Petit : pour les cartes graphiques anciennes ou peu puissantes"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri a récemment été élue nouvelle King-maid de Sanbi, prenant la suite de sa mère, Coema. Elle dit à tout le monde qu’elle va non seulement chausser les grandes bottes qu’elle a laissées, mais aussi les rendre bien plus grandes pour la prochaine King-maid."
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "Textes à lancer"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori est la troisième princesse de Sanbi et la plus vive d’esprit de toutes."
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina : une petite fille aux cheveux lavande en robe rose aux manches bleues."
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "Il utilise la même IA que le reste de la page, sur cet ordinateur. Si ce navigateur n’a pas encore le modèle d’IA, appuyer sur le bouton le télécharge (environ 1 Go)."
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

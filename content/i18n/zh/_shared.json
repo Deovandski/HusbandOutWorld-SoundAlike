@@ -67,6 +67,10 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "AI 这次没能真正改写。按下按钮再试一次。"
  },
+ "3400ada1d109": {
+  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
+  "t": "冒烟测试完成：%cards% 个回答中有 %clean% 个没有发现问题。报告在下方。"
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "按下按钮会把一个能读懂本页语言的匹配模型（约 120 MB）下载到这个浏览器里。"
@@ -102,6 +106,10 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "各自的程度"
+ },
+ "62a4f6c5180b": {
+  "en": "Smoke test: text %n% of %total%, %name%…",
+  "t": "冒烟测试：第 %n% 段，共 %total% 段，%name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -174,6 +182,10 @@
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "没有安装按钮？用 Chrome 打开此页面（⋮ → 在 Chrome 中打开），然后 ⋮ → 安装应用。"
+ },
+ "a1b5225fc112": {
+  "en": "Wait for the run on the page to finish first.",
+  "t": "请先等页面上的运行结束。"
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -302,6 +314,10 @@
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "干净"
+ },
+ "fb63821a502b": {
+  "en": "Report copied. Paste it anywhere.",
+  "t": "报告已复制，可以粘贴到任何地方。"
  },
  "fc4a695f02a8": {
   "en": "App",

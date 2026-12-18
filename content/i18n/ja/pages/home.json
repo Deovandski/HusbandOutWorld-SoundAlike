@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "なまりのもとになった本物のセリフ（AI には見えません）"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "レポートをコピー"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "ハリー #1：赤い星柄の白い短パンをはいた裸足のハリーの前と後ろ。"
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "言わせる"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "必要ならダウンロードしてスモークテストを実行"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI モデルがしていること"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "カイアナ：白い魔女帽子と白い衣装の金髪の女性。大きな緑の杖を持ち、脚にポーチを付けている。"
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "AI の試行を保存"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "アーク1のアルキア：茶髪の若い女性の2つの衣装、黒と青のメイド服と、紫のスカートを合わせたカジュアルな青いトップス。"
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "スモークテストは、いくつかの決まった文章を全キャラクターに順番に通し、これまでの実行で見つかった問題がないか答えを一つずつ確認します。名前の抜け、「はい」が「いいえ」に変わること、あなたへの言い返し、本のセリフ、余計な文字、途中で終わる文です。すべての文章にチェックを入れると、1 時間以上かかることがあります。"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "小：古いグラフィックカードや性能の低いもの向け"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "エイリは最近、母親のコエマの跡を継いで、サンビの新しいキングメイドに選ばれた。母が残した大きな靴を履きこなすだけでなく、次のキングメイドのためにもっと大きくしてみせると、みんなに言っている。"
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "実行する文章"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "エオリはサンビの第三王女で、王女たちの中でいちばん頭が切れる。"
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "ニナ：青い袖のピンクのローブを着た、ラベンダー色の髪の小さな女の子。"
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "このページのほかの部分と同じ AI を、このコンピューター上で使います。このブラウザーにまだ AI モデルがない場合、ボタンを押すとダウンロードされます（約 1 GB）。"
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

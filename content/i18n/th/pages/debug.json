@@ -1,4 +1,8 @@
 {
+ "0676ce781f21": {
+  "en": "Smoke test",
+  "t": "การทดสอบแบบเร็ว"
+ },
  "517ad1c4e5c3": {
   "en": "Build, device, network and translation details for this site, typed out like an old computer terminal.",
   "t": "รายละเอียดการบิลด์ อุปกรณ์ เครือข่าย และการแปลของเว็บไซต์นี้ พิมพ์ออกมาเหมือนเทอร์มินัลคอมพิวเตอร์ยุคเก่า"
@@ -6,5 +10,9 @@
  "ca9cf66752c0": {
   "en": "Stats for nerds · HusbandOutWorld Sound-Alike",
   "t": "สถิติสำหรับคนเนิร์ด · HusbandOutWorld Sound-Alike"
+ },
+ "f1e6658d7ff4": {
+  "en": "Runs set texts through every character with the AI on this computer, and checks each answer.",
+  "t": "ส่งข้อความที่กำหนดไว้ให้ทุกตัวละครด้วย AI บนคอมพิวเตอร์เครื่องนี้ แล้วตรวจคำตอบทีละข้อ"
  }
 }

@@ -41,9 +41,16 @@ The site's [Tech Specs](https://deovandski.github.io/HusbandOutWorld-SoundAlike/
 | `npm run preview` | Serves `_site/` at the base path, the way GitHub Pages does |
 | `npm run i18n -- status` | How much of each language is translated (`todo`, `apply`, `prune`, `rehash` too) |
 | `npm run perf` | What each page costs a visitor, against `perf-budget.json` |
-| `npm test` | Unit tests for the voice logic and the line-bank tool (no model, no browser) |
+| `npm test` | Unit tests for the voice logic and the line-bank tool, plus the saved AI tries replayed (no model, no browser). GitHub runs it on every pull request |
 | `npm run lines -- --lore <path>` | Rebuilds `src/data/lines/` from the HusbandOutWorld repo (see "Adding a character") |
 | `npm run portraits -- --lore <path>` | Rebuilds the picker's pictures in `src/assets/characters/` from HusbandOutWorld's character sheets (`--check` to see if they're current) |
+
+## Testing with the real AI
+
+GitHub's machines have no graphics card, so they can't run the AI. Two things cover that:
+
+- **Smoke test:** open Stats for nerds (Settings › DEBUG) and press **Smoke test**. It runs the texts in `src/data/smoke-texts.json` through every character with the real AI on your computer, marks each answer `ok` or `check` with the reason, and gives a report to copy. Its **Save the AI's tries** button saves everything the AI wrote.
+- **Replays:** after any run, the page's **Save the AI's tries** button (or the smoke test's) downloads a `.json` file. Put it in `tests/replays/` and `npm test` runs every saved try through the same checks the page uses. It fails if a try that gets through still refuses, talks back, loses a name, turns a yes or no around, copies a book line or keeps stray letters. Add `"never": { "<character id>": ["text"] }` to fail on a bit that must never show again. The replay can't run the checks that need the matching model (meaning and voice), so those only show in the smoke test.
 
 ## Layout
 

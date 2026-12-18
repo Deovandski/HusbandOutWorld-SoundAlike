@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "억양의 바탕이 된 실제 대사 (AI는 보지 않아요)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "보고서 복사"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "해리 #1: 빨간 별이 그려진 흰 반바지 차림에 맨발인 해리의 앞모습과 뒷모습."
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "말해 줘"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "필요하면 다운로드하고 스모크 테스트 실행"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI 모델이 하고 있는 일"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "카이나: 흰 마녀 모자와 흰 옷을 입은 금발 여성. 커다란 초록 지팡이를 들고 다리에 주머니를 차고 있다."
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "AI의 시도 저장"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "아크 1의 아루키아: 갈색 머리 젊은 여성의 두 가지 차림. 검은색과 파란색 메이드 드레스, 그리고 보라색 치마에 캐주얼한 파란 상의."
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "스모크 테스트는 정해진 글 몇 개를 모든 캐릭터에 차례로 돌리고, 이전 실행에서 발견된 문제가 있는지 답을 하나씩 확인합니다. 빠진 이름, '예'가 '아니요'로 바뀐 것, 당신에게 대꾸하는 것, 책 대사, 쓸데없는 글자, 끝나지 않은 문장입니다. 모든 글을 선택하면 한 시간 이상 걸릴 수 있습니다."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "작음: 오래되었거나 약한 그래픽 카드용"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "에이리는 최근 어머니 코에마의 뒤를 이어 산비의 새 킹 메이드로 뽑혔다. 그녀는 어머니가 남긴 큰 신발을 채울 뿐만 아니라, 다음 킹 메이드가 채워야 할 만큼 훨씬 더 크게 만들겠다고 모두에게 말한다."
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "돌릴 글"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "에오리는 산비의 셋째 공주이자 공주들 중 가장 영리하다."
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "니나: 파란 소매의 분홍 로브를 입은 연보라색 머리의 작은 소녀."
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "이 페이지의 다른 부분과 같은 AI를 이 컴퓨터에서 씁니다. 이 브라우저에 아직 AI 모델이 없으면 버튼을 누를 때 다운로드됩니다(약 1 GB)."
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "口音所依据的真实台词（AI 看不到它们）"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "复制报告"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "哈利 #1：哈利的正面和背面，赤着脚，穿着带红星的白色短裤。"
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "说出来"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "如有需要先下载，然后运行冒烟测试"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI 模型在做什么"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "凯娜：一位戴着白色女巫帽、身穿白色服装的金发女子，拿着一根绿色大法杖，腿上挂着小包。"
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "保存 AI 的尝试"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "第 1 弧的阿露琪娅：一位棕发年轻女子的两套服装，一套黑蓝色女仆裙，一套休闲的蓝色上衣配紫色裙子。"
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "冒烟测试会把几段固定文字依次交给每个角色，并检查每个回答是否有以前运行中发现的问题：丢掉名字、把“是”变成“不”、反过来跟你说话、照搬书里的台词、多余的字母和没写完的句子。如果勾选所有文字，可能要一个小时或更久。"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "小：适合较旧或较弱的显卡"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "艾莉最近被选为桑比的新任国王女仆，继承了她母亲科埃玛的衣钵。她告诉每个人，她不仅要接下母亲留下的这个重担，还要把它变得更重，留给下一任国王女仆去担。"
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "要运行的文字"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "埃奥丽是桑比的三公主，也是几位公主里最聪明的一个。"
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "妮娜：一个留着淡紫色头发、身穿蓝袖粉色长袍的小女孩。"
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "它使用的是这个页面其他部分同样的 AI，在这台电脑上运行。如果这个浏览器还没有 AI 模型，按下按钮就会下载（约 1 GB）。"
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

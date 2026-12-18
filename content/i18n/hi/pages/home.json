@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "असली पंक्तियाँ, जिनसे लहजा आता है (AI इन्हें नहीं देखता)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "रिपोर्ट कॉपी करें"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "हैरी #1: हैरी आगे और पीछे से, नंगे पैर, लाल सितारों वाले सफ़ेद शॉर्ट्स में।"
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "कहें"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "ज़रूरत हो तो डाउनलोड करें और स्मोक टेस्ट चलाएँ"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI मॉडल क्या कर रहा है"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "काइना: सफ़ेद जादूगरनी टोपी और सफ़ेद पोशाक में एक सुनहरे बालों वाली औरत, एक बड़ा हरा डंडा और पैरों पर थैलियाँ लिए।"
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "AI की कोशिशें सेव करें"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "आर्क 1 में अरुकिया: भूरे बालों वाली एक नौजवान औरत की दो पोशाकें, एक काली-नीली नौकरानी पोशाक और बैंगनी स्कर्ट के साथ एक आम नीला टॉप।"
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "स्मोक टेस्ट कुछ तय किए गए टेक्स्ट एक-एक करके हर किरदार से गुज़ारता है, और हर जवाब में वे समस्याएँ ढूँढता है जो पिछले रन में मिली थीं: छूटे हुए नाम, हाँ का ना बन जाना, आपको पलटकर जवाब देना, किताबों की पंक्तियाँ, फ़ालतू अक्षर और अधूरे वाक्य। सारे टेक्स्ट चुनने पर इसमें एक घंटा या उससे ज़्यादा लग सकता है।"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "छोटा: पुराने या कमज़ोर ग्राफ़िक्स कार्ड के लिए"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "एरी को हाल ही में अपनी माँ कोएमा की जगह सनबी की नई किंग-मेड चुना गया है। वह सबसे कहती है कि वह न सिर्फ़ अपनी माँ के छोड़े बड़े जूतों में पैर डालेगी, बल्कि अगली किंग-मेड के लिए उन्हें और भी बड़ा कर देगी।"
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "चलाने के लिए टेक्स्ट"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "एओरी सनबी की तीसरी राजकुमारी है और सबमें सबसे तेज़ दिमाग़ वाली।"
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "नीना: नीली आस्तीनों वाली गुलाबी पोशाक में लैवेंडर रंग के बालों वाली एक छोटी लड़की।"
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "यह इस पेज के बाक़ी हिस्से वाला ही AI इस्तेमाल करता है, इसी कंप्यूटर पर। अगर इस ब्राउज़र में अभी AI मॉडल नहीं है, तो बटन दबाने पर वह डाउनलोड होगा (लगभग 1 GB)।"
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
