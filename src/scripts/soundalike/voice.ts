@@ -770,7 +770,7 @@ export function closestInMeaning(candidates: string[], candVecs: ArrayLike<numbe
 
 /**
  * Below this many real lines (in the page's language), a character's voice score swings too much to judge by: the
- * score is still worked out and logged, but only the meaning has to pass. Itanema has 5 and Kaiana 9.
+ * score is still worked out and logged, but only the meaning has to pass. Aurora has 7 and Kaiana 9.
  */
 export const THIN_LINES = 10;
 

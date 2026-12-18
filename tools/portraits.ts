@@ -26,7 +26,6 @@ export const SHEETS: Record<string, string> = {
   harry: 'Harry/Harry #1.png',
   hiromi: 'Characters/Hiromi High-Gandew Tough-Hammer.png',
   itagiba: 'Characters/Itagiba Sanbi Royal.png',
-  itanema: 'Characters/Itanema Sanbi-East.png',
   kaiana: 'Characters/Kaina Forway Cliff-Jumper.png',
   kibe: 'Characters/Kibe Sanbi Royal.png',
   maiara: 'Characters/Maiara Sanbi Royal.png',
