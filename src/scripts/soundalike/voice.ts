@@ -672,14 +672,16 @@ const count = (text: string, re: RegExp) => (text.match(re) ?? []).length;
 
 /**
  * Did the character talk back to the writer instead of saying the text as their own? True (English only) when the
- * text speaks as "I" or "we" and the answer says "you" more than it says "I", or has dropped most of its "I".
+ * text speaks as "I" or "we", and the answer says "you" more often than the text does while it says "you" more than
+ * "I" or has dropped most of its "I". Checked one sentence at a time, so a single new "you" counts ("Just go challenge
+ * yourself", Deovandski, Dec 18, 2026: round five).
  */
 export function flipsSpeaker(answer: string, input: string, lang = 'en'): boolean {
   if (lang !== 'en') return false;
   const inFirst = count(input, FIRST), inSecond = count(input, SECOND);
   if (inFirst === 0) return false;
   const outFirst = count(answer, FIRST), outSecond = count(answer, SECOND);
-  return outSecond > inSecond + 1 && (outSecond > outFirst || outFirst < Math.ceil(inFirst / 2));
+  return outSecond > inSecond && (outSecond > outFirst || outFirst < Math.ceil(inFirst / 2));
 }
 
 /** How much of the reader's text an answer covers: the share of their sentences that some sentence of it matches. */
@@ -774,3 +776,149 @@ export const THIN_LINES = 10;
 
 /** Whether a character has too few real lines for the voice score to count. */
 export const isThin = (lineCount: number): boolean => lineCount < THIN_LINES;
+
+// ---- Round five (Deovandski, Dec 18, 2026: "Send all six") -----------------------------------------------------------
+
+const LINK = /\[\s*L\s*(\d+)\s*\]/g;
+
+/** The numbers of the links set aside in a piece of the reader's text ("[L1]" gives "1"). */
+export function linksIn(piece: string): string[] {
+  return [...new Set([...piece.matchAll(LINK)].map((m) => m[1]))];
+}
+
+/** The links of `piece` that an answer lost. With `bare`, a plain "L1" counts as kept, as `restore` puts it back too. */
+export function missingLinks(answer: string, piece: string, bare = true): string[] {
+  const has = new Set([...answer.matchAll(LINK)].map((m) => m[1]));
+  if (bare) for (const m of answer.matchAll(/\bL(\d+)\b/g)) has.add(m[1]);
+  return linksIn(piece).filter((n) => !has.has(n));
+}
+
+/** Puts lost links back at the end of a sentence, before its end mark, so the reader's link is never dropped. */
+export function addLinks(sentence: string, numbers: string[]): string {
+  if (!numbers.length) return sentence;
+  const tokens = numbers.map((n) => `[L${n}]`).join(' ');
+  const m = sentence.match(/^([\s\S]*?)([.!?…。！？]+["”’」』)\]]*)?\s*$/u);
+  const body = (m?.[1] ?? sentence).trimEnd(), end = m?.[2] ?? '';
+  return `${body}${body ? ' ' : ''}${tokens}${end}`;
+}
+
+/**
+ * A sentence about the reader's message or the task, not a line of it ("You sent me a message…", "I can't use names").
+ * English only. The reader's own text can talk about a message, so a pattern found in it is allowed.
+ */
+const META = /\b(?:your|this|that|the) (?:message|text|request|prompt|paragraph|sentence)s?\b|\byou (?:just )?(?:sent|wrote|asked|gave)\b|\byou didn[’']?t (?:tell|say|give|mention)\b|\b(?:can[’']?t|cannot|can not|won[’']?t) (?:use|say|write|repeat) (?:the |any |those |their )?names\b|\bas an ai\b/i;
+
+export function talksAboutText(sentence: string, input: string, lang = 'en'): boolean {
+  if (lang !== 'en') return false;
+  return META.test(sentence) && !META.test(input);
+}
+
+const PEOPLE = /\b(?:he|him|his|himself|she|her|hers|herself)\b/i;
+const SHORT_WORDS = new Set(['a', 'i', 'am', 'an', 'as', 'at', 'be', 'by', 'do', 'go', 'he', 'if', 'in', 'is', 'it', 'me',
+  'my', 'no', 'of', 'oh', 'on', 'or', 'so', 'to', 'up', 'us', 'we', 'um', 'uh', 'ah', 'eh', 'er']);
+
+/** Keeps a sentence's words up to `at`, cut back to the last clause break (a comma, "and", "but"…), with its end mark. */
+function cutBefore(sentence: string, at: number): string {
+  const head = sentence.slice(0, at);
+  const breaks = [...head.matchAll(/,\s*|\s+(?:and|but|so|then|while|because)\s+/gi)];
+  const last = breaks[breaks.length - 1];
+  const kept = (last ? head.slice(0, last.index) : '').replace(/[\s,;:—–-]+$/u, '');
+  if (kept.split(/\s+/).filter(Boolean).length < 4) return '';
+  const end = sentence.match(/[.!?…]+["”’)\]]*\s*$/u)?.[0].trim() ?? '.';
+  return kept + end;
+}
+
+/**
+ * Cuts what the model made up inside a sentence (English only): a chain of "and then…" the reader didn't write, and a
+ * clause about a "he" or "she" when the reader's text has no other person in it. The sentence is cut at the clause
+ * before; when fewer than four words are left, it is dropped.
+ */
+export function cutMadeUp(sentence: string, input: string, lang = 'en'): string {
+  if (lang !== 'en') return sentence;
+  let s = sentence;
+  if (!/\band then\b/i.test(input)) {
+    const m = s.match(/,?\s+and then\b/i);
+    if (m && m.index! > 0) {
+      const kept = s.slice(0, m.index).replace(/[\s,;:—–-]+$/u, '');
+      s = kept.split(/\s+/).length >= 4 ? kept + (s.match(/[.!?…]+["”’)\]]*\s*$/u)?.[0].trim() ?? '.') : '';
+    }
+  }
+  if (s && !PEOPLE.test(input)) {
+    const m = s.match(PEOPLE);
+    if (m) s = cutBefore(s, m.index!);
+  }
+  return s;
+}
+
+/** Hashtags and emoji the reader didn't write ("#support #automation 🚀") are taken out. */
+export function dropExtras(text: string, input: string): string {
+  const tags = new Set((input.match(/#[\p{L}\p{N}_-]+/gu) ?? []).map((t) => t.toLowerCase()));
+  const emoji = new Set(input.match(/\p{Extended_Pictographic}/gu) ?? []);
+  return text
+    .replace(/(^|\s)#[\p{L}\p{N}_-]+/gu, (m, sp: string) => (tags.has(m.trim().toLowerCase()) ? m : sp))
+    .replace(/\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*/gu, (m) => (emoji.has([...m][0]) ? m : ''))
+    .replace(/\s+([.!?,;:…])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/** A sound or filler that may sit in a stutter ("I—um—wait"). */
+const FILLER = /^(?:u+m+|u+h+|e+h+|e+r+|h+m+|a+h+)$/i;
+
+/**
+ * Dashes glued inside words: kept for a stutter ("I—I—", "W–welcome", "um—wait"), since it is some characters' voice.
+ * Otherwise the words are set apart ("I—am" becomes "I am"), and the broken pieces of a chain are dropped
+ * ("It's—I—s very" becomes "It's very"). Latin letters only; a dash with spaces around it is left to `limitDashes`.
+ */
+export function fixWordDashes(text: string): string {
+  return text.replace(/[\p{Script=Latin}'’]+(?:[—–][\p{Script=Latin}'’]+)+/gu, (chain) => {
+    const parts = chain.split(/[—–]/);
+    const stutter = parts.every((p, i) => {
+      if (i === 0) return true;
+      const a = parts[i - 1].toLowerCase(), b = p.toLowerCase();
+      return b.startsWith(a) || FILLER.test(a) || FILLER.test(b);
+    });
+    if (stutter) return chain;
+    const real = (p: string) => p.replace(/['’]/g, '').length >= 3 || SHORT_WORDS.has(p.toLowerCase());
+    if (parts.length === 2) return real(parts[1]) ? parts.join(' ') : parts[0];
+    const last = parts[parts.length - 1];
+    return real(last) ? `${parts[0]} ${last}` : parts[0];
+  });
+}
+
+/**
+ * A catchphrase once per answer: when sentences are written one at a time, each may open with the same sound ("Aiight!"
+ * three times, "Fuck!" four). A sentence said earlier in the answer is dropped, and a short opener before a comma
+ * ("Well, …") is taken off the second time. Repeats the reader wrote themselves are kept.
+ */
+export function onceEach(answer: string, input: string): string {
+  const inInput = new Map<string, number>();
+  const note = (map: Map<string, number>, k: string) => map.set(k, (map.get(k) ?? 0) + 1);
+  for (const s of sentences(input)) {
+    note(inInput, letters(s));
+    const o = s.match(OPENER);
+    if (o) note(inInput, letters(o[1]));
+  }
+  const seen = new Map<string, number>();
+  const again = (k: string) => !!k && (seen.get(k) ?? 0) >= Math.max(1, inInput.get(k) ?? 0);
+  const out: string[] = [];
+  for (const s of sentences(answer)) {
+    const k = letters(s);
+    if (again(k)) continue;
+    note(seen, k);
+    let t = s;
+    const m = t.match(OPENER);
+    if (m) {
+      const o = letters(m[1]);
+      if (again(o)) {
+        const rest = t.slice(m[0].length);
+        t = rest.charAt(0).toUpperCase() + rest.slice(1);
+      } else note(seen, o);
+    }
+    out.push(t);
+  }
+  return joinSentences(out);
+}
+
+/** One or two words and a comma at the start of a sentence ("Well, …", "Oh man, …"). */
+const OPENER = /^([\p{L}'’]+(?:\s+[\p{L}'’]+)?),\s+(?=\S)/u;
