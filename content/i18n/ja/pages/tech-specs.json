@@ -75,6 +75,10 @@
   "en": "Clearing the site's data",
   "t": "サイトのデータを消去"
  },
+ "2fefaec3ad05": {
+  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses is used only if every try did, and then the address goes back at the end of the sentence. Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
+  "t": "それぞれの試行からは、あなたが書いていないハッシュタグや絵文字も消えます。英語では、あなたのメッセージについての感想、作り話の「and then…」、そしてあなたの文に出てこない「彼」や「彼女」も消えます。単語を途中で切ってしまうダッシュは直しますが、「I—I—」のようなどもりは残します。あなたのウェブアドレスを落とした試行は、すべての試行が落としたときだけ使い、そのときはアドレスを文の終わりに戻します。文章は一文ずつ書かれるので、口ぐせは一つの答えにつき一回だけにし、声は答え全体で判定します。短い一文だけでは、どう聞こえるかを判断するには短すぎるからです。"
+ },
  "34b9767b44ad": {
   "en": "Your browser",
   "t": "あなたのブラウザ"
