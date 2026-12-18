@@ -26,7 +26,14 @@ export interface Voice {
    * accent the same way every time. The model never sees these characters' book lines, because it copies them.
    */
   dialect?: Dialect;
+  /** Speech habits the code keeps in check after the model, so a habit can't take over the answer. */
+  tics?: Tics;
   lines: Line[];
+}
+
+export interface Tics {
+  /** Most dash breaks (—) in one sentence. Eiri breaks her sentences with dashes, but the model overdoes it. */
+  maxDashes?: number;
 }
 
 /** How `slur()` turns plain words into a character's accent. Built from the character's real lines. */
@@ -44,12 +51,17 @@ export interface Dialect {
   maxRun?: number;
   /** Plain words that start a new run when the run so far has two words or more ("but", "of", "on"). */
   breakBefore?: string[];
+  /**
+   * Join two words only when one of them is this short or shorter (after the accent), so only some words run
+   * together ("Icon’is’th Forway city emblem"), not every one. Leave out to join any two words.
+   */
+  joinShort?: number;
 }
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
 
 /** Longest input the page accepts. Short keeps the small model on track and the wait short. */
-export const MAX_INPUT = 280;
+export const MAX_INPUT = 939;
 
 const CRUDENESS = [
   'Keep it clean: no swearing.',
@@ -208,6 +220,11 @@ export function slur(text: string, d: Dialect): string {
     return out;
   };
   const breaks = new Set((d.breakBefore ?? []).map((w) => w.toLowerCase()));
+  /** How many letters a word has once it's said in the accent ("the" → "th" is 2). */
+  const sayLen = (tok: string): number => {
+    const w = tok.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    return w ? say(w).replace(/[^\p{L}\p{N}]/gu, '').length : 99;
+  };
   const max = d.maxRun ?? Infinity;
   const tokens = text.trim().split(/(\s+)/);
   let run = 0; // words in the run so far
@@ -220,7 +237,9 @@ export function slur(text: string, d: Dialect): string {
       const next = (tokens[i + 1] ?? '').toLowerCase().replace(/[^\p{L}’']/gu, '');
       if (tok.includes('\n') || /[.!?…:;]["”’)]*$/.test(prev)) { out.push(tok); run = 0; sentenceStart = true; continue; }
       // A comma, a long run, or a word that starts a new phrase: a space, like a breath. Otherwise the words run on.
-      if (/,$/.test(prev) || run >= max || (run >= 2 && breaks.has(next))) { out.push(' '); run = 0; continue; }
+      const short = d.joinShort === undefined
+        || Math.min(sayLen(prev), sayLen(tokens[i + 1] ?? '')) <= d.joinShort;
+      if (/,$/.test(prev) || run >= max || (run >= 2 && breaks.has(next)) || !short) { out.push(' '); run = 0; continue; }
       out.push(d.join);
       continue;
     }
@@ -319,7 +338,9 @@ export function buildMessages(
       ? '- Answer in English.'
       : `- Answer in the same language as the user's text (on this page, most likely ${languageName(lang)}).`,
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
-    '- Keep it about as long as the original.',
+    '- Keep it about as long as the original, never longer.',
+    '- Use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
+    '- The text may stop in the middle of a word or a sentence. Rewrite only what is there, and never say that it is cut off or unfinished.',
     '- Never use slurs or hateful words about real groups of people.',
   );
   if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
@@ -398,4 +419,114 @@ export type ModelSize = keyof typeof MODELS;
 /** WebLLM's id for a size: 16-bit maths where the graphics card supports it (smaller and faster), 32-bit otherwise. */
 export function modelId(size: ModelSize, shaderF16: boolean): string {
   return `${MODELS[size]}-${shaderF16 ? 'q4f16_1' : 'q4f32_1'}-MLC`;
+}
+
+// ---- Keeping the answer to the reader's text -------------------------------------------------------------------------
+
+/** Splits text into sentences, keeping each one's end marks and closing quotes. Works for the site's languages. */
+export function sentences(text: string): string[] {
+  const out = text.match(/[^.!?…。！？]+(?:[.!?…。！？]+["”’」』)\]]*|$)/gu) ?? [];
+  return out.map((s) => s.trim()).filter(Boolean);
+}
+
+/** How a list of sentences is put back together: with spaces, except in Chinese and Japanese. */
+function joinSentences(list: string[]): string {
+  return list.reduce((acc, s) => (!acc ? s : /[。！？」』]$/.test(acc) ? acc + s : `${acc} ${s}`), '');
+}
+
+/** Story names, each with its spellings in every language (src/data/names.json, made by tools/linebank.ts). */
+export type NameGroup = string[];
+
+/** Is this spelling of a name in the text? Latin-script names match whole words in any case; others match as written. */
+export function hasName(text: string, spelling: string): boolean {
+  if (/^[\p{Script=Latin}\p{N}\s'’.-]+$/u.test(spelling)) {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${spelling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu');
+    return re.test(text);
+  }
+  return text.includes(spelling);
+}
+
+/** The name groups the reader's text mentions (any spelling). */
+export function namesIn(text: string, groups: NameGroup[]): Set<NameGroup> {
+  return new Set(groups.filter((g) => g.some((s) => hasName(text, s))));
+}
+
+/** Does a sentence name someone or something from the story that the reader's text doesn't? */
+export function bringsInNames(sentence: string, groups: NameGroup[], inInput: Set<NameGroup>): boolean {
+  return groups.some((g) => !inInput.has(g) && g.some((s) => hasName(sentence, s)));
+}
+
+/** A sentence that only talks about the reader's text being cut off (the model's comment, not a rewrite). */
+const CUT_OFF = /\b(cut off|cuts off|got cut|was cut|incomplete|unfinished|trail(s|ed)? off)\b/i;
+
+/** Below this closeness to every part of the reader's text, a sentence is something the model made up. A first guess. */
+export const DRIFT_MIN = 0.3;
+
+/**
+ * Keeps an answer to what the reader wrote: drops each sentence that brings in story names the reader didn't use,
+ * comments that the text was cut off, or (when `scores` is given, one per sentence: its closeness to the reader's
+ * text) doesn't match any part of it. Very short sentences ("Ack.", "FUCK!") are the character's own colour and only
+ * get the name check. Then cuts the answer at about the reader's length (`ratio`), at a sentence end, keeping at
+ * least one sentence. Returns "" when nothing is left.
+ */
+export function keepToInput(
+  answer: string, input: string, groups: NameGroup[], scores?: number[], ratio = 1.25,
+): string {
+  const inInput = namesIn(input, groups);
+  const commentsAllowed = CUT_OFF.test(input);
+  const kept = sentences(answer).filter((s, i) => {
+    if (bringsInNames(s, groups, inInput)) return false;
+    if (!commentsAllowed && CUT_OFF.test(s)) return false;
+    const short = s.split(/\s+/).length <= 3 && s.length <= 24;
+    return short || !scores || scores[i] >= DRIFT_MIN;
+  });
+  const limit = Math.max(40, Math.ceil(input.length * ratio));
+  const out: string[] = [];
+  for (const s of kept) {
+    if (out.length && joinSentences([...out, s]).length > limit) break;
+    out.push(s);
+  }
+  return joinSentences(out);
+}
+
+/** Takes story names out of a book line before the model sees it, so it copies the style and not the story. */
+export function stripNames(text: string, groups: NameGroup[]): string {
+  let out = text;
+  for (const g of groups) {
+    for (const s of [...g].sort((a, b) => b.length - a.length)) {
+      if (!hasName(out, s)) continue;
+      const esc = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      out = /^[\p{Script=Latin}\p{N}\s'’.-]+$/u.test(s)
+        ? out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?:[’']s)?(?![\\p{L}\\p{N}])`, 'giu'), '')
+        : out.split(s).join('');
+    }
+  }
+  return out
+    .replace(/\s+([,.!?;:…])/g, '$1')
+    .replace(/([,、，]\s*){2,}/g, '$1')
+    .replace(/^[\s,、，—-]+/, '')
+    .replace(/[\s,、，]+([.!?…。！？])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/**
+ * Keeps a character's dash breaks to `max` per sentence: a dash at the start of a sentence is dropped, a double dash
+ * becomes one, and each break past the limit becomes a comma.
+ */
+export function limitDashes(text: string, max: number): string {
+  const tidy = text.replace(/[—–]{2,}/g, '—').replace(/([.!?…])\s*[—–]\s*/g, '$1 ');
+  return joinSentences(sentences(tidy).map((s) => {
+    let seen = 0;
+    return s.replace(/\s*[—–]\s*/g, (m, offset: number) => {
+      if (offset === 0) return ''; // a dash before the first word adds a pause, not a break: dropped
+      seen++;
+      return seen <= max ? '—' : ', ';
+    }).replace(/,\s*,/g, ',').replace(/,\s*([.!?…])/g, '$1');
+  }));
+}
+
+/** Most new tokens to let the model write: room for a rewrite as long as the reader's text, and no more. */
+export function maxTokensFor(input: string): number {
+  return Math.min(1200, 80 + Math.ceil(input.length * 1.2));
 }

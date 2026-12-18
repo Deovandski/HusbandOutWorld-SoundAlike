@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "Lựa chọn:"
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "tối đa 280 ký tự"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "Trang sẽ báo cho bạn"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "Giữ đúng văn bản của bạn"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "Nó có giống giọng nhân vật không?"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "bỏ những câu thêm chuyện vào, rồi dừng ở khoảng độ dài văn bản của bạn"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "Tạm thời bỏ ra"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "được ghi là văn bản mới, kèm các câu thoại AI đã được xem"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Trước bước kiểm tra, mỗi lần thử được cắt gọn cho đúng với những gì bạn viết. Một câu bị bỏ nếu nó nhắc đến người hoặc nơi chốn trong truyện mà văn bản của bạn không nhắc, nếu nó không khớp với phần nào trong văn bản của bạn, hoặc nếu nó chỉ nhận xét rằng văn bản của bạn bị dừng giữa chừng. Sau đó, lần thử dừng ở khoảng độ dài văn bản của bạn. Những câu thoại thật đưa cho AI xem cũng được bỏ tên trong truyện, để nó bắt chước cách nhân vật nói chứ không phải những gì đã xảy ra trong sách."
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "Ba lần thử nữa"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "Sao lại có mô hình thứ hai, nhỏ hơn?"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "tối đa 939 ký tự"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

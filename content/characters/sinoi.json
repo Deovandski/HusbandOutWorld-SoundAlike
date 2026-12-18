@@ -53,6 +53,7 @@
     ],
     "dropIng": true,
     "maxRun": 4,
+    "joinShort": 2,
     "breakBefore": [
       "and",
       "but",

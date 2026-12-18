@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "चुनाव:"
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "280 अक्षरों तक"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "पेज यह बता देता है"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "अपने लिखे तक ही रहें"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "क्या यह पात्र जैसा लगता है?"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "कहानी जोड़ने वाले वाक्य हटाएँ, फिर लगभग आपके लिखे की लंबाई पर रुकें"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "फ़िलहाल छोड़ा गया"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "नए लेखन के रूप में चिह्नित, उन पंक्तियों के साथ जो इसे दिखाई गईं"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "जाँच से पहले हर कोशिश को काट-छाँटकर आपके लिखे तक रखा जाता है। कोई वाक्य हट जाता है अगर वह कहानी के ऐसे लोगों या जगहों का नाम लेता है जिनका नाम आपके लिखे में नहीं है, अगर वह आपके लिखे के किसी हिस्से से मेल नहीं खाता, या अगर वह बस इतना कहता है कि आपका लिखा बीच में रुक गया है। फिर कोशिश लगभग आपके लिखे की लंबाई पर रुक जाती है। AI को दिखाई जाने वाली असली पंक्तियों से भी कहानी के नाम हटा दिए जाते हैं, ताकि वह पात्र के बोलने का ढंग अपनाए, न कि किताबों में जो हुआ।"
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "तीन और कोशिशें"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "दूसरा, छोटा मॉडल क्यों?"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "939 अक्षरों तक"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

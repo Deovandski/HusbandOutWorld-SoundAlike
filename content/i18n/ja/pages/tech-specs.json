@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "選択："
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "最大 280 文字"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "ページがそう伝える"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "書いた内容だけに絞る"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "キャラクターらしく聞こえる？"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "物語を足した文を消し、だいたい同じ長さで止める"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "今は掲載しない"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "新しく書いたものと明記し、見せられたセリフも一緒に"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "チェックの前に、それぞれの試みはあなたが書いた内容に合わせて削られます。あなたの文にない物語の人物や場所の名前が出てくる文、あなたの文のどこにも合わない文、あなたの文が途中で終わっていると言うだけの文は消えます。そのあと、試みはあなたの文とだいたい同じ長さで止まります。AI に見せる本物のセリフからも物語の名前を抜いておくので、AI がまねるのはキャラクターの話し方で、本の中で起きたことではありません。"
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "さらに 3 回"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "なぜ 2 つめの小さなモデルが？"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "最大 939 文字"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

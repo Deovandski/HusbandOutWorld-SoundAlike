@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "ทางเลือก:"
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "ไม่เกิน 280 ตัวอักษร"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "หน้าเว็บจะแจ้งให้ทราบ"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "ยึดตามข้อความของคุณ"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "ฟังดูเหมือนตัวละครไหม?"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "ตัดประโยคที่เติมเรื่องเข้ามา แล้วหยุดที่ความยาวพอ ๆ กับข้อความของคุณ"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "ยังไม่รวมไว้ตอนนี้"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "ติดป้ายว่าเป็นงานเขียนใหม่ พร้อมบทพูดที่ AI ได้เห็น"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "ก่อนการตรวจ แต่ละแบบจะถูกตัดแต่งให้อยู่กับสิ่งที่คุณเขียน ประโยคจะถูกตัดออกถ้าเอ่ยถึงคนหรือสถานที่ในเรื่องที่ข้อความของคุณไม่ได้เอ่ยถึง ถ้าไม่ตรงกับส่วนไหนของข้อความคุณเลย หรือถ้าแค่บอกว่าข้อความของคุณขาดไป จากนั้นแบบนั้นจะหยุดที่ความยาวพอ ๆ กับข้อความของคุณ บทพูดจริงที่ให้ AI ดูก็ถูกตัดชื่อในเรื่องออกด้วย เพื่อให้มันเลียนแบบวิธีพูดของตัวละคร ไม่ใช่เหตุการณ์ในหนังสือ"
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "อีกสามแบบ"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "ทำไมต้องมีโมเดลตัวที่สองที่เล็กกว่า?"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "ไม่เกิน 939 ตัวอักษร"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

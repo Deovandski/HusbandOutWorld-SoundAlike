@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "Scelta:"
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "fino a 280 caratteri"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "La pagina lo dice"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "Restare sul tuo testo"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "Suona come il personaggio?"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "toglie le frasi che aggiungono storia, poi si ferma più o meno alla lunghezza del tuo testo"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "Esclusi per ora"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "segnato come testo nuovo, con le battute mostrate all’IA"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Prima del controllo, ogni tentativo viene sfoltito per restare su ciò che hai scritto. Una frase viene tolta se nomina persone o luoghi della storia che il tuo testo non nomina, se non corrisponde a nessuna parte del tuo testo, o se si limita a notare che il tuo testo si interrompe. Poi il tentativo si ferma più o meno alla lunghezza del tuo testo. Anche le battute vere mostrate all’IA perdono i nomi della storia, così copia il modo di parlare del personaggio e non quello che è successo nei libri."
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "Altri tre tentativi"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "Perché un secondo modello, più piccolo?"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "fino a 939 caratteri"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

@@ -26,10 +26,13 @@
       "Disruptive in her manner of talking over other people."
     ]
   },
+  "tics": {
+    "maxDashes": 1
+  },
   "rules": [
     "Warm and teasing, a little motherly.",
-    "Uses the listener’s name and talks to them directly.",
-    "Breaks sentences with dashes and pauses (—, Hmmm—), and gets loud with capitals when upset.",
+    "Talks to the listener directly, by name only when the text gives one.",
+    "Breaks a sentence with a dash or a pause (—, Hmmm—) now and then, at most once per sentence, and gets loud with capitals when upset.",
     "Cheeky, flirty jokes are fine; never cruel."
   ],
   "swaps": []
