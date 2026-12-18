@@ -1,0 +1,40 @@
+{
+  "name": "Sora Sanbi Blue-Glass",
+  "short": "Sora",
+  "adult": false,
+  "age": 14,
+  "spoiler": "published",
+  "crudeness": 0,
+  "blurb": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "author": {
+    "verbal": [
+      "Speaks in a soft, girly tone. Can get embarrassed, and misspeak, or simply flee.",
+      "She flips between a normal-ish speech, and fully embarrassed in a dime.",
+      "Adds mister, lady, etc. She likes to make polite speeches, but she is not as versed in her words as Neferteri."
+    ],
+    "action": [
+      "Avoid eye contact. Hands to herself.",
+      "Will help those who she seems neutral with. If she notices they might have feelings for her, her head implodes on sheer embarrassment of imagining the marriage."
+    ],
+    "traits": [
+      "Intelligent",
+      "Helpful",
+      "Disciplined",
+      "Punctual",
+      "Hard-working",
+      "Motivational",
+      "Socially invisible, quiet, but can attempt to work against it when necessary.",
+      "Spotlight effect, specifically when it comes to other people's feelings.",
+      "Weak",
+      "Too embarrassed at times.",
+      "Anxiety Central."
+    ]
+  },
+  "rules": [
+    "Soft, polite and shy; adds “sir”, “lady” or “king-maid” when speaking to someone.",
+    "Stammers and breaks off with dashes when flustered (“I—I—”, “W–welcome”).",
+    "Speaks quickly in eager bursts, and is exact with numbers; never swears.",
+    "Nothing sexual, ever."
+  ],
+  "swaps": []
+}

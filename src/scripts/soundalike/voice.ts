@@ -37,8 +37,13 @@ export interface Dialect {
   words: [string, string][];
   /** Drop the "g" of words ending in "ing" ("paying" → "payin"). */
   dropIng: boolean;
-  /** Words this long or longer lose a last letter that is one of these ("ridge" → "ridg", "contract" → "contrac"). */
-  dropLast?: { minLength: number; letters: string };
+  /**
+   * Most words joined into one run before a space. Real speech runs a few words together, not a whole long sentence;
+   * Sinoi's real lines run 2 to 8 words. Leave out to join every word of a sentence.
+   */
+  maxRun?: number;
+  /** Plain words that start a new run when the run so far has two words or more ("but", "of", "on"). */
+  breakBefore?: string[];
 }
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
@@ -107,21 +112,80 @@ export function copiesLine(output: string, lines: Pick<Line, 'text'>[], threshol
 }
 
 /**
+ * Did the model hand the reader's text back almost as it was? True when nearly all of the output's three-letter pieces
+ * are in the input. A rewrite in a character's voice changes the wording; a near copy only adds a word or two.
+ */
+export function echoesInput(output: string, input: string, threshold = 0.8): boolean {
+  const out = trigrams(letters(output));
+  if (out.size < 10) return false;
+  const inp = trigrams(letters(input));
+  let shared = 0;
+  for (const g of out) if (inp.has(g)) shared++;
+  return shared / out.size >= threshold;
+}
+
+/**
  * Of several model outputs, the best rewrite: it has to keep the reader's meaning first (closest to the input), and
- * sound like the character second (closest to the centre of their lines). Empty outputs and copies of a real line are
- * skipped; -1 means none was usable. Scoring by the character alone used to reward plain copies of the book.
+ * sound like the character second (closest to the centre of their lines). Empty outputs, copies of a real line and
+ * near copies of the reader's own text (when `input` is given) are skipped; -1 means none was usable. Scoring by the character alone used to reward plain copies of the book.
  */
 export function pickCandidate(
   candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>, centre: ArrayLike<number> | null,
-  lines: Pick<Line, 'text'>[] = [],
+  lines: Pick<Line, 'text'>[] = [], input = '',
 ): number {
   let best = -1, bestScore = -Infinity;
   candidates.forEach((c, i) => {
-    if (!c.trim() || copiesLine(c, lines)) return;
+    if (!c.trim() || copiesLine(c, lines) || (input && echoesInput(c, input))) return;
     const s = cosine(candVecs[i], inputVec) + (centre ? 0.5 * cosine(candVecs[i], centre) : 0);
     if (s > bestScore) { bestScore = s; best = i; }
   });
   return best;
+}
+
+/** Below this closeness to the reader's text, an answer has lost the meaning (MiniLM cosine, 0 to 1). A first guess. */
+export const MEANING_MIN = 0.5;
+
+/**
+ * How close an answer has to sit to the centre of the character's real lines to pass the voice check: a share of how
+ * close their own lines usually sit (the median). MiniLM ranks by topic as much as by style, so the bar is kept low and
+ * only throws out answers that sound like nobody in particular.
+ */
+export function voiceBar(vecs: ArrayLike<number>[], centre: ArrayLike<number>, share = 0.6): number {
+  if (!vecs.length) return 0;
+  const scores = vecs.map((v) => cosine(v, centre)).sort((a, b) => a - b);
+  return share * scores[Math.floor(scores.length / 2)];
+}
+
+export interface Verdict {
+  /** The best usable answer, or -1 when every one was empty, a copy of a book line or a copy of the reader's text. */
+  index: number;
+  /** How close it is to the reader's text (meaning). */
+  meaning: number;
+  /** How close it is to the character's lines, or null for a character whose accent is added afterwards. */
+  voice: number | null;
+  /** It keeps the meaning and sounds enough like the character to show without trying again. */
+  ok: boolean;
+}
+
+/**
+ * The voice check: picks the best answer (pickCandidate) and says whether it is good enough to show, or whether the
+ * page should ask the model for more tries. `centre` is null for a character with an accent (their plain-word answer
+ * can't be compared with their accented lines), so only the meaning is checked for them.
+ */
+export function judge(
+  candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>, centre: ArrayLike<number> | null,
+  lines: Pick<Line, 'text'>[], input: string, bar: number,
+): Verdict {
+  const index = pickCandidate(candidates, candVecs, inputVec, centre, lines, input);
+  if (index < 0) return { index, meaning: 0, voice: null, ok: false };
+  const meaning = cosine(candVecs[index], inputVec);
+  const voice = centre ? cosine(candVecs[index], centre) : null;
+  return { index, meaning, voice, ok: meaning >= MEANING_MIN && (voice === null || voice >= bar) };
+}
+
+/** The highest crudeness the reader may pick: any level for an adult, at most "mild" for a child. */
+export function maxCrudeness(voice: Pick<Voice, 'adult'>): 0 | 1 | 2 | 3 {
+  return voice.adult ? 3 : 1;
 }
 
 /**
@@ -138,27 +202,38 @@ export function slur(text: string, d: Dialect): string {
     if (out === undefined) {
       out = w;
       if (d.dropIng && lower.length > 4 && lower.endsWith('ing')) out = out.slice(0, -1);
-      else if (d.dropLast && lower.length >= d.dropLast.minLength && d.dropLast.letters.includes(lower.at(-1)!)) out = out.slice(0, -1);
     }
     // Keep a capital where the plain word had one (the start of a sentence, a name).
     if (w[0] !== w[0].toLowerCase() && out) out = out[0].toUpperCase() + out.slice(1);
     return out;
   };
-  // A word, with its punctuation kept to either side. Spaces between two words of one sentence become `join`.
-  return text
-    .split(/(\s+)/)
-    .map((tok, i, all) => {
-      if (/^\s+$/.test(tok)) {
-        const prev = all[i - 1] ?? '';
-        return tok.includes('\n') || /[.!?…:;]["”’)]*$/.test(prev) ? tok : d.join;
-      }
-      const m = tok.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}’']*[\p{L}\p{N}])?(.*)$/u);
-      if (!m || !m[2]) return tok;
-      return m[1] + say(m[2]) + m[3];
-    })
-    .join('')
-    // A comma inside a sentence is swallowed like the space after it ("wrote, it" → "wrot’it").
-    .split(`,${d.join}`).join(d.join);
+  const breaks = new Set((d.breakBefore ?? []).map((w) => w.toLowerCase()));
+  const max = d.maxRun ?? Infinity;
+  const tokens = text.trim().split(/(\s+)/);
+  let run = 0; // words in the run so far
+  let sentenceStart = true;
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (/^\s+$/.test(tok)) {
+      const prev = tokens[i - 1] ?? '';
+      const next = (tokens[i + 1] ?? '').toLowerCase().replace(/[^\p{L}’']/gu, '');
+      if (tok.includes('\n') || /[.!?…:;]["”’)]*$/.test(prev)) { out.push(tok); run = 0; sentenceStart = true; continue; }
+      // A comma, a long run, or a word that starts a new phrase: a space, like a breath. Otherwise the words run on.
+      if (/,$/.test(prev) || run >= max || (run >= 2 && breaks.has(next))) { out.push(' '); run = 0; continue; }
+      out.push(d.join);
+      continue;
+    }
+    const m = tok.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}’']*[\p{L}\p{N}])?(.*)$/u);
+    if (!m || !m[2]) { out.push(tok); continue; }
+    let word = say(m[2]);
+    // Each sentence starts with a capital, as in the books, even when the model wrote it in lower case.
+    if (sentenceStart && word) word = word[0].toUpperCase() + word.slice(1);
+    sentenceStart = false;
+    run++;
+    out.push(m[1] + word + m[3]);
+  }
+  return out.join('');
 }
 
 /** Applies the author's fixed phrases (case-insensitive, whole phrase) before or after the model. */
@@ -209,7 +284,8 @@ export function guard(input: string, blocked: string[]): GuardResult {
  * real lines from the books have no "before", so they go in the system message as a list of how the character talks.
  * A character with a `dialect` gets no book lines at all: the model writes plain words and `slur()` adds the accent.
  */
-export function buildMessages(voice: Voice, examples: Line[], input: string): ChatMessage[] {
+export function buildMessages(voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness): ChatMessage[] {
+  const level = Math.max(0, Math.min(maxCrudeness(voice), Math.round(crudeness)));
   const parts = [
     `You rewrite text so it sounds like ${voice.name}, a character from the light novel series HusbandOutWorld.`,
     `How the author describes ${voice.short}'s speech:`,
@@ -217,7 +293,7 @@ export function buildMessages(voice: Voice, examples: Line[], input: string): Ch
     `Personality: ${voice.author.traits.join(', ')}.`,
     'Style rules:',
     ...voice.rules.map((r) => `- ${r}`),
-    `- ${CRUDENESS[voice.crudeness]}`,
+    `- ${CRUDENESS[level]}`,
     ...voice.swaps.map(([from, to]) => `- Say "${to}" instead of "${from}".`),
   ];
   if (voice.dialect) {
@@ -231,10 +307,12 @@ export function buildMessages(voice: Voice, examples: Line[], input: string): Ch
   }
   parts.push(
     'Rules for your answer:',
-    '- The user sends a text. Say that same text the way this character would.',
-    '- Keep every main point of the text. Do not add new facts, events or people.',
+    '- The user sends a text. Say that same text the way this character would, as if it were their own words.',
+    '- Keep every main point of the text, including who did it and when. Do not add new facts, events or people.',
+    '- Change the wording into the character\'s own words. Do not hand back the original sentences with a word added.',
+    '- Statements stay statements. Do not turn them into questions, and do not add questions, replies or comments.',
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
-    '- Keep it about as long as the original, one to three sentences.',
+    '- Keep it about as long as the original.',
     '- Never use slurs or hateful words about real groups of people.',
   );
   if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
@@ -256,7 +334,7 @@ export function asTask(text: string): string {
  * typical of the character (closest to their centre), so the examples teach the voice and not only the subject.
  * MiniLM ranks by topic more than by style, which is why the typical lines are mixed in.
  */
-export function pickExamples(inputVec: ArrayLike<number>, lines: Line[], vecs: ArrayLike<number>[], near = 5, typical = 3): Line[] {
+export function pickExamples(inputVec: ArrayLike<number>, lines: Line[], vecs: ArrayLike<number>[], near = 8, typical = 6): Line[] {
   const chosen = topK(inputVec, lines, vecs, near).map((x) => x.item);
   const centre = centroid(vecs);
   for (const { item } of topK(centre, lines, vecs, lines.length)) {

@@ -1,7 +1,7 @@
 // Run with `npm test` (node --test). Covers the pure parts of the sound-alike page: no model, no browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, cosine, guard, MAX_INPUT, modelId, pickCandidate, pickExamples, topK, type Voice } from '../src/scripts/soundalike/voice.ts';
+import { applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, cosine, echoesInput, guard, MAX_INPUT, modelId, pickCandidate, pickExamples, topK, type Voice } from '../src/scripts/soundalike/voice.ts';
 
 const voice: Voice = {
   id: 'sinoi', name: 'Sinoi Sanbi-East', short: 'Sinoi', adult: true, crudeness: 1,
@@ -88,4 +88,28 @@ test('modelId picks the 16-bit build only when the graphics card supports it', (
 test('buildMessages adds the minor rule only for characters who are not adults', () => {
   assert.doesNotMatch(buildMessages(voice, [], 'hi')[0].content, /minor/);
   assert.match(buildMessages({ ...voice, adult: false }, [], 'hi')[0].content, /minor: nothing sexual/);
+});
+
+// Round 2 (Deovandski, Dec 18, 2026): Eiri's try was the reader's paragraph nearly word for word with "Hmmm, yo" on the
+// front, and Gabiro's dropped the meaning. A near copy of the reader's text is never picked.
+const HELVEGEN = 'For some years now, we have been quietly working on a new recorded version of Helvegen. Not to replace the original, but to reflect what the song has gradually become. Helvegen has continued to evolve. More than any other song we have written, it has taken on a life of its own.';
+const EIRI_SEEN = "—Hmmm—yo, have we been quietly working on a new version of Helvegen for a while? Not to replace the original, but to reflect what the song has gradually become. Helvegen has taken on a life of its own, and more than any other song we've written.";
+
+test('echoesInput catches the reader’s own text handed back with a word added', () => {
+  assert.equal(echoesInput(EIRI_SEEN, HELVEGEN), true);
+  assert.equal(echoesInput('Yo, we been cooking up a fresh take on Helvegen for ages. Not swapping out the old one, just showing what it grew into.', HELVEGEN), false);
+  assert.equal(echoesInput('Short.', HELVEGEN), false);
+});
+
+test('pickCandidate skips a near copy of the reader’s text even when it is closest in meaning', () => {
+  const fresh = 'Yo, we been cooking up a fresh take on Helvegen for ages.';
+  assert.equal(pickCandidate([EIRI_SEEN, fresh], [[1, 0], [0.9, 0.1]], [1, 0], null, [], HELVEGEN), 1);
+  assert.equal(pickCandidate([EIRI_SEEN], [[1, 0]], [1, 0], null, [], HELVEGEN), -1);
+});
+
+test('the model is told to keep statements as statements and every point, and to add nothing', () => {
+  const m = buildMessages(voice, [], HELVEGEN);
+  assert.match(m[0].content, /Statements stay statements/);
+  assert.match(m[0].content, /Do not add new facts, events or people/);
+  assert.match(m[0].content, /Do not hand back the original sentences/);
 });

@@ -1,6 +1,6 @@
 # HusbandOutWorld-SoundAlike
 
-A static website that rewrites a reader's text in the voice of a #HusbandOutWorld character, with the AI running in the reader's own browser (WebLLM on WebGPU, plus a small embedding model for the "closest real line" mode). The characters, the author's notes in `content/characters/*.json` (`author`) and every line in `src/data/lines/` are Deovandski's words from the [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) repo: never edit them by hand, and never add a line that isn't in the published books.
+A static website that rewrites a reader's text in the voice of a #HusbandOutWorld character, with the AI running in the reader's own browser (WebLLM on WebGPU, plus a small embedding model that picks the real lines the AI is shown). The characters, the author's notes in `content/characters/*.json` (`author`) and every line in `src/data/lines/` are Deovandski's words from the [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) repo: never edit them by hand, and never add a line that isn't in the published books.
 
 The website is **Astro + TypeScript**, built for small and big repos alike; the reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). English is written in `src/`; translations are added after the build.
 

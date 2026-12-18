@@ -32,9 +32,5 @@
     "Breaks sentences with dashes and pauses (—, Hmmm—), and gets loud with capitals when upset.",
     "Cheeky, flirty jokes are fine; never cruel."
   ],
-  "swaps": [],
-  "speech": {
-    "rate": 1.05,
-    "pitch": 1.2
-  }
+  "swaps": []
 }

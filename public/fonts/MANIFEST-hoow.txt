@@ -1,0 +1,11 @@
+HOOW fonts: the website's body font (#HusbandOutWorld)
+
+Derived from TeX Gyre Schola (GUST e-foundry, GUST Font License, see GUST-FONT-LICENSE.txt), as the license asks:
+cut down to the characters the site uses, converted to WOFF2, and renamed ("TeX Gyre" -> "HOOW" in the files and in
+the fonts' own names). Made by tools/fonts.py from the unmodified originals in source/ (which the website doesn't load
+or deploy). Each style comes in two parts: "latin" (U+0000-00FF and the few other characters English and the other
+Latin-script translations use) and "-ext" (Vietnamese and other accented letters), loaded only where a page needs them.
+
+  hoow-schola-regular.woff2, hoow-schola-regular-ext.woff2    from source/texgyreschola-regular.otf
+  hoow-schola-bold.woff2, hoow-schola-bold-ext.woff2          from source/texgyreschola-bold.otf
+  hoow-schola-italic.woff2, hoow-schola-italic-ext.woff2      from source/texgyreschola-italic.otf

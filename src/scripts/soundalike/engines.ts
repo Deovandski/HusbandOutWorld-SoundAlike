@@ -37,19 +37,7 @@ export function embed(texts: string[], onProgress?: Progress): Promise<number[][
 
 // ---- Language model ------------------------------------------------------------------------------------------------
 
-/** What the page needs to know about the reader's graphics card. */
-export interface GpuInfo { ok: boolean; shaderF16: boolean }
-
-export async function gpuInfo(): Promise<GpuInfo> {
-  const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<{ features: Set<string> } | null> } }).gpu;
-  if (!gpu) return { ok: false, shaderF16: false };
-  try {
-    const adapter = await gpu.requestAdapter();
-    return adapter ? { ok: true, shaderF16: adapter.features.has('shader-f16') } : { ok: false, shaderF16: false };
-  } catch {
-    return { ok: false, shaderF16: false };
-  }
-}
+export { gpuInfo, type GpuInfo } from './gpu.ts';
 
 type Engine = Awaited<ReturnType<typeof import('@mlc-ai/web-llm').CreateWebWorkerMLCEngine>>;
 let engine: Engine | undefined;
@@ -82,14 +70,14 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
 }
 
 /** Asks the loaded model for `n` different rewrites of the chat's last message. */
-export async function generate(messages: ChatMessage[], n = 2): Promise<string[]> {
+export async function generate(messages: ChatMessage[], n = 3): Promise<string[]> {
   if (!engine) throw new Error('model not loaded');
   const reply = await engine.chat.completions.create({
     messages,
     n,
     temperature: 0.8,
     top_p: 0.95,
-    max_tokens: 160,
+    max_tokens: 220,
     extra_body: { enable_thinking: false },
   });
   return reply.choices.map((c) => c.message.content ?? '');

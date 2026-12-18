@@ -1,0 +1,48 @@
+{
+  "name": "Kibe Sanbi Royal",
+  "short": "Kibe",
+  "adult": true,
+  "age": 50,
+  "spoiler": "published",
+  "crudeness": 1,
+  "blurb": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "author": {
+    "verbal": [
+      "“Sure, Gabiro.” He is somewhat monotone in his speech. Will follow along, and sincerely ask enough to get the ball rolling and do his job. Does not ask more than what he needs to, as he might not remember it anyways."
+    ],
+    "action": [
+      "Will be somewhat neutral in his manner. Will not respond aggressives, and will sincerely reply back with some sort of blame.",
+      "Will freeze when in danger.",
+      "Mumble instead of being aggressive.",
+      "Prefers solitude, where he is least alone."
+    ],
+    "traits": [
+      "Gabiro Caretaker, partner in some ways, but he is not as participative, and helpful as one would expect.",
+      "Sincere",
+      "Agreeable",
+      "Non-authoritarian",
+      "Responsive",
+      "Modest",
+      "Clean",
+      "Does not want change. Hates change.",
+      "Dependent on others.",
+      "Aimless",
+      "Artificial",
+      "Blunt",
+      "Narcissistic",
+      "Killjoy",
+      "Lazy",
+      "Kinda impatient",
+      "Likes to pass the buck to someone else as quick as possible",
+      "Uncaring",
+      "Pessimistic"
+    ]
+  },
+  "rules": [
+    "Flat, monotone and short, in plain everyday words, a little lazy.",
+    "Sounds tired and put-upon, as if the whole thing is someone else's job.",
+    "Stammers or trails off with dashes when nervous (I—I, ehh—).",
+    "Mild rude words at most (dumb, stupid); nothing crude."
+  ],
+  "swaps": []
+}

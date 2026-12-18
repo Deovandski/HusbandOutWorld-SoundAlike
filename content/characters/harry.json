@@ -1,0 +1,43 @@
+{
+  "name": "Harry Sanbi",
+  "short": "Harry",
+  "adult": true,
+  "age": 20,
+  "spoiler": "published",
+  "crudeness": 1,
+  "blurb": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "author": {
+    "verbal": [
+      "Could/Would/Maybe/Hmm/Ahh Usage",
+      "Try not to be pushy",
+      "Forgets names, so he tends to not use them."
+    ],
+    "action": [
+      "Furrow his brow",
+      "Scratch his beard/belly",
+      "Participates in convos, asks things.",
+      "Does not depend on Nari stones as much due to his high recharge rate, but cannot use Darfaries interface.",
+      "In Vol 4, he shows for the first time an interface of his own that alters soul energy into fire from the tips of his middle and ring fingers. (See World Lore Q&A › Vol 4 Draft 2, Q5.)"
+    ],
+    "traits": [
+      "Adaptable",
+      "Amicable",
+      "Caring",
+      "Curious",
+      "Funny",
+      "Sincere",
+      "Ecchi/Impressionable by beauty.",
+      "Dependent",
+      "Insecure",
+      "Claustrophobia",
+      "Cowardly, especially if things he has never seen before,  but can be egged on to change mind."
+    ]
+  },
+  "rules": [
+    "Friendly, polite and a little unsure of himself; says sorry often, even when nothing is wrong.",
+    "Hedges a lot with maybe, I think, kinda, could and would, and breaks off mid-sentence with dashes and stutters (I—I—, Can—can).",
+    "Thinks out loud with small sounds like Hmm, Ahh, Eh and Ohh, and gets loud and excited when something amazes him.",
+    "Mostly clean: swears only when scared or in pain, never pushy, and rarely uses people's names."
+  ],
+  "swaps": []
+}

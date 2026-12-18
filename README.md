@@ -2,21 +2,20 @@
 
 Type something, pick a character from [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), and get it back the way they would say it: their tone, their wording, their crudeness. It's a static website, and the AI runs in the reader's own browser, so nothing they type is sent anywhere.
 
-This is the pilot, with three characters: **Gabiro**, **Eiri** and **Sinoi**.
+This is the pilot. It offers every character with at least 5 real lines in the published books: **Arukia**, **Aurora**, **Eiri**, **Eori**, **Gabiro**, **Harry**, **Hiromi**, **Itagiba**, **Itanema**, **Kaiana**, **Kibe**, **Maiara**, **Neferteri**, **Nina**, **Sinoi** and **Sora**.
+
+The site's look (colours, the serif HOOW Schola font, pill buttons) follows [husbandoutworld.com](https://github.com/Deovandski/HusbandOutWorld). The font files in `public/fonts/` are copied unchanged from that repo, with their GUST Font License and manifest.
 
 ## How it works
 
 Each character has:
 
-- **A voice card** (`content/characters/<id>.json`): the author's own notes on how they talk and act, copied word for word from the lore repo's `Characters.md`, plus a few plain style rules for the model, a crudeness level (0 clean to 3 crude), fixed phrases (Sinoi's "Ah'wi'do") and read-aloud settings.
+- **A voice card** (`content/characters/<id>.json`): the author's own notes on how they talk and act, copied word for word from the lore repo's `Characters.md`, plus a few plain style rules for the model, a crudeness level (0 clean to 3 crude), and fixed phrases (Sinoi's "Ah'wi'do").
 - **A line bank** (`src/data/lines/<id>.json`): their real lines from the published books (Arc 1, Volumes 1 to 3), each with its volume and chapter. Unpublished arcs are never read, so nothing spoils the story.
 
-When the reader presses **Say it**, the page offers two modes:
+When the reader presses **Say it**, a small embedding model (all-MiniLM-L6-v2, about 23 MB) finds the real lines closest to what the reader typed, plus the lines most typical of the character. Those, the voice card and the reader's text go to a small open language model (Qwen3.5 2B by default, about 1 GB, through [WebLLM](https://github.com/mlc-ai/web-llm) on WebGPU). It writes three tries. A voice check throws away any try that copies a book line or hands back the reader's own text, then keeps the one that best keeps the reader's meaning and sounds most like the character. If that one still loses the meaning or sounds like nobody in particular, the model gets one more round of three tries; after that the best try is shown with a note. The reader can turn each character's crudeness up or down (children stop at Mild). The result is labelled "AI-written, not from the books". Sinoi's accent is added afterwards by a fixed word list (`dialect`), so the model only has to get his plain words right.
 
-1. **Rewrite it with AI.** A small embedding model (all-MiniLM-L6-v2, about 23 MB) finds the real lines closest to what the reader typed, plus the lines most typical of the character. Those, the voice card and the reader's text go to a small open language model (Qwen3.5 2B by default, about 1 GB, through [WebLLM](https://github.com/mlc-ai/web-llm) on WebGPU). It writes two tries, and the page keeps the one whose wording sits closest to the character's real lines. The result is labelled "AI-written, not from the books".
-2. **Closest real line from the books.** Only the embedding model runs, so it works on any device. It shows a real line the author wrote, with its source, and a few more like it.
-
-Nothing downloads until the reader presses a button that says so. Browsers without WebGPU fall back to the second mode. Both models are saved by the browser after the first download.
+Nothing downloads until the reader presses a button that says so. Browsers without WebGPU get a notice and the button is turned off; nothing is downloaded. Both models are saved by the browser after the first download.
 
 The decisions behind this are in the research doc "Sound-alike character voices for HusbandOutWorld".
 

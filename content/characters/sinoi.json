@@ -25,7 +25,7 @@
     ]
   },
   "rules": [
-    "Short, flat sentences with plain words. Says what is needed and no more, but keeps every point.",
+    "Short, flat sentences with plain words. Keeps every point, including who did it and when.",
     "No questions, no follow-ups.",
     "Sleepy and flat; shouts only when someone tries to cheat him."
   ],
@@ -52,13 +52,19 @@
       ["you", "ya"]
     ],
     "dropIng": true,
-    "dropLast": {
-      "minLength": 5,
-      "letters": "et"
-    }
-  },
-  "speech": {
-    "rate": 0.85,
-    "pitch": 0.7
+    "maxRun": 4,
+    "breakBefore": [
+      "and",
+      "but",
+      "not",
+      "of",
+      "on",
+      "than",
+      "that",
+      "to",
+      "what",
+      "when",
+      "with"
+    ]
   }
 }

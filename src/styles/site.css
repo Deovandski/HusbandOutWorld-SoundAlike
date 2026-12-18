@@ -1,19 +1,46 @@
 /* Starter styles. Every font size is written as calc(Npx * var(--scale)) so Settings › Text size scales it
    (17px = 1). Keep header chrome (nav, gear) at fixed sizes so it doesn't wrap at large text. */
+/* Looks like the #HusbandOutWorld website (husbandoutworld.com): its palette from the Forway city emblem, its dark
+   theme as the default (light when the device asks for it), its serif body font and its pill buttons. Every font size
+   is written as calc(Npx * var(--scale)) so Settings › Text size scales it (17px = 1). Keep header chrome (nav, gear)
+   at fixed sizes so it doesn't wrap at large text. */
+/* Body font: HOOW Schola, copied unchanged from HusbandOutWorld's site/fonts (TeX Gyre Schola, GUST Font License: see
+   public/fonts/GUST-FONT-LICENSE.txt and MANIFEST-hoow.txt). Two parts per style; a browser only downloads the part a
+   page's text needs, and scripts it doesn't cover (Chinese, Arabic, Thai…) use the system fonts below. */
+@font-face { font-family: "Schola"; src: url("../fonts/hoow-schola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+014C-014D, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0394, U+2000-206F, U+20AC, U+2122, U+2150-218F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: "Schola"; src: url("../fonts/hoow-schola-regular-ext.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0100-0130, U+0132-014B, U+014E-0151, U+0154-024F, U+0300-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF; }
+@font-face { font-family: "Schola"; src: url("../fonts/hoow-schola-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+014C-014D, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0394, U+2000-206F, U+20AC, U+2122, U+2150-218F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: "Schola"; src: url("../fonts/hoow-schola-bold-ext.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0100-0130, U+0132-014B, U+014E-0151, U+0154-024F, U+0300-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF; }
+@font-face { font-family: "Schola"; src: url("../fonts/hoow-schola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+014C-014D, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0394, U+2000-206F, U+20AC, U+2122, U+2150-218F, U+2190-21FF, U+2212, U+2248, U+2264-2265; }
+@font-face { font-family: "Schola"; src: url("../fonts/hoow-schola-italic-ext.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0100-0130, U+0132-014B, U+014E-0151, U+0154-024F, U+0300-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF; }
 :root {
-  --paper: #f4f6f6;
-  --paper-2: #e6ebeb;
-  --rule: #cdd5d6;
-  --ink: #15191b;
-  --ink-soft: #4f5a5e;
-  --night: #07090a; /* THEME_COLOR in src/lib/site.ts: change both */
+  /* The Forway emblem: tan mountain, red field, green field, blue sea, pink-purple wheat, the pearl. */
+  --tan: #e0a463;
+  --red: #c4505a;
+  --green: #3f9b53;
+  --blue: #6a8fce;
+  --pink: #ef7dea;
+  --violet: #a76fbf;
+  --pearl: linear-gradient(135deg, #fde7ff 0%, #b6c8ff 40%, #ffd7f2 70%, #e9fff7 100%);
+  --emblem: linear-gradient(90deg, var(--tan) 0 20%, var(--red) 20% 40%, var(--green) 40% 60%, var(--blue) 60% 80%, var(--violet) 80%);
+  /* Dark theme, as on husbandoutworld.com. */
+  --paper: #101719;
+  --paper-2: #162023;
+  --card: #1b282b;
+  --rule: #2c3c40;
+  --ink: #efe7dc;
+  --ink-soft: #b3bdb7;
+  --link: #9db8ff;
+  --night: #101719; /* THEME_COLOR in src/lib/site.ts: change both */
   --loader-bg: var(--night); /* the loading screen (PixelLoader) */
-  --accent: #3fd0d8;
-  --accent-2: #c9285a;
-  --focus: #2f7df6;
-  --radius: 18px;
+  --accent: #7b9cf0;
+  --on-accent: #0d1424;
+  --accent-2: #e0a463;
+  --focus: #6a8fce;
+  --radius: 14px;
   --scale: 1;
-  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Schola", Georgia, "Times New Roman", serif;
   /* The photo viewer (src/components/reusable/PhotoViewer.astro) follows the site's colours. */
   --photo-viewer-accent: var(--accent);
   --photo-viewer-bg: var(--paper);
@@ -21,22 +48,25 @@
   --photo-viewer-muted: var(--ink-soft);
   /* So does the Install app button in Settings (src/components/reusable/InstallApp.astro). */
   --install-accent: var(--accent);
-  --install-ink: var(--night);
+  --install-ink: var(--on-accent);
   --install-muted: var(--ink-soft);
-  /* And the Share this page button under it (src/components/reusable/SharePage.astro), an outline button whose text
-     is the accent: a darker teal on the light background, where --accent is too pale to read (1.7:1). */
-  --share-accent: #0b6d73;
+  /* And the Share this page button under it (src/components/reusable/SharePage.astro). */
+  --share-accent: var(--link);
   --share-muted: var(--ink-soft);
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #0e1214; --paper-2: #161c1f; --rule: #2a3236; --ink: #e7eded; --ink-soft: #9fabb0; --share-accent: var(--accent); }
+/* Light theme, the website's other one. */
+@media (prefers-color-scheme: light) {
+  :root { --paper: #f7f1e7; --paper-2: #efe6d8; --card: #fffaf2; --rule: #dccfbc; --ink: #1d2b2c; --ink-soft: #5a6461;
+          --link: #2a4f9e; --accent: #3a62c4; --on-accent: #fff; --accent-2: #a8642a; color-scheme: light; }
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: calc(17px * var(--scale)); line-height: 1.6; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: calc(17px * var(--scale)); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--serif); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -46,16 +76,19 @@ a:hover { text-decoration-thickness: 2px; }
 [hidden] { display: none !important; }
 code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 
-/* ---------- Top bar ---------- */
-.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; }
-.brand { flex: none; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; font-size: 17px; }
+/* ---------- Top bar (sticky and blurred, like husbandoutworld.com's) ---------- */
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px;
+       background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); margin-bottom: 24px; font-family: var(--sans); }
+.brand { flex: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink); line-height: 1.2; white-space: nowrap; font-size: 17px; }
+/* The emblem's colours as a small round mark next to the name. */
+.brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--emblem); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--paper) 40%, transparent); flex: none; }
 /* The menu and the gear share everything right of the logo, so the menu knows how much room it has. */
 .top-end { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
 /* The header menu (NavMenu, CLAUDE.md "Change the header menu"): a row of pills while they fit, one drop-down button
    when they don't (it measures itself). Fixed size like the rest of the header chrome. The drop-down's background stays
    solid so the page can't show through. */
 .site-nav {
-  --nav-accent: var(--accent); --nav-on-accent: var(--night); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
+  --nav-accent: var(--accent); --nav-on-accent: var(--on-accent); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
   --nav-hover: color-mix(in srgb, var(--accent) 16%, transparent); --nav-surface: var(--paper); --nav-line: var(--rule);
   flex: 1 1 0; min-width: 0; font-size: 15px;
 }
@@ -66,27 +99,25 @@ code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-rad
 .top .site-nav .navmenu__drop { text-align: end; }
 .top .site-nav .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; text-align: start; }
 
-/* ---------- Hero (a dark panel; the black layer on top keeps text legible over any background image) ---------- */
-.hero {
-  background-color: var(--night);
-  background-image:
-    linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)),
-    radial-gradient(circle at center, rgba(160, 230, 232, .32) 1.3px, transparent 1.6px);
-  background-size: auto, 26px 26px;
-  color: #e9f4f4; border-radius: var(--radius); padding: 48px 44px 40px;
-}
-.badge { display: inline-block; background: rgba(201, 40, 90, .16); color: #ffb3c9; border: 1px solid rgba(201, 40, 90, .55); border-radius: 999px; padding: 4px 12px; font-size: calc(14px * var(--scale)); font-weight: 600; }
-.hero h1 { font-size: calc(clamp(36px, 5.4vw, 62px) * var(--scale)); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 14px; font-weight: 800; }
-.hero h1 .sub { display: block; font-size: .42em; letter-spacing: 0; font-weight: 600; color: var(--accent); margin-top: 10px; }
-.lead { max-width: 40rem; color: #b9c8c9; font-size: calc(18px * var(--scale)); margin: 0 0 26px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px 18px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; background: #f2fbfb; color: #0b1012; font: 700 calc(16px * var(--scale)) var(--sans); padding: 12px 20px; border: 0; border-radius: 10px; text-decoration: none; cursor: pointer; }
-.btn.ghost { background: transparent; color: #e9f4f4; box-shadow: inset 0 0 0 1.5px rgba(233, 244, 244, .45); }
-.btn.small { padding: 8px 14px; background: var(--ink); color: var(--paper); }
+/* ---------- Hero: a card with the emblem's colours along its top, as husbandoutworld.com's home cards ---------- */
+.hero { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--rule); color: var(--ink); border-radius: var(--radius); padding: 48px 44px 40px; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--emblem); }
+.badge { display: inline-block; background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 55%, transparent); border-radius: 999px; padding: 4px 12px; font: 600 calc(14px * var(--scale)) var(--sans); }
+.hero h1 { font-size: calc(clamp(34px, 5vw, 56px) * var(--scale)); line-height: 1.1; margin: 18px 0 14px; font-weight: 700; }
+.hero h1 .sub { display: block; font-size: .42em; font-weight: 400; font-style: italic; color: var(--accent-2); margin-top: 10px; }
+.lead { max-width: 40rem; color: var(--ink-soft); font-size: calc(18px * var(--scale)); margin: 0 0 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+/* Pill buttons, as on husbandoutworld.com. */
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--on-accent); font: 600 calc(16px * var(--scale)) var(--sans); padding: .65em 1.3em; border: 1px solid var(--accent); border-radius: 999px; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.ghost { background: var(--card); color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--accent); filter: none; }
+.btn.small { padding: .45em 1em; font-size: calc(14px * var(--scale)); }
 
 /* ---------- Sections ---------- */
 section { padding: 64px 0 8px; }
-h2 { font-size: calc(32px * var(--scale)); line-height: 1.15; margin: 0 0 18px; font-weight: 800; }
+h2 { font-size: calc(30px * var(--scale)); line-height: 1.2; margin: 0 0 18px; font-weight: 700; color: var(--accent-2); }
 .lede { max-width: 44rem; color: var(--ink-soft); }
 footer { padding: 72px 0 48px; font-size: calc(14px * var(--scale)); color: var(--ink-soft); }
 footer p { margin: 4px 0; max-width: 52rem; }
