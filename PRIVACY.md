@@ -19,8 +19,9 @@ The website is also offered in other languages. Those versions were translated a
 **Model downloads, only when you press the button.** Nothing downloads until you press a button that says it will. Then your browser fetches:
 
 - the small matching model (all-MiniLM-L6-v2, about 23 MB) and the AI model's files from [Hugging Face](https://huggingface.co/privacy) (`huggingface.co` and its file servers);
-- the code that runs the AI model on your graphics card from GitHub (`raw.githubusercontent.com`, the WebLLM project's prebuilt files);
-- the code that runs the small model from the [jsDelivr](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) network (`cdn.jsdelivr.net`).
+- the code that runs the AI model on your graphics card from GitHub (`raw.githubusercontent.com`, the WebLLM project's prebuilt files).
+
+The code that runs the small model comes from this site itself.
 
 Those services see your IP address when you download, as any website does. They don't see what you type.
 

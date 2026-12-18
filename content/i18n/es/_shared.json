@@ -1,11 +1,11 @@
 {
+ "0162a4a0be42": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Hecho por <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Código bajo la <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">licencia MIT</a>."
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Estás usando la aplicación instalada."
- },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Hecho por <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Código bajo la <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">licencia MIT</a>."
  },
  "3cc6e124a8e4": {
   "en": "Text size",
@@ -43,10 +43,6 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "¿No ves el botón de instalar? Abre esta página en Chrome (⋮ → Abrir en Chrome) y luego ⋮ → Instalar aplicación."
  },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "Hecho con ayuda de IA a partir de los originales del autor: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">declaración sobre IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacidad</a>."
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Estadísticas para nerds"
@@ -82,6 +78,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "En iPhone o iPad: toca Compartir y luego Añadir a pantalla de inicio."
+ },
+ "e0aa31a2732c": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
+  "t": "Hecho con ayuda de IA a partir de los originales del autor: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">declaración sobre IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacidad</a>."
  },
  "e5f79aa13bd5": {
   "en": "Install app",

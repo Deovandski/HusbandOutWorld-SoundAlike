@@ -12,7 +12,7 @@ import {
 interface SiteVoice extends Voice { speech: { rate: number; pitch: number } }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const fill = (text: string, vars: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+const fill = (text: string, vars: Record<string, string>) => text.replace(/%(\w+)%/g, (_, k) => vars[k] ?? '');
 
 const voices = new Map<string, SiteVoice>();
 const lineVecs = new Map<string, number[][]>();
@@ -140,8 +140,9 @@ export function start(): void {
       const needEmbed = !agreed.embed && !(await embedSaved());
       const needModel = mode === 'rewrite' && !agreed.model && !(await e.isSaved(model));
       if (!fromConsent && (needEmbed || needModel)) {
-        const gb = ((await e.vramNeeded(model)) / 1024).toFixed(1);
-        $('sa-consent-text').textContent = needModel ? fill(t('sa-consent-model'), { gb }) : t('sa-consent-embed');
+        $('sa-consent-text').textContent = needModel
+          ? fill(t('sa-consent-model'), { gb: ((await e.vramNeeded(model)) / 1024).toFixed(1) })
+          : t('sa-consent-embed');
         consent.hidden = false;
         progress.hidden = true;
         return;

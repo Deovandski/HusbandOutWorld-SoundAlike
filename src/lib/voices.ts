@@ -13,7 +13,7 @@ export interface SiteVoice extends Voice { blurb: string; speech: Card['speech']
 
 /** Every character with both a card and a line bank, in the order of their file names. */
 export const VOICES: SiteVoice[] = Object.entries(cards)
-  .map(([path, card]) => {
+  .map(([path, card]): SiteVoice | undefined => {
     const id = idOf(path);
     const lines = Object.entries(banks).find(([p]) => idOf(p) === id)?.[1];
     if (!lines) return undefined;
@@ -22,5 +22,5 @@ export const VOICES: SiteVoice[] = Object.entries(cards)
     const { blurb, speech, name, short, adult, crudeness, author, rules, swaps, gold } = card;
     return { id, name, short, adult, crudeness, author, rules, swaps, gold: gold ?? [], lines, blurb, speech };
   })
-  .filter((v): v is SiteVoice => !!v)
+  .filter((v) => v !== undefined)
   .sort((a, b) => a.id.localeCompare(b.id));

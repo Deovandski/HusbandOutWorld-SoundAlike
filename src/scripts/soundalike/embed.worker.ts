@@ -1,7 +1,12 @@
 // Turns text into vectors (all-MiniLM-L6-v2, about 23 MB, downloaded once and kept by the browser).
 // The page sends { id, texts } and gets back { id, vectors } (384 numbers per text), or { id, error }.
 // While the model downloads, it sends { type: 'progress', loaded, total }.
-import { pipeline, type FeatureExtractionPipeline } from '@huggingface/transformers';
+import { env, pipeline, type FeatureExtractionPipeline } from '@huggingface/transformers';
+
+// transformers.js points the ONNX runtime at jsDelivr by default. Clearing that makes it use the copy this site's
+// build ships in _astro/ (ort-wasm-simd-threaded.asyncify.wasm), so the only outside download is the model itself.
+const onnxWasm = env.backends.onnx?.wasm;
+if (onnxWasm) onnxWasm.wasmPaths = undefined;
 
 let extractor: Promise<FeatureExtractionPipeline> | undefined;
 
