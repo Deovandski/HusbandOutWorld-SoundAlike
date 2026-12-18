@@ -1,0 +1,16 @@
+# Dependabot (Deovandski, 2026-12-18): once a week, one pull request that moves
+# the GitHub Actions in .github/workflows/ to their newer releases. Its pull
+# requests come from dependabot[bot] and aren't outside contributions
+# (CLAUDE.md, "Outside contributions"); Deovandski reviews and merges them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "Actions"
