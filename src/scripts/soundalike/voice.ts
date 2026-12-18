@@ -20,7 +20,25 @@ export interface Voice {
   swaps: [string, string][];
   /** The author's own before/after rewrites, used as the best examples when there are any. */
   gold?: [string, string][];
+  /**
+   * A spoken accent that code adds after the model, for characters whose lines are mostly sound (Sinoi slurs every word
+   * together). The model then writes plain words, which a small model can keep the meaning of, and `slur()` does the
+   * accent the same way every time. The model never sees these characters' book lines, because it copies them.
+   */
+  dialect?: Dialect;
   lines: Line[];
+}
+
+/** How `slur()` turns plain words into a character's accent. Built from the character's real lines. */
+export interface Dialect {
+  /** What goes between words inside a sentence, such as "’". */
+  join: string;
+  /** Whole words said differently: [plain word, how the character says it], any case. */
+  words: [string, string][];
+  /** Drop the "g" of words ending in "ing" ("paying" → "payin"). */
+  dropIng: boolean;
+  /** Words this long or longer lose a last letter that is one of these ("ridge" → "ridg", "contract" → "contrac"). */
+  dropLast?: { minLength: number; letters: string };
 }
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
@@ -59,15 +77,88 @@ export function centroid(vecs: ArrayLike<number>[]): number[] {
   return out;
 }
 
-/** Of several model outputs, the one that sounds most like the character's real lines. */
-export function pickCandidate(candidates: string[], candVecs: ArrayLike<number>[], centre: ArrayLike<number>): number {
-  let best = 0, bestScore = -Infinity;
+/** Letters and digits only, lower case: how two texts are compared when accents and punctuation don't matter. */
+function letters(text: string): string {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+}
+
+function trigrams(s: string): Set<string> {
+  const out = new Set<string>();
+  for (let i = 0; i + 3 <= s.length; i++) out.add(s.slice(i, i + 3));
+  return out;
+}
+
+/**
+ * Did the model copy a real line instead of rewriting the reader's text? True when most of the output's letters come
+ * from one line (three-letter pieces shared, accents and punctuation ignored). Short lines (under 6 letters) don't
+ * count, since "Get’in." can fairly turn up in a real rewrite.
+ */
+export function copiesLine(output: string, lines: Pick<Line, 'text'>[], threshold = 0.5): boolean {
+  const out = trigrams(letters(output));
+  if (!out.size) return false;
+  return lines.some(({ text }) => {
+    const l = letters(text);
+    if (l.length < 6) return false;
+    const line = trigrams(l);
+    let shared = 0;
+    for (const g of line) if (out.has(g)) shared++;
+    return shared / line.size >= threshold && shared / out.size >= threshold / 2;
+  });
+}
+
+/**
+ * Of several model outputs, the best rewrite: it has to keep the reader's meaning first (closest to the input), and
+ * sound like the character second (closest to the centre of their lines). Empty outputs and copies of a real line are
+ * skipped; -1 means none was usable. Scoring by the character alone used to reward plain copies of the book.
+ */
+export function pickCandidate(
+  candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>, centre: ArrayLike<number> | null,
+  lines: Pick<Line, 'text'>[] = [],
+): number {
+  let best = -1, bestScore = -Infinity;
   candidates.forEach((c, i) => {
-    if (!c.trim()) return;
-    const s = cosine(candVecs[i], centre);
+    if (!c.trim() || copiesLine(c, lines)) return;
+    const s = cosine(candVecs[i], inputVec) + (centre ? 0.5 * cosine(candVecs[i], centre) : 0);
     if (s > bestScore) { bestScore = s; best = i; }
   });
   return best;
+}
+
+/**
+ * Says plain words in a character's accent: drops sounds the way their real lines do and joins the words of each
+ * sentence with `join`. Punctuation, line breaks and words that already carry the accent (Ah’wi’do) are kept.
+ * The same text always gives the same result.
+ */
+export function slur(text: string, d: Dialect): string {
+  const map = new Map(d.words.map(([a, b]) => [a.toLowerCase(), b]));
+  const say = (w: string): string => {
+    if (/[’']/.test(w.slice(1, -1))) return w; // already in the accent, or a contraction like can't
+    const lower = w.toLowerCase();
+    let out = map.get(lower);
+    if (out === undefined) {
+      out = w;
+      if (d.dropIng && lower.length > 4 && lower.endsWith('ing')) out = out.slice(0, -1);
+      else if (d.dropLast && lower.length >= d.dropLast.minLength && d.dropLast.letters.includes(lower.at(-1)!)) out = out.slice(0, -1);
+    }
+    // Keep a capital where the plain word had one (the start of a sentence, a name).
+    if (w[0] !== w[0].toLowerCase() && out) out = out[0].toUpperCase() + out.slice(1);
+    return out;
+  };
+  // A word, with its punctuation kept to either side. Spaces between two words of one sentence become `join`.
+  return text
+    .split(/(\s+)/)
+    .map((tok, i, all) => {
+      if (/^\s+$/.test(tok)) {
+        const prev = all[i - 1] ?? '';
+        return tok.includes('\n') || /[.!?…:;]["”’)]*$/.test(prev) ? tok : d.join;
+      }
+      const m = tok.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}’']*[\p{L}\p{N}])?(.*)$/u);
+      if (!m || !m[2]) return tok;
+      return m[1] + say(m[2]) + m[3];
+    })
+    .join('')
+    // A comma inside a sentence is swallowed like the space after it ("wrote, it" → "wrot’it").
+    .split(`,${d.join}`).join(d.join);
 }
 
 /** Applies the author's fixed phrases (case-insensitive, whole phrase) before or after the model. */
@@ -116,6 +207,7 @@ export function guard(input: string, blocked: string[]): GuardResult {
  * The chat the model gets: a system message describing the voice, then real lines from the books as examples, then the
  * reader's text. Examples are shown as plain "rewrite → line" pairs only when they are the author's own (gold);
  * real lines from the books have no "before", so they go in the system message as a list of how the character talks.
+ * A character with a `dialect` gets no book lines at all: the model writes plain words and `slur()` adds the accent.
  */
 export function buildMessages(voice: Voice, examples: Line[], input: string): ChatMessage[] {
   const parts = [
@@ -128,13 +220,19 @@ export function buildMessages(voice: Voice, examples: Line[], input: string): Ch
     `- ${CRUDENESS[voice.crudeness]}`,
     ...voice.swaps.map(([from, to]) => `- Say "${to}" instead of "${from}".`),
   ];
-  if (examples.length) {
-    parts.push(`Real lines ${voice.short} says in the books (copy the style, not the content):`);
+  if (voice.dialect) {
+    parts.push(
+      `Write in plain, simple English words. Do not spell out ${voice.short}'s accent and do not join words with`
+        + ' apostrophes: another step adds the accent after you.',
+    );
+  } else if (examples.length) {
+    parts.push(`Real lines ${voice.short} says in the books. They show how ${voice.short} talks; never repeat them:`);
     parts.push(...examples.map((l) => `- "${l.text}"`));
   }
   parts.push(
     'Rules for your answer:',
-    '- Keep the meaning of the text. Do not add new facts, events or people.',
+    '- The user sends a text. Say that same text the way this character would.',
+    '- Keep every main point of the text. Do not add new facts, events or people.',
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
     '- Keep it about as long as the original, one to three sentences.',
     '- Never use slurs or hateful words about real groups of people.',
@@ -142,10 +240,15 @@ export function buildMessages(voice: Voice, examples: Line[], input: string): Ch
   if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
   const msgs: ChatMessage[] = [{ role: 'system', content: parts.join('\n') }];
   for (const [before, after] of voice.gold ?? []) {
-    msgs.push({ role: 'user', content: before }, { role: 'assistant', content: after });
+    msgs.push({ role: 'user', content: asTask(before) }, { role: 'assistant', content: after });
   }
-  msgs.push({ role: 'user', content: input });
+  msgs.push({ role: 'user', content: asTask(input) });
   return msgs;
+}
+
+/** The user turn: says plainly that the text is something to rewrite, so the model doesn't answer or reply to it. */
+export function asTask(text: string): string {
+  return `Rewrite this text:\n\n${text}`;
 }
 
 /**

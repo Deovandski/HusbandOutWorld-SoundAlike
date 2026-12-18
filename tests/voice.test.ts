@@ -27,9 +27,12 @@ test('centroid averages vectors', () => {
   assert.deepEqual(centroid([]), []);
 });
 
-test('pickCandidate picks the output closest to the character and skips empty ones', () => {
-  assert.equal(pickCandidate(['far', 'near'], [[0, 1], [1, 0]], [1, 0]), 1);
-  assert.equal(pickCandidate(['', 'x'], [[1, 0], [0, 1]], [1, 0]), 1);
+test('pickCandidate keeps the meaning first, then the voice, and skips empty ones', () => {
+  // Input points along x; the character's centre along y. The output that keeps the meaning wins.
+  assert.equal(pickCandidate(['in voice', 'keeps meaning'], [[0, 1], [1, 0]], [1, 0], [0, 1]), 1);
+  // Two that keep the meaning equally: the one closer to the character wins.
+  assert.equal(pickCandidate(['a', 'b'], [[1, 0], [0.8, 0.6]], [1, 0], [0, 1]), 1);
+  assert.equal(pickCandidate(['', 'x'], [[1, 0], [0, 1]], [1, 0], null), 1);
 });
 
 test('applySwaps replaces the author’s fixed phrases, any case', () => {
@@ -62,9 +65,9 @@ test('buildMessages puts the author’s notes, crudeness, swaps and examples in 
   assert.match(m[0].content, /Say "Ah’wi’do" instead of "all right, will do"/);
   assert.match(m[0].content, /"Get’in\."/);
   assert.deepEqual(m.slice(1), [
-    { role: 'user', content: 'Hello' },
+    { role: 'user', content: 'Rewrite this text:\n\nHello' },
     { role: 'assistant', content: 'Ahea’!' },
-    { role: 'user', content: 'Please get in the car.' },
+    { role: 'user', content: 'Rewrite this text:\n\nPlease get in the car.' },
   ]);
 });
 

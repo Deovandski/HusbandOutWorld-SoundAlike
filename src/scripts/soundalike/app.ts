@@ -5,7 +5,7 @@ import { t } from '../i18n.ts';
 import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
-  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, guard, modelId, pickCandidate, pickExamples, topK,
+  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, guard, modelId, pickCandidate, pickExamples, slur, topK,
   type Line, type ModelSize, type Voice,
 } from './voice.ts';
 
@@ -110,11 +110,15 @@ export function start(): void {
     const examples = pickExamples(q, voice.lines, vecs);
     await e.loadModel(model, (f) => step(t('sa-loading-model'), f));
     step(t('sa-writing'));
-    const raw = await e.generate(buildMessages(voice, examples, text), 2);
+    const raw = await e.generate(buildMessages(voice, voice.dialect ? [] : examples, text), 2);
     const candidates = raw.map((r) => applySwaps(cleanOutput(r, voice), voice.swaps));
     const candVecs = await e.embed(candidates.map((c) => c || ' '));
-    const chosen = candidates[pickCandidate(candidates, candVecs, centroid(vecs))];
-    if (!chosen || containsBlocked(chosen, blocklist)) { showError(t('sa-blocked')); return; }
+    // Meaning first, then voice. A character with an accent is compared in plain words, before slur() adds it, since
+    // the embedding model can't read the accent; their lines are compared by letters only, accent or not.
+    const pick = pickCandidate(candidates, candVecs, q, voice.dialect ? null : centroid(vecs), voice.lines);
+    if (pick < 0) { showError(t('sa-no-rewrite')); return; }
+    const chosen = voice.dialect ? slur(candidates[pick], voice.dialect) : candidates[pick];
+    if (containsBlocked(chosen, blocklist)) { showError(t('sa-blocked')); return; }
     show(chosen, voice, fill(t('sa-tag-ai'), { name: voice.short }), t('sa-sources-ai'), examples);
   }
 

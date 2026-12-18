@@ -19,8 +19,8 @@ export const VOICES: SiteVoice[] = Object.entries(cards)
     if (!lines) return undefined;
     // Only the published story goes on the site (see "spoiler" in CLAUDE.md).
     if (card.spoiler !== 'published') return undefined;
-    const { blurb, speech, name, short, adult, crudeness, author, rules, swaps, gold } = card;
-    return { id, name, short, adult, crudeness, author, rules, swaps, gold: gold ?? [], lines, blurb, speech };
+    const { blurb, speech, name, short, adult, crudeness, author, rules, swaps, gold, dialect } = card;
+    return { id, name, short, adult, crudeness, author, rules, swaps, gold: gold ?? [], ...(dialect ? { dialect } : {}), lines, blurb, speech };
   })
   .filter((v) => v !== undefined)
   .sort((a, b) => a.id.localeCompare(b.id));
