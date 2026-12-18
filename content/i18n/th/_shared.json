@@ -115,6 +115,10 @@
   "en": "Tech Specs",
   "t": "สเปกทางเทคนิค"
  },
+ "6b738518130c": {
+  "en": "real lines from the books and the game",
+  "t": "บทพูดจริงจากหนังสือและเกม"
+ },
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "ผลงานอื่นในชุดเดียวกัน: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">แคมเปญวรากีเวสต์มาร์ช</a>"
@@ -146,10 +150,6 @@
  "811938d4e1cf": {
   "en": "servers that see your text",
   "t": "เซิร์ฟเวอร์ที่เห็นข้อความของคุณ"
- },
- "893752efcb7f": {
-  "en": "real lines from the books",
-  "t": "บทพูดจริงจากหนังสือ"
  },
  "89b86ab0e66f": {
   "en": "Language",

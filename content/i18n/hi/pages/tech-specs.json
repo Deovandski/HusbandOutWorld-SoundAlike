@@ -43,10 +43,6 @@
   "en": "On the site",
   "t": "साइट पर"
  },
- "1b0c19a04a96": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
-  "t": "अभी साइट पर: अरुकिया (52), अरोरा (7), एरी (196), एओरी (152), गबीरो (24), हैरी (207), हिरोमी (54), इटागीबा (184), इटानेमा (5), काइआना (9), किबे (69), माइआरा (9), नेफ़रटेरी (140), नीना (17), सिनोई (20), सोरा (45)।"
- },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "सबसे क़रीबी असली पंक्तियाँ ढूँढें"
@@ -54,6 +50,10 @@
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "सिर्फ़ असली पंक्तियाँ सूची में आती हैं"
+ },
+ "21b1af81f360": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
+  "t": "अभी साइट पर: अरुकिया (52), अरोरा (7), एरी (196), एओरी (152), गबीरो (24), हैरी (207), हिरोमी (54), इटागीबा (184), इटानेमा (5), काइआना (9), किबे (69), माइआरा (9), नेफ़रटेरी (140), नीना (17), सिनोई (119), सोरा (45)।"
  },
  "2568fc22eec3": {
   "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
@@ -75,9 +75,9 @@
   "en": "Clearing the site's data",
   "t": "साइट का डेटा मिटाना"
  },
- "2fefaec3ad05": {
-  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses is used only if every try did, and then the address goes back at the end of the sentence. Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
-  "t": "हर कोशिश से वे हैशटैग और इमोजी भी हट जाते हैं जो आपने नहीं लिखे, और अंग्रेज़ी में आपके संदेश पर कोई टिप्पणी, गढ़ा हुआ \"and then…\" और ऐसा कोई \"वह\" (पुरुष या स्त्री) जिसका आपके पाठ में कभी ज़िक्र नहीं है। किसी शब्द को तोड़ने वाला डैश ठीक कर दिया जाता है, पर \"I—I—\" जैसा हकलाना बना रहता है। जो कोशिश आपका कोई वेब पता गिरा दे, उसे तभी लिया जाता है जब हर कोशिश ने उसे गिराया हो, और तब पता वाक्य के अंत में वापस रखा जाता है। चूँकि आपका पाठ एक-एक वाक्य करके लिखा जाता है, तकियाकलाम हर जवाब में एक ही बार कहा जाता है, और आवाज़ को पूरे जवाब पर परखा जाता है, क्योंकि एक छोटा वाक्य यह बताने के लिए बहुत कम है कि वह कैसा सुनाई देता है।"
+ "2fe32f41bbc1": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies them instead of rewriting, but you can open them under the answer: they are where the accent's word list comes from.",
+  "t": "लहजे वाले पात्र, जैसे सिनोई, की जाँच पहले सादे शब्दों में होती है। लहजा जाँच के बाद जोड़ा जाता है, क्योंकि छोटा मॉडल उसे पढ़ नहीं पाता, इसलिए ऐसे पात्रों के लिए वह कोशिश ठीक है जो आपका वाक्य सादे शब्दों में कहे। अनुवादित पेज पर कोई अतिरिक्त क़दम नहीं होता: अनुवादित पंक्तियों में पहले से वह लहजा है जो अनुवाद ने उन्हें दिया। AI सिनोई की असली पंक्तियाँ कभी नहीं देखता, क्योंकि छोटा मॉडल उन्हें दोबारा लिखने के बजाय नक़ल कर लेता है, पर आप उन्हें जवाब के नीचे खोल सकते हैं: लहजे की शब्द-सूची उन्हीं से बनी है।"
  },
  "34b9767b44ad": {
   "en": "Your browser",
@@ -110,6 +110,10 @@
  "3e91ea9b5b21": {
   "en": "SPEC 01",
   "t": "स्पेक 01"
+ },
+ "40924fa697cb": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "अंग्रेज़ी में, जो वाक्य \"you\" या \"your\" के साथ आपसे बात करता है, वह हटा दिया जाता है जब आपका वाक्य किसी से बात नहीं करता, हालाँकि \"you know\" जैसे शब्द बने रहते हैं। जिस वाक्य में कोई बात कही गई हो, उसके लिए ऐसी कोशिश नहीं ली जाती जिसमें सिर्फ़ उद्गार हों, और जब बची हुई सबसे अच्छी कोशिश आपके वाक्य के अर्थ से बहुत दूर हो, तो आपका वाक्य वैसा ही रखा जाता है जैसा आपने लिखा, ताकि कोई बात न छूटे। जिन शब्दों को AI ने वाक्यों में तोड़ दिया (\"From. That. a. new.\") उन्हें फिर से जोड़ा जाता है, लंबा खिंचता वाक्य आपके वाक्य की लंबाई के आसपास काट दिया जाता है, और अधूरा आख़िरी वाक्य, शुरुआत में भटका हुआ डैश और ऐसी क्रिया जिसे करने वाला कोई न हो (\"is dead!\"), हटा दिए जाते हैं।"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -207,6 +211,10 @@
   "en": "saved in this browser only",
   "t": "सिर्फ़ इसी ब्राउज़र में सेव"
  },
+ "8537426cf295": {
+  "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
+  "t": "सिनोई की पंक्तियाँ Sinoi the Fisherman गेम से भी आती हैं: मछली पकड़ते हुए और रास्ते में वह जो बड़बड़ाता है। Deovandski ने इन्हें जाँचकर कैनन के रूप में स्वीकार किया है। इन पर स्रोत के रूप में गेम लिखा है, और अनुवादित पेज पर ये गेम के अपने अनुवाद से आती हैं।"
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "\"कहें\" को एक बार दबाना"
@@ -282,6 +290,10 @@
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "आपके देखे पेजों की कॉपियाँ"
+ },
+ "aae3e6684918": {
+  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses gets it back where it sat in your sentence, not after a word like \"Tsk\". Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
+  "t": "हर कोशिश से वे हैशटैग और इमोजी भी हट जाते हैं जो आपने नहीं लिखे, और अंग्रेज़ी में आपके संदेश पर कोई टिप्पणी, गढ़ा हुआ \"and then…\" और ऐसा कोई \"वह\" (पुरुष या स्त्री) जिसका आपके पाठ में कभी ज़िक्र नहीं है। किसी शब्द को तोड़ने वाला डैश ठीक कर दिया जाता है, पर \"I—I—\" जैसा हकलाना बना रहता है। जो कोशिश आपका कोई वेब पता गिरा दे, उसे वह पता उसी जगह वापस मिलता है जहाँ वह आपके वाक्य में था, \"Tsk\" जैसे किसी शब्द के बाद नहीं। चूँकि आपका पाठ एक-एक वाक्य करके लिखा जाता है, तकियाकलाम हर जवाब में एक ही बार कहा जाता है, और आवाज़ को पूरे जवाब पर परखा जाता है, क्योंकि एक छोटा वाक्य यह बताने के लिए बहुत कम है कि वह कैसा सुनाई देता है।"
  },
  "ab2f185e83ce": {
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
@@ -454,10 +466,6 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 भाषाएँ"
- },
- "fd3ba3473af9": {
-  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
-  "t": "लहजे वाले पात्र, जैसे सिनोई, की जाँच पहले सादे शब्दों में होती है। लहजा जाँच के बाद जोड़ा जाता है, क्योंकि छोटा मॉडल उसे पढ़ नहीं पाता। अनुवादित पेज पर कोई अतिरिक्त क़दम नहीं होता: अनुवादित पंक्तियों में पहले से वह लहजा है जो अनुवाद ने उन्हें दिया।"
  },
  "ff5a199d371c": {
   "en": "What you type",

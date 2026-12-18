@@ -25,7 +25,7 @@ const toc = [
 
 const stats = [
   { n: VOICES.length, label: 'characters' },
-  { n: lineCount, label: 'real lines from the books' },
+  { n: lineCount, label: 'real lines from the books and the game' },
   { n: Object.keys(MODELS).length, label: 'model sizes' },
   { n: languages, label: 'languages' },
   { n: 0, label: 'servers that see your text' },
@@ -217,13 +217,22 @@ const stats = [
       <p>
         Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up "and then…" and a
         he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like "I—I—" stays. A try that drops one of
-        your web addresses is used only if every try did, and then the address goes back at the end of the sentence. Since your text is written a
+        your web addresses gets it back where it sat in your sentence, not after a word like "Tsk". Since your text is written a
         sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says
         too little about how it sounds.
       </p>
       <p>
+        In English, a sentence that speaks to you, with a "you" or "your", goes when yours speaks to nobody, though "you know" and the like
+        stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's
+        meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences ("From. That. a. new.") are joined
+        back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb
+        with no one doing it ("is dead!") go.
+      </p>
+      <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
-        can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.
+        can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the
+        translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies
+        them instead of rewriting, but you can open them under the answer: they are where the accent's word list comes from.
       </p>
     </section>
 
@@ -250,6 +259,11 @@ const stats = [
       <p>
         The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until
         the list is checked again, so a changed line never reaches the site unnoticed.
+      </p>
+      <p>
+        Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and
+        accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own
+        translation.
       </p>
       <p>
         On the site now: {VOICES.map((v) => `${v.short} (${v.lines.length})`).join(', ')}.

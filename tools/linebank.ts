@@ -6,6 +6,7 @@
 //   node tools/linebank.ts --lore ../HusbandOutWorld                     write src/data/lines/<id>.json for every voice
 //   node tools/linebank.ts --lore ../HusbandOutWorld --candidates eiri   every quote the script thinks is Eiri's, for review
 //   node tools/linebank.ts --lore ../HusbandOutWorld --check             fail if a written file is out of date
+//   add --game ../Sinoi-The-Fisherman                                     Sinoi's lines from the game as well (see below)
 //
 // How a line gets in
 // 1. The script splits Arc 1, Vols 1 to 3 (the published novels) into paragraphs and takes every “quoted” piece.
@@ -14,6 +15,12 @@
 // 3. A person checks the candidates and lists the ones that are really that character's in content/lines/<id>.json:
 //    { "<hash>": "situation note" }. Only listed lines go into the site. A listed hash that the script can't find
 //    any more stops the build, so a changed original never slips through.
+//
+// Sinoi's lines from the game: Sinoi the Fisherman (github.com/Deovandski/Sinoi-The-Fisherman) has him mumble while he
+// fishes and on the road (game/data/sinoi_lines.json, road_lines.json). Deovandski reviewed them and accepts them as
+// canon (Dec 18, 2026: "You can also pull his lines from the game as they reviewed by me and accepts as canon"). With
+// --game, their "say" texts can be listed in content/lines/sinoi.json like any book line, by the same hash; their
+// translations come from the game's own game/i18n/<lang>.po. Only Sinoi's lines are read, and only from those files.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -132,14 +139,60 @@ export function allQuotes(lore: string): Quote[] {
 
 export interface BankLine { h: string; text: string; src: string; note: string }
 
+/** A line Sinoi says in the Sinoi the Fisherman game: what he mumbles, as written there. */
+export interface GameLine { h: string; text: string; src: string }
+/** Where his lines are in a checkout of the game, and how the site names them. */
+const GAME_FILES = ['game/data/sinoi_lines.json', 'game/data/road_lines.json'];
+export const GAME_SOURCE = 'Sinoi the Fisherman (game)';
+
+/** Every line Sinoi says in the game (each moment's "say" texts), once each. */
+export function gameLines(game: string): GameLine[] {
+  const seen = new Map<string, GameLine>();
+  for (const file of GAME_FILES) {
+    const data = JSON.parse(fs.readFileSync(path.join(game, file), 'utf8')) as { lines: Record<string, { say: string }[]> };
+    for (const list of Object.values(data.lines)) {
+      for (const { say } of list) {
+        const text = say.trim();
+        const h = hashOf(text);
+        if (text && !seen.has(h)) seen.set(h, { h, text, src: GAME_SOURCE });
+      }
+    }
+  }
+  return [...seen.values()];
+}
+
+/** The game's translations of its own strings (game/i18n/<lang>.po): msgid to msgstr, leaving out empty and fuzzy ones. */
+export function poStrings(po: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const unquote = (line: string) => JSON.parse(line.trim()) as string;
+  let fuzzy = false, key: 'id' | 'str' | '' = '', id = '', str = '';
+  const flush = () => { if (id && str && !fuzzy) out.set(id, str); fuzzy = false; key = ''; id = ''; str = ''; };
+  for (const line of po.split('\n')) {
+    // A comment or a new msgid after a msgstr starts the next entry, even with no empty line between.
+    if (key === 'str' && (line.startsWith('#') || line.startsWith('msgid '))) flush();
+    if (line.startsWith('#,') && line.includes('fuzzy')) fuzzy = true;
+    else if (line.startsWith('msgid ')) { key = 'id'; id = unquote(line.slice(6)); }
+    else if (line.startsWith('msgstr ')) { key = 'str'; str = unquote(line.slice(7)); }
+    else if (line.startsWith('"')) { if (key === 'id') id += unquote(line); else if (key === 'str') str += unquote(line); }
+    else if (!line.trim()) flush();
+  }
+  flush();
+  return out;
+}
+
 /** The site's line file for one character: the reviewed hashes, resolved to their text, sorted by hash. */
-export function bankFor(id: string, reviewed: Record<string, string>, quotes: Quote[]): BankLine[] {
+export function bankFor(id: string, reviewed: Record<string, string>, quotes: Quote[], game: GameLine[] = []): BankLine[] {
   const byHash = new Map(quotes.map((q) => [q.h, q]));
-  const missing = Object.keys(reviewed).filter((h) => !byHash.has(h));
-  if (missing.length) throw new Error(`content/lines/${id}.json lists lines the novels no longer have: ${missing.join(', ')}`);
+  const fromGame = new Map(game.map((g) => [g.h, g]));
+  const missing = Object.keys(reviewed).filter((h) => !byHash.has(h) && !fromGame.has(h));
+  if (missing.length) {
+    throw new Error(`content/lines/${id}.json lists lines the novels${game.length ? ' and the game' : ''} no longer have: ${missing.join(', ')}`
+      + (game.length ? '' : ' (lines from the Sinoi the Fisherman game need --game <its checkout>)'));
+  }
   return Object.entries(reviewed)
     .map(([h, note]) => {
-      const q = byHash.get(h)!;
+      const q = byHash.get(h);
+      if (!q) { const g = fromGame.get(h)!; return { h, text: g.text, src: g.src, note }; }
       return { h, text: q.text, src: `Vol ${q.vol} · ${q.chapter}${q.part ? ` · ${q.part}` : ''}`, note };
     })
     .sort((a, b) => a.h.localeCompare(b.h));
@@ -216,10 +269,21 @@ export function translateQuote(q: Pick<Quote, 'text' | 'paragraph'>, segments: S
 }
 
 /** One character's lines in one language: { h, text } for every reviewed line that could be matched, sorted by hash. */
-export function translatedBank(reviewed: Record<string, string>, quotes: Quote[], segments: Segment[], lang: string): { h: string; text: string }[] {
+export function translatedBank(
+  reviewed: Record<string, string>, quotes: Quote[], segments: Segment[], lang: string,
+  game: GameLine[] = [], gameTr: Map<string, string> = new Map(),
+): { h: string; text: string }[] {
   const byEn = new Map(segments.map((s) => [s.en, s]));
+  const fromGame = new Map(game.map((g) => [g.h, g]));
   const out: { h: string; text: string }[] = [];
   for (const h of Object.keys(reviewed).sort()) {
+    // A game line takes the game's own translation, when it has one.
+    const g = fromGame.get(h);
+    if (g && !quotes.some((x) => x.h === h)) {
+      const text = gameTr.get(g.text);
+      if (text) out.push({ h, text });
+      continue;
+    }
     // The same words can be said in more than one place: try each until one matches.
     for (const q of quotes.filter((x) => x.h === h)) {
       const text = translateQuote(q, segments, byEn, lang);
@@ -231,7 +295,7 @@ export function translatedBank(reviewed: Record<string, string>, quotes: Quote[]
 
 /** Story names made only of everyday English words: real names, but too common to use as a sign of drift. */
 const COMMON_NAMES = new Set([
-  'Body Heal', 'Body Restore', 'Fake Eye', 'Fanged Love', 'Fishing Tree', 'Mind Enabler', 'My', 'No Breath', 'Old Wharf',
+  'Ball', 'Body Heal', 'Body Restore', 'Fake Eye', 'Fanged Love', 'Fishing Tree', 'Mind Enabler', 'My', 'No Breath', 'Old Wharf',
   'Royal', 'Sapphire', 'Smooth Gut', 'Soul Send Away', 'Sweet', 'Time Slower', 'Tree', 'Water Breath', 'Waterfall',
 ]);
 
@@ -269,15 +333,26 @@ function main() {
   const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   const lore = opt('--lore');
   if (!lore || !fs.existsSync(path.join(lore, NOVEL_DIR))) {
-    console.error('usage: node tools/linebank.ts --lore <HusbandOutWorld checkout> [--candidates <id>] [--check]');
+    console.error('usage: node tools/linebank.ts --lore <HusbandOutWorld checkout> [--game <Sinoi-The-Fisherman checkout>] [--candidates <id>] [--check]');
+    process.exit(2);
+  }
+  const gameDir = opt('--game');
+  if (gameDir && !fs.existsSync(path.join(gameDir, GAME_FILES[0]))) {
+    console.error(`--game: no ${GAME_FILES[0]} in ${gameDir}`);
     process.exit(2);
   }
   const quotes = allQuotes(lore);
+  const game = gameDir ? gameLines(gameDir) : [];
+  const gamePo = (lang: string): Map<string, string> => {
+    const file = gameDir ? path.join(gameDir, 'game/i18n', `${lang}.po`) : '';
+    return file && fs.existsSync(file) ? poStrings(fs.readFileSync(file, 'utf8')) : new Map();
+  };
   const candidates = opt('--candidates');
   if (candidates) {
     const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/characters', `${candidates}.json`), 'utf8'));
     const first = String(card.name).split(/\s+/)[0];
     const seen = new Set<string>();
+    if (candidates === 'sinoi') for (const g of game) console.log(JSON.stringify({ h: g.h, guess: 'Sinoi', src: g.src, text: g.text }));
     for (const q of quotes) {
       if (q.guess !== first && !q.paragraph.includes(first)) continue;
       if (seen.has(q.h)) continue;
@@ -289,6 +364,7 @@ function main() {
   const dir = path.join(ROOT, 'content/lines');
   const languages = (JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8')) as { languages: string[] }).languages;
   const segments = new Map(languages.map((lang) => [lang, novelSegments(lore, lang)] as const));
+  const poByLang = new Map(languages.map((lang) => [lang, gamePo(lang)] as const));
   const write = (rel: string, text: string): boolean => {
     const out = path.join(ROOT, rel);
     const before = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
@@ -304,10 +380,10 @@ function main() {
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     const id = file.replace(/\.json$/, '');
     const reviewed = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Record<string, string>;
-    if (!write(`src/data/lines/${file}`, serialize(bankFor(id, reviewed, quotes)))) stale++;
+    if (!write(`src/data/lines/${file}`, serialize(bankFor(id, reviewed, quotes, game)))) stale++;
     const counts: string[] = [];
     for (const lang of languages) {
-      const bank = translatedBank(reviewed, quotes, segments.get(lang) ?? [], lang);
+      const bank = translatedBank(reviewed, quotes, segments.get(lang) ?? [], lang, game, poByLang.get(lang));
       if (!write(`src/data/lines/${lang}/${file}`, `[\n${bank.map((l) => `  ${JSON.stringify(l)}`).join(',\n')}\n]\n`)) stale++;
       counts.push(`${lang} ${bank.length}`);
     }

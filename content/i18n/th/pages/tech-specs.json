@@ -43,10 +43,6 @@
   "en": "On the site",
   "t": "อยู่บนเว็บไซต์"
  },
- "1b0c19a04a96": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
-  "t": "อยู่บนเว็บไซต์ตอนนี้: อารุเกีย (52) ออโรรา (7) เอรี (196) เอโอรี (152) กาบีโร (24) แฮร์รี (207) ฮิโรมิ (54) อิตากิบา (184) อิตาเนมา (5) ไคอานา (9) คิเบะ (69) ไมอารา (9) เนเฟอร์เตรี (140) นีนา (17) ซีนอย (20) โซระ (45)"
- },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "หาบทพูดจริงที่ใกล้เคียงที่สุด"
@@ -54,6 +50,10 @@
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "ระบุเฉพาะบทที่เป็นของจริง"
+ },
+ "21b1af81f360": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
+  "t": "อยู่บนเว็บไซต์ตอนนี้: อารุเกีย (52) ออโรรา (7) เอรี (196) เอโอรี (152) กาบีโร (24) แฮร์รี (207) ฮิโรมิ (54) อิตากิบา (184) อิตาเนมา (5) ไคอานา (9) คิเบะ (69) ไมอารา (9) เนเฟอร์เตรี (140) นีนา (17) ซีนอย (119) โซระ (45)"
  },
  "2568fc22eec3": {
   "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
@@ -75,9 +75,9 @@
   "en": "Clearing the site's data",
   "t": "การล้างข้อมูลของเว็บไซต์"
  },
- "2fefaec3ad05": {
-  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses is used only if every try did, and then the address goes back at the end of the sentence. Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
-  "t": "แต่ละครั้งที่ลองยังตัดแฮชแท็กและอีโมจิที่คุณไม่ได้เขียนออกด้วย และในภาษาอังกฤษจะตัดคำพูดใดๆ เกี่ยวกับข้อความของคุณ คำว่า \"and then…\" ที่แต่งขึ้นเอง และ \"เขา\" หรือ \"เธอ\" ที่ข้อความของคุณไม่เคยพูดถึง ขีดยาวที่แยกคำออกจากกันจะถูกแก้ แต่การพูดติดอ่างอย่าง \"I—I—\" จะยังอยู่ ครั้งที่ลองแล้วทำที่อยู่เว็บของคุณหายไปจะถูกใช้ก็ต่อเมื่อทุกครั้งทำหายเหมือนกัน แล้วที่อยู่นั้นจะถูกใส่กลับไปท้ายประโยค เพราะข้อความของคุณถูกเขียนทีละประโยค คำติดปากจึงพูดแค่ครั้งเดียวต่อคำตอบ และเสียงจะถูกตัดสินจากคำตอบทั้งหมด เพราะประโยคสั้นๆ ประโยคเดียวบอกได้น้อยเกินไปว่ามันฟังดูเป็นอย่างไร"
+ "2fe32f41bbc1": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies them instead of rewriting, but you can open them under the answer: they are where the accent's word list comes from.",
+  "t": "ตัวละครที่มีสำเนียง อย่างซีนอย จะถูกตรวจด้วยคำธรรมดาก่อน สำเนียงจะเติมเข้าไปหลังการตรวจ เพราะโมเดลตัวเล็กอ่านสำเนียงไม่ออก ดังนั้นครั้งที่ลองที่พูดประโยคของคุณด้วยคำธรรมดาจึงใช้ได้สำหรับตัวละครแบบนี้ ในหน้าที่แปลแล้วไม่มีขั้นตอนเพิ่ม: บทพูดที่แปลแล้วมีสำเนียงที่การแปลใส่ไว้อยู่แล้ว AI ไม่เคยเห็นบทพูดจริงของซีนอย เพราะโมเดลตัวเล็กจะลอกบทพูดเหล่านั้นแทนที่จะเขียนใหม่ แต่คุณเปิดดูได้ใต้คำตอบ: รายการคำของสำเนียงมาจากบทพูดเหล่านั้น"
  },
  "34b9767b44ad": {
   "en": "Your browser",
@@ -110,6 +110,10 @@
  "3e91ea9b5b21": {
   "en": "SPEC 01",
   "t": "สเปก 01"
+ },
+ "40924fa697cb": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "ในภาษาอังกฤษ ประโยคที่พูดกับคุณ โดยมีคำว่า \"you\" หรือ \"your\" จะถูกตัดออกเมื่อประโยคของคุณไม่ได้พูดกับใคร แต่ \"you know\" และคำทำนองนี้ยังอยู่ ครั้งที่ลองที่มีแต่คำอุทาน ทั้งที่ประโยคของคุณมีเนื้อหา จะไม่ถูกใช้ และเมื่อครั้งที่ลองที่ดีที่สุดที่เหลืออยู่ห่างไกลจากความหมายของประโยคคุณ ประโยคของคุณจะคงไว้ตามที่คุณเขียน เพื่อไม่ให้ประเด็นไหนหายไป คำที่ AI แยกออกเป็นประโยค (\"From. That. a. new.\") จะถูกต่อกลับ ประโยคที่ยาวยืดเยื้อจะถูกตัดที่ความยาวใกล้ ๆ กับประโยคของคุณ และประโยคสุดท้ายที่ยังไม่จบ ขีดที่หลงอยู่ตอนต้น และกริยาที่ไม่มีใครเป็นผู้ทำ (\"is dead!\") จะถูกตัดออก"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -207,6 +211,10 @@
   "en": "saved in this browser only",
   "t": "บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น"
  },
+ "8537426cf295": {
+  "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
+  "t": "บทพูดของซีนอยยังมาจากเกม Sinoi the Fisherman ด้วย: สิ่งที่เขาพึมพำขณะตกปลาและระหว่างเดินทาง Deovandski ตรวจทานแล้วและยอมรับให้เป็นแคนอนของเรื่อง บทพูดเหล่านี้ระบุว่ามาจากเกม และในหน้าที่แปลแล้วจะมาจากฉบับแปลของเกมเอง"
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "กดพูดเลยหนึ่งครั้ง"
@@ -282,6 +290,10 @@
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "สำเนาของหน้าที่คุณเคยเข้าชม"
+ },
+ "aae3e6684918": {
+  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses gets it back where it sat in your sentence, not after a word like \"Tsk\". Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
+  "t": "แต่ละครั้งที่ลองยังตัดแฮชแท็กและอีโมจิที่คุณไม่ได้เขียนออกด้วย และในภาษาอังกฤษจะตัดคำพูดใดๆ เกี่ยวกับข้อความของคุณ คำว่า \"and then…\" ที่แต่งขึ้นเอง และ \"เขา\" หรือ \"เธอ\" ที่ข้อความของคุณไม่เคยพูดถึง ขีดยาวที่แยกคำออกจากกันจะถูกแก้ แต่การพูดติดอ่างอย่าง \"I—I—\" จะยังอยู่ ครั้งที่ลองแล้วทำที่อยู่เว็บของคุณหายไป จะได้ที่อยู่นั้นคืนตรงตำแหน่งเดิมในประโยคของคุณ ไม่ใช่ต่อท้ายคำอย่าง \"Tsk\" เพราะข้อความของคุณถูกเขียนทีละประโยค คำติดปากจึงพูดแค่ครั้งเดียวต่อคำตอบ และเสียงจะถูกตัดสินจากคำตอบทั้งหมด เพราะประโยคสั้นๆ ประโยคเดียวบอกได้น้อยเกินไปว่ามันฟังดูเป็นอย่างไร"
  },
  "ab2f185e83ce": {
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
@@ -454,10 +466,6 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 ภาษา"
- },
- "fd3ba3473af9": {
-  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
-  "t": "ตัวละครที่มีสำเนียง อย่างซีนอย จะถูกตรวจด้วยคำธรรมดาก่อน สำเนียงจะเติมเข้าไปหลังการตรวจ เพราะโมเดลตัวเล็กอ่านสำเนียงไม่ออก ในหน้าที่แปลแล้วไม่มีขั้นตอนเพิ่ม: บทพูดที่แปลแล้วมีสำเนียงที่การแปลใส่ไว้อยู่แล้ว"
  },
  "ff5a199d371c": {
   "en": "What you type",

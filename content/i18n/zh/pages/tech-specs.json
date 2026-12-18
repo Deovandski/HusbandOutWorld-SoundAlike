@@ -43,10 +43,6 @@
   "en": "On the site",
   "t": "上线"
  },
- "1b0c19a04a96": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
-  "t": "目前在网站上的有：阿露琪娅（52）、奥萝拉（7）、艾莉（196）、埃奥丽（152）、加比罗（24）、哈利（207）、弘美（54）、伊塔吉巴（184）、伊塔内玛（5）、凯阿娜（9）、基贝（69）、迈阿拉（9）、奈菲尔特丽（140）、妮娜（17）、西诺伊（20）、索拉（45）。"
- },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "找出最接近的真实台词"
@@ -54,6 +50,10 @@
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "只列出真正的台词"
+ },
+ "21b1af81f360": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
+  "t": "目前在网站上的有：阿露琪娅（52）、奥萝拉（7）、艾莉（196）、埃奥丽（152）、加比罗（24）、哈利（207）、弘美（54）、伊塔吉巴（184）、伊塔内玛（5）、凯阿娜（9）、基贝（69）、迈阿拉（9）、奈菲尔特丽（140）、妮娜（17）、西诺伊（119）、索拉（45）。"
  },
  "2568fc22eec3": {
   "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
@@ -75,9 +75,9 @@
   "en": "Clearing the site's data",
   "t": "清除本站数据"
  },
- "2fefaec3ad05": {
-  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses is used only if every try did, and then the address goes back at the end of the sentence. Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
-  "t": "每次尝试还会去掉你没有写的话题标签和表情符号；在英文中，还会去掉任何评论你的消息的话、编造的“and then…”，以及你的文字从未提到的“他”或“她”。把一个词拆开的破折号会被修好，但像“I—I—”这样的结巴会保留。丢掉你某个网址的尝试，只有在所有尝试都丢掉时才会被采用，此时网址会被放回到句子末尾。由于你的文字是一句一句写的，每个回答中口头禅只说一次，而声音是按整个回答来评判的，因为一个短句太短，说明不了它听起来像谁。"
+ "2fe32f41bbc1": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies them instead of rewriting, but you can open them under the answer: they are where the accent's word list comes from.",
+  "t": "像西诺伊这样有口音的角色，会先用普通的话来检查。口音在检查之后才加上，因为小模型读不懂它，所以用普通的话说出你句子的尝试对他们来说没问题。在翻译页面上没有这一步：翻译后的台词已经带有译文赋予它们的口音。AI 从来看不到西诺伊的真实台词，因为小模型会照抄它们而不是改写，但你可以在回答下方展开它们：口音的词表就是从这些台词来的。"
  },
  "34b9767b44ad": {
   "en": "Your browser",
@@ -110,6 +110,10 @@
  "3e91ea9b5b21": {
   "en": "SPEC 01",
   "t": "规格 01"
+ },
+ "40924fa697cb": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "在英文中，如果你的句子不是在对谁说话，那么对你说话、带有“you”或“your”的句子会被删掉，不过“you know”之类的会保留。如果你的句子里有要点，而一次尝试只有感叹，这次尝试就不会被采用；如果剩下最好的尝试离你句子的意思很远，就保留你写的原句，这样不会丢掉任何要点。AI 拆成句子的词（“From. That. a. new.”）会被重新接起来，拖得太长的句子会在接近你句子长度的地方截断，没写完的最后一句、开头多出来的破折号，以及没有主语的动词（“is dead!”）都会被删掉。"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -207,6 +211,10 @@
   "en": "saved in this browser only",
   "t": "只保存在这个浏览器里"
  },
+ "8537426cf295": {
+  "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
+  "t": "西诺伊的台词也来自游戏《渔夫西诺伊》：他钓鱼时和赶路时嘟囔的话。Deovandski 审阅过这些台词，并认可它们为正史。它们标注了出自游戏，在翻译页面上则来自游戏自己的译本。"
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "按一次“说出来”"
@@ -282,6 +290,10 @@
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "你访问过的页面副本"
+ },
+ "aae3e6684918": {
+  "en": "Each try also loses the hashtags and emoji you didn't write and, in English, any remark about your message, a made-up \"and then…\" and a he or she your text never mentions. A dash that breaks a word apart is mended, but a stutter like \"I—I—\" stays. A try that drops one of your web addresses gets it back where it sat in your sentence, not after a word like \"Tsk\". Since your text is written a sentence at a time, a catchphrase is said once per answer, and the voice is judged on the whole answer, because one short sentence says too little about how it sounds.",
+  "t": "每次尝试还会去掉你没有写的话题标签和表情符号；在英文中，还会去掉任何评论你的消息的话、编造的“and then…”，以及你的文字从未提到的“他”或“她”。把一个词拆开的破折号会被修好，但像“I—I—”这样的结巴会保留。丢掉你某个网址的尝试，会把网址放回它在你句子里原来的位置，而不是放在“Tsk”这样的词后面。由于你的文字是一句一句写的，每个回答中口头禅只说一次，而声音是按整个回答来评判的，因为一个短句太短，说明不了它听起来像谁。"
  },
  "ab2f185e83ce": {
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
@@ -454,10 +466,6 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 种语言"
- },
- "fd3ba3473af9": {
-  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
-  "t": "像西诺伊这样有口音的角色，会先用普通的话来检查。口音在检查之后才加上，因为小模型读不懂它。在翻译页面上没有这一步：翻译后的台词已经带有译文赋予它们的口音。"
  },
  "ff5a199d371c": {
   "en": "What you type",
