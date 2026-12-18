@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "आपके टेक्स्ट के सबसे क़रीब 8 पंक्तियाँ, और 6 आम पंक्तियाँ"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "आपके लाइन ब्रेक जवाब में बने रहते हैं, और बिना पूर्ण विराम वाली छोटी लाइन, जैसे कोई शीर्षक, वैसी ही रहती है जैसी आपने लिखी। बहुत छोटा हिस्सा, जैसे \"No.\", अपने से पहले वाले वाक्य के साथ मिलाकर दोबारा लिखा जाता है। अंग्रेज़ी में, कोई कोशिश हटा दी जाती है अगर वह आपकी हाँ या ना को उलट दे, या आपके सवाल को बयान में बदल दे। हर हिस्से की शुरुआत में बोली गई एक ही आवाज़ (\"Hmmm—\") सिर्फ़ पहली बार रखी जाती है, और किसी वाक्य के बीच फँसे किरदार की किताब की पंक्तियों के टुकड़े हटा दिए जाते हैं। किसी वाक्य के कम से कम एक तिहाई मुख्य शब्द आपके टेक्स्ट से आने चाहिए, जब तक कि उसका मतलब आपके मतलब के करीब न हो, और लंबाई के लिए काटा गया वाक्य वहीं काटा जाता है जहाँ नई बात शुरू होती है, इसलिए वह कभी बीच में नहीं रुकता।"
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "मॉडल, इस साइट के स्टोरेज में"

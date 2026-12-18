@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "与你的文字最接近的 8 句，外加 6 句典型台词"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "你的换行会保留在答案里，一行没有句号的短句（比如标题）会按你写的原样保留。很短的一句，比如\"No.\"，会和它前面的句子一起改写。在英文中，如果一次尝试把你的“是”或“不是”说反了，或者把你的问题改成了陈述句，就会被丢掉。每一部分开头都说的同一个声音（\"Hmmm—\"）只保留第一次，夹在句子里的角色书中台词碎片会被去掉。一个句子至少要有三分之一的主要词语来自你的文字，除非它的意思仍然和你的很接近；而需要截短的句子会在新想法开始的地方截断，所以绝不会停在一半。"
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "模型，保存在本站的存储空间里"

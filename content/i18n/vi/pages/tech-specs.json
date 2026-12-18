@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 câu gần với văn bản của bạn nhất, cộng 6 câu tiêu biểu"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "Các chỗ xuống dòng của bạn vẫn được giữ trong câu trả lời, và một dòng ngắn không có dấu chấm, như tiêu đề, được giữ nguyên như bạn viết. Một đoạn rất ngắn, như \"No.\", được viết lại cùng với câu đứng trước nó. Trong tiếng Anh, một lần thử bị loại nếu nó đảo ngược câu có hay không của bạn, hoặc biến câu hỏi của bạn thành câu khẳng định. Một âm thanh được nói ở đầu mọi phần (\"Hmmm—\") chỉ được giữ lần đầu, và những mảnh lời thoại trong sách của nhân vật bị chen vào giữa câu sẽ bị bỏ. Một câu cần ít nhất một phần ba số từ chính đến từ văn bản của bạn, trừ khi ý nghĩa của nó vẫn gần với của bạn, và một câu bị cắt cho vừa độ dài sẽ được cắt ở chỗ một ý mới bắt đầu, nên không bao giờ dừng giữa chừng."
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Các mô hình, trong bộ nhớ của trang này"

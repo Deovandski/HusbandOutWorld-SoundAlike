@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "여러분의 글과 가장 가까운 대사 8개, 그리고 대표적인 대사 6개"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "당신이 넣은 줄바꿈은 답에도 그대로 남고, 제목처럼 마침표가 없는 짧은 줄은 쓴 그대로 남습니다. \"No.\" 같은 아주 짧은 부분은 바로 앞 문장과 함께 다시 씁니다. 영어에서는 당신의 \"예\"나 \"아니요\"를 뒤집거나 질문을 평서문으로 바꾼 시도는 버립니다. 모든 부분의 첫머리에 나오는 같은 소리(\"Hmmm—\")는 처음 한 번만 남고, 문장 안에 끼어든 캐릭터의 책 대사 조각은 빠집니다. 문장은 의미가 당신의 문장과 여전히 가깝지 않다면 주요 단어의 적어도 3분의 1이 당신의 글에서 와야 하고, 길이에 맞춰 자르는 문장은 새 생각이 시작되는 곳에서 자르기 때문에 절대 중간에서 멈추지 않습니다."
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "모델, 이 사이트의 저장소에"
