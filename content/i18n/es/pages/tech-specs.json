@@ -51,10 +51,6 @@
   "en": "only the real ones are listed",
   "t": "solo se incluyen las reales"
  },
- "21b1af81f360": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "En el sitio ahora: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45)."
- },
  "2568fc22eec3": {
   "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
   "t": "La frase de la IA es texto nuevo, no algo de los libros, y la página la marca así. Debajo puedes abrir las frases reales que se le mostraron, con el volumen y el capítulo de los que salen."
@@ -134,6 +130,10 @@
  "4918adff2bae": {
   "en": "guided by the voice card, the lines and the crudeness you chose",
   "t": "guiada por la ficha de voz, las frases y la grosería que elegiste"
+ },
+ "4fb91f769e99": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
+  "t": "En el sitio ahora: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45)."
  },
  "50e5d1584d0e": {
   "en": "You see the best try",

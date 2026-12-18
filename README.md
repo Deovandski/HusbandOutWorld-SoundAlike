@@ -2,7 +2,7 @@
 
 Type something, pick a character from [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), and get it back the way they would say it: their tone, their wording, their crudeness. It's a static website, and the AI runs in the reader's own browser, so nothing they type is sent anywhere.
 
-This is an LLM experiment. It offers every character with at least 5 real lines in the published books: **Arukia**, **Aurora**, **Eiri**, **Eori**, **Gabiro**, **Harry**, **Hiromi**, **Itagiba**, **Itanema**, **Kaiana**, **Kibe**, **Maiara**, **Neferteri**, **Nina**, **Sinoi** and **Sora**.
+This is an LLM experiment. It offers every character with at least 5 real lines in the published books, except Itanema, whom Deovandski took off the site: **Arukia**, **Aurora**, **Eiri**, **Eori**, **Gabiro**, **Harry**, **Hiromi**, **Itagiba**, **Kaiana**, **Kibe**, **Maiara**, **Neferteri**, **Nina**, **Sinoi** and **Sora**.
 
 The site's look (colours, the serif HOOW Schola font, pill buttons) follows [husbandoutworld.com](https://github.com/Deovandski/HusbandOutWorld). The font files in `public/fonts/` are copied unchanged from that repo, with their GUST Font License and manifest.
 
