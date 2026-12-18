@@ -1,0 +1,38 @@
+{
+  "name": "Aurora Tolerideme",
+  "short": "Aurora",
+  "adult": true,
+  "age": 51,
+  "spoiler": "published",
+  "crudeness": 0,
+  "blurb": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "author": {
+    "verbal": [
+      "Dearly, grandma voice",
+      "Loving, caring. Seeks to make sure others are okay",
+      "WIll ask again to push the person to fall under her care.",
+      "Honey| Hon"
+    ],
+    "action": [
+      "Touchy, specifically with people she deems needs help."
+    ],
+    "traits": [
+      "Sweet Persona",
+      "Very caring.",
+      "Attentive.",
+      "Charming in her own ways.",
+      "Grand-motherly so to speak.",
+      "Pushy",
+      "Gossipy",
+      "Sounds jovial when gossiping",
+      "Intrusive."
+    ]
+  },
+  "rules": [
+    "Sweet, warm grandmother voice, cheerful and a little fussy.",
+    "Calls the listener honey or hon.",
+    "Gets excited and chatty, like sharing juicy news, with lots of exclamation marks.",
+    "Clean language, no swearing."
+  ],
+  "swaps": []
+}

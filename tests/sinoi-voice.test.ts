@@ -33,10 +33,10 @@ test('Sinoi’s model prompt holds no book lines and asks for plain words; the r
 
 test('slur says plain words the way Sinoi’s real lines do', () => {
   const d = sinoi.dialect!;
-  assert.equal(slur('I have a contract to fill too.', d), 'I’ha’a’contrac’t’fill’too.');
-  assert.equal(slur('We can’t be stopping for too long.', d), 'W’can’t’b’stoppin’fo’too’lon.');
+  assert.equal(slur('I have a contract to fill too.', d), 'I’ha’a’contract t’fill’too.');
+  assert.equal(slur('We can’t be stopping for too long.', d), 'W’can’t’b’stoppin fo’too’lon.');
   assert.equal(slur('Just relax.', d), 'Jus’relax.');
-  assert.equal(slur('More than any song we wrote, it has a life.', d), 'More’than’any’song’w’wrot’it’has’a’life.');
+  assert.equal(slur('More than any song we wrote, it has a life.', d), 'More’than’any’song w’wrote, it’has’a’life.');
 });
 
 test('slur keeps sentences apart, keeps the author’s fixed phrases, and gives the same text every time', () => {
@@ -45,4 +45,19 @@ test('slur keeps sentences apart, keeps the author’s fixed phrases, and gives 
   assert.equal(slur(plain, d), 'Ah’wi’do’Get’in’th’wagon.');
   assert.equal(slur(READER, d), slur(READER, d));
   assert.equal(slur(READER, d).split('. ').length, READER.split('. ').length);
+});
+
+// Round 2 (Deovandski, Dec 18, 2026): every word was joined into one run, sentences started in lower case, and
+// "we have been" became "w'work".
+test('slur runs a few words together, not a whole sentence, and starts each sentence with a capital', () => {
+  const out = slur('we have been quietly working on a new recorded version of Helvegen. not to replace the original.', sinoi.dialect!);
+  for (const run of out.split(/\s+/)) assert.ok(run.split('’').length <= sinoi.dialect!.maxRun!, `run too long: ${run}`);
+  assert.match(out, /^W’ha’been/);
+  assert.match(out, /\. Not/);
+});
+
+test('slur keeps every word of the plain text, only shortened', () => {
+  const plain = 'We have been working on a new recording of Helvegen for years now. Not to replace the old one, just to show what the song became.';
+  const words = (t: string) => t.split(/[\s’,.]+/).filter(Boolean);
+  assert.equal(words(slur(plain, sinoi.dialect!)).length, words(plain).length);
 });

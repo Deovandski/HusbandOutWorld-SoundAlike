@@ -5,14 +5,18 @@ import { t } from '../i18n.ts';
 import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
-  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, guard, modelId, pickCandidate, pickExamples, slur, topK,
-  type Line, type ModelSize, type Voice,
+  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, guard, judge, maxCrudeness, modelId, pickExamples, slur,
+  voiceBar, type Line, type ModelSize, type Verdict, type Voice,
 } from './voice.ts';
+import { gpuInfo } from './gpu.ts';
 
-interface SiteVoice extends Voice { speech: { rate: number; pitch: number } }
+type SiteVoice = Voice;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const fill = (text: string, vars: Record<string, string>) => text.replace(/%(\w+)%/g, (_, k) => vars[k] ?? '');
+
+/** Rounds of tries before the page shows its best answer anyway (each round asks the model for three). */
+const ROUNDS = 2;
 
 const voices = new Map<string, SiteVoice>();
 const lineVecs = new Map<string, number[][]>();
@@ -51,18 +55,27 @@ export function start(): void {
   const sources = $('sa-sources');
   const sourcesTitle = $('sa-sources-title');
   const error = $('sa-error');
-  let last: { text: string; voice: SiteVoice } | undefined;
+  const crude = $<HTMLInputElement>('sa-crude');
+  const crudeName = $('sa-crude-name');
   let busy = false;
 
   input.addEventListener('input', () => { $('sa-count').textContent = String(input.value.length); });
-  document.querySelectorAll<HTMLInputElement>('input[name="mode"], input[name="voice"]').forEach((el) =>
-    el.addEventListener('change', () => { consent.hidden = true; }));
+
+  // The crudeness slider starts at the character's own level, and a child can't go past "mild".
+  const showCrude = () => { crudeName.textContent = t(`sa-crude-${crude.value}`); crude.setAttribute('aria-valuetext', crudeName.textContent ?? ''); };
+  const resetCrude = () => {
+    const el = document.querySelector<HTMLInputElement>('input[name="voice"]:checked');
+    if (!el) return;
+    crude.max = el.dataset.max ?? '3';
+    crude.value = el.dataset.crudeness ?? '0';
+    showCrude();
+  };
+  crude.addEventListener('input', showCrude);
+  resetCrude();
+  document.querySelectorAll<HTMLInputElement>('input[name="voice"]').forEach((el) =>
+    el.addEventListener('change', () => { consent.hidden = true; resetCrude(); }));
 
   const selected = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
-  const setMode = (mode: 'rewrite' | 'quote') => {
-    const el = document.querySelector<HTMLInputElement>(`input[name="mode"][value="${mode}"]`);
-    if (el) el.checked = true;
-  };
   const showError = (msg: string) => { error.textContent = msg; error.hidden = false; };
   const step = (label: string, fraction?: number) => {
     progress.hidden = false;
@@ -70,10 +83,11 @@ export function start(): void {
     if (fraction === undefined) bar.removeAttribute('value'); else bar.value = fraction;
   };
 
-  function show(text: string, voice: SiteVoice, label: string, title: string, list: Line[]) {
+  function show(text: string, label: string, list: Line[]) {
     out.textContent = text;
     tag.textContent = label;
-    sourcesTitle.textContent = title;
+    sourcesTitle.textContent = t('sa-sources-ai');
+    sourcesTitle.parentElement!.hidden = !list.length;
     sources.replaceChildren(...list.map((l) => {
       const li = document.createElement('li');
       const small = document.createElement('small');
@@ -83,7 +97,6 @@ export function start(): void {
       return li;
     }));
     result.hidden = false;
-    last = { text, voice };
   }
 
   /** Vectors for the character's real lines, worked out once per visit in the browser. */
@@ -97,29 +110,38 @@ export function start(): void {
     return v;
   }
 
-  async function quote(e: Engines, voice: SiteVoice, text: string) {
-    const vecs = await vecsFor(e, voice);
-    const [q] = await e.embed([text]);
-    const best = topK(q, voice.lines, vecs, 4).map((x) => x.item);
-    show(best[0].text, voice, fill(t('sa-tag-quote'), { name: voice.short, src: best[0].src }), t('sa-sources-quote'), best.slice(1));
-  }
-
   async function rewrite(e: Engines, voice: SiteVoice, text: string, model: string) {
     const vecs = await vecsFor(e, voice);
     const [q] = await e.embed([text]);
     const examples = pickExamples(q, voice.lines, vecs);
     await e.loadModel(model, (f) => step(t('sa-loading-model'), f));
-    step(t('sa-writing'));
-    const raw = await e.generate(buildMessages(voice, voice.dialect ? [] : examples, text), 2);
-    const candidates = raw.map((r) => applySwaps(cleanOutput(r, voice), voice.swaps));
-    const candVecs = await e.embed(candidates.map((c) => c || ' '));
-    // Meaning first, then voice. A character with an accent is compared in plain words, before slur() adds it, since
-    // the embedding model can't read the accent; their lines are compared by letters only, accent or not.
-    const pick = pickCandidate(candidates, candVecs, q, voice.dialect ? null : centroid(vecs), voice.lines);
-    if (pick < 0) { showError(t('sa-no-rewrite')); return; }
-    const chosen = voice.dialect ? slur(candidates[pick], voice.dialect) : candidates[pick];
+    const shown = voice.dialect ? [] : examples;
+    const level = Math.min(Number(crude.value), maxCrudeness(voice));
+    const messages = buildMessages(voice, shown, text, level);
+    // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
+    // read the accent; their lines are compared by letters only, accent or not.
+    const centre = voice.dialect ? null : centroid(vecs);
+    const passBar = centre ? voiceBar(vecs, centre) : 0;
+    // The voice check: meaning first, then voice. Copies of a book line and near copies of the reader's own text never
+    // count. When no try passes, the model gets another round; after that the best usable try is shown with a note.
+    let best: { text: string; verdict: Verdict } | undefined;
+    for (let round = 1; round <= ROUNDS; round++) {
+      step(round === 1 ? t('sa-writing') : t('sa-retrying'));
+      const raw = await e.generate(messages, 3);
+      const candidates = raw.map((r) => applySwaps(cleanOutput(r, voice), voice.swaps));
+      const candVecs = await e.embed(candidates.map((c) => c || ' '));
+      const verdict = judge(candidates, candVecs, q, centre, voice.lines, text, passBar);
+      if (verdict.index < 0) continue;
+      if (!best || (verdict.ok && !best.verdict.ok) || (verdict.ok === best.verdict.ok && verdict.meaning > best.verdict.meaning)) {
+        best = { text: candidates[verdict.index], verdict };
+      }
+      if (verdict.ok) break;
+    }
+    if (!best) { showError(t('sa-no-rewrite')); return; }
+    const chosen = voice.dialect ? slur(best.text, voice.dialect) : best.text;
     if (containsBlocked(chosen, blocklist)) { showError(t('sa-blocked')); return; }
-    show(chosen, voice, fill(t('sa-tag-ai'), { name: voice.short }), t('sa-sources-ai'), examples);
+    show(chosen, fill(t('sa-tag-ai'), { name: voice.short }), shown);
+    if (!best.verdict.ok) showError(t('sa-weak'));
   }
 
   async function run(fromConsent = false) {
@@ -132,17 +154,14 @@ export function start(): void {
     try {
       step(t('sa-loading-voice'));
       const voice = await getVoice(selected('voice'));
+      // No WebGPU, no AI: the page says so and downloads nothing.
+      const gpu = await gpuInfo();
+      if (!gpu.ok) { showError(t('sa-no-gpu')); return; }
       const e = await loadEngines();
-      let mode = selected('mode') as 'rewrite' | 'quote';
-      let gpu = { ok: false, shaderF16: false };
-      if (mode === 'rewrite') {
-        gpu = await e.gpuInfo();
-        if (!gpu.ok) { setMode('quote'); mode = 'quote'; showError(t('sa-no-gpu')); }
-      }
       const model = modelId($<HTMLSelectElement>('sa-size').value as ModelSize, gpu.shaderF16);
-      // Ask before any download: the matching model for both modes, and the AI model for a rewrite.
+      // Ask before any download: the small matching model and the AI model.
       const needEmbed = !agreed.embed && !(await embedSaved());
-      const needModel = mode === 'rewrite' && !agreed.model && !(await e.isSaved(model));
+      const needModel = !agreed.model && !(await e.isSaved(model));
       if (!fromConsent && (needEmbed || needModel)) {
         $('sa-consent-text').textContent = needModel
           ? fill(t('sa-consent-model'), { gb: ((await e.vramNeeded(model)) / 1024).toFixed(1) })
@@ -151,18 +170,13 @@ export function start(): void {
         progress.hidden = true;
         return;
       }
-      if (fromConsent) { agreed.embed = true; if (mode === 'rewrite') agreed.model = true; }
+      if (fromConsent) { agreed.embed = true; agreed.model = true; }
       consent.hidden = true;
-      if (mode === 'quote') {
-        await quote(e, voice, checked.text);
-      } else {
-        try {
-          await rewrite(e, voice, checked.text, model);
-        } catch (err) {
-          // A graphics card can say yes to WebGPU and still fail to run the model (too little memory, driver bugs).
-          showError(fill(t('sa-gpu-failed'), { error: String((err as Error).message ?? err) }));
-          await quote(e, voice, checked.text);
-        }
+      try {
+        await rewrite(e, voice, checked.text, model);
+      } catch (err) {
+        // A graphics card can say yes to WebGPU and still fail to run the model (too little memory, driver bugs).
+        showError(fill(t('sa-gpu-failed'), { error: String((err as Error).message ?? err) }));
       }
     } catch (err) {
       showError(fill(t('sa-failed'), { error: String((err as Error).message ?? err) }));
@@ -175,16 +189,11 @@ export function start(): void {
 
   go.addEventListener('click', () => run());
   $('sa-download').addEventListener('click', () => run(true));
-  $('sa-use-quote').addEventListener('click', () => { setMode('quote'); consent.hidden = true; run(); });
 
-  $('sa-speak').addEventListener('click', () => {
-    if (!last) return;
-    if (!('speechSynthesis' in window)) { showError(t('sa-no-speech')); return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(last.text);
-    u.lang = 'en';
-    u.rate = last.voice.speech.rate;
-    u.pitch = last.voice.speech.pitch;
-    speechSynthesis.speak(u);
+  // Say it up front when this browser can't run the AI, instead of after the reader has typed something.
+  void gpuInfo().then((gpu) => {
+    if (gpu.ok) return;
+    showError(t('sa-no-gpu'));
+    go.disabled = true;
   });
 }

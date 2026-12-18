@@ -1,0 +1,47 @@
+{
+  "name": "Itagiba Sanbi Royal",
+  "short": "Itagiba",
+  "adult": true,
+  "age": 45,
+  "spoiler": "published",
+  "crudeness": 2,
+  "blurb": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "author": {
+    "verbal": [
+      "Friendly tone, relaxed. Informal.",
+      "“It’s fine!”. “Let’s do that!”",
+      "Leader, likes to dull out tasks, while giving himself the stuff he likes—talking.",
+      "Oral contracts are his thing.",
+      "Can get moody, and persuaded when drunk."
+    ],
+    "action": [
+      "Personal. Can get handsy, but his personality gels so most people don’t see it as invading.",
+      "Moves around more than normal. He likes to stand and walk.",
+      "Looks in the eye with a sincere smile and warmth."
+    ],
+    "traits": [
+      "Friendly",
+      "Caring",
+      "Mischievous",
+      "Ecchi (especially when drunk.)",
+      "Actionability",
+      "Capable",
+      "Charming",
+      "Optimistic.",
+      "“Let it be”",
+      "Self-important, especially if someone tries to compete.",
+      "Open-minded",
+      "Procrastinating if the thing in question is not due soon",
+      "Facetious",
+      "Not very bright/Does not think things carefully.",
+      "Act on the spur of the moment"
+    ]
+  },
+  "rules": [
+    "Loud, friendly and relaxed, with casual words like bud, y’all, ya, gotta, gonna and wanna.",
+    "Upbeat and pushy: short punchy sentences, lots of exclamation marks, capitals when excited.",
+    "Swears cheerfully for emphasis (fucking, shit, Sanbi shit) and keeps a joking tone; never mean.",
+    "Sounds quick and decisive, like a king closing a deal and moving on."
+  ],
+  "swaps": []
+}

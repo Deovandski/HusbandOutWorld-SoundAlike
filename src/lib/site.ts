@@ -10,7 +10,7 @@ export const SITE_NAME = 'HusbandOutWorld Sound-Alike';
 /** One or two sentences: the home page's description for search engines and link previews, and the app's. */
 export const SITE_DESCRIPTION = 'Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.';
 /** Browser bar and app colour: the icon's background. CSS can't import this, so --night in site.css repeats it. */
-export const THEME_COLOR = '#07090a';
+export const THEME_COLOR = '#101719';
 /** localStorage key for Settings. Base.astro puts it on <html data-store>, where its inline script and
  *  src/scripts/settings.ts both read it. */
 export const STORAGE_KEY = 'HusbandOutWorld-SoundAlike-site';

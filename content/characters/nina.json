@@ -1,0 +1,40 @@
+{
+  "name": "Nina Sanbi Royal",
+  "short": "Nina",
+  "adult": false,
+  "age": 7,
+  "spoiler": "published",
+  "crudeness": 1,
+  "blurb": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "author": {
+    "verbal": [
+      "She is innocent, and caring. Her language is rather simple, but will turn fierce and protective if someone gets what is hers.",
+      "Sometimes slips up words when excited."
+    ],
+    "action": [
+      "She points, laughs, Lifts hands. She is very physically active, and is not afraid of showing her raw emotions."
+    ],
+    "traits": [
+      "Productive",
+      "Active",
+      "Funny",
+      "Caring",
+      "Affectinatie",
+      "Adventuros",
+      "Open",
+      "Decisive",
+      "Ambitious",
+      "Negotiator",
+      "Greedy",
+      "Protective",
+      "Forgetful"
+    ]
+  },
+  "rules": [
+    "Simple words and short sentences, like a small child; grammar slips when excited.",
+    "Big feelings: shouts in capitals when upset or thrilled.",
+    "Strings events together with “and then”, and says “Mommy”, “meany” or “ewww”.",
+    "Nothing sexual, ever."
+  ],
+  "swaps": []
+}

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 import { VOICES } from '../lib/voices';
-import { MAX_INPUT } from '../scripts/soundalike/voice.ts';
+import { MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
 
 const LORE_URL = 'https://github.com/Deovandski/HusbandOutWorld';
 const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
@@ -27,7 +27,7 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
       <legend>Who says it?</legend>
       {VOICES.map((v, i) => (
         <label class="sa-voice">
-          <input type="radio" name="voice" value={v.id} checked={i === 0} />
+          <input type="radio" name="voice" value={v.id} checked={i === 0} data-crudeness={Math.min(v.crudeness, maxCrudeness(v))} data-max={maxCrudeness(v)} />
           <span class="sa-voice-name" translate="no">{v.short}</span>
           <span class="sa-voice-level">{crudeness[v.crudeness]}</span>
           <span class="sa-voice-blurb">{v.blurb}</span>
@@ -35,15 +35,17 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
       ))}
     </fieldset>
 
+    <div class="sa-crude">
+      <label class="sa-label" for="sa-crude">Crudeness: <span id="sa-crude-name">{crudeness[VOICES[0]?.crudeness ?? 0]}</span></label>
+      <input id="sa-crude" type="range" min="0" max="3" step="1" value={VOICES[0]?.crudeness ?? 0} />
+      <p class="sa-hint">Starts at the character's own level. Children can't go past Mild.</p>
+    </div>
+
     <label class="sa-label" for="sa-input">What should they say?</label>
     <textarea id="sa-input" maxlength={MAX_INPUT} rows="3" placeholder="All right, I will drive you to the market. Get in the cart."></textarea>
     <p class="sa-count"><span id="sa-count">0</span> / {MAX_INPUT}</p>
 
-    <fieldset class="sa-modes">
-      <legend>How</legend>
-      <label><input type="radio" name="mode" value="rewrite" checked /> Rewrite it with AI <small>(needs a recent browser with WebGPU and a one-time download of about 1 GB)</small></label>
-      <label><input type="radio" name="mode" value="quote" /> Find the closest real line from the books <small>(works on any device, about 23 MB)</small></label>
-    </fieldset>
+    <p class="lede">An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.</p>
 
     <details class="sa-advanced">
       <summary>Model size</summary>
@@ -59,7 +61,6 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
       <p><strong>One-time download.</strong> <span id="sa-consent-text"></span></p>
       <p class="lede">It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.</p>
       <button class="btn small" id="sa-download" type="button">Download and continue</button>
-      <button class="btn small ghost-small" id="sa-use-quote" type="button">Use real lines instead</button>
     </div>
 
     <p><button class="btn" id="sa-go" type="button">Say it</button></p>
@@ -72,7 +73,6 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <div id="sa-result" class="sa-result" hidden aria-live="polite">
       <blockquote id="sa-out"></blockquote>
       <p class="sa-tag" id="sa-tag"></p>
-      <p><button class="btn small" id="sa-speak" type="button">Read aloud</button></p>
       <details>
         <summary id="sa-sources-title"></summary>
         <ul id="sa-sources"></ul>
@@ -84,8 +84,8 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
 
   <section id="about">
     <h2>How it works</h2>
-    <p class="lede">Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. It writes two tries and keeps the one that sounds most like the character.</p>
-    <p class="lede">The AI's line is new writing, not something from the books, and the page labels it that way. The "closest real line" option never writes anything: it only shows lines the author wrote, with the volume and chapter they come from.</p>
+    <p class="lede">Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. It writes three tries, then a voice check throws away any try that copies your text or a book line, loses your meaning, or sounds like nobody in particular. If none passes, the AI gets three more tries, and if those miss too the page shows the best one with a note. Only characters with at least 5 real lines from the books are offered.</p>
+    <p class="lede">The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.</p>
   </section>
 
   <section id="privacy">
@@ -93,14 +93,13 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <p class="lede">This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href={`${REPO_URL}/issues`}>GitHub issues</a>.</p>
     <p class="lede">What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.</p>
     <p class="lede">The models are downloaded only after you press a button that says so. They come from <a href="https://huggingface.co/">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.</p>
-    <p class="lede">Read aloud uses your browser's own speech voices. Some browsers send the text to their maker's speech service to make the sound; if you'd rather not, don't press it.</p>
     <p class="lede">Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.</p>
     <p class="lede">To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.</p>
   </section>
 
   <!-- Words in %percent signs% are filled in by the script (app.ts): keep them unchanged in every translation. -->
   <Fragment slot="ui-strings">
-    <span data-k="sa-no-gpu">This browser can't run the AI rewrite (it needs WebGPU, found in recent Chrome, Edge and Safari). Showing the closest real line from the books instead.</span>
+    <span data-k="sa-no-gpu">This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.</span>
     <span data-k="sa-consent-model">Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.</span>
     <span data-k="sa-consent-embed">Pressing the button downloads a small matching model (about 23 MB) into this browser.</span>
     <span data-k="sa-loading-voice">Getting the character's lines…</span>
@@ -112,42 +111,47 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <span data-k="sa-too-long">That's too long. Keep it to a few sentences.</span>
     <span data-k="sa-blocked">The site won't put that in a character's mouth. Try different words.</span>
     <span data-k="sa-failed">Something went wrong: %error%</span>
-    <span data-k="sa-no-rewrite">The AI only repeated lines from the books this time. Press the button to try again.</span>
-    <span data-k="sa-gpu-failed">The AI model couldn't run here, so here's the closest real line instead. (%error%)</span>
+    <span data-k="sa-crude-0">Clean</span>
+    <span data-k="sa-crude-1">Mild</span>
+    <span data-k="sa-crude-2">Rude</span>
+    <span data-k="sa-crude-3">Crude</span>
+    <span data-k="sa-retrying">The first tries didn't sound right, so the AI is trying again…</span>
+    <span data-k="sa-weak">This one may not sound much like the character. Press the button to try again.</span>
+    <span data-k="sa-no-rewrite">The AI didn't manage a real rewrite this time. Press the button to try again.</span>
+    <span data-k="sa-gpu-failed">The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)</span>
     <span data-k="sa-tag-ai">AI-written in the style of %name%. Not from the books.</span>
-    <span data-k="sa-tag-quote">A real line by %name%, from %src%.</span>
     <span data-k="sa-sources-ai">Real lines it learned the voice from</span>
-    <span data-k="sa-sources-quote">More lines like it</span>
-    <span data-k="sa-no-speech">This browser can't read text aloud.</span>
   </Fragment>
 </Base>
 
 <style>
   .sa fieldset { border: 0; padding: 0; margin: 0 0 18px; }
   .sa legend, .sa-label { font-weight: 700; margin-bottom: 8px; display: block; }
-  .sa-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 12px; }
+  .sa-voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 10px; }
   .sa-voices legend { grid-column: 1 / -1; }
-  .sa-voice { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: baseline; padding: 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); cursor: pointer; }
+  .sa-voice { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: baseline; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); cursor: pointer; transition: border-color .15s; }
+  .sa-voice:hover { border-color: var(--accent); }
   .sa-voice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .sa-voice-name { font-weight: 700; }
-  .sa-voice-level { font-size: .8em; color: var(--ink-soft); }
-  .sa-voice-blurb { grid-column: 1 / -1; font-size: .85em; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  #sa-input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); resize: vertical; }
+  .sa-voice-name { font-weight: 700; color: var(--accent-2); }
+  .sa-crude { margin: 0 0 18px; max-width: 24rem; }
+  .sa-crude input { width: 100%; accent-color: var(--red); }
+  .sa-hint { margin: 2px 0 0; font-size: .85em; color: var(--ink-soft); }
+  .sa-voice-level { font: .78em var(--sans); color: var(--ink-soft); }
+  .sa-voice-blurb { grid-column: 1 / -1; font-size: .85em; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #sa-input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); resize: vertical; }
   .sa-count { margin: 4px 0 16px; text-align: end; font-size: .85em; color: var(--ink-soft); }
-  .sa-modes label { display: block; margin: 6px 0; }
-  .sa-modes small { color: var(--ink-soft); }
   .sa-advanced { margin-bottom: 18px; }
   .sa-advanced select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); max-width: 100%; }
   .sa-panel { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
-  .ghost-small { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  
   .sa-progress { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .sa-progress progress { flex: 1 1 12rem; }
   .sa-progress span { font-size: .9em; color: var(--ink-soft); }
-  .sa-result blockquote { margin: 16px 0 6px; padding: 14px 18px; border-inline-start: 4px solid var(--accent-2); background: var(--paper-2); border-radius: 8px; font-size: 1.15em; }
+  .sa-result blockquote { margin: 16px 0 6px; padding: 14px 18px; border-inline-start: 3px solid var(--violet); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.15em; font-style: italic; }
   .sa-tag { font-size: .85em; color: var(--ink-soft); margin: 0 0 10px; }
   .sa-result li { margin: 6px 0; }
   .sa-result li small { color: var(--ink-soft); }
-  .sa-error { color: var(--accent-2); font-weight: 600; }
+  .sa-error { color: var(--red); font-weight: 600; font-family: var(--sans); }
 </style>
 
 <script>

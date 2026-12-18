@@ -24,7 +24,7 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 | Path | Where it comes from | What the AI did |
 |---|---|---|
 | [src/](src) | The author's concept and design choices. | Designed and coded the layout, components, pages, the Settings menu (Language, Text size) and the styles. The site's own interface text is AI-written. |
-| [content/characters/](content/characters) | `author` and `blurb`: Deovandski's notes and descriptions, copied word for word from HusbandOutWorld's `Characters.md`. `crudeness` and `adult` are for Deovandski to confirm. | Wrote `rules` (the model's style guide), the `dialect` word lists and the read-aloud settings. |
+| [content/characters/](content/characters) | `author` and `blurb`: Deovandski's notes and descriptions, copied word for word from HusbandOutWorld's `Characters.md`. `crudeness` and `adult` are for Deovandski to confirm. | Wrote `rules` (the model's style guide) and the `dialect` word lists. |
 | [content/lines/](content/lines), [src/data/lines/](src/data/lines) | Deovandski's lines from the published books (Arc 1, Volumes 1 to 3), unchanged. | `tools/linebank.ts` pulls every quote out of the books and guesses the speaker; the AI then picked each character's lines by reading the scenes. Deovandski reviews the picks. |
 | [tools/](tools) | `i18n.ts` is a TypeScript port of [HusbandOutWorld's](https://github.com/Deovandski/HusbandOutWorld) `tools/i18n.py`. | Written by the AI, including `linebank.ts`. |
 | [public/icons/](public/icons) | Placeholders rendered from `public/icon.svg`. | Converted to app icons by the AI. Replace them with the project's own. |

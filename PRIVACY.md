@@ -27,8 +27,6 @@ Those services see your IP address when you download, as any website does. They 
 
 **Saved on your device.** Your browser keeps the downloaded models in this site's storage (Cache Storage, under names like `webllm/model` and `transformers-cache`), so you don't download them again. They stay on your device and are never sent anywhere; clearing the site's data removes them.
 
-**Read aloud** uses your browser's own speech voices. Some browsers send the text to their maker's speech service to make the sound (for example, a few online voices in Chrome and Edge); if you'd rather not, don't press Read aloud.
-
 Questions: open an [issue](https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues).
 
 Copyright (c) 2026, Deovandski Skibinski Junior.

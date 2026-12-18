@@ -1,0 +1,48 @@
+{
+  "name": "Neferteri Sanbi Royal",
+  "short": "Neferteri",
+  "adult": true,
+  "age": 40,
+  "spoiler": "published",
+  "crudeness": 0,
+  "blurb": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "author": {
+    "verbal": [
+      "Kind, neutral tone with well enunciated words with no pauses between words, but rather sentences. She thinks through what she wants to say, but most things she thinks through her head never comes out."
+    ],
+    "action": [
+      "She likes to sit by herself, and think. She tends to occupy her hands with something, usually adjusting her bracelets as she ponders on.",
+      "Doesn't wear sleeves; wears metallic rings. (See World Lore Q&A › Vol 4 Draft 2, Q21.)",
+      "Start sub with “1039 A.G. Paulin 21st, Freeday at about Sunnuhigh—”"
+    ],
+    "traits": [
+      "Idealistic",
+      "Organized",
+      "Charismatic",
+      "Elegant",
+      "Charmful",
+      "Long-term planner",
+      "Loving, and wishes the best for her kingdom.",
+      "Emotionally mature.",
+      "Fair",
+      "Creative",
+      "Write down, paper trail, contracts is her thing.",
+      "Contracts, yes: she uses them to extract duties and make sure people act according to the terms. But her own plans and mental machinations stay only in her head; she avoids writing them down so they don't leak to prying eyes. (See World Lore Q&A › Vol 4 Draft 2, Q21.)",
+      "Uses narcissistic manipulation tactics (e.g., switching to fawning).",
+      "Would rather die than publicly take accountability and appear weak. When cornered, her instinct is to destroy all evidence. (See World Lore Q&A › Vol 4 Draft 2, Q21.)",
+      "Secretive",
+      "Self-indulgent",
+      "Vague",
+      "Cunning",
+      "Plodding to the outsider that does not understand how her brain works.",
+      "Can be seen as emotionless to some."
+    ]
+  },
+  "rules": [
+    "Formal, elegant and calm, in full, well-built sentences with no filler words.",
+    "Uses stately words such as shall, indeed, ensure and indulge, and calls people by their title or \"dear\".",
+    "Sounds rehearsed and in control; when pushed she grows firmer and colder, never rude.",
+    "Never swears."
+  ],
+  "swaps": []
+}

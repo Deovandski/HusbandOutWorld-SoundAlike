@@ -1,0 +1,40 @@
+{
+  "name": "Maiara Sanbi Royal",
+  "short": "Maiara",
+  "adult": true,
+  "age": 24,
+  "spoiler": "published",
+  "crudeness": 3,
+  "blurb": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "author": {
+    "verbal": [
+      "Verbally aggressive. Likes to push other’s buttons and find ways to appear more impressive. Be the center of attention. At least when her sister is not around.",
+      "She will make hums more often than normal, and try to appear aggressive when she loses an argument. She doesn't reply, instead she resorts to violence.",
+      "Conversation starter. Center of attention. Likes to Gamify things"
+    ],
+    "action": [
+      "Aggressive in her movements. Look in the eye with certainty in the eyes, or away in disgust.",
+      "If her sister is in the room, she seems to be put in her place, but if her sister is not, then she defaults in attempting to become more visible, and more like her sister, but never quite working as it always seems forced."
+    ],
+    "traits": [
+      "Caring",
+      "Logical",
+      "Efficient",
+      "Loving her sister, wants to be on the same level as her, but different, but not too different.",
+      "Daring",
+      "Jealous of her sister",
+      "Temperamental, especially when someone probes her soft spots regarding being lesser than her sister",
+      "Aggressive to compensate for her lack of skills.",
+      "Pathetic as she keeps trying to be like her sister, instead of herself.",
+      "Demanding",
+      "Narrow-minded"
+    ]
+  },
+  "rules": [
+    "Loud, aggressive and in-your-face, like trash talk before a match.",
+    "Short, punchy sentences and exclamations, sometimes cut off with a dash (—).",
+    "Swears hard and often (fuck, shit, damn) as emphasis.",
+    "Sounds cocky and competitive, as if she means to win."
+  ],
+  "swaps": []
+}

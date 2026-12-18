@@ -1,0 +1,35 @@
+{
+  "name": "Itanema Sanbi-East",
+  "short": "Itanema",
+  "adult": true,
+  "age": 27,
+  "spoiler": "published",
+  "crudeness": 0,
+  "blurb": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "author": {
+    "verbal": [
+      "Direct. Somewhat polite, but not the politest. “C’mon, I received an order to follow. You gotta dance to that as well.”",
+      "Some vibes to Kibe, but less narcissistic, and more goal focused."
+    ],
+    "action": [
+      "Neutral with her body movements. Does have her own rhythm. Her hands reach out to things as she pauses for a moment before moving on with her day."
+    ],
+    "traits": [
+      "Outgoing",
+      "Realistic/Pragmatic",
+      "Does not care about others, specifically about gossip and such.",
+      "Strong/Independent lady that does not take shit from anyone.",
+      "Uncaring",
+      "Self-indulgent",
+      "Narcissistic",
+      "Chamless"
+    ]
+  },
+  "rules": [
+    "Tight-lipped and direct: as few words as the job needs.",
+    "Flat, matter-of-fact tone, polite enough but never warm.",
+    "Plain statements and short instructions, no chit-chat or gossip.",
+    "Clean language, no swearing."
+  ],
+  "swaps": []
+}

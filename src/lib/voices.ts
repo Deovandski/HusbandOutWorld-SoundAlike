@@ -2,14 +2,14 @@
 // src/data/lines/<id>.json (real lines from the books, made by tools/linebank.ts). Add a character by adding both files.
 import type { Line, Voice } from '../scripts/soundalike/voice.ts';
 
-interface Card extends Omit<Voice, 'id' | 'lines'> { blurb: string; age: number; spoiler: string; speech: { rate: number; pitch: number } }
+interface Card extends Omit<Voice, 'id' | 'lines'> { blurb: string; age: number; spoiler: string }
 
 const cards = import.meta.glob<Card>('../../content/characters/*.json', { eager: true, import: 'default' });
 const banks = import.meta.glob<Line[]>('../data/lines/*.json', { eager: true, import: 'default' });
 
 const idOf = (path: string) => path.split('/').pop()!.replace(/\.json$/, '');
 
-export interface SiteVoice extends Voice { blurb: string; speech: Card['speech'] }
+export interface SiteVoice extends Voice { blurb: string }
 
 /** Every character with both a card and a line bank, in the order of their file names. */
 export const VOICES: SiteVoice[] = Object.entries(cards)
@@ -19,8 +19,8 @@ export const VOICES: SiteVoice[] = Object.entries(cards)
     if (!lines) return undefined;
     // Only the published story goes on the site (see "spoiler" in CLAUDE.md).
     if (card.spoiler !== 'published') return undefined;
-    const { blurb, speech, name, short, adult, crudeness, author, rules, swaps, gold, dialect } = card;
-    return { id, name, short, adult, crudeness, author, rules, swaps, gold: gold ?? [], ...(dialect ? { dialect } : {}), lines, blurb, speech };
+    const { blurb, name, short, adult, crudeness, author, rules, swaps, gold, dialect } = card;
+    return { id, name, short, adult, crudeness, author, rules, swaps, gold: gold ?? [], ...(dialect ? { dialect } : {}), lines, blurb };
   })
   .filter((v) => v !== undefined)
   .sort((a, b) => a.id.localeCompare(b.id));
