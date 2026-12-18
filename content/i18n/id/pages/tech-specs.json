@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 kalimat yang paling dekat dengan teks Anda, ditambah 6 yang khas"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "Jeda baris Anda tetap ada di jawaban, dan baris pendek tanpa titik, seperti judul, tetap seperti yang Anda tulis. Bagian yang sangat pendek, seperti \"No.\", ditulis ulang bersama kalimat sebelumnya. Dalam bahasa Inggris, sebuah percobaan dibuang jika membalik ya atau tidak Anda, atau mengubah pertanyaan Anda menjadi pernyataan. Suara yang diucapkan di awal setiap bagian (\"Hmmm—\") hanya disimpan pertama kali, dan potongan kalimat buku tokoh yang terselip di dalam kalimat dihapus. Sebuah kalimat perlu setidaknya sepertiga kata utamanya berasal dari teks Anda, kecuali maknanya masih dekat dengan makna Anda, dan kalimat yang dipotong agar pas panjangnya dipotong di tempat gagasan baru dimulai, sehingga tidak pernah berhenti di tengah jalan."
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Model, di penyimpanan situs ini"

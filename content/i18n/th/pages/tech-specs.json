@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 บทที่ใกล้กับข้อความของคุณที่สุด บวกอีก 6 บทที่เป็นแบบฉบับ"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "การขึ้นบรรทัดใหม่ของคุณยังอยู่ในคำตอบ และบรรทัดสั้นๆ ที่ไม่มีจุดจบ เช่น หัวเรื่อง จะคงไว้ตามที่คุณเขียน ส่วนที่สั้นมาก เช่น \"No.\" จะเขียนใหม่ไปพร้อมกับประโยคก่อนหน้า ในภาษาอังกฤษ ความพยายามที่กลับคำว่าใช่หรือไม่ของคุณ หรือเปลี่ยนคำถามของคุณเป็นประโยคบอกเล่า จะถูกทิ้งไป เสียงที่พูดตอนต้นของทุกส่วน (\"Hmmm—\") จะเก็บไว้แค่ครั้งแรก และเศษบทพูดจากหนังสือของตัวละครที่ติดอยู่ในประโยคจะถูกเอาออก ประโยคหนึ่งต้องมีคำหลักอย่างน้อยหนึ่งในสามมาจากข้อความของคุณ เว้นแต่ความหมายยังใกล้กับของคุณ และประโยคที่ถูกตัดให้สั้นลงจะถูกตัดตรงที่ความคิดใหม่เริ่มต้น จึงไม่มีวันหยุดกลางคัน"
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "โมเดล ในพื้นที่เก็บข้อมูลของเว็บไซต์นี้"

@@ -285,10 +285,13 @@ export function cleanOutput(raw: string, voice: Pick<Voice, 'name' | 'short'>): 
 export function tidy(answer: string, input: string): string {
   let s = answer;
   if (!/["“”„«»]/.test(input)) s = s.replace(/["“”„«»]/g, '');
+  // Spaces are tidied, line breaks are kept: a title and the reader's paragraphs stay on their own lines.
   s = s
-    .replace(/([!?.。！？])(?:\s*\1)+/g, '$1')
-    .replace(/\s+([!?.,;:。！？、，])/g, '$1')
-    .replace(/\s{2,}/g, ' ')
+    .replace(/([!?.。！？])(?:[^\S\n]*\1)+/g, '$1')
+    .replace(/[^\S\n]+([!?.,;:。！？、，])/g, '$1')
+    .replace(/[^\S\n]{2,}/g, ' ')
+    .replace(/[^\S\n]*\n[^\S\n]*/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
   return /[\p{L}\p{N}]/u.test(s) ? s : '';
 }
@@ -594,7 +597,11 @@ export function limitDashes(text: string, max: number): string {
     return s.replace(/\s*[—–]\s*/g, (m, offset: number) => {
       if (offset === 0) return ''; // a dash before the first word adds a pause, not a break: dropped
       seen++;
-      return seen <= max ? '—' : ', ';
+      if (seen <= max) return '—';
+      // Round eight: past the limit, a break after a bit of one or two words just goes on ("across— the world" becomes
+      // "across the world"); after a longer bit it becomes a comma.
+      const before = s.slice(0, offset).split(/[—–,]/).pop() ?? '';
+      return before.trim().split(/\s+/).filter(Boolean).length <= 2 ? ' ' : ', ';
     }).replace(/,\s*,/g, ',').replace(/,\s*([.!?…])/g, '$1');
   }));
 }
@@ -853,10 +860,19 @@ const PEOPLE = /\b(?:he|him|his|himself|she|her|hers|herself)\b/i;
 const SHORT_WORDS = new Set(['a', 'i', 'am', 'an', 'as', 'at', 'be', 'by', 'do', 'go', 'he', 'if', 'in', 'is', 'it', 'me',
   'my', 'no', 'of', 'oh', 'on', 'or', 'so', 'to', 'up', 'us', 'we', 'um', 'uh', 'ah', 'eh', 'er']);
 
+/** Words that start a new clause after a comma or "and": someone doing something. */
+const CLAUSE_START = /^(?:(?:and|but|so)\s+)?(?:i|i'm|i’m|i've|i’ve|you|he|she|it|it's|it’s|we|they|this|that|there|these|those|people|everyone|nobody|someone|my|our|their|his|her)\b/i;
+
 /** Keeps a sentence's words up to `at`, cut back to the last clause break (a comma, "and", "but"…), with its end mark. */
 function cutBefore(sentence: string, at: number): string {
   const head = sentence.slice(0, at);
-  const breaks = [...head.matchAll(/,\s*|\s+(?:and|but|so|then|while|because)\s+/gi)];
+  // Round eight: an "and" or "but" counts only where a new clause starts ("…, and I see it"), not inside a list
+  // ("frequencies and attracting people"), so the cut never leaves half a thought.
+  const breaks = [...head.matchAll(/,\s*|\s+(?:and|but|so|then|while|because)\s+/gi)].filter((m) => {
+    const next = sentence.slice(m.index! + m[0].length);
+    if (m[0].trim() === ',') return !/^(?:and|or|but|so)\s/i.test(next) || CLAUSE_START.test(next);
+    return CLAUSE_START.test(next);
+  });
   const last = breaks[breaks.length - 1];
   const kept = (last ? head.slice(0, last.index) : '').replace(/[\s,;:—–-]+$/u, '');
   if (kept.split(/\s+/).filter(Boolean).length < 4) return '';
@@ -928,33 +944,60 @@ export function fixWordDashes(text: string): string {
  * ("Well, …") is taken off the second time. Repeats the reader wrote themselves are kept.
  */
 export function onceEach(answer: string, input: string): string {
+  return onceEachBlocks([answer], input)[0];
+}
+
+/**
+ * `onceEach` for an answer kept in blocks (the reader's paragraphs): what was said in an earlier block counts too.
+ * Round eight: a sound before a dash ("Hmmm—yay.") is an opener as well, and "Hmmm" and "Hmmmm" are the same sound.
+ * When taking the sound off the second time leaves one word ("Hmmm—yea." to "Yea."), the whole sentence goes.
+ */
+export function onceEachBlocks(list: string[], input: string): string[] {
   const inInput = new Map<string, number>();
   const note = (map: Map<string, number>, k: string) => map.set(k, (map.get(k) ?? 0) + 1);
+  const opener = (s: string): RegExpMatchArray | null => {
+    const comma = s.match(OPENER);
+    if (comma) return comma;
+    const dash = s.match(SOUND_OPENER);
+    return dash && SOUND.test(dash[1]) ? dash : null;
+  };
   for (const s of sentences(input)) {
     note(inInput, letters(s));
-    const o = s.match(OPENER);
-    if (o) note(inInput, letters(o[1]));
+    const o = opener(s);
+    if (o) note(inInput, sound(o[1]));
   }
   const seen = new Map<string, number>();
   const again = (k: string) => !!k && (seen.get(k) ?? 0) >= Math.max(1, inInput.get(k) ?? 0);
-  const out: string[] = [];
-  for (const s of sentences(answer)) {
-    const k = letters(s);
-    if (again(k)) continue;
-    note(seen, k);
-    let t = s;
-    const m = t.match(OPENER);
-    if (m) {
-      const o = letters(m[1]);
-      if (again(o)) {
-        const rest = t.slice(m[0].length);
-        t = rest.charAt(0).toUpperCase() + rest.slice(1);
-      } else note(seen, o);
+  return list.map((answer) => {
+    const out: string[] = [];
+    for (const s of sentences(answer)) {
+      const k = letters(s);
+      if (again(k)) continue;
+      note(seen, k);
+      let t = s;
+      const m = opener(t);
+      if (m) {
+        const o = sound(m[1]);
+        if (again(o)) {
+          const rest = t.slice(m[0].length);
+          if (!SOUND.test(m[1]) || rest.trim().split(/\s+/).length > 1) t = rest.charAt(0).toUpperCase() + rest.slice(1);
+          else continue; // only a sound and one word ("Hmmm—yea."): said already
+        } else note(seen, o);
+      }
+      out.push(t);
     }
-    out.push(t);
-  }
-  return joinSentences(out);
+    return joinSentences(out);
+  });
 }
+
+/** An opener's key: its letters, with a letter said over and over counted once ("Hmmmm" is "hm"). */
+function sound(word: string): string {
+  return letters(word).replace(/(.)\1+/gu, '$1');
+}
+
+/** A sound and a dash at the start of a sentence ("Hmmm—yay."). Only sounds: "But—it…" is a word, not an opener. */
+const SOUND_OPENER = /^([\p{L}]+)[—–]+\s*(?=\S)/u;
+const SOUND = /^(?:h+m+|m+h*m+|u+[mh]+|a+h+|o+h+|e+[hr]+|h+u+h+|a+w+|t+s+k+|h+e+h+|o+o+h+)$/i;
 
 /** One or two words and a comma at the start of a sentence ("Well, …", "Oh man, …"). */
 const OPENER = /^([\p{L}'’]+(?:\s+[\p{L}'’]+)?),\s+(?=\S)/u;
@@ -1146,7 +1189,8 @@ export function cutClaims(sentence: string, piece: string, lang = 'en'): string 
   for (let i = 0; i < clauses.length; i += 2) parts.push({ sep: i ? clauses[i - 1] : '', text: clauses[i] });
   if (parts.length < 2) return sentence;
   const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
-  const keepIt = parts.map((p) => words(p.text) < 4 || sharesWords(p.text, piece));
+  // Round eight: a clause needs a third of its main words from the reader's text, not just one.
+  const keepIt = parts.map((p) => words(p.text) < 4 || shareOf(p.text, piece) >= CLAIM_SHARE);
   if (!parts.some((p, i) => keepIt[i] && words(p.text) >= 4)) return sentence;
   const kept = parts.filter((_, i) => keepIt[i]);
   let out = kept.map((p, i) => (i ? p.sep : '') + p.text).join('').replace(/^\s*(?:and|but|so)\s+/i, '').replace(/[\s,;:—–-]+$/u, '');
@@ -1206,4 +1250,169 @@ export function dropTailShouts(text: string, piece: string, lines: Pick<Line, 't
 /** Lines picked for how the character sounds, not for the topic: the ones closest to their typical line. */
 export function voiceExamples(lines: Line[], vecs: ArrayLike<number>[], n = 14): Line[] {
   return topK(centroid(vecs), lines, vecs, n).map((x) => x.item);
+}
+
+// ---- Round eight (Deovandski, Dec 18, 2026: "Send all seven") --------------------------------------------------------
+
+/** A line of the reader's text, with what came before it: nothing (the first line), a line break or a blank line. */
+export interface Block { text: string; gap: '' | '\n' | '\n\n'; heading: boolean }
+
+/** A line that ends like a sentence (or with a link token, a quote or a bracket). */
+const LINE_END = /[.!?…:;。！？」』)\]"”’]$/u;
+
+/**
+ * Splits the reader's text at its line breaks, so the answer keeps their paragraphs. A short line (eight words or
+ * fewer) with no end mark is a title ("What I believe"): it is kept as written, on its own line, and not rewritten.
+ * A text made only of such lines (a list, a poem) has no titles: every line is rewritten.
+ */
+export function blocks(text: string): Block[] {
+  const out: Block[] = [];
+  let gap: Block['gap'] = '';
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) { if (out.length) gap = '\n\n'; continue; }
+    out.push({ text: line, gap: out.length ? gap || '\n' : '', heading: false });
+    gap = '';
+  }
+  if (out.length > 1) for (const b of out) b.heading = b.text.split(/\s+/).length <= 8 && !LINE_END.test(b.text);
+  if (out.every((b) => b.heading)) for (const b of out) b.heading = false;
+  return out;
+}
+
+/** Puts blocks back together with their line breaks. An empty block is left out, and its break goes to the next one. */
+export function joinBlocks(list: { text: string; gap: Block['gap'] }[]): string {
+  let out = '';
+  let pending: Block['gap'] = '';
+  for (const b of list) {
+    if (b.gap === '\n\n' || (b.gap === '\n' && !pending)) pending = b.gap;
+    if (!b.text.trim()) continue;
+    out += out ? pending || ' ' : '';
+    out += b.text.trim();
+    pending = '';
+  }
+  return out;
+}
+
+/** Three words or fewer ("No."), or six characters or fewer in Chinese, Japanese and Thai, which use no spaces. */
+export function isShortPart(text: string, words = SHORT_PART): boolean {
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(text)) {
+    return [...text.replace(/[\p{P}\p{S}\s]/gu, '')].length <= 6;
+  }
+  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= words;
+}
+/** A part this short joins its neighbour. A first guess. */
+export const SHORT_PART = 3;
+
+/**
+ * Joins a very short part to the one before it ("Am I religious?" and "No." become "Am I religious? No."), or to the
+ * one after it when it comes first. A small model can't rewrite "No." alone and keep its meaning, and the two belong
+ * together: written apart, a "No" lost its question and came back as "Yeah, I'm religious".
+ */
+export function joinShort(parts: string[]): string[] {
+  const out: string[] = [];
+  for (const p of parts) {
+    if (out.length && isShortPart(p)) out[out.length - 1] = joinSentences([out[out.length - 1], p]);
+    else out.push(p);
+  }
+  if (out.length > 1 && isShortPart(out[0])) out.splice(0, 2, joinSentences([out[0], out[1]]));
+  return out;
+}
+
+/** Words that say no: no, not, never, nothing, nah, nope, cannot and every n't ("don't", "ain't"). */
+const NEGATION = /\b(?:no|not|never|nothing|nobody|none|nowhere|neither|nor|nah|nope|cannot)\b|n['’]t\b/gi;
+
+/**
+ * A try that turns the reader's yes or no around (English only): it drops their "no" or "not", adds one they didn't
+ * write ("you can see it" became "you ain't seen that"), or turns their question into a statement ("Am I religious?
+ * No." became "Indeed, I am religious. No."). An added "No!" alone, two words or fewer, is an outcry and doesn't count.
+ */
+export function flipsYesNo(answer: string, piece: string, lang = 'en'): boolean {
+  if (lang !== 'en' || !answer) return false;
+  const negIn = count(piece, NEGATION);
+  if (negIn > 0 && count(answer, NEGATION) === 0) return true;
+  if (negIn === 0) {
+    const said = sentences(answer).filter((s) => s.split(/\s+/).length > 2).join(' ');
+    if (count(said, NEGATION) > 0) return true;
+  }
+  return /[?？]/u.test(piece) && !/[?？]/u.test(answer);
+}
+
+/** Three-letter words that carry no meaning of their own. */
+const STOP3 = new Set(['the', 'and', 'but', 'are', 'was', 'has', 'had', 'its', 'you', 'his', 'her', 'our', 'all', 'any',
+  'can', 'did', 'for', 'not', 'too', 'who', 'why', 'how', 'yes', 'yet', 'got', 'let', 'may', 'own', 'off', 'now', 'she',
+  'him', 'they', 'way', 'one', 'out', 'get', 'ain', 'don', 'won', 'isn', 'huh', 'hey', 'yea', 'yep', 'nah', 'aww', 'ooh']);
+
+/** Main words for `shareOf`: those of contentWords, plus three-letter words like "sun" and "hot". */
+function mainWords(text: string): Set<string> {
+  const out = contentWords(text);
+  for (const w of text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) if (w.length === 3 && !STOP3.has(w)) out.add(w);
+  return out;
+}
+
+/** The share of a bit's main words that are in the reader's text; 1 when it has none. */
+export function shareOf(bit: string, piece: string): number {
+  const words = [...mainWords(bit)];
+  if (!words.length) return 1;
+  const own = mainWords(piece);
+  return words.filter((w) => own.has(w)).length / words.length;
+}
+/** A clause or sentence needs this share of its main words from the reader's text. */
+export const CLAIM_SHARE = 1 / 3;
+/** A sentence under CLAIM_SHARE is still kept when it is at least this close in meaning: a rewrite in new words. A first guess. */
+export const CLAIM_MIN = 0.5;
+
+/**
+ * A sentence of four words or more the model made up (English only): under a third of its main words come from the
+ * reader's text, and its meaning is far from it (Aurora's perfume, Itagiba's "the sun gets hot and attracts fish").
+ * A rewrite in new words is close in meaning, so it stays.
+ */
+export function madeUp(sentence: string, piece: string, closeness: number, lang = 'en'): boolean {
+  if (lang !== 'en' || sentence.split(/\s+/).length < 4) return false;
+  return shareOf(sentence, piece) < CLAIM_SHARE && closeness < CLAIM_MIN;
+}
+
+/**
+ * Takes scraps of book lines out of a sentence (Harry's "but— it burn— so kill" from "But—it doesn't burn, so how does
+ * it kill?", and "Monarchy"). A bit between dashes or commas, four words or fewer, is a scrap when none of its main words
+ * are the reader's, all of them are in one book line, and each is rare in the book (in two lines or fewer): a word the
+ * character says often ("Brotha") is their voice, not a scrap.
+ */
+export function dropBookScraps(sentence: string, piece: string, lines: Pick<Line, 'text'>[]): string {
+  const end = sentence.match(/[.!?…]+["”’)\]]*\s*$/u)?.[0] ?? '';
+  const body = sentence.slice(0, sentence.length - end.length);
+  const split = body.split(/(\s*[—–]\s*|,\s*)/);
+  const bits: { sep: string; text: string }[] = [];
+  for (let i = 0; i < split.length; i += 2) bits.push({ sep: i ? split[i - 1] : '', text: split[i] });
+  if (bits.length < 2) return sentence;
+  const own = contentWords(piece);
+  const lineWords = lines.map((l) => contentWords(l.text));
+  const used = (w: string) => lineWords.filter((set) => set.has(w)).length;
+  const scrap = (text: string) => {
+    if (text.trim().split(/\s+/).filter(Boolean).length > 4) return false;
+    const words = [...contentWords(text)];
+    return words.length > 0 && words.every((w) => !own.has(w) && used(w) <= 2)
+      && lineWords.some((set) => words.every((w) => set.has(w)));
+  };
+  const kept = bits.filter((b) => !scrap(b.text));
+  if (kept.length === bits.length) return sentence;
+  if (!kept.some((b) => /[\p{L}\p{N}]/u.test(b.text))) return '';
+  let out = kept.map((b, i) => (i ? b.sep : '') + b.text).join('').replace(/^[\s,—–]+/u, '').replace(/[\s,;:—–-]+$/u, '');
+  out = out.charAt(0).toUpperCase() + out.slice(1);
+  return out + (end.trim() || '.');
+}
+
+/** Words that can't end a sentence: "the", "and", "my"…, and a ", like" tacked on ("the same old fuel, like."). */
+const DANGLING = /(?:\s+(?:the|a|an|and|or|but|my|your|their|its)|,\s*like)+([.!?…]+["”’)\]]*)\s*$/iu;
+/** "is" or "are" at the very end after a word that needs it to go on ("…kinds of people is."). */
+const DANGLING_IS = /([\p{L}'’]+)\s+(?:is|are|was|were)([.!?…]+["”’)\]]*)\s*$/iu;
+/** Words that "is" can end a sentence after ("That's what it is.", "…who you are."). */
+const ENDS_WITH_IS = /^(?:it|he|she|they|you|we|i|that|this|what|who|where|how|there|which|here|thing|things)$/i;
+
+/** Takes a word that can't end a sentence off its end (English only), so it doesn't stop mid-thought. */
+export function endWhole(sentence: string, lang = 'en'): string {
+  if (lang !== 'en') return sentence;
+  let out = sentence.replace(DANGLING, '$1');
+  const m = out.match(DANGLING_IS);
+  if (m && !ENDS_WITH_IS.test(m[1])) out = out.slice(0, m.index! + m[1].length) + m[2];
+  return out.split(/\s+/).filter(Boolean).length >= 2 ? out : sentence;
 }

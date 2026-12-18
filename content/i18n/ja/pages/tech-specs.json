@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "あなたのテキストに最も近い 8 行と、典型的な 6 行"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "あなたの改行は答えにも残り、タイトルのように句点のない短い行は、あなたが書いたとおりに残ります。\"No.\" のようなとても短い部分は、その前の文と一緒に書き直されます。英語では、あなたの「はい」や「いいえ」を逆にしたり、質問を平叙文に変えたりした試みは捨てられます。どの部分の頭にも出てくる同じ声（\"Hmmm—\"）は最初の一回だけ残り、文の中に紛れ込んだキャラクターの本のセリフの切れ端は消えます。文は、意味があなたの文にまだ近い場合を除き、主な言葉の少なくとも3分の1があなたの文から来ている必要があります。長さに合わせて切る文は、新しい考えが始まるところで切るので、途中で止まることはありません。"
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "モデル（このサイトのストレージ内）"

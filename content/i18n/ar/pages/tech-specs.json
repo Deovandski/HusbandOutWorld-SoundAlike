@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "أقرب 8 جمل إلى نصك، إضافة إلى 6 جمل نموذجية"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "تبقى فواصل الأسطر التي كتبتها في الإجابة، ويبقى السطر القصير الذي لا ينتهي بنقطة، مثل العنوان، كما كتبته. أما الجزء القصير جدًا، مثل \"No.\"، فيُعاد كتابته مع الجملة التي قبله. في الإنجليزية، تُستبعد المحاولة إذا قلبت \"نعم\" أو \"لا\" التي كتبتها، أو حوّلت سؤالك إلى جملة خبرية. والصوت الذي يتكرر في بداية كل جزء (\"Hmmm—\") يبقى في المرة الأولى فقط، وتُحذف قصاصات جمل الشخصية من الكتاب العالقة داخل جملة. ويجب أن يأتي ثلث الكلمات الرئيسية في الجملة على الأقل من كلماتك، إلا إذا بقيت قريبة من معناك، والجملة التي تُقصَّر تُقطع حيث تبدأ فكرة جديدة، فلا تتوقف أبدًا في منتصفها."
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "النماذج، في تخزين هذا الموقع"

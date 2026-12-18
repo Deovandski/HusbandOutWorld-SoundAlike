@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 ayat paling hampir dengan teks anda, ditambah 6 ayat yang lazim"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "Pemisah baris anda kekal dalam jawapan, dan baris pendek tanpa noktah, seperti tajuk, dikekalkan seperti yang anda tulis. Bahagian yang sangat pendek, seperti \"No.\", ditulis semula bersama ayat sebelumnya. Dalam bahasa Inggeris, cubaan dibuang jika ia menterbalikkan ya atau tidak anda, atau menukar soalan anda menjadi kenyataan. Bunyi yang disebut pada awal setiap bahagian (\"Hmmm—\") dikekalkan pada kali pertama sahaja, dan cebisan dialog buku watak yang tersangkut dalam ayat dibuang. Sesuatu ayat perlu mempunyai sekurang-kurangnya satu pertiga perkataan utamanya daripada teks anda, kecuali maksudnya masih dekat dengan maksud anda, dan ayat yang dipotong mengikut panjang dipotong di tempat fikiran baharu bermula, jadi ia tidak pernah berhenti separuh jalan."
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Model, dalam storan laman ini"

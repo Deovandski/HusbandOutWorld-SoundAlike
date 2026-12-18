@@ -347,6 +347,10 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "as 8 falas mais próximas do seu texto, mais 6 típicas"
  },
+ "cdd1ec4e8dc3": {
+  "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
+  "t": "As suas quebras de linha ficam na resposta, e uma linha curta sem ponto final, como um título, fica do jeito que você escreveu. Um trecho bem curto, como \"No.\", é reescrito junto com a frase anterior. Em inglês, uma tentativa é descartada se inverter o seu sim ou não, ou se transformar a sua pergunta numa afirmação. Um som dito no começo de cada parte (\"Hmmm—\") fica só na primeira vez, e pedaços das falas do livro de um personagem presos no meio de uma frase saem. Uma frase precisa ter pelo menos um terço das palavras principais vindas do seu texto, a não ser que continue perto do seu sentido, e uma frase cortada no tamanho é cortada onde começa uma ideia nova, então nunca para no meio."
+ },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Os modelos, no armazenamento deste site"
