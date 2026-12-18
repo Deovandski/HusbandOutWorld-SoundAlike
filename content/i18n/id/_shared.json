@@ -303,6 +303,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Di iPhone atau iPad: ketuk Bagikan, lalu Tambahkan ke Layar Utama."
  },
+ "d67f27621a1f": {
+  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
+  "t": "Dibiarkan seperti yang kamu tulis: kali ini AI tidak bisa menulis ulang dengan gaya %name%."
+ },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "Kalimat asli yang menjadi sumber suaranya"

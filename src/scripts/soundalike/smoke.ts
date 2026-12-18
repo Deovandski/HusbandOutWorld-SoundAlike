@@ -3,6 +3,9 @@
 // lights the panel: purple while a character writes, then green, yellow or red (lightOf() in replay.ts). Pressing a
 // light shows that answer. "Download the log" saves the whole run (smokeLog() in replay.ts) to this device; nothing is
 // saved or sent before that. The facts under an answer are machine output, like the log, so they stay in English.
+// Round twelve: each light shows how many seconds its character took, and a run you stopped can pick up where it
+// stopped ("Resume where it stopped"), running only the lights that are still dark. Nothing is saved for that: it
+// works while the page stays open.
 import { t } from '../i18n.ts';
 import texts from '../../data/smoke-texts.json' with { type: 'json' };
 import {
@@ -11,8 +14,11 @@ import {
 
 export interface SmokeApi {
   busy(): boolean;
-  /** Runs All on one text (no thinking), calling `on.turn` as each character starts and `on.card` as each answer lands. */
-  runAll(text: string, on?: { turn?: (id: string) => void; card?: (made: Made) => void }): Promise<{
+  /**
+   * Runs All on one text (no thinking), calling `on.turn` as each character starts and `on.card` as each answer lands.
+   * With `only`, just those characters run.
+   */
+  runAll(text: string, on?: { turn?: (id: string) => void; card?: (made: Made) => void }, only?: string[]): Promise<{
     cards: Made[]; tries: Recorded[]; model: string; error: string;
   }>;
   stop(): void;
@@ -29,6 +35,7 @@ export function start(api: SmokeApi): void {
   const panel = document.querySelector<HTMLElement>('.status-matrix')!;
   const go = $<HTMLButtonElement>('st-go');
   const stop = $<HTMLButtonElement>('st-stop');
+  const resume = $<HTMLButtonElement>('st-resume');
   const status = $('st-status');
   const saveLog = $<HTMLButtonElement>('st-log');
   const pick = $('st-pick');
@@ -44,35 +51,47 @@ export function start(api: SmokeApi): void {
   let model = '';
   let ended = '';
 
-  const set = (el: HTMLElement | null, state: Light | 'off' | 'wait' | 'run', note = '') => {
+  const set = (el: HTMLElement | null, state: Light | 'off' | 'wait' | 'run', note = '', seconds?: number) => {
     if (!el) return;
     el.dataset.state = state;
     if (note) el.dataset.note = note;
     else delete el.dataset.note;
+    if (seconds !== undefined) el.dataset.label = `${Math.round(seconds)}s`;
+    else delete el.dataset.label;
   };
+  /** The characters a text still has no answer from. */
+  const missingFor = (s: SmokeText) => rows.filter((r) => !results.some((x) => x.text === s.id && x.character === r));
   const counts = () => ({
     pass: results.filter((r) => r.light === 'pass').length,
     warn: results.filter((r) => r.light === 'warn').length,
     fail: results.filter((r) => r.light === 'fail').length,
   });
 
-  go.addEventListener('click', async () => {
+  /** Runs the picked texts: from the start, or (`fresh` false) only the lights a stopped run left dark. */
+  const play = async (fresh: boolean) => {
     if (api.busy()) { status.textContent = t('st-busy'); return; }
-    const ticked = new Set([...document.querySelectorAll<HTMLInputElement>('input[name="st-text"]:checked')].map((b) => b.value));
-    picked = all.filter((s) => ticked.has(s.id));
-    if (!picked.length) { status.textContent = t('st-none'); return; }
-    results = [];
-    runs = [];
-    model = '';
+    if (fresh) {
+      const ticked = new Set([...document.querySelectorAll<HTMLInputElement>('input[name="st-text"]:checked')].map((b) => b.value));
+      picked = all.filter((s) => ticked.has(s.id));
+      if (!picked.length) { status.textContent = t('st-none'); return; }
+      results = [];
+      runs = [];
+      model = '';
+      for (const l of lights()) set(l, ticked.has(l.dataset.col!) ? 'wait' : 'off');
+    } else {
+      for (const s of picked) for (const r of missingFor(s)) set(cell(r, s.id), 'wait');
+    }
     ended = '';
     pick.hidden = true;
     saveLog.hidden = true;
-    for (const l of lights()) set(l, ticked.has(l.dataset.col!) ? 'wait' : 'off');
+    resume.hidden = true;
     go.disabled = true;
     stop.hidden = false;
     stop.disabled = false;
     try {
       for (const [i, s] of picked.entries()) {
+        const missing = missingFor(s);
+        if (!missing.length) continue;
         const n = all.indexOf(s) + 1;
         const text = textOf(s);
         status.textContent = fill(t('st-starting'), { n: i + 1, total: picked.length, name: s.name });
@@ -85,19 +104,20 @@ export function start(api: SmokeApi): void {
           },
           card: (made) => {
             const { light, problems } = lightOf(made, text, api.lang);
-            set(cell(made.id, s.id), light, problems.map((p) => p.kind).join(', '));
+            const seconds = Math.round((performance.now() - started) / 100) / 10;
+            set(cell(made.id, s.id), light, problems.map((p) => p.kind).join(', '), seconds);
             results.push({
               text: s.id, n, character: made.id, light, problems, answer: made.text, note: made.note,
               ...(made.parts ? { parts: made.parts } : {}),
-              seconds: Math.round((performance.now() - started) / 100) / 10,
+              seconds,
               ...(made.detail ? { detail: made.detail } : {}),
             });
           },
-        });
+        }, missing.length < rows.length ? missing : undefined);
         model ||= got.model;
         if (got.tries.length) runs.push(replayFile({ input: text, model: got.model, mode: 'rewrite' }, got.tries, api.lang));
         // A character that never answered: red when the run went on without it, dark when you stopped first.
-        const missed = rows.filter((r) => !results.some((x) => x.text === s.id && x.character === r));
+        const missed = missingFor(s);
         if (got.error) ended = got.error;
         for (const r of missed) set(cell(r, s.id), api.stopped() && !got.error ? 'off' : 'fail', api.stopped() && !got.error ? '' : t('st-no-answer'));
         if (got.error && !results.some((x) => x.text === s.id)) break;
@@ -114,8 +134,13 @@ export function start(api: SmokeApi): void {
       go.disabled = false;
       stop.hidden = true;
       saveLog.hidden = !results.length && !runs.length;
+      // Round twelve: a run that stopped before the end can go on from where it stopped.
+      resume.hidden = !ended || !picked.some((s) => missingFor(s).length > 0);
     }
-  });
+  };
+
+  go.addEventListener('click', () => { void play(true); });
+  resume.addEventListener('click', () => { void play(false); });
 
   stop.addEventListener('click', () => { api.stop(); stop.disabled = true; });
 

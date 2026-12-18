@@ -193,7 +193,13 @@ export function judge(
   candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>, centre: ArrayLike<number> | null,
   lines: Pick<Line, 'text'>[], input: string, bar: number, meaningMin = MEANING_MIN,
 ): Verdict {
-  const index = pickCandidate(candidates, candVecs, inputVec, centre, lines, input);
+  let index = pickCandidate(candidates, candVecs, inputVec, centre, lines, input);
+  // Round twelve: when every try only hands the reader's words back, one that adds a sound of the character's ("Fuck! I
+  // don't let it happen!") may still be used, but it never passes, so the model gets another round first.
+  if (index < 0 && input) {
+    const voiced = voicedCopy(candidates, candVecs, inputVec, lines, input);
+    if (voiced >= 0) return { index: voiced, meaning: cosine(candVecs[voiced], inputVec), voice: centre ? cosine(candVecs[voiced], centre) : null, ok: false };
+  }
   if (index < 0) return { index, meaning: 0, voice: null, ok: false };
   const meaning = cosine(candVecs[index], inputVec);
   const voice = centre ? cosine(candVecs[index], centre) : null;
@@ -349,7 +355,7 @@ export function guard(input: string, blocked: string[]): GuardResult {
  */
 export function buildMessages(
   voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness, lang = 'en', mode: Mode = 'rewrite',
-  around: Around = {},
+  around: Around = {}, story = false,
 ): ChatMessage[] {
   const level = Math.max(0, Math.min(maxCrudeness(voice), Math.round(crudeness)));
   const parts = [
@@ -414,6 +420,10 @@ export function buildMessages(
     '- Never make sexual claims or jokes about real people named in the text.',
   );
   // Round nine: the text is one part of a longer one, so the model sees its neighbours and rewrites instead of replying.
+  // Round twelve: a story about other people stays told about them (Nina wrote "I gave Maiara a win").
+  if (story) {
+    parts.push('- The text tells a story about other people. Keep telling it that way, with their names and he, she or they: never turn it into I, me, my or we.');
+  }
   if (around.before || around.after) {
     parts.push('- The user also shows the sentences just before and after the text. They are only there so you know what the text is about: rewrite only the text marked "Rewrite only this", and never answer it, reply to it or rewrite the sentences around it.');
   }
@@ -1495,6 +1505,9 @@ export function flipsYesNo(answer: string, piece: string, lang = 'en'): boolean 
   if (lang !== 'en' || !answer) return false;
   const negIn = count(withoutIdioms(piece), NEGATION);
   if (negIn > 0 && count(withoutIdioms(answer), NEGATION) === 0) return true;
+  // Round twelve: the answer has a "no" somewhere, but not where the reader's was ("I don't let it happen" became
+  // "No one can stop me! I gotta let it happen!").
+  if (negIn > 0 && dropsNegation(answer, piece)) return true;
   if (negIn === 0) {
     const said = sentences(withoutIdioms(answer)).filter((s) => s.split(/\s+/).length > 2).join(' ');
     if (count(said, NEGATION) > 0) return true;
@@ -1685,14 +1698,26 @@ export function cleanTry(
   answer: string, piece: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en', reply = false, near: string[] = [],
 ): string[] {
   const book = voice.dialect ? [] : voice.lines;
-  const tidied = stopLoops(reply ? dropExtras(answer, piece) : cleanLetters(dropExtras(answer, piece), piece));
-  const own = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, lang), piece), piece, lang))
-    .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(cutClaims(cutMadeUp(s, piece, lang), piece, lang), piece, book)), lang)))
-    .filter((s) => s && !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, piece))
-      && (reply || (!talksAboutText(s, piece, lang) && !talksToReader(s, piece, lang)))
-      // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and a
-      // sentence handed back from the parts around this one was the model rewriting its neighbours.
-      && (reply || (!madeUpShort(s, piece, book, lang) && !near.some((n) => copiesInputSentence(s, n)))));
+  // Round twelve: a part with no line break comes back on one line ("Do\nnot\nwrestle"), and a stutter said four
+  // times or more is said twice ("a—a—a a—lifemaxxing").
+  const flat = reply ? answer : calmStutter(oneLine(answer, piece));
+  const tidied = stopLoops(reply ? dropExtras(flat, piece) : cleanLetters(dropExtras(flat, piece), piece));
+  const mapped = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, lang), piece), piece, lang))
+    .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(cutClaims(cutMadeUp(s, piece, lang), piece, lang), piece, book)), lang)));
+  const fits = (s: string, copyOk = false) => !!s && !isBookLine(s, voice.lines)
+    && (copyOk || voice.dialect !== undefined || !copiesInputSentence(s, piece))
+    && (reply || (!talksAboutText(s, piece, lang) && !talksToReader(s, piece, lang)))
+    // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and a
+    // sentence handed back from the parts around this one was the model rewriting its neighbours.
+    && (reply || (!madeUpShort(s, piece, book, lang) && !near.some((n) => copiesInputSentence(s, n))));
+  let own = mapped.filter((s) => fits(s));
+  // Round twelve: when the checks would leave only sounds ("FUCK!"), the try's sentence that says the reader's sentence
+  // comes back too, so the yes-or-no check reads the whole thought ("FUCK! I don't let it happen!").
+  const sound = (s: string) => onlySound(s, book) || s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 3;
+  if (!reply && !voice.dialect && own.length && own.every(sound)) {
+    const back = mapped.find((s) => !own.includes(s) && copiesInputSentence(s, piece) && fits(s, true));
+    if (back) own = mapped.filter((s) => s === back || own.includes(s));
+  }
   return !reply && own.length ? sentences(dropTailShouts(joinSentences(own), piece, voice.lines)) : own;
 }
 
@@ -1700,10 +1725,12 @@ export function cleanTry(
  * Why a try that has been through `cleanTry` is never used, or '' when it may be. `raw` is the model's answer before
  * the checks (a refusal is read from it). These are the same reasons the page's voice-checks log shows.
  */
-export function rejectTry(kept: string, raw: string, piece: string, lang = 'en', reply = false): string {
+export function rejectTry(kept: string, raw: string, piece: string, lang = 'en', reply = false, story = false): string {
   if (refuses(raw, piece, lang)) return 'refuses instead of rewriting';
+  if (repeatsAsk(raw)) return 'repeats the instructions';
   if (reply || !kept) return '';
   if (flipsSpeaker(kept, piece, lang)) return 'talks back to you';
+  if (story && tellsAsI(kept, lang)) return 'tells your story as I';
   if (onlyOutcries(kept, piece)) return 'only outcries';
   if (dropsNames(kept, piece, lang)) return `dropped ${lostNames(kept, piece, lang)} of your names`;
   if (flipsYesNo(kept, piece, lang)) return 'turns your yes or no around';
@@ -1760,4 +1787,123 @@ export function checkCard(
   if (book.length) add('book line', book[0]);
   if (echoesInput(said, input)) add('repeats you', 'mostly your own words');
   return out;
+}
+
+// ---- Round twelve (Deovandski, Dec 18, 2026: "Go for all that") ---------------------------------------------------
+
+/** A part with no line break in it comes back on one line: "Do\nnot\nwrestle" is "Do not wrestle". */
+export function oneLine(answer: string, piece: string): string {
+  return piece.includes('\n') ? answer : answer.replace(/[^\S\n]*\n+[^\S\n]*/g, ' ');
+}
+
+/**
+ * The same short bit (three letters or fewer) said four times or more in a row is said twice: Sora's "a—a—a a—lifemaxxing"
+ * is "a—a—lifemaxxing". Three times ("I—I—I") is the character's stutter and stays.
+ */
+export function calmStutter(text: string): string {
+  return text.replace(/(?<![\p{L}\p{N}'’])(\p{L}{1,3})(?:\s*[—–]\s*|\s+)(?:\1(?:\s*[—–]\s*|\s+)){3,}/giu, '$1—$1—');
+}
+
+/** The words of round twelve's model instruction that ask again, and the labels around a part: never part of an answer. */
+const ASK_ECHO = /hands the text back almost word for word|own words, and keep every point|rewrite only this|just (?:before|after) it \(do not rewrite\)|rewrite this text:/i;
+
+/** A try that hands back the page's own instruction to the model instead of a rewrite (four tries did in the smoke test). */
+export function repeatsAsk(raw: string): boolean {
+  return ASK_ECHO.test(raw);
+}
+
+const THIRD = /\b(?:he|she|him|her|his|hers|they|them|their|theirs|himself|herself|themselves)\b/gi;
+/** What is said in quote marks or between *stars*: someone's own words or thoughts inside a story. */
+const QUOTED = /["“][^"”]*["”]|\*[^*]+\*|_[^_]+_/g;
+
+/**
+ * A text told about other people (English only): outside quote marks and thoughts in *stars*, it has no I, me, my or
+ * we, and it has a he, she or they or a name (the fruit fight in Volume 1). The whole text is checked, not one part,
+ * since one sentence of the writer's own ("The imperfections are what make them human.") can read like a story.
+ */
+export function isNarration(text: string, lang = 'en'): boolean {
+  if (lang !== 'en') return false;
+  const told = text.replace(QUOTED, ' ');
+  return count(told, FIRST) === 0 && (count(told, THIRD) > 0 || keyNames(told).length > 0);
+}
+
+/** A try that tells the reader's story as the character's own: an I, me, my or we outside quote marks and thoughts. */
+export function tellsAsI(kept: string, lang = 'en'): boolean {
+  return lang === 'en' && count(kept.replace(QUOTED, ' '), FIRST) > 0;
+}
+
+/** A word that says no: "not", "never", "none", and any word ending in n't ("don't", "ain't"). */
+const NO_WORD = /^(?:no|not|never|nothing|nobody|none|nowhere|neither|nor|nah|nope|cannot|without)$|n['’]t$/i;
+/** Small words a "no" is never about. */
+const NOT_KEY = new Set(['the', 'and', 'but', 'are', 'was', 'were', 'its', 'for', 'you', 'his', 'her', 'our', 'all', 'any',
+  'that', 'this', 'with', 'what', 'who', 'them', 'they', 'their', 'she', 'him', 'one', 'can', 'could', 'would', 'will',
+  'have', 'has', 'had', 'been', 'from', 'into', 'your', 'mine', 'just', 'than', 'then', 'there']);
+const tokens = (sentence: string) => sentence.split(/\s+/).filter(Boolean);
+const bare = (token: string) => token.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'’]+$/gu, '');
+
+/**
+ * The words a "no" in the reader's text is about: up to five words after it, to the end of its clause, that the reader
+ * never writes without a "no" ("I don't let it happen." gives "let" and "happen"; "None of my tattoos are perfect, and
+ * that's…" gives "tattoos" and "perfect").
+ */
+export function negatedWords(piece: string): string[] {
+  const keys: string[] = [];
+  const free = new Set<string>();
+  for (const s of sentences(withoutIdioms(piece))) {
+    const list = tokens(s);
+    const negated = list.some((w) => NO_WORD.test(bare(w)));
+    list.forEach((w, i) => {
+      if (!negated) { free.add(bare(w)); return; }
+      if (!NO_WORD.test(bare(w))) return;
+      for (const next of list.slice(i + 1, i + 6)) {
+        const b = bare(next);
+        if (b === 'and' || b === 'but' || NO_WORD.test(b)) break;
+        if (b.length >= 3 && !NOT_KEY.has(b) && !keys.includes(b)) keys.push(b);
+        if (/[,;:—–]$/u.test(next)) break;
+      }
+    });
+  }
+  return keys.filter((k) => ![...free].some((f) => sameWord(f, k)));
+}
+
+/**
+ * The answer keeps the reader's words but drops the "no" that went with them (English only): of the words a "no" was
+ * about, more than half of those in the answer have no "no" within four words of them in their sentence ("They are
+ * perfect when they are perfect!" for "None of my tattoos are perfect").
+ */
+export function dropsNegation(answer: string, piece: string): boolean {
+  const keys = negatedWords(piece);
+  if (!keys.length) return false;
+  let found = 0, lost = 0;
+  for (const s of sentences(withoutIdioms(answer))) {
+    const list = tokens(s).map(bare);
+    list.forEach((w, i) => {
+      if (!keys.some((k) => sameWord(w, k))) return;
+      found++;
+      if (!list.slice(Math.max(0, i - 4), i + 5).some((x) => NO_WORD.test(x))) lost++;
+    });
+  }
+  return found > 0 && lost * 2 > found;
+}
+
+/**
+ * Of tries that only hand the reader's words back, the one closest in meaning that adds a sound of the character's
+ * ("Fuck! I don't let it happen!"), or -1. Copies of a book line never count.
+ */
+export function voicedCopy(
+  candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>, lines: Pick<Line, 'text'>[], input: string,
+): number {
+  let best = -1, bestScore = -Infinity;
+  candidates.forEach((c, i) => {
+    if (!c.trim() || copiesLine(c, lines) || !echoesInput(c, input)) return;
+    if (!sentences(c).some((s) => onlySound(s, lines) && !letters(input).includes(letters(s)))) return;
+    const score = cosine(candVecs[i], inputVec);
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return best;
+}
+
+/** How long one character may take on one text: 90 seconds, and 30 more for each part. A first guess. */
+export function timeBudget(parts: number): number {
+  return (90 + 30 * Math.max(1, parts)) * 1000;
 }

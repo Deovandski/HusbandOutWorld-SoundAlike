@@ -11,6 +11,7 @@
  *   const cell = root.querySelector('[data-row="eori"][data-col="t1"]');
  *   cell.dataset.state = 'run'; // off | wait | run | pass | warn | fail
  *   cell.dataset.note = 'lost names: Maiara';   // optional, read out after the state and shown as a tooltip
+ *   cell.dataset.label = '41s';                 // optional, a few characters shown under the light
  *
  * Options (props):
  *   label    The table's caption, for screen readers (also shown when `caption` is true).
@@ -113,6 +114,9 @@ const states = ['pass', 'warn', 'fail', 'run', 'wait', 'off'] as const;
     background: none;
     cursor: pointer;
   }
+  /* A short label under a light (data-label), like how long it took. */
+  .status-matrix__light[data-label] { height: auto; min-height: calc(var(--_size) + 10px); padding: 5px 0 2px; gap: 2px; }
+  .status-matrix__light[data-label]::after { content: attr(data-label); font: 500 9px/1 ui-monospace, Consolas, monospace; color: var(--sm-ink, #e8e8e8); opacity: 0.8; }
   .status-matrix__light:focus-visible { outline: 2px solid var(--_run); outline-offset: 1px; }
   .status-matrix i {
     display: block;
@@ -158,14 +162,14 @@ const states = ['pass', 'warn', 'fail', 'run', 'wait', 'off'] as const;
       return `${row}, ${col}`;
     };
     const say = (b: HTMLElement) => {
-      const text = `${nameOf(b)}: ${word(b.dataset.state ?? 'off')}${b.dataset.note ? ` (${b.dataset.note})` : ''}`;
+      const text = `${nameOf(b)}: ${word(b.dataset.state ?? 'off')}${b.dataset.label ? `, ${b.dataset.label}` : ''}${b.dataset.note ? ` (${b.dataset.note})` : ''}`;
       b.setAttribute('aria-label', text);
       b.title = text;
     };
     root.querySelectorAll<HTMLElement>('.status-matrix__light').forEach(say);
     new MutationObserver((changes) => {
       for (const c of changes) if (c.target instanceof HTMLElement && c.target.classList.contains('status-matrix__light')) say(c.target);
-    }).observe(root, { subtree: true, attributes: true, attributeFilter: ['data-state', 'data-note'] });
+    }).observe(root, { subtree: true, attributes: true, attributeFilter: ['data-state', 'data-note', 'data-label'] });
     root.addEventListener('click', (ev) => {
       const b = (ev.target as HTMLElement).closest<HTMLElement>('.status-matrix__light');
       if (b) root.dispatchEvent(new CustomEvent('status-matrix:pick', { detail: { row: b.dataset.row, col: b.dataset.col } }));

@@ -94,12 +94,12 @@ export function replayFile(info: { input: string; model: string; mode: Mode }, p
 }
 
 /** What the page's checks do with one saved try: what is left of it, and why it is thrown out ('' when it may be used). */
-export function replayTry(raw: string, part: Recorded, voice: Voice, lang = 'en', reply = false): { kept: string; why: string } {
+export function replayTry(raw: string, part: Recorded, voice: Voice, lang = 'en', reply = false, story = false): { kept: string; why: string } {
   const near = [part.before, part.after].filter((n): n is string => !!n);
   const own = cleanTry(applySwaps(cleanOutput(raw, voice), voice.swaps), part.piece, voice, lang, reply, near);
   let kept = joinSentences(own);
   if (voice.tics?.maxDashes !== undefined) kept = limitDashes(kept, voice.tics.maxDashes);
-  return { kept, why: rejectTry(kept, raw, part.piece, lang, reply) };
+  return { kept, why: rejectTry(kept, raw, part.piece, lang, reply, story) };
 }
 
 /** The problems the replay test fails on: what the checks are meant to stop. The rest only shows in the smoke report. */
