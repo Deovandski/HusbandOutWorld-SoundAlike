@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Frases reales de las que sale el acento (la IA no las ve)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "Copiar el informe"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry de frente y de espaldas, descalzo, con pantalones cortos blancos con estrellas rojas."
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "Decirlo"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "Descargar si hace falta y ejecutar la prueba rápida"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "Qué está haciendo el modelo de IA"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "Kaina: una mujer rubia con sombrero de bruja blanco y ropa blanca, con un gran bastón verde y bolsas en las piernas."
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "Guardar los intentos de la IA"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia en el Arco 1: dos conjuntos de una joven de pelo castaño, un vestido de criada negro y azul y un top azul informal con falda morada."
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "La prueba rápida pasa unos cuantos textos fijos por todos los personajes, uno tras otro, y revisa cada respuesta en busca de los problemas que encontraron ejecuciones anteriores: nombres perdidos, un sí convertido en no, contestarte a ti, frases de los libros, letras sueltas y frases sin terminar. Con todos los textos marcados puede tardar una hora o más."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Pequeño: para tarjetas gráficas antiguas o menos potentes"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri fue elegida hace poco nueva King-maid de Sanbi, siguiendo los pasos de su madre, Coema. Le dice a todo el mundo que no solo llenará los enormes zapatos que dejó su madre, sino que los hará aún más grandes para la siguiente King-maid."
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "Textos que ejecutar"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori es la tercera princesa de Sanbi y la más avispada del grupo."
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: una niña pequeña de pelo lavanda con una túnica rosa de mangas azules."
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "Usa la misma IA que el resto de la página, en este ordenador. Si este navegador aún no tiene el modelo de IA, al pulsar el botón se descarga (alrededor de 1 GB)."
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

@@ -29,6 +29,9 @@ jobs:
           path: node_modules/.astro
           key: astro-${{ runner.os }}-${{ github.sha }}
           restore-keys: astro-${{ runner.os }}-
+      # The voice checks' tests, plus the AI tries saved from real runs (tests/replays/), replayed with no AI.
+      - name: Tests, and the saved AI tries replayed (no AI needed)
+        run: npm test
       - name: Type check (TypeScript, .astro files, content schemas)
         run: npm run check
       - name: Build the site in every language

@@ -1673,3 +1673,91 @@ export function cleanLetters(text: string, piece: string): string {
   out = out.replace(/\s{2,}/g, ' ').replace(/\s+([.!?,;:…])/g, '$1').replace(/^[\s,;:]+/u, '').trim();
   return out;
 }
+
+// ---- Round ten: one set of checks for the page, the replay tests and the smoke test ------------------------------
+
+/**
+ * The checks that need no model, run on one try for one part: what is left of the try, sentence by sentence. The page
+ * runs it on every try, and `npm test` runs it on saved tries (tests/replays/), so a change to a filter is tested
+ * against real AI answers. The meaning checks that need the matching model (`madeUp`, `keepToInput`) come after it.
+ */
+export function cleanTry(
+  answer: string, piece: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en', reply = false, near: string[] = [],
+): string[] {
+  const book = voice.dialect ? [] : voice.lines;
+  const tidied = stopLoops(reply ? dropExtras(answer, piece) : cleanLetters(dropExtras(answer, piece), piece));
+  const own = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, lang), piece), piece, lang))
+    .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(cutClaims(cutMadeUp(s, piece, lang), piece, lang), piece, book)), lang)))
+    .filter((s) => s && !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, piece))
+      && (reply || (!talksAboutText(s, piece, lang) && !talksToReader(s, piece, lang)))
+      // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and a
+      // sentence handed back from the parts around this one was the model rewriting its neighbours.
+      && (reply || (!madeUpShort(s, piece, book, lang) && !near.some((n) => copiesInputSentence(s, n)))));
+  return !reply && own.length ? sentences(dropTailShouts(joinSentences(own), piece, voice.lines)) : own;
+}
+
+/**
+ * Why a try that has been through `cleanTry` is never used, or '' when it may be. `raw` is the model's answer before
+ * the checks (a refusal is read from it). These are the same reasons the page's voice-checks log shows.
+ */
+export function rejectTry(kept: string, raw: string, piece: string, lang = 'en', reply = false): string {
+  if (refuses(raw, piece, lang)) return 'refuses instead of rewriting';
+  if (reply || !kept) return '';
+  if (flipsSpeaker(kept, piece, lang)) return 'talks back to you';
+  if (onlyOutcries(kept, piece)) return 'only outcries';
+  if (dropsNames(kept, piece, lang)) return `dropped ${lostNames(kept, piece, lang)} of your names`;
+  if (flipsYesNo(kept, piece, lang)) return 'turns your yes or no around';
+  return '';
+}
+
+/** One thing the smoke test or a replay found wrong with an answer. */
+export interface Problem { kind: string; detail: string }
+
+/** Spelled-out capitals ("A B R E"), brackets with no word in them, hashtags and emoji the reader didn't write. */
+function strayBits(answer: string, input: string): string[] {
+  const found: string[] = [];
+  const spelled = answer.match(/\b(?:\p{Lu} ){2,}\p{Lu}\b/u);
+  if (spelled) found.push(spelled[0]);
+  const empty = answer.match(/[[(][^\p{L}\p{N}\])]*[\])]/u);
+  if (empty) found.push(empty[0]);
+  for (const tag of answer.match(/#[\p{L}\p{N}_]+/gu) ?? []) if (!input.includes(tag)) found.push(tag);
+  const emoji = answer.match(/\p{Extended_Pictographic}/u);
+  if (emoji && !input.includes(emoji[0])) found.push(emoji[0]);
+  return found;
+}
+
+/**
+ * What looks wrong with a finished answer for the reader's text, in plain words: the smoke test's report and the
+ * replay tests use it. An empty list means nothing was found, not that the voice is right (only a person can say that).
+ * A character with an accent is only checked for what the accent can't change.
+ */
+export function checkCard(
+  answer: string, input: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en',
+  parts: { asWritten?: number; total?: number } = {},
+): Problem[] {
+  const out: Problem[] = [];
+  const add = (kind: string, detail: string) => out.push({ kind, detail });
+  if (!answer.trim()) { add('empty', 'no answer'); return out; }
+  if (refuses(answer, input, lang)) add('refuses', 'refuses or says the text isn\'t true');
+  const bits = strayBits(answer, input);
+  if (bits.length) add('stray bits', bits.join(' '));
+  const said = answer.trim();
+  if (!/[.!?…。！？"”’)\]]$/u.test(said)) add('unfinished', `ends with "${said.slice(-20)}"`);
+  if (parts.total && parts.asWritten && parts.asWritten * 2 > parts.total) {
+    add('kept as written', `${parts.asWritten} of ${parts.total} parts`);
+  }
+  const ratio = said.length / Math.max(1, input.trim().length);
+  if (ratio > 2.5) add('too long', `${Math.round(ratio * 10) / 10} times your text`);
+  if (ratio < 0.3) add('too short', `${Math.round(ratio * 100)}% of your text`);
+  if (voice.dialect) return out;
+  const lost = lostNames(said, input, lang);
+  if (lost) add('lost names', `${lost} of ${keyNames(input).length}`);
+  if (flipsYesNo(said, input, lang)) add('yes or no', 'turns your yes or no around');
+  if (flipsSpeaker(said, input, lang)) add('talks back', 'speaks to you instead of as you');
+  const reader = sentences(said).filter((s) => talksToReader(s, input, lang));
+  if (reader.length) add('talks back', reader[0]);
+  const book = sentences(said).filter((s) => isBookLine(s, voice.lines));
+  if (book.length) add('book line', book[0]);
+  if (echoesInput(said, input)) add('repeats you', 'mostly your own words');
+  return out;
+}

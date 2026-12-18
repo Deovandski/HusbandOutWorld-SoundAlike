@@ -1,0 +1,42 @@
+{
+ "about": [
+  "The texts the smoke test runs through every character (src/scripts/soundalike/smoke.ts).",
+  "Each one is Deovandski's own text from a test run, one paragraph or title per line, so a run can be compared with the last.",
+  "Add a text here when a run finds a new kind of problem."
+ ],
+ "texts": [
+  {
+   "id": "short",
+   "name": "One line (the box's example)",
+   "lines": [
+    "All right, I will drive you to the market. Get in the cart."
+   ]
+  },
+  {
+   "id": "chatbot",
+   "name": "The 701x chatbot, with a link and a hashtag",
+   "lines": [
+    "I am designing a fully featured AI chatbot for https://demo.701x.com/ and all other 701x registries that can create JIRA support tickets and interact on screen to guide users through the system step by step, inspired by Microsoft's #Dynamics Task Guide... But why stop there when I can challenge myself and make use of LLMs for A Husband Out Of This World? From that, a new website was born today!"
+   ]
+  },
+  {
+   "id": "belief",
+   "name": "What I believe, with a title and a no",
+   "lines": [
+    "What I believe",
+    "Am I religious? No. I’ve indulged in seeing people’s faiths across the world and came to the conclusion that there is something out there, and people are just coming up with different lore and names for the same thing: soul energy. That’s what I believe in, and you can see it in detail in the #HusbandOutWorld Lore. There is something about vibrating at certain frequencies and attracting certain kinds of people."
+   ]
+  },
+  {
+   "id": "aviation",
+   "name": "Aviation, three paragraphs with names and brackets",
+   "lines": [
+    "With my autistic brain, it’s no surprise I love aviation (vehicles are one of the most common autistic special interests, and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box). I always loved planes and was going to be a pilot. But my parents worked in the industry and worried they were the ones steering me there. I grew up around it, even helping my mom on the SABRE system so we could go home sooner. They did the right thing by pushing me to make my own decision… and I ended up in software development.",
+    "",
+    "I still love aviation, though. The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back. That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
+    "",
+    "A private pilot license is still in my queue! In the meantime, I want to build a home cockpit simulator once I buy a house."
+   ]
+  }
+ ]
+}

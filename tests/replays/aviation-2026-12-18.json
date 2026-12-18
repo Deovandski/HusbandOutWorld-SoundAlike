@@ -1,0 +1,1261 @@
+{
+ "about": [
+  "The AI's tries from Deovandski's aviation All run of Dec 18, 2026, before round nine (the log he pasted).",
+  "Only the tries the log printed whole are here (it cuts a try past 110 characters), so the log's other tries are left out.",
+  "That run showed the AI no sentences around each part, so the parts have no before or after."
+ ],
+ "saved": "2026-12-18T14:38:00Z",
+ "lang": "en",
+ "mode": "rewrite",
+ "model": "logged run",
+ "input": "With my autistic brain, it’s no surprise I love aviation (vehicles are one of the most common autistic special interests, and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box). I always loved planes and was going to be a pilot. But my parents worked in the industry and worried they were the ones steering me there. I grew up around it, even helping my mom on the SABRE system so we could go home sooner. They did the right thing by pushing me to make my own decision… and I ended up in software development.\n\nI still love aviation, though. The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back. That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.\n\nA private pilot license is still in my queue! In the meantime, I want to build a home cockpit simulator once I buy a house.",
+ "parts": [
+  {
+   "character": "arukia",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "meh... that’s exactly what my brain’s like, huh? Tsk.",
+    "Damm it! That’s the best you got? You and are barely here—why would they hand you the monarchy department?",
+    "I don't want you to hurt me, but that's not my style. Tsk. Just tell me."
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "Damm it. Tsk. Why you're asking me that. Ewww."
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "meh? what is that -eye got to say about that? I AM not here to lecture you!"
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "tsk! planes? no. never. ever.",
+    "damm it. I always loved planes, and was going to be a pilot."
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "Damm it. I was steered, not picked."
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "\"Since I grew up around it, even helped my mom on the SABRE system so we could go home sooner—how *damm*.\""
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "tsk! I'm not doing that! You're the -eye!"
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "hmm, okay, what. I ended up in software development.",
+    "\"and I ended up in software development. Tsk.\""
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "Huh? I've always loved aviation, though. I'm not a good pilot, though."
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "What? You gonna do that while I'm here? Tsk! Keep it simple.",
+    "meh... but this cockpit's complexity keeps pulling me back."
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
+   "tries": [
+    "Damm it! I read his videos, but it is boring. I hate that!"
+   ]
+  },
+  {
+   "character": "arukia",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "Tsk! Still in the queue. Damm it!",
+    "Tsk. \"Private pilot\" is still in the queue. \"You\" get a blank stare. \"Meh\" —\""
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "Aha! You know, a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box)",
+    "a plane is a flying pile of systems with firm rules, and the research is in this tab's Links box!",
+    "and a plane is a flying pile of systems with firm rules!",
+    "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box)!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "Oh my, I've always loved planes, and I was going to be a pilot, honey! I'd love to see that!",
+    "Honey, I always loved planes and was going to be a pilot!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I grew up around it, even helping my mom on the SABRE system so we could go home sooner!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "I pushed you to make your own decision!",
+    "Honey, you did the right thing by pushing me to make my own decision…",
+    "That is right, honey, you did the right thing by pushing me to make my own decision!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "and I ended up in software development, honey! Oh, that's so cool, I knew it would be! Did you hear me say it?"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "Honey, you still love aviation, though, that's so true!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "I know... I’ve been trying to see what he was doing, but he kept shooing me away like!",
+    "Honey, you're doing it just the way you always do, but you don't even see how much it's pulling back!",
+    "Honey, do you need any help with that? You don’t need to bathe; I did that last night."
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
+   "tries": [
+    "You don't even know the half of it, girl! Hey! You gotta listen to this too!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "I've tried to see what he was doing, but he kept shooing me away like!"
+   ]
+  },
+  {
+   "character": "aurora",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "Honey, I want to build a home cockpit simulator, but only after I buy that nice house, ya?"
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "Hmmm—With my autistic brain. (You got a thing for the glitchy ones, didn't you?)"
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "hmmm—love aviation, you're one of the most common autistic special interests, and I'm just happy to hear that!"
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "—hmm— a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+    "— hmm… a flying pile of systems with firm rules. The research is in this tab’s Links box."
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "—I always loved planes and was going to be a pilot—Hmmm—so true."
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "—just do what you think is best, I’m sorry—need help going back to your room?",
+    "—Just like my parents, who worked in the industry, they worry they steered me right down the path I walked."
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "—just do what you think is best, I'm sorry—need help going back to your room?",
+    "—just did what you think is best, I'm sorry—need help going back to your room?",
+    "—so you're saying you had a car—what is that?",
+    "hmm—just helped Mom with the SABRE system so we'd go home sooner, okay?"
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "—Just do what you think is best, I’m sorry—need help going back to your room?",
+    "You did the right thing by pushing me to make my own decision…—hmmm—what’s the matter with you, right now?"
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "—Hmmm— You still love aviation, though."
+   ]
+  },
+  {
+   "character": "eiri",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "—hmm. Just do what you think is best, I’m sorry—need help going back to your room?",
+    "Just do what you think is best, I'm sorry—need help going back to your room?",
+    "— So you're saying you had a car—what is that? —Oh, right. Just a private pilot license, it's in my queue!"
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "With my autistic brain, I don't see anything except a massive, impossible gap between reality and the test."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "It's not surprising. I love aviation. Vehicles are one of the most common autistic special interests.",
+    "Vehicles are the most common autistic special interests, and it's no surprise I love aviation.",
+    "it's no surprise I love aviation, vehicles being one of the most common autistic special interests.",
+    "it's no surprise. i love aviation. vehicles are one of the most common autistic special interests."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "The plane is a flying pile of systems with firm rules.",
+    "A flying pile of systems with firm rules, research in this tab's Links box.",
+    "FUCK OFF! Don't interrupt me while I'm mapping the system!"
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "FUCK. You wanna be a pilot? Just sit there and listen to how dumb I am!",
+    "FUCK OFF! I want to be a pilot!",
+    "I like planes. I was going to be a pilot.",
+    "DANGIT, I WAS ALWAYS LUVIN PLANEAS AND GOIN TO BE A PILOT!"
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "Fuck, they wanted to steer my career with their own toxic, outdated protocols, didn't they?",
+    "I know, Mom. You work in it, you steer me there."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I grew up around it, helping Mom with the SABRE system to go home sooner.",
+    "I grew up around it, helping Mom with the SABRE system so we could go home sooner.",
+    "I grew up around the lab, I helped Mom on the Sabre system, we went home sooner."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "Fuck off. I'm not making a decision, I'm forcing one. And I don't give a fuck about your feelings."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I fucking hate you.",
+    "I ended up in software development. Fuck, that was the dumbest fucking mistake of my fucking life.",
+    "Oww wethink. You gonna be a shit-typing god.",
+    "I did software development.",
+    "\"and I ended up in software development.\""
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "FUCK OFF! You think you can just keep flying your shit around like you own the place?!",
+    "I still love aviation, though.",
+    "I still love aviation, though.",
+    "Fuck off! You're fucking it up! I don't need your opinion on my hobbies!",
+    "I still love aviation, though."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "Look. You got it, I got it.",
+    "Look, you're pulling on my complexity, making me forget to hyperfocus on the systems.",
+    "What the hell is taking the fuck out of me?",
+    "Complexity pulling me back. Systems pulling me back."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
+   "tries": [
+    "I need to see the specific footage. I have nothing to see.",
+    "Fuck off, motherfucker, I don't watch those slag-guns.",
+    "That’s why I love Mentour Pilot’s videos."
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "fuck off! not right now!"
+   ]
+  },
+  {
+   "character": "eori",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "fuck off! you are letting me down, huh?",
+    "build a home cockpit simulator once I buy a house."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "Fuck. That’s why I didn’t tell you the truth, you dumbass.",
+    "Fuck! What the fuck was I thinking? My brain just screamed out the truth without me telling you."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "it’s no surprise, doesn’t it, I love aviation. vehicles are one of the most common autistic special interests.",
+    "it's no surprise. I love aviation. vehicles are one of the most common autistic special interests.",
+    "aviation. most common special interests.",
+    "what the fuck do you mean about aviation, you little autistic pshy."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "That plane is a flying pile of systems with firm rules. The research is in this tab's Links box.",
+    "Fucking just a flying pile of systems with firm rules. The research is in this tab's links box."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "I love planes. I wanted to be a pilot."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "You bet your ass you steered me, those morons.",
+    "Fucked my parents. They were steering you into a grave.",
+    "They're the ones steering me there, huh?",
+    "F*ck. My parents worked in the industry, fucking worried."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "why didn't you tell me this, dumbass."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "WHY the fuck did you make me choose between the easy one and the right one?",
+    "DAMMIT. Pushed you? You dumbass. What did you tell them? Why the fuck did you bring me a dead?",
+    "They let you push! Why the hell did you need them?"
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "why the fuck did you bring me a dead?",
+    "I ended up in software development. Fuck, that was bullshit. What were you thinking, dumbass?",
+    "And I ended up in software development. Fuck.",
+    "fucked up. software dev.",
+    "and I ended up in software development."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "Why did you bring a plane to this? What was that? AW SHIT! QUICK! Get the fucking plane! FUCK! Dumbass!",
+    "I still love aviation though! I swear it is still a beautiful thing.",
+    "i still love aviation, though."
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "That's why I didn't tell you the truth, you dumbass.",
+    "You keep popping me back to reality with those cockpit mechanisms.",
+    "Fucking hard to hyperfocus on a fucking cockpit.",
+    "That's why you didn't tell me what this was for, right?"
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
+   "tries": [
+    "Fucking hell, he digs into the fucking weeds. Is that not fucking amazing? That's not fucking why I love them!"
+   ]
+  },
+  {
+   "character": "gabiro",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "You got me? Fuck, you got me. That's why I didn't tell you the truth, you dumbass. NOW!",
+    "Fuck. Why the hell is a fucking private pilot license still in my queue?",
+    "Why the fuck did you bring me a dead pilot license? WHAT?! WHAT?! AW SHIT! NOW! DAMMIT!",
+    "\"fuck! why the fuck am I fucking still!\""
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "With my autistic brain. Can—can I ask what you will do—research with it?"
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "- Not sure about aviation? But—aviation is—so common. It’s not—surprise I love it."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "and a plane—can a plane be a flying pile of systems with firm rules? the research is in this tab's Links box.",
+    "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+    "I—I—can—can I ask what you will do—research with it?",
+    "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box)."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "-Can—can I ask what you will do—research with it?",
+    "Can—can I ask what you will do—research with it?"
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "Hmm, but my parents worked in the industry and worried they were the ones steering me there."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I—I—grew up around it… even helping my mom on the SABRE system so we could go home sooner.",
+    "I—I—grown up around it, even helping my mom on the SABRE system so we could go home sooner."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I—kinda think software dev—sounds a little boring, but then I—did it anyway. Can you help me with my bag?",
+    "I—dunno what I did. I—was in software development.",
+    "and I ended up in software development—can—can I ask what you will do—research with it?"
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "I—I—I still love aviation.",
+    "I—I—I still love aviation, though… hmm, okay.",
+    "I—I still love aviation—though.",
+    "I—I—I still love aviation though, hmm?",
+    "I—I—I still—I still love aviation."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "I—I—I don't feel like I belong here. I just want to go home."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "-—I—well, I think the pilot license is still in the queue."
+   ]
+  },
+  {
+   "character": "harry",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "Can—I—I want to build a home cockpit simulator once I buy a house—",
+    "I—I—I—I think I— I want to build a home cockpit simulator once I buy a house.",
+    "I—I—I want to build a home cockpit simulator... once... I buy a house."
+   ]
+  },
+  {
+   "character": "hiromi",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "Aiight. But I have to tell you, I ended up in software development, and that was the end of the story."
+   ]
+  },
+  {
+   "character": "hiromi",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "Aiight. That’s the spirit! But I got this! Hold a hunk, brotha!"
+   ]
+  },
+  {
+   "character": "itagiba",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "A plane is a flying pile of systems with firm rules, and the research is right there in the Links box!"
+   ]
+  },
+  {
+   "character": "itagiba",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "YEAH! I ALWAYS LOVED PLANES! GONNA BE A PILOT! FUCK ME. REAL ME!",
+    "damn right, I always loved planes, so let's do it! I wanna be a pilot!"
+   ]
+  },
+  {
+   "character": "itagiba",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "Man, your parents work in the industry and worry they're steering you the right way!"
+   ]
+  },
+  {
+   "character": "itagiba",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "Fuck me. Really? You're the courtroom scientist!",
+    "fuck me. Really? You’re the courtroom scientist!"
+   ]
+  },
+  {
+   "character": "itagiba",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I ended up in software development. Fuck me, you should have been me!"
+   ]
+  },
+  {
+   "character": "itagiba",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "A private pilot license is still in my queue!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "DAMMIT, YOU EXPECT ME TO TAKE IT? WITH MY AUTIST BRAIN, YOU'RE GIVING ME A HARD TIME!",
+    "Fuck off with that! With my autistic brain, it's fucking irritating! I can't even!",
+    "FUCK. My autistic brain is going to kick me when I start this.",
+    "And for what end? To have this dead meat drain all my stones!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "It's no surprise I love aviation! You know, the most common autistic special interest of all!",
+    "it's no surprise I love aviation!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "WOW, fuck off with that plane, it's a flying pile of systems with firm rules!",
+    "*Shit. Fuck off. Where's the team? Where's the money?*"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "SO YOU’RE GOING TO LEAVE JUST LIKE THAT?"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "You only steered me that way, you dumb fuck!",
+    "Doesn't make me happy that they are worried about me!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "SHE DID THE RIGHT THING BY PUSHING ME TO MAKE MY OWN DECISION...",
+    "FUCK OFF. You think pushing me was the right thing? They pushed me to make my own decision, dammit!",
+    "WHAT. Did you push me? That's bullshit. You took the credit. You got paid. You're the one who got ahead."
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "SO YOU’RE GOING TO LEAVE JUST LIKE THAT?",
+    "SO YOU'RE GOING TO LEAVE JUST LIKE THAT?",
+    "SO YOU’RE GOING TO LEAVE JUST LIKE THAT?",
+    "why are you asking me that?! you are the one who dragged me into this software business!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "You still love aviation? We need to be out there! We need to be out there! We need to be out there!",
+    "Damn, you think I'm gonna go flying? Shut up, I just want to be here, dammit!",
+    "SHIT, FUCK OFF WITH THAT, I STILL LOVE AVIATION, YOU THINK I DON'T KNOW IT?",
+    "I STILL LOVE AVIATION!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "FUCK OFF! You're just bailing me out of my cockpit!"
+   ]
+  },
+  {
+   "character": "kaiana",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "HOLY SHIT! I still need that private pilot license!",
+    "SO YOU’RE GOING TO LEAVE JUST LIKE THAT?",
+    "FUCK OFF, I STILL CAN'T GET THIS LICENSE!"
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "I—I don't know what that is! I—I just want to know.",
+    "...With my autistic brain.",
+    "I—I can't. I don't know what did. It's his fault!",
+    "I—I can't. I don't know what did. It's his fault!",
+    "With my autistic brain."
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "I love aviation. You know it is one of the most common things.",
+    "Yeah, aviation. I like aviation.",
+    "\"Love aviation?\" It's no surprise. Vehicles are one of the most common autistic special interests.",
+    "sure, it's no surprise i love aviation."
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "a plane is a flying pile of systems with firm rules, and that’s why I’m doing this tab.",
+    "\"Can you take it over for me?\"",
+    "and a plane is a flying pile of systems with firm rules; the research is in this tab's links box."
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "I always loved planes.",
+    "I always loved planes, and I was going to be a pilot.",
+    "\"planes? I always loved them. I was going to be a pilot.\""
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "I—I didn't know what you're talking about.",
+    "I—I can't. I don't know what did. It's his fault!",
+    "But my parents worked in the industry and worried they were the ones steering me there.",
+    "I—I—can't. I don't know what did. It's his fault!"
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "It's my job to help. Mom helped too. We can get home sooner now.",
+    "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+    "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+    "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+    "I helped my mom on the system, right?"
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "Sure, I made it. I did it. I have no idea what happened.",
+    "Ehh... I did the right thing. I pushed you to make your own decision.",
+    "I—I did it. I have no idea what happened.",
+    "That’s what I want back! Nothing else!",
+    "That's what I want back! Nothing else! You do it!",
+    "I… tried to make my own decision! Did you… even want me to do it?"
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I—I can't. I don't know what did. It's his fault!",
+    "I—I didn't plan to do it.",
+    "That's what I wanted back! Nothing else!",
+    "I—I ended up in software development.",
+    "That's what I want back! Nothing else!"
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "\"I still love aviation, though.\"",
+    "I still love aviation, though.",
+    "I still love aviation, though.",
+    "I—I still love aviation, though.",
+    "I still love aviation, though.",
+    "I still love aviation."
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "I—I can't. I don't know what did. It's his fault!",
+    "That's what I want back! Nothing else!",
+    "I—I can’t. I don’t know what did. It’s his fault!",
+    "Can you take it over for me?",
+    "I—I can't. I don't know what did. It's his fault!",
+    "Can you take it over for me?"
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "\"Can you take it over for me?\"",
+    "Still a private pilot license in my queue?",
+    "I'm sure, Gabiro.",
+    "A private pilot license is still in my queue!",
+    "I—can't say. I don't know what happened.",
+    "\"Can you take it over for me?\""
+   ]
+  },
+  {
+   "character": "kibe",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "dumb, huh? I don't know how to do it. That’s what I want back! Nothing else!",
+    "Ok. I can do that.",
+    "So, if you get the house, I want to build a home cockpit simulator.",
+    "I—I need to build a home cockpit simulator.",
+    "Sure, you can build a home cockpit simulator once you buy a house.",
+    "Sure, you're right."
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "Pfff—like I fucking care! That fake eye ain’t gonna do shit to help him! Just call it already!",
+    "Fuck! That autistic brain of yours, you're just gonna sit there and waste space!",
+    "Fuck, my damn brain is like a fucking stinker."
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "Bastard. Look at me, the flying pile of systems with firm rules! The research is in the Links box!"
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "Fuck, they all worked in that industry, they were the ones steering you right!",
+    "Fuck me, your parents in the industry, worried, you steerd me there."
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "Pfff—look I fucking care! That fake eye ain’t gonna do shit to help him! Just call it already!"
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "You ended up in software development. — Just like hell."
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "Fuck! I still love the fuck!"
+   ]
+  },
+  {
+   "character": "maiara",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "pfff—i fucking care what you think of my shit! i got this private pilot license!",
+    "Fuck! Pfff—like I fucking care! That fake eye ain’t gonna do shit to help him! Just call it already!"
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "I see a plane as a flying pile of systems with firm rules, and the research is in this tab's Links box.",
+    "I see that a plane is a flying pile of systems with firm rules, and the research is in this tab's Links box."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "I always adored the soaring heights of a plane and was determined to become a pilot."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "They were of the industry, and the calculations were always on you, not steering me there."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I grew up around it, even helping my mother on the S-ABRE system so we could go home sooner.",
+    "My mother and I grew up around it, even helping on the SABRE system so we could go home sooner.",
+    "I grew up around it, even helping my mother on the SABRE system so we could go home sooner.",
+    "I grew up around it, even helping my mother with the SABRE system so we could go home sooner."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "It is a golden opportunity for you to regain your passion.",
+    "\"Indeed, you did the right thing by pushing me to make my own decision.\"",
+    "It is a golden opportunity for you to regain your passion.",
+    "They did the right thing, for me to make my own decision..."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I, Neferteri, have now settled into the realm of software development.",
+    "And indeed, I found myself within the realm of software development."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "I still love aviation, though.",
+    "I still love aviation, though..."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "The complexity of a cockpit, the endless systems to hyperfocus on, have pulled me back.",
+    "Yet the sheer complexity of a cockpit, with its endless systems to hyperfocus on, pulls me back.",
+    "The complexity of a cockpit and the endless systems I must hyperfocus on pull me back."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "My private pilot license remains in your queue, dear."
+   ]
+  },
+  {
+   "character": "neferteri",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "In the meantime, I desire to construct a home cockpit simulator, once my dwelling has been purchased."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "\"Me with my autistic brain.",
+    "I am with my autistic brain.",
+    "I'm autistic. I'm autistic. I'm autistic."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "I love aviation! It's my most special interest!",
+    "i love aircaviations, yes, and they are special, because cars and planes are my favorite special things.",
+    "it's no surprise I love aviation. vehicles are one of the most common autistic special interests.",
+    "I love flying cars! and then it is common for me to like vehicles."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "And a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box)",
+    "And a plane is a flying pile of systems with firm rules; the research is in this tab's Links box).",
+    "And a plane is a flying pile of systems with firm rules; the research is in this tab's Links box.",
+    "oh, a plane is a flying pile of systems with firm rules; the research is in this tab's Links box)",
+    "And a plane is a flying pile of systems and rules; the research is in this tab's Links box."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "I'm gonna be a pilot, and I love planes too, Mommy... meany, and then I got to flying!",
+    "I always loved planes, and then I was going to be a pilot, but then I got scared."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "MOMMY! I worked there! And then I was scared.",
+    "\"But my parents worked in the industry and worried they were the ones steering me there, Mommy!\"",
+    "But Mommy, I worked there! And then I found the one who gave me the job!",
+    "I work in the industry. My parents work in the industry and they worry that they are steering me there.",
+    "But Mommy... the industry and the steering! Meeny!"
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I grew up around the place, helping Mommy on the SABRE system so we could go home sooner.",
+    "I helped my mom on the SABC system! and then we went home!",
+    "I help my Mom on the SABRE system so we can go home soon."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "MOMMY... me want to! And then I push... I am not special! I want to!"
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I want to be software dev.",
+    "I ended up in software development."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "I love aviation, Mommy, and I still love it!",
+    "I still love aviation, though.",
+    "I still love aviation."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "I want to stop the systems from pulling me back."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
+   "tries": [
+    "Mentour Pilot get deep into the weeds of airplane components and break down accident investigations.",
+    "I love Mentour Pilot's videos because he gets deep into the weeds of airplane components."
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "MOM! My L1!",
+    "I want a private pilot!"
+   ]
+  },
+  {
+   "character": "nina",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "MOM! I want to build a home cockpit simulator.",
+    "But Mommy—I want to build a home cockpit simulator once I buy a house."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "With my autistic brain.",
+   "tries": [
+    "With my autistic brain.",
+    "With my autistic brain.",
+    "I get my autistic brain."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "it’s no surprise I love aviation.",
+    "Aviation. It’s no surprise. I love aviation. Vehicles.",
+    "it’s no surprise i love aviation. vehicles are one of the most common autistic special interests."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "The plane is a flying pile of systems with firm rules, and research is in this tab’s links box.",
+    "And a plane is a flying pile of systems with firm rules. The research is in this tab's Links box).",
+    "and a plane is a flying pile of systems with firm rules; the research is in this tab's Links box."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "I always loved planes. I was going to be a pilot.",
+    "I always loved planes and was going to be a pilot. Ah’wi’do.",
+    "I always loved planes."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "But my parents worked in the industry and worried they were the ones steering me there. Ah’wi’do.",
+    "But my parents worked in the industry and worried they were the ones steering me there. Ah’wi’do.",
+    "I'm not sure, I don't know."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I grew up around it. I helped my mom with the SABRE system. We could go home sooner. Ah’wi’do.",
+    "I grew up around it, even helping my mom on the SAI system so we could go home sooner."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "They did the right thing by pushing me to make my own decision…",
+   "tries": [
+    "They pushed me to make my own decision. Ah’wi’do.",
+    "i pushed you to make your own decision. ah’wi’do. ah’wi’do."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I ended up in software development. And Ah’wi’do, I ended up in software development.",
+    "I ended up in software development. I ended up in software development.",
+    "and i ended up in software development."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "I still love aviation, though.",
+    "I still love aviation, though.",
+    "I still love aviation."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "You keep pulling back from the cockpit.",
+    "Ah’wi’do. Pulling back. Keep pulling back. Systems. Complex.",
+    "The cockpit is complex. I must hyperfocus on its systems. Pulling me back."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "A private pilot license is still in my queue!",
+   "tries": [
+    "Ah’wi’do. I have a private pilot license. It is in my queue.",
+    "Ah’wi’do. I need a pilot license. It is in my queue. Get’in."
+   ]
+  },
+  {
+   "character": "sinoi",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "I want to build a home cockpit simulator once I buy a house.",
+    "Ah’wi’do. I want to build a home cockpit simulator when I buy a house."
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "it’s no surprise I love aviation (vehicles are one of the most common autistic special interests.",
+   "tries": [
+    "\"O—oh—yes, I—I love aviation. Vehicles are one of the most com—common special interests.\""
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box).",
+   "tries": [
+    "And a plane is a flying pile of systems with firm rules—I-I—would you like to use it to see the stars?"
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "I always loved planes and was going to be a pilot.",
+   "tries": [
+    "I-I—I always loved planes and was going to be a pilot—"
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "But my parents worked in the industry and worried they were the ones steering me there.",
+   "tries": [
+    "I—did I—do I work... in the same way as you? Or was it just... you... the ones steering me there?"
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+   "tries": [
+    "I remember your days around the SABRE system, helping your mom on it so we could go home sooner.",
+    "I grew up around it, even helping my mom on the SABRE system so we could go home sooner.",
+    "I—I wish you had been there, even helping with the system!",
+    "I—I grew up around it, even helping my mom on the SABRE system so we could go home sooner."
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "and I ended up in software development.",
+   "tries": [
+    "I—I—i—ended up in software development, you know I—I had to learn it on my own, and it was hard—l—i—lucky!",
+    "I—I—ended up in software development.",
+    "I—I—I have—happened to work—on software development."
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "I still love aviation, though.",
+   "tries": [
+    "H–hmm, I—I still love aviation, though.",
+    "I—I still love aviation—though.",
+    "W–I–I still love aviation, though."
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back.",
+   "tries": [
+    "I—I... The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back."
+   ]
+  },
+  {
+   "character": "sora",
+   "piece": "In the meantime, I want to build a home cockpit simulator once I buy a house.",
+   "tries": [
+    "I—I—there are no, I am building a home cockpit simulator, once I buy a house."
+   ]
+  }
+ ]
+}

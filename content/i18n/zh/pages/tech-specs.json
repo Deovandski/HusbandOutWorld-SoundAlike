@@ -319,6 +319,10 @@
   "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
   "t": "检查之前，每次尝试都会按你写的内容修剪。如果一句话提到了你的文字里没有的故事人物或地点，或者和你的文字哪部分都对不上，或者只是说你的文字没写完，这句话就会被删掉。如果一句话把你的某句原样交回，或者和书里的某句台词一样，不管多短，也会被删掉；这次尝试会在第一句重复前文的句子处停下。然后，这次尝试会在大约你文字的长度处停下。给 AI 看的真实台词也会先去掉故事里的名字，这样它模仿的是角色说话的方式，而不是书里发生的事。"
  },
+ "b0a33d05bc67": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The smoke test on the Stats for nerds page runs set texts through every character with the real AI on your own computer, then marks each answer as fine or worth a look and says why.",
+  "t": "这些检查有两种测试方式。GitHub 的机器没有显卡，无法运行 AI，所以每次改动都会把以前运行中保存下来的 AI 真实尝试交给同样的检查，如果通过的尝试仍然反过来跟你说话、丢掉名字或把“是”变成“不”，测试就会失败。详细统计信息页面上的冒烟测试则在你自己的电脑上用真正的 AI 把固定文字交给每个角色，然后把每个回答标为没问题或值得一看，并说明原因。"
+ },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "在翻译页面上，同样的台词来自 HusbandOutWorld 自己把这些书翻译成该语言的译本。每句台词是根据它在翻译段落中各段引语里的位置找到的。如果段落中的引语数量不同，这句台词在该语言中就会被省略，而不是去猜。如果一个角色最后的翻译台词少于 5 句，就会改用英文台词。"

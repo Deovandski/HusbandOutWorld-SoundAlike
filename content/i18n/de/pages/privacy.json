@@ -3,6 +3,10 @@
   "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
   "t": "Die Modelle werden erst heruntergeladen, wenn du einen Button drückst, auf dem das steht. Sie kommen von <a href=\"https://huggingface.co/\">Hugging Face</a> (die Modelldateien) und GitHub (der Code, der das KI-Modell auf deiner Grafikkarte ausführt), deshalb sehen diese Dienste beim Download deine IP-Adresse. Der Browser speichert die Modelle im Speicher dieser Website, damit du sie nicht zweimal herunterlädst; wenn du die Daten der Website löschst, sind sie weg."
  },
+ "27716e5e5d87": {
+  "en": "After a run, the \"Save the AI's tries\" button downloads a file to your device with your text and everything the AI wrote, so it can be shared for testing. Nothing is saved until you press it, and the site never sends it anywhere. The smoke test on the Stats for nerds page works the same way: its report stays on your device unless you copy it.",
+  "t": "Nach einem Lauf lädt der Button „Versuche der KI speichern“ eine Datei mit deinem Text und allem, was die KI geschrieben hat, auf dein Gerät, damit du sie zum Testen teilen kannst. Gespeichert wird nichts, bevor du ihn drückst, und die Seite schickt die Datei nie irgendwohin. Der Schnelltest auf der Seite Statistiken für Nerds funktioniert genauso: Sein Bericht bleibt auf deinem Gerät, solange du ihn nicht kopierst."
+ },
  "5bb41caa0193": {
   "en": "Privacy · HusbandOutWorld Sound-Alike",
   "t": "Datenschutz · HusbandOutWorld Sound-Alike"

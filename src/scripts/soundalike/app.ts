@@ -10,9 +10,10 @@ import {
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askAgainAfterEcho, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
   dropBookScraps, madeUp, endWhole, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
-  type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
+  cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
+import { replayFile, type Made, type Recorded } from './replay.ts';
 
 type SiteVoice = Voice;
 
@@ -85,8 +86,14 @@ export function start(): void {
   const inputLabel = $('sa-input-label');
   const logBox = $('sa-log-box');
   const ids = [...document.querySelectorAll<HTMLInputElement>('input[name="voice"]')].map((el) => el.value).filter((v) => v !== ALL);
+  const saveTries = $<HTMLButtonElement>('sa-save-tries');
   let busy = false;
   let stopAsked = false;
+  // Round ten: every try the AI wrote in this run, in full, for "Save the AI's tries" (tests/replays/ replays them),
+  // and every card the run made, for the smoke test. Kept in memory only.
+  let recording: Recorded[] = [];
+  let cardsMade: Made[] = [];
+  let runInfo = { input: '', model: '', mode: 'rewrite' as Mode };
 
   // ---- The log: four panes ------------------------------------------------------------------------------------------
   // The page's steps; the AI model (its own worker thread); the matching model (its own worker thread); and what the
@@ -201,9 +208,14 @@ export function start(): void {
   };
 
   // ---- Answer cards -------------------------------------------------------------------------------------------------
-  interface Answer { text?: string; tag?: string; lines?: Line[]; accent?: boolean; brief?: string; thought?: string; note?: string }
+  interface Answer {
+    text?: string; tag?: string; lines?: Line[]; accent?: boolean; brief?: string; thought?: string; note?: string;
+    /** How many parts the reader's text had, and how many were kept as written (the smoke test reads these). */
+    parts?: { asWritten: number; total: number };
+  }
   /** One answer card, copied from the hidden one on the page, with the character's name on it. */
   function addCard(voice: SiteVoice, a: Answer): void {
+    cardsMade.push({ id: voice.id, short: voice.short, voice, text: a.text ?? '', note: a.note ?? '', parts: a.parts });
     const card = proto.cloneNode(true) as HTMLElement;
     card.removeAttribute('id');
     card.hidden = false;
@@ -323,18 +335,7 @@ export function start(): void {
       // Round seven: a greeting or question the reader didn't write goes, a clause that shares no word with the reader's
       // text is cut, and shouts tacked on after the reader's last point go (one plain sound may stay).
       // Round nine: stray letters go first ("A B R E" becomes "SABRE", "[+]" goes).
-      const tidied = stopLoops(reply ? dropExtras(answer, piece) : cleanLetters(dropExtras(answer, piece), piece));
-      const own = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, LANG), piece), piece, LANG))
-        .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(cutClaims(cutMadeUp(s, piece, LANG), piece, LANG), piece, voice.dialect ? [] : voice.lines)), LANG)))
-        .filter((s) => s && !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, piece))
-          && (reply || (!talksAboutText(s, piece, LANG) && !talksToReader(s, piece, LANG)))
-          // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and
-          // a sentence handed back from the parts around this one was the model rewriting its neighbours.
-          && (reply || (!madeUpShort(s, piece, voice.dialect ? [] : voice.lines, LANG) && !near.some((n) => copiesInputSentence(s, n)))));
-      if (!reply && own.length) {
-        const trimmed = sentences(dropTailShouts(joinSentences(own), piece, voice.lines));
-        own.splice(0, own.length, ...trimmed);
-      }
+      const own = cleanTry(answer, piece, voice, LANG, reply, near);
       let ownVecs = own.length && !reply ? await e.embed(own, EMBED_MODEL) : [];
       // Round eight: a sentence with under a third of its main words from the reader's text, and far from it in
       // meaning, was made up (Aurora's perfume, Itagiba's fish). A rewrite in new words is close in meaning and stays.
@@ -384,18 +385,14 @@ export function start(): void {
         const echo = reply || voice.dialect ? undefined : split.map((r) => cleanOutput(r.answer, voice)).find((a) => a && echoesInput(a, piece));
         // A rewrite that talks back to the writer is never used, and neither is one that is only outcries for a sentence
         // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
-        const flipped = kept.map((k) => !reply && !!k && flipsSpeaker(k, piece, LANG));
-        const outcry = kept.map((k) => !reply && !!k && onlyOutcries(k, piece));
-        // A try that refuses or says the text isn't true, and a rewrite that drops more than one of the reader's names,
-        // is never used.
-        const refused = split.map((r) => refuses(r.answer, piece, LANG));
-        const noNames = kept.map((k) => !reply && !!k && dropsNames(k, piece, LANG));
-        // Round eight: a rewrite that turns the reader's yes or no around, or their question into a statement, is never used.
-        const yesNo = kept.map((k) => !reply && !!k && flipsYesNo(k, piece, LANG));
+        // A rewrite that talks back to the writer, is only outcries, refuses, drops one of the reader's names or turns
+        // their yes or no around is never used (rejectTry). One that lost the reader's link gets it back where it sat.
+        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply));
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
-        const candidates = kept.map((k, i) => (flipped[i] || outcry[i] || refused[i] || noNames[i] || yesNo[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
+        const candidates = kept.map((k, i) => (why[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
+        if (recording) recording.push({ character: voice.id, piece, ...near, tries: split.map((r) => r.answer) });
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
-        kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${flipped[i] ? ' [talks back to you]' : ''}${outcry[i] ? ' [only outcries]' : ''}${refused[i] ? ' [refuses instead of rewriting]' : ''}${noNames[i] ? ` [dropped ${lostNames(k, piece, LANG)} of your names]` : ''}${yesNo[i] ? ' [turns your yes or no around]' : ''}${lost[i].length ? ' [lost the link, put back]' : ''}`, 'term-dim', 'checks'));
+        kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${why[i] ? ` [${why[i]}]` : ''}${lost[i].length ? ' [lost the link, put back]' : ''}`, 'term-dim', 'checks'));
         // A character with an accent is meant to say the reader's sentence in plain words (the accent comes after), so
         // a plain copy of it isn't thrown out for them.
         const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, voice.dialect ? '' : piece, passBar, meaningMin);
@@ -404,7 +401,7 @@ export function start(): void {
           say(`${label}round ${round}: no usable try${echo && round < rounds ? '; a try handed your words back, so the next round asks for the character\'s own words' : ''}`, 'term-amber', 'checks');
           continue;
         }
-        const ok = verdict.ok && !flipped[verdict.index];
+        const ok = verdict.ok;
         // When none passes, the try closest in meaning (the one that carries the most of the text) is kept.
         const closest = closestInMeaning(candidates, candVecs, pieceVec);
         const index = ok || closest < 0 ? verdict.index : closest;
@@ -511,6 +508,7 @@ export function start(): void {
       thought,
       tag: fill(t(reply ? 'sa-tag-reply' : 'sa-tag-ai'), { name: voice.short }),
       note: asWritten ? fill(t('sa-as-written'), { n: String(asWritten), total: String(parts.length) }) : weak ? t('sa-weak') : undefined,
+      parts: { asWritten, total: parts.length },
     });
   }
 
@@ -529,6 +527,10 @@ export function start(): void {
     go.disabled = true;
     turn = null;
     clearLog();
+    recording = [];
+    cardsMade = [];
+    saveTries.hidden = true;
+    runInfo = { input: checked.text, model: '', mode };
     const unmirror = mirrorConsole();
     log(`page language ${LANG}; your text: ${checked.text.length} characters; ${all ? `All: ${order.length} characters, one after another` : order[0]}; ${mode === 'reply' ? 'Think-Alike Experiment on' : 'Think-Alike Experiment off'}`);
     try {
@@ -539,6 +541,7 @@ export function start(): void {
       if (!gpu.ok) { showError(t('sa-no-gpu')); return; }
       const e = await loadEngines();
       const model = modelId($<HTMLSelectElement>('sa-size').value as ModelSize, gpu.shaderF16);
+      runInfo.model = model;
       // Ask before any download: the small matching model and the AI model.
       const needEmbed = !agreed.embed && !(await embedSaved());
       const needModel = !agreed.model && !(await e.isSaved(model));
@@ -613,7 +616,38 @@ export function start(): void {
       go.disabled = false;
       stop.hidden = true;
       progress.hidden = true;
+      saveTries.hidden = !recording.length;
     }
+  }
+
+  // Round ten: the AI's tries from the last run, as a file in the format tests/replays/ reads. Saved on this device only
+  // when the reader presses the button; nothing is sent anywhere.
+  saveTries.addEventListener('click', () => {
+    const file = replayFile(runInfo, recording, LANG);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([`${JSON.stringify(file, null, 1)}\n`], { type: 'application/json' }));
+    a.download = `soundalike-tries-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  });
+
+  // Round ten: /?smoke (the Smoke test button on Stats for nerds) opens the smoke test panel. Its code loads only then.
+  if (new URLSearchParams(location.search).has('smoke')) {
+    void import('./smoke.ts').then((m) => m.start({
+      busy: () => busy,
+      runAll: async (text: string) => {
+        input.value = text;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        const all = document.querySelector<HTMLInputElement>(`input[name="voice"][value="${ALL}"]`);
+        if (all) { all.checked = true; all.dispatchEvent(new Event('change', { bubbles: true })); }
+        if (think.checked) { think.checked = false; think.dispatchEvent(new Event('change', { bubbles: true })); }
+        await run(true);
+        return { cards: cardsMade, tries: recording, model: runInfo.model };
+      },
+      stop: () => { if (busy) { stopAsked = true; stop.disabled = true; } },
+      stopped: () => stopAsked,
+      lang: LANG,
+    }));
   }
 
   go.addEventListener('click', () => run());

@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Câu thoại thật làm nguồn cho giọng địa phương (AI không thấy chúng)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "Sao chép báo cáo"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry nhìn từ trước và sau, đi chân trần, mặc quần đùi trắng in sao đỏ."
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "Nói đi"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "Tải về nếu cần và chạy kiểm tra nhanh"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "Mô hình AI đang làm gì"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "Kaina: một người phụ nữ tóc vàng đội mũ phù thủy trắng và mặc đồ trắng, cầm một cây trượng xanh lớn và đeo túi đùi."
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "Lưu các lần thử của AI"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia trong Arc 1: hai bộ trang phục của một cô gái trẻ tóc nâu, một bộ váy hầu gái đen xanh và một áo xanh thường ngày với váy tím."
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "Kiểm tra nhanh chạy vài đoạn văn cố định qua lần lượt từng nhân vật, rồi kiểm tra từng câu trả lời xem có những lỗi mà các lần chạy trước đã gặp hay không: mất tên, câu có thành câu không, nói ngược lại với bạn, câu trong sách, chữ cái lạc và câu bỏ dở. Nếu chọn tất cả các đoạn, việc này có thể mất một giờ hoặc lâu hơn."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Nhỏ: cho card đồ họa cũ hoặc yếu"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri gần đây được bầu làm King-maid mới của Sanbi, nối gót mẹ mình, Coema. Cô nói với mọi người rằng cô không chỉ lấp đầy đôi giày lớn mẹ để lại mà còn làm chúng to hơn nữa cho King-maid tiếp theo."
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "Các đoạn văn cần chạy"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori là công chúa thứ ba của Sanbi và là công chúa sắc sảo nhất trong số họ."
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: một cô bé tóc màu oải hương mặc áo choàng hồng với tay áo xanh."
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "Nó dùng cùng AI với phần còn lại của trang, trên máy tính này. Nếu trình duyệt này chưa có mô hình AI, bấm nút sẽ tải mô hình về (khoảng 1 GB)."
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

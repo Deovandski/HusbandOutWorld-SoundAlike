@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "บทพูดจริงที่สำเนียงมาจาก (AI ไม่เห็นบทเหล่านี้)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "คัดลอกรายงาน"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "แฮร์รี #1: แฮร์รีด้านหน้าและด้านหลัง เท้าเปล่าในกางเกงขาสั้นสีขาวลายดาวแดง"
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "พูดเลย"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "ดาวน์โหลดถ้าจำเป็น แล้วรันการทดสอบแบบเร็ว"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "สิ่งที่โมเดล AI กำลังทำ"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "ไคนา: หญิงสาวผมบลอนด์สวมหมวกแม่มดสีขาวและชุดสีขาว ถือไม้เท้าสีเขียวขนาดใหญ่และกระเป๋าคาดขา"
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "บันทึกสิ่งที่ AI ลองเขียน"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "อารุเกียในภาค 1: ชุดสองแบบของหญิงสาวผมสีน้ำตาล ชุดแม่บ้านสีดำและน้ำเงิน และเสื้อสีน้ำเงินลำลองกับกระโปรงสีม่วง"
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "การทดสอบแบบเร็วจะส่งข้อความที่กำหนดไว้สองสามชิ้นให้ทุกตัวละครทีละตัว แล้วตรวจคำตอบแต่ละข้อหาปัญหาที่เคยเจอในการรันครั้งก่อน ได้แก่ ชื่อหาย คำว่าใช่กลายเป็นไม่ใช่ การพูดตอบโต้คุณ ประโยคจากหนังสือ ตัวอักษรหลงมา และประโยคที่ไม่จบ ถ้าเลือกทุกข้อความอาจใช้เวลาหนึ่งชั่วโมงหรือมากกว่า"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "เล็ก: สำหรับการ์ดจอรุ่นเก่าหรือสเปกต่ำ"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "เอรีเพิ่งได้รับเลือกเป็นคิงเมดคนใหม่ของซันบี สืบต่อจากโคเอมาผู้เป็นแม่ เธอบอกทุกคนว่าจะไม่เพียงเติมเต็มรองเท้าคู่ใหญ่ที่แม่ทิ้งไว้ แต่ยังจะทำให้มันใหญ่ขึ้นอีกเพื่อให้คิงเมดคนต่อไปเติม"
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "ข้อความที่จะรัน"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "เอโอรีเป็นเจ้าหญิงองค์ที่สามของซันบีและเป็นเจ้าหญิงที่เฉียบแหลมที่สุดในบรรดาทั้งหมด"
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "นีนา: เด็กหญิงตัวเล็กผมสีม่วงอ่อนในชุดคลุมสีชมพูแขนสีฟ้า"
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "ใช้ AI ตัวเดียวกับส่วนอื่นของหน้านี้ บนคอมพิวเตอร์เครื่องนี้ ถ้าเบราว์เซอร์นี้ยังไม่มีโมเดล AI การกดปุ่มจะดาวน์โหลดโมเดลนั้น (ประมาณ 1 GB)"
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

@@ -51,6 +51,10 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Kalimat asli sumber logatnya (AI tidak melihatnya)"
  },
+ "1d836de77b05": {
+  "en": "Copy the report",
+  "t": "Salin laporan"
+ },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry dari depan dan belakang, bertelanjang kaki dengan celana pendek putih berbintang merah."
@@ -107,6 +111,10 @@
   "en": "Say it",
   "t": "Ucapkan"
  },
+ "3adc15c523bd": {
+  "en": "Download if needed and run the smoke test",
+  "t": "Unduh jika perlu lalu jalankan uji cepat"
+ },
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "Apa yang sedang dilakukan model AI"
@@ -146,6 +154,10 @@
  "582f7a23a42f": {
   "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
   "t": "Kaina: seorang perempuan pirang bertopi penyihir putih dan berpakaian putih, membawa tongkat hijau besar dan tas kecil di kaki."
+ },
+ "59b4d2abbc50": {
+  "en": "Save the AI's tries",
+  "t": "Simpan percobaan AI"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
@@ -219,6 +231,10 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia di Arc 1: dua pakaian seorang wanita muda berambut cokelat, gaun pelayan hitam dan biru serta pakaian biru santai dengan rok ungu."
  },
+ "abd15d7a5ea5": {
+  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
+  "t": "Uji cepat menjalankan beberapa teks tetap lewat setiap karakter, satu per satu, lalu memeriksa setiap jawaban untuk masalah yang ditemukan di percobaan sebelumnya: nama hilang, ya berubah jadi tidak, membalas ke kamu, kalimat dari buku, huruf nyasar, dan kalimat yang tidak selesai. Jika semua teks dicentang, ini bisa makan waktu satu jam atau lebih."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Kecil: untuk kartu grafis lama atau lemah"
@@ -251,6 +267,10 @@
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri baru saja terpilih sebagai King-maid baru Sanbi, menggantikan ibunya, Coema. Ia bilang kepada semua orang bahwa ia tidak hanya akan mengisi sepatu besar yang ditinggalkan ibunya, tapi juga membuatnya lebih besar lagi untuk diisi King-maid berikutnya."
  },
+ "dfe26bd75609": {
+  "en": "Texts to run",
+  "t": "Teks yang dijalankan"
+ },
  "e22693e5511f": {
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori adalah putri ketiga Sanbi dan yang paling cerdas di antara semuanya."
@@ -258,6 +278,10 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: seorang gadis kecil berambut lavender dalam jubah merah muda berlengan biru."
+ },
+ "e52907101f08": {
+  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
+  "t": "Uji ini memakai AI yang sama dengan bagian lain halaman ini, di komputer ini. Jika peramban ini belum punya model AI, menekan tombol akan mengunduhnya (sekitar 1 GB)."
  },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",

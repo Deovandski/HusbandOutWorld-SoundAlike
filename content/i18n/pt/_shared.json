@@ -67,6 +67,10 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "Desta vez a IA não conseguiu fazer uma reescrita de verdade. Aperte o botão para tentar de novo."
  },
+ "3400ada1d109": {
+  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
+  "t": "Teste rápido concluído: %clean% de %cards% respostas não têm nada marcado. O relatório está abaixo."
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "Apertar o botão baixa um modelo de comparação que lê o idioma desta página (cerca de 120 MB) para este navegador."
@@ -102,6 +106,10 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "Cada um no seu"
+ },
+ "62a4f6c5180b": {
+  "en": "Smoke test: text %n% of %total%, %name%…",
+  "t": "Teste rápido: texto %n% de %total%, %name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -174,6 +182,10 @@
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Sem botão de instalar? Abra esta página no Chrome (⋮ → Abrir no Chrome), depois ⋮ → Instalar app."
+ },
+ "a1b5225fc112": {
+  "en": "Wait for the run on the page to finish first.",
+  "t": "Espere a rodada na página terminar primeiro."
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -302,6 +314,10 @@
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "Limpo"
+ },
+ "fb63821a502b": {
+  "en": "Report copied. Paste it anywhere.",
+  "t": "Relatório copiado. Cole onde quiser."
  },
  "fc4a695f02a8": {
   "en": "App",

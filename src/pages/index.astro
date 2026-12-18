@@ -45,6 +45,20 @@ const items: Tile[] = [
   <section id="try" class="sa">
     <h2>Try it</h2>
 
+    <!-- Round ten: the smoke test, opened from Stats for nerds (/?smoke). smoke.ts shows it and fills in the texts. -->
+    <div id="sa-smoke" class="sa-panel sa-smoke" hidden>
+      <h3>Smoke test</h3>
+      <p class="lede">The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.</p>
+      <p class="lede">It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).</p>
+      <fieldset id="sa-smoke-texts" class="sa-smoke-texts"><legend>Texts to run</legend></fieldset>
+      <p class="sa-buttons"><button class="btn" id="sa-smoke-go" type="button">Download if needed and run the smoke test</button>
+        <button class="btn ghost small" id="sa-smoke-stop" type="button" hidden>Stop after this character</button></p>
+      <p id="sa-smoke-status" class="sa-hint" role="status"></p>
+      <pre id="sa-smoke-report" class="sa-smoke-report" translate="no" data-llms-skip hidden></pre>
+      <p class="sa-buttons"><button class="btn small" id="sa-smoke-copy" type="button" hidden>Copy the report</button>
+        <button class="btn ghost small" id="sa-smoke-save" type="button" hidden>Save the AI's tries</button></p>
+    </div>
+
     <PictureChoice name="voice" legend="Who says it?" class="sa-voices" items={items} />
 
     <div class="sa-crude">
@@ -115,6 +129,9 @@ const items: Tile[] = [
       </div>
     </div>
 
+    <!-- Round ten: every try the AI wrote in the last run, as a file for tests/replays/. Shown after a run. -->
+    <p class="sa-buttons"><button class="btn ghost small" id="sa-save-tries" type="button" hidden>Save the AI's tries</button></p>
+
     <!-- One card per answer (app.ts copies this one, which stays hidden): one for a character, one per character for All. -->
     <article id="sa-card" class="sa-card" hidden>
       <h3 class="sa-card-name" translate="no"></h3>
@@ -176,6 +193,10 @@ const items: Tile[] = [
     <span data-k="sa-all-step">%name%, %n% of %total%: %step%</span>
     <span data-k="sa-stopped">Stopped. The characters done so far are below.</span>
     <span data-k="sa-all-done">All %total% characters are done.</span>
+    <span data-k="sa-smoke-running">Smoke test: text %n% of %total%, %name%…</span>
+    <span data-k="sa-smoke-done">Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.</span>
+    <span data-k="sa-smoke-busy">Wait for the run on the page to finish first.</span>
+    <span data-k="sa-smoke-copied">Report copied. Paste it anywhere.</span>
     <span data-k="sa-nothing">The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.</span>
   </Fragment>
 </Base>
@@ -215,6 +236,13 @@ const items: Tile[] = [
   .sa-card details { margin-top: 8px; }
   .sa-brief { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--rule); font: calc(13px * var(--scale))/1.5 ui-monospace, Consolas, monospace; }
   /* The log: four panes, two by two on a wide screen, one under another on a phone. */
+  .sa-smoke { margin: 0 0 18px; }
+  .sa-smoke h3 { margin-top: 0; }
+  .sa-smoke-texts { border: 0; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+  .sa-smoke-texts legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+  .sa-smoke-texts :global(label) { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .sa-smoke-texts :global(input) { width: 1.15em; height: 1.15em; accent-color: var(--accent); }
+  .sa-smoke-report { white-space: pre-wrap; overflow-wrap: anywhere; font-size: calc(13px * var(--scale)); max-height: 28rem; overflow-y: auto; padding: 10px; background: var(--surface-2, rgba(0,0,0,.25)); border-radius: 8px; }
   .sa-log { margin: 12px 0 16px; display: grid; gap: 10px; grid-template-columns: 1fr; }
   @media (min-width: 760px) { .sa-log { grid-template-columns: 1fr 1fr; } }
   .sa-log[hidden] { display: none; }

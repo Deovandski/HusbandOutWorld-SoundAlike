@@ -257,6 +257,12 @@ const stats = [
         translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies
         them instead of rewriting, but you can open them under the answer: they are where the accent's word list comes from.
       </p>
+      <p>
+        These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays
+        tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back,
+        loses a name or turns a yes into a no. The smoke test on the Stats for nerds page runs set texts through every character with the
+        real AI on your own computer, then marks each answer as fine or worth a look and says why.
+      </p>
     </section>
 
     <section class="spec" id="lines" aria-labelledby="lines-h">
