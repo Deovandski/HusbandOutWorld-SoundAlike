@@ -284,7 +284,9 @@ export function guard(input: string, blocked: string[]): GuardResult {
  * real lines from the books have no "before", so they go in the system message as a list of how the character talks.
  * A character with a `dialect` gets no book lines at all: the model writes plain words and `slur()` adds the accent.
  */
-export function buildMessages(voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness): ChatMessage[] {
+export function buildMessages(
+  voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness, lang = 'en',
+): ChatMessage[] {
   const level = Math.max(0, Math.min(maxCrudeness(voice), Math.round(crudeness)));
   const parts = [
     `You rewrite text so it sounds like ${voice.name}, a character from the light novel series HusbandOutWorld.`,
@@ -302,7 +304,9 @@ export function buildMessages(voice: Voice, examples: Line[], input: string, cru
         + ' apostrophes: another step adds the accent after you.',
     );
   } else if (examples.length) {
-    parts.push(`Real lines ${voice.short} says in the books. They show how ${voice.short} talks; never repeat them:`);
+    parts.push(lang === 'en'
+      ? `Real lines ${voice.short} says in the books. They show how ${voice.short} talks; never repeat them:`
+      : `Real lines ${voice.short} says in the ${languageName(lang)} translation of the books. They show how ${voice.short} talks; never repeat them:`);
     parts.push(...examples.map((l) => `- "${l.text}"`));
   }
   parts.push(
@@ -311,6 +315,9 @@ export function buildMessages(voice: Voice, examples: Line[], input: string, cru
     '- Keep every main point of the text, including who did it and when. Do not add new facts, events or people.',
     '- Change the wording into the character\'s own words. Do not hand back the original sentences with a word added.',
     '- Statements stay statements. Do not turn them into questions, and do not add questions, replies or comments.',
+    lang === 'en'
+      ? '- Answer in English.'
+      : `- Answer in the same language as the user's text (on this page, most likely ${languageName(lang)}).`,
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
     '- Keep it about as long as the original.',
     '- Never use slurs or hateful words about real groups of people.',
@@ -323,6 +330,46 @@ export function buildMessages(voice: Voice, examples: Line[], input: string, cru
   msgs.push({ role: 'user', content: asTask(input) });
   return msgs;
 }
+
+/** The English names of the site's languages, for the model's instructions. Variants match the site's translations. */
+export const LANGUAGE_NAMES: Record<string, string> = {
+  en: 'English', zh: 'Simplified Chinese', ja: 'Japanese', pt: 'Brazilian Portuguese', es: 'Spanish (Spain)', ar: 'Arabic',
+  ko: 'Korean', ms: 'Malay', th: 'Thai', de: 'German', vi: 'Vietnamese', it: 'Italian', fr: 'French', hi: 'Hindi',
+  id: 'Indonesian',
+};
+export const languageName = (lang: string): string => LANGUAGE_NAMES[lang] ?? 'English';
+
+/** The site's language code for an <html lang> value: "zh-Hans" → "zh", "pt-BR" → "pt", "" → "en". */
+export function siteLang(htmlLang: string): string {
+  const code = (htmlLang || 'en').toLowerCase().split('-')[0];
+  return code in LANGUAGE_NAMES ? code : 'en';
+}
+
+/** Fewest translated lines a character needs before the page uses them instead of the English ones. */
+export const MIN_TRANSLATED = 5;
+
+/**
+ * A character as the page uses them in another language: the same voice card, with their real lines swapped for the
+ * same lines from that translation of the books (matched by hash; a line with no translation is left out). The accent
+ * step and the English phrase swaps are English-only, so they are dropped: the translated lines already carry the
+ * accent the translators gave the character. With fewer than MIN_TRANSLATED translated lines, the English voice is
+ * kept as it is.
+ */
+export function inLanguage<V extends Voice>(voice: V, translated: { h: string; text: string }[]): V {
+  const byHash = new Map(translated.map((l) => [l.h, l.text]));
+  const lines = voice.lines.filter((l) => byHash.has(l.h)).map((l) => ({ ...l, text: byHash.get(l.h)! }));
+  if (lines.length < MIN_TRANSLATED) return voice;
+  const out: V = { ...voice, lines, swaps: [] };
+  delete out.dialect;
+  return out;
+}
+
+/** The embedding model for a page language: the small English one, or a multilingual one for every other language. */
+export const EMBED_MODELS = {
+  en: 'Xenova/all-MiniLM-L6-v2',
+  multi: 'Xenova/paraphrase-multilingual-MiniLM-L12-v2',
+} as const;
+export const embedModelFor = (lang: string): string => (lang === 'en' ? EMBED_MODELS.en : EMBED_MODELS.multi);
 
 /** The user turn: says plainly that the text is something to rewrite, so the model doesn't answer or reply to it. */
 export function asTask(text: string): string {

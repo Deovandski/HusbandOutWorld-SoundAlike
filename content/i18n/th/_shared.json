@@ -1,15 +1,91 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "แชร์หน้านี้"
+ },
+ "013096ec2b0c": {
+  "en": "What happens when you press Say it",
+  "t": "เกิดอะไรขึ้นเมื่อคุณกดพูดเลย"
+ },
  "0162a4a0be42": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "สร้างโดย <a href=\"https://github.com/Deovandski\">Deovandski</a> © 2026 Deovandski Skibinski Junior โค้ดอยู่ภายใต้<a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">สัญญาอนุญาต MIT</a>"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "ภาษา"
+ },
+ "03ae770c9ae2": {
+  "en": "The first tries didn't sound right, so the AI is trying again…",
+  "t": "รอบแรกฟังดูไม่ค่อยใช่ AI เลยกำลังลองใหม่…"
+ },
+ "04b2ff623c11": {
+  "en": "AI-written in the style of %name%. Not from the books.",
+  "t": "AI เขียนขึ้นในสไตล์ของ %name% ไม่ได้มาจากหนังสือ"
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "รูปก่อนหน้า"
+ },
+ "13432871e76f": {
+  "en": "This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.",
+  "t": "เบราว์เซอร์นี้ใช้การเขียนใหม่ด้วย AI ไม่ได้ ต้องมี WebGPU ซึ่งมีใน Chrome และ Edge บนเดสก์ท็อปรุ่นใหม่ และ Safari 26 ยังไม่มีการดาวน์โหลดอะไรเลย"
+ },
+ "141e339ec566": {
+  "en": "Downloading the small matching model…",
+  "t": "กำลังดาวน์โหลดโมเดลจับคู่ขนาดเล็ก…"
+ },
+ "1525e089fa60": {
+  "en": "That's too long. Keep it to a few sentences.",
+  "t": "ยาวเกินไป ขอแค่ไม่กี่ประโยค"
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "คุณกำลังใช้แอปที่ติดตั้งแล้ว"
  },
+ "17538a96b8c3": {
+  "en": "Mild",
+  "t": "หยาบนิดหน่อย"
+ },
+ "1b8c7540352f": {
+  "en": "Something went wrong: %error%",
+  "t": "มีบางอย่างผิดพลาด: %error%"
+ },
+ "1bac7a110aed": {
+  "en": "This one may not sound much like the character. Press the button to try again.",
+  "t": "อันนี้อาจไม่ค่อยเหมือนตัวละครเท่าไร กดปุ่มเพื่อลองใหม่"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "คัดลอกลิงก์แล้ว วางได้ทุกที่"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "เบื้องหลังการทำงาน"
+ },
+ "236a41f97f39": {
+  "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
+  "t": "รอบนี้ AI เขียนใหม่ไม่สำเร็จ กดปุ่มเพื่อลองใหม่"
+ },
+ "340e89d039e6": {
+  "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
+  "t": "การกดปุ่มจะดาวน์โหลดโมเดลจับคู่ที่อ่านภาษาของหน้านี้ได้ (ประมาณ 120 MB) ลงในเบราว์เซอร์นี้"
+ },
+ "38593d886c2e": {
+  "en": "model sizes",
+  "t": "ขนาดโมเดล"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "ขนาดตัวอักษร"
+ },
+ "3da636ffc5ce": {
+  "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
+  "t": "เว็บไซต์เปลี่ยนสิ่งที่คุณพิมพ์ให้เป็นน้ำเสียงของตัวละครอย่างไร: อะไรทำงานที่ไหน บทพูดมาจากไหน และคำตอบที่ไม่ดีถูกทิ้งไปอย่างไรก่อนที่คุณจะเห็น"
+ },
+ "4414dc4de106": {
+  "en": "Type something first.",
+  "t": "พิมพ์อะไรสักอย่างก่อน"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -19,33 +95,101 @@
   "en": "Menu",
   "t": "เมนู"
  },
+ "5d7ac1446052": {
+  "en": "Writing it in their voice…",
+  "t": "กำลังเขียนด้วยน้ำเสียงของตัวละคร…"
+ },
+ "602c3380912e": {
+  "en": "What stays on your computer",
+  "t": "อะไรอยู่บนคอมพิวเตอร์ของคุณ"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "เมนูหลัก"
+ },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "สเปกทางเทคนิค"
  },
  "6b21fb791ac0": {
   "en": "About",
   "t": "เกี่ยวกับ"
  },
+ "6e80931a6890": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
+  "t": "ผลงานอื่นในชุดเดียวกัน: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">แคมเปญวรากีเวสต์มาร์ช</a>"
+ },
+ "6ff08835f559": {
+  "en": "Where the real lines come from",
+  "t": "บทพูดจริงมาจากไหน"
+ },
  "70440046a3dc": {
   "en": "Notes",
   "t": "บันทึก"
+ },
+ "754b1602d353": {
+  "en": "The voice check",
+  "t": "การตรวจน้ำเสียง"
+ },
+ "79603a54e89b": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "อยากดูตัวเลขสดของบิลด์นี้ใช่ไหม? ไปที่<a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">สถิติสำหรับคนเนิร์ด</a>"
+ },
+ "7a596e51e00a": {
+  "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
+  "t": "การกดปุ่มจะดาวน์โหลดโมเดลจับคู่ขนาดเล็ก (ประมาณ 23 MB) ลงในเบราว์เซอร์นี้"
+ },
+ "7ddd66b689c9": {
+  "en": "Try it",
+  "t": "ลองเลย"
+ },
+ "811938d4e1cf": {
+  "en": "servers that see your text",
+  "t": "เซิร์ฟเวอร์ที่เห็นข้อความของคุณ"
+ },
+ "893752efcb7f": {
+  "en": "real lines from the books",
+  "t": "บทพูดจริงจากหนังสือ"
  },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "ภาษา"
  },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "เทคโนโลยีที่ใช้ และเหตุผล"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "ภาพรวม"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "กำลังโหลด"
+ },
+ "9a3f719fb9f3": {
+  "en": "Getting the character's lines…",
+  "t": "กำลังดึงบทพูดของตัวละคร…"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
  },
+ "aa908a40ba51": {
+  "en": "characters",
+  "t": "ตัวละคร"
+ },
+ "b26701674be9": {
+  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
+  "t": "โมเดล AI รันบนการ์ดจอของคอมพิวเตอร์เครื่องนี้ไม่ได้ โมเดลขนาดเล็กกว่าอาจใช้ได้ (%error%)"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "สถิติสำหรับคนเนิร์ด"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "ขยาย"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,17 +203,41 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "ติดตั้งแล้ว! เปิดได้จากหน้าจอโฮมหรือรายการแอป"
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "แชร์จากที่นี่ไม่ได้ ที่อยู่คือ {url}"
+ },
+ "c1d4ba3326d7": {
+  "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
+  "t": "การกดปุ่มจะดาวน์โหลดโมเดล AI ลงในเบราว์เซอร์นี้ ต้องใช้หน่วยความจำการ์ดจอประมาณ %gb% GB"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "แผ่นสเปก"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "การตั้งค่า"
+ },
+ "ca20ee1baff0": {
+  "en": "Crude",
+  "t": "หยาบโลน"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "หากต้องการติดตั้ง ให้เปิดหน้านี้ใน Chrome, Edge หรือ Samsung Internet บน iPhone หรือ iPad: แชร์ → เพิ่มไปยังหน้าจอโฮม"
  },
+ "ce1844114509": {
+  "en": "Rude",
+  "t": "หยาบคาย"
+ },
  "cf01481f626d": {
   "en": "Privacy",
   "t": "ความเป็นส่วนตัว"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "รูปภาพ"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -79,6 +247,14 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "บน iPhone หรือ iPad: แตะแชร์ แล้วเพิ่มไปยังหน้าจอโฮม"
  },
+ "dccac7422693": {
+  "en": "Real lines it learned the voice from",
+  "t": "บทพูดจริงที่ใช้เรียนรู้น้ำเสียง"
+ },
+ "e04869e4915e": {
+  "en": "Finding lines that fit…",
+  "t": "กำลังหาบทพูดที่เข้ากัน…"
+ },
  "e0aa31a2732c": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
   "t": "สร้างขึ้นด้วยความช่วยเหลือของ AI จากผลงานต้นฉบับของผู้เขียน: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">การเปิดเผยการใช้ AI</a> <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">ความเป็นส่วนตัว</a>"
@@ -87,8 +263,24 @@
   "en": "Install app",
   "t": "ติดตั้งแอป"
  },
+ "e96b8fe9803e": {
+  "en": "Loading the AI model…",
+  "t": "กำลังโหลดโมเดล AI…"
+ },
+ "f1674f707a3d": {
+  "en": "The site won't put that in a character's mouth. Try different words.",
+  "t": "เว็บไซต์นี้จะไม่ให้ตัวละครพูดแบบนั้น ลองใช้คำอื่นดู"
+ },
+ "fa893d87e1fa": {
+  "en": "Clean",
+  "t": "สุภาพ"
+ },
  "fc4a695f02a8": {
   "en": "App",
   "t": "แอป"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "รูปถัดไป"
  }
 }

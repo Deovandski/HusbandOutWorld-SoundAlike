@@ -1,15 +1,91 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "Bagikan halaman ini"
+ },
+ "013096ec2b0c": {
+  "en": "What happens when you press Say it",
+  "t": "Apa yang terjadi saat Anda menekan Ucapkan"
+ },
  "0162a4a0be42": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kode di bawah <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">lisensi MIT</a>."
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "bahasa"
+ },
+ "03ae770c9ae2": {
+  "en": "The first tries didn't sound right, so the AI is trying again…",
+  "t": "Percobaan pertama kurang pas, jadi AI mencoba lagi…"
+ },
+ "04b2ff623c11": {
+  "en": "AI-written in the style of %name%. Not from the books.",
+  "t": "Ditulis AI dengan gaya %name%. Bukan dari buku."
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "Foto sebelumnya"
+ },
+ "13432871e76f": {
+  "en": "This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.",
+  "t": "Peramban ini tidak bisa menjalankan penulisan ulang AI. Diperlukan WebGPU, yang ada di Chrome dan Edge desktop terbaru, serta Safari 26. Tidak ada yang diunduh."
+ },
+ "141e339ec566": {
+  "en": "Downloading the small matching model…",
+  "t": "Mengunduh model pencocok kecil…"
+ },
+ "1525e089fa60": {
+  "en": "That's too long. Keep it to a few sentences.",
+  "t": "Itu terlalu panjang. Cukup beberapa kalimat saja."
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Kamu sedang memakai aplikasi yang terinstal."
  },
+ "17538a96b8c3": {
+  "en": "Mild",
+  "t": "Ringan"
+ },
+ "1b8c7540352f": {
+  "en": "Something went wrong: %error%",
+  "t": "Terjadi kesalahan: %error%"
+ },
+ "1bac7a110aed": {
+  "en": "This one may not sound much like the character. Press the button to try again.",
+  "t": "Yang ini mungkin kurang mirip tokohnya. Tekan tombol untuk mencoba lagi."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "Tautan disalin. Tempel di mana saja."
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "Di balik layar"
+ },
+ "236a41f97f39": {
+  "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
+  "t": "Kali ini AI tidak berhasil benar-benar menulis ulang. Tekan tombol untuk mencoba lagi."
+ },
+ "340e89d039e6": {
+  "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
+  "t": "Menekan tombol ini akan mengunduh model pencocok yang bisa membaca bahasa halaman ini (sekitar 120 MB) ke peramban ini."
+ },
+ "38593d886c2e": {
+  "en": "model sizes",
+  "t": "ukuran model"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Ukuran teks"
+ },
+ "3da636ffc5ce": {
+  "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
+  "t": "Bagaimana situs ini mengubah apa yang Anda ketik menjadi suara seorang tokoh: apa berjalan di mana, dari mana kalimatnya berasal, dan bagaimana jawaban yang buruk dibuang sebelum Anda melihatnya."
+ },
+ "4414dc4de106": {
+  "en": "Type something first.",
+  "t": "Ketik sesuatu dulu."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -19,33 +95,101 @@
   "en": "Menu",
   "t": "Menu"
  },
+ "5d7ac1446052": {
+  "en": "Writing it in their voice…",
+  "t": "Menuliskannya dengan suara mereka…"
+ },
+ "602c3380912e": {
+  "en": "What stays on your computer",
+  "t": "Apa yang tetap di komputer Anda"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "Utama"
+ },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "Spesifikasi Teknis"
  },
  "6b21fb791ac0": {
   "en": "About",
   "t": "Tentang"
  },
+ "6e80931a6890": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
+  "t": "Lainnya dari seri ini: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">kampanye Vraki West March</a>."
+ },
+ "6ff08835f559": {
+  "en": "Where the real lines come from",
+  "t": "Dari mana kalimat asli berasal"
+ },
  "70440046a3dc": {
   "en": "Notes",
   "t": "Catatan"
+ },
+ "754b1602d353": {
+  "en": "The voice check",
+  "t": "Pemeriksaan suara"
+ },
+ "79603a54e89b": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "Ingin angka langsung untuk build yang persis ini? Ada di <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Statistik untuk nerd</a>."
+ },
+ "7a596e51e00a": {
+  "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
+  "t": "Menekan tombol ini akan mengunduh model pencocok kecil (sekitar 23 MB) ke peramban ini."
+ },
+ "7ddd66b689c9": {
+  "en": "Try it",
+  "t": "Coba"
+ },
+ "811938d4e1cf": {
+  "en": "servers that see your text",
+  "t": "server yang melihat teks Anda"
+ },
+ "893752efcb7f": {
+  "en": "real lines from the books",
+  "t": "kalimat asli dari buku"
  },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Bahasa"
  },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "Teknologi, dan alasannya"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Gambaran besarnya"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Memuat"
+ },
+ "9a3f719fb9f3": {
+  "en": "Getting the character's lines…",
+  "t": "Mengambil kalimat-kalimat tokoh…"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tidak ada tombol instal? Buka halaman ini di Chrome (⋮ → Buka di Chrome), lalu ⋮ → Instal aplikasi."
  },
+ "aa908a40ba51": {
+  "en": "characters",
+  "t": "tokoh"
+ },
+ "b26701674be9": {
+  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
+  "t": "Model AI tidak bisa berjalan di kartu grafis komputer ini. Ukuran model yang lebih kecil mungkin bisa. (%error%)"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistik untuk nerd"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "Perbesar"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,17 +203,41 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Terinstal! Buka dari layar utama atau daftar aplikasi."
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "Tidak bisa membagikannya di sini. Alamatnya {url}"
+ },
+ "c1d4ba3326d7": {
+  "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
+  "t": "Menekan tombol ini akan mengunduh model AI ke peramban ini. Diperlukan sekitar %gb% GB memori grafis."
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "Lembar spesifikasi"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "Pengaturan"
+ },
+ "ca20ee1baff0": {
+  "en": "Crude",
+  "t": "Vulgar"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Untuk menginstalnya, buka halaman ini di Chrome, Edge, atau Samsung Internet. Di iPhone atau iPad: Bagikan → Tambahkan ke Layar Utama."
  },
+ "ce1844114509": {
+  "en": "Rude",
+  "t": "Kasar"
+ },
  "cf01481f626d": {
   "en": "Privacy",
   "t": "Privasi"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "Foto"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -79,6 +247,14 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Di iPhone atau iPad: ketuk Bagikan, lalu Tambahkan ke Layar Utama."
  },
+ "dccac7422693": {
+  "en": "Real lines it learned the voice from",
+  "t": "Kalimat asli yang menjadi sumber suaranya"
+ },
+ "e04869e4915e": {
+  "en": "Finding lines that fit…",
+  "t": "Mencari kalimat yang cocok…"
+ },
  "e0aa31a2732c": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
   "t": "Dibuat dengan bantuan AI dari karya asli penulis: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">pengungkapan AI</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privasi</a>."
@@ -87,8 +263,24 @@
   "en": "Install app",
   "t": "Instal aplikasi"
  },
+ "e96b8fe9803e": {
+  "en": "Loading the AI model…",
+  "t": "Memuat model AI…"
+ },
+ "f1674f707a3d": {
+  "en": "The site won't put that in a character's mouth. Try different words.",
+  "t": "Situs ini tidak akan menaruh kata-kata itu di mulut seorang tokoh. Coba kata-kata lain."
+ },
+ "fa893d87e1fa": {
+  "en": "Clean",
+  "t": "Bersih"
+ },
  "fc4a695f02a8": {
   "en": "App",
   "t": "Aplikasi"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "Foto berikutnya"
  }
 }

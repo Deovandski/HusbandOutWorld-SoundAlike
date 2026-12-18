@@ -1,4 +1,12 @@
 {
+ "03f5b3c63036": {
+  "en": "Starts at the character's own level. Children can't go past Mild.",
+  "t": "Bắt đầu ở mức của chính nhân vật. Trẻ em không thể vượt quá mức Nhẹ."
+ },
+ "087fef29493b": {
+  "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "t": "Aurora là một phụ nữ lớn tuổi đã trải qua nhiều điều trong đời nhưng vẫn lạc quan qua tất cả. Một trong những trải nghiệm đó đã buộc bà phải coi Vương quốc Sanbi là nhà."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Chuyển đến nội dung"
@@ -7,6 +15,134 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Lựa chọn Ngôn ngữ và Cỡ chữ của bạn chỉ được lưu trong trình duyệt này, để trang web nhớ cho lần sau. Chúng không bao giờ rời khỏi thiết bị của bạn."
  },
+ "0e3afed95d84": {
+  "en": "Your words, the way a character from the books would say them",
+  "t": "Lời của bạn, theo cách một nhân vật trong truyện sẽ nói"
+ },
+ "14602aa36653": {
+  "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
+  "t": "Arukia đến từ một ngôi làng xây quanh một cây cầu lớn trên con đường giữa Forway &amp; Vương quốc Sanbi. Tìm kiếm một cuộc sống tốt hơn, cô chật vật tìm đường đến thành phố có ngã tư lớn nhất trong tất cả!"
+ },
+ "1744c59edc47": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
+  "t": "Một mô hình AI chạy trên chính máy tính của bạn sẽ viết lại. Bạn cần một trình duyệt mới có WebGPU (Chrome hoặc Edge trên máy tính, hoặc Safari 26) và tải xuống một lần khoảng 1 GB."
+ },
+ "263024b5c777": {
+  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
+  "t": "Mô hình lớn hơn bắt chước giọng tốt hơn nhưng phải tải xuống nhiều hơn và cần card đồ họa mạnh hơn. Mô hình tiêu chuẩn hợp với hầu hết laptop vài năm gần đây."
+ },
+ "27c43321374a": {
+  "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "t": "Gabiro luôn có năng khiếu về Năng lượng linh hồn và cơ chế bên trong của nó, nhưng một cuộc đời với năng lực vượt trội đã ảnh hưởng đến kỹ năng xã hội của ông; nó biến ông thành một nhà khoa học khét tiếng tung ra các bài nghiên cứu như không ai sánh bằng, nhưng giờ chẳng ai dám ngồi lại với ông để bàn chi tiết phức tạp bên ly rượu."
+ },
+ "292116a02277": {
+  "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "t": "Harry là một người lạ sinh ra ở đâu đó phía tây thế giới của chúng ta. Anh đang sống một cuộc đời tẻ nhạt thì bị đau tim và lăn ra chết."
+ },
+ "3867e52a1732": {
+  "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
+  "t": "Những gì bạn gõ ở lại trong trình duyệt này. Các mô hình AI chạy trên chính máy tính của bạn, nên văn bản của bạn không bao giờ được gửi đến máy chủ nào."
+ },
+ "3997732fc29f": {
+  "en": "Say it",
+  "t": "Nói đi"
+ },
+ "3c769675cd0f": {
+  "en": "Pilot",
+  "t": "Thử nghiệm"
+ },
+ "406d3ba6a406": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
+  "t": "Cách hoạt động từng bước có ở trang <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Thông số kỹ thuật</a>."
+ },
+ "4df02cc740c3": {
+  "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
+  "t": "Để mở được khi không có kết nối, trang lưu bản sao của các trang bạn ghé thăm, cùng với kiểu dáng và script của chúng, trong bộ nhớ trình duyệt của bạn. Hình ảnh không bao giờ được lưu. Các bản sao ở lại trên thiết bị của bạn và không bao giờ được gửi đi đâu; xóa dữ liệu của trang sẽ xóa chúng."
+ },
+ "517f821a3947": {
+  "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "t": "Maiara có vẻ giống hệt người chị em sinh đôi cùng trứng, Yacamim, kể cả cách ăn nói thô lỗ. Thật ra cô có vẻ còn thô lỗ và trơ tráo hơn Yacamim nhiều."
+ },
+ "5619551c3b35": {
+  "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
+  "t": "Kaiana hay \"Quick-Witted White Caster\" là cái tên Kaiana muốn bạn biết đến cô. Cô thậm chí còn thêu \"QWWC\" lên đồng phục để nó in sâu vào đầu mọi người."
+ },
+ "56e1a38b368b": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
+  "t": "Trang web này không có cookie, không có phân tích và không có quảng cáo. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn. Có câu hỏi xin gửi vào <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>."
+ },
+ "57dabad4d9cc": {
+  "en": "HusbandOutWorld Sound-Alike",
+  "t": "HusbandOutWorld Sound-Alike"
+ },
+ "5d165c18a201": {
+  "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "t": "Itagiba là vị vua lâu năm của Sanbi. Ông thích sống từng ngày trong khi chăm lo cho dân chúng theo kiểu thẳng thắn quen thuộc, vì điều quan trọng là bạn đã làm gì, không phải làm thế nào—suy cho cùng, đó là điều mọi người nhớ đến."
+ },
+ "5fc81372c024": {
+  "en": "Large: for strong graphics cards, bigger download",
+  "t": "Lớn: cho card đồ họa mạnh, tải xuống nhiều hơn"
+ },
+ "671c9af13e0a": {
+  "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "t": "Nina nhỏ con nhất, nhưng năng lượng của cô bé bù lại thừa thãi—khiến mẹ cô, Neferteri, không vui."
+ },
+ "75e65926f8f0": {
+  "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
+  "t": "Gõ gì đó và nghe nó theo cách một nhân vật #HusbandOutWorld sẽ nói. Chạy ngay trong trình duyệt của bạn."
+ },
+ "79b58c3e50f9": {
+  "en": "Who says it?",
+  "t": "Ai nói?"
+ },
+ "7dabb730e326": {
+  "en": "One-time download.",
+  "t": "Tải xuống một lần."
+ },
+ "87010b21d78f": {
+  "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "t": "Itanema có một tuổi thơ nghèo khó, và nhờ sự giúp đỡ của cha, Sinoi, cô trở thành hầu gái ở lâu đài Sanbi."
+ },
+ "8ce6e86172f4": {
+  "en": "What should they say?",
+  "t": "Họ nên nói gì?"
+ },
+ "8d2576338e64": {
+  "en": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "t": "Neferteri là Hoàng hậu lâu năm của Sanbi và là người bổ khuyết mà Nhà vua vô cùng cần."
+ },
+ "8f6e8a12ea76": {
+  "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "t": "Sinoi làm đủ thứ việc lặt vặt khi tận hưởng tuổi hưu, nhưng có lẽ ông vẫn đang trả nợ sau khi nuôi con gái, Itanema, để cô có một cuộc sống tốt hơn. Ông không phải người nói nhiều hay thậm chí hay giao du với người khác."
+ },
+ "9dc41099c5bd": {
+  "en": "Download and continue",
+  "t": "Tải xuống và tiếp tục"
+ },
+ "a1b744838d23": {
+  "en": "Model size",
+  "t": "Kích thước mô hình"
+ },
+ "adcaf8a3d5ef": {
+  "en": "Small: for older or weaker graphics cards",
+  "t": "Nhỏ: cho card đồ họa cũ hoặc yếu"
+ },
+ "afd1201d3bb2": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Các mô hình chỉ được tải xuống sau khi bạn bấm nút ghi rõ điều đó. Chúng đến từ <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (các tệp mô hình) và GitHub (mã chạy mô hình AI trên card đồ họa của bạn), nên các dịch vụ đó thấy địa chỉ IP của bạn khi bạn tải xuống. Trình duyệt lưu các mô hình trong bộ nhớ của trang này để bạn không phải tải hai lần; xóa dữ liệu của trang sẽ xóa chúng."
+ },
+ "b22f667e73b7": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
+  "t": "Độ thô tục: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Thô lỗ</span>"
+ },
+ "bce88162f7b5": {
+  "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
+  "t": "Mô hình được lưu trong trình duyệt này, nên lần sau nó khởi động chỉ trong vài giây. Bạn có thể xóa nó bất cứ lúc nào bằng cách xóa dữ liệu của trang này."
+ },
+ "bd835e1d2c7e": {
+  "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
+  "t": "Hiromi sinh ra và lớn lên ở Gandew, nhưng trái tim anh khao khát được thấy biển xanh bao la mà anh từng thấy trong những cuốn sách tranh thời thơ ấu. Khi bắt đầu khám phá thế giới, niềm đam mê xê dịch của anh mạnh đến mức hiếm khi bạn thấy anh ở cùng một nơi hai lần!"
+ },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "Mã nguồn trên GitHub"
@@ -14,5 +150,29 @@
  "d9fcc47ab3dc": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
   "t": "Trang web này không có cookie, không có phân tích và không có quảng cáo. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn. Có câu hỏi xin gửi vào <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>."
+ },
+ "dba61e2e6478": {
+  "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
+  "t": "Eiri gần đây được bầu làm King-maid mới của Sanbi, nối gót mẹ mình, Coema. Cô nói với mọi người rằng cô không chỉ lấp đầy đôi giày lớn mẹ để lại mà còn làm chúng to hơn nữa cho King-maid tiếp theo."
+ },
+ "e22693e5511f": {
+  "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
+  "t": "Eori là công chúa thứ ba của Sanbi và là công chúa sắc sảo nhất trong số họ."
+ },
+ "ed6e6f8b862a": {
+  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Chọn một nhân vật trong <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, gõ gì đó, và nhận lại theo giọng điệu, cách dùng từ và độ thô tục của họ. Mọi thứ chạy ngay trong trình duyệt của bạn: không gì bạn gõ được gửi đi đâu cả."
+ },
+ "eea31c53b8af": {
+  "en": "Standard: about 1 GB download",
+  "t": "Tiêu chuẩn: tải xuống khoảng 1 GB"
+ },
+ "eed4434bab8c": {
+  "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "t": "Kibe lớn lên ở trại trẻ mồ côi và có cơ hội vươn lên từ hai bàn tay trắng khi trở thành học trò của Gabiro. Thái độ có phần xa cách của anh có thể khiến người ta thấy khó chịu, nhưng anh sẽ hoàn thành công việc—theo kiểu \"về mặt kỹ thuật là xong rồi\"."
+ },
+ "f69ca0933cf7": {
+  "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "t": "Sora là một Wozefaries đáng yêu, được nhiều người quý mến vì sự hăng hái làm hết sức mình trong khi xoay xở cùng lúc công việc hầu gái và tiệm xà phòng của bố mẹ. Cô gác lại sự nhút nhát để hoàn thành công việc vì lợi ích lớn hơn của vương quốc!"
  }
 }

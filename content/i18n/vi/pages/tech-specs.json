@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "Nó giữ cho trang tĩnh và miễn phí lưu trữ, và những gì bạn gõ vẫn riêng tư. Cái giá là một lần tải xuống và một trình duyệt mới."
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Lựa chọn:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "tối đa 280 ký tự"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "Trang sẽ báo cho bạn"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "thêm một vòng"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "Sao lại là mô hình trong trình duyệt?"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "chỉ là tệp thường, không gì khác"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "Các mô hình đã được lưu chưa?"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "Một câu thoại lên trang như thế nào"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "Không qua kiểm tra"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "Mỗi mô hình chạy trong worker nền riêng, nên trang không bao giờ bị đơ khi nó đang suy nghĩ."
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "Có trên trang"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "Hiện có trên trang: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45)."
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "Tìm các câu thoại thật gần nhất"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "chỉ những câu thật được đưa vào"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "Câu của AI là văn bản mới, không phải từ truyện, và trang ghi rõ như vậy. Bên dưới, bạn có thể mở các câu thoại thật mà AI đã được xem, kèm tập và chương mà chúng xuất hiện."
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "Câu hỏi tiếp theo"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "Hiển thị nó"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "Xóa dữ liệu của trang"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "Trình duyệt của bạn"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "xem THÔNG SỐ 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Lưu vào:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "THÔNG SỐ 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "Trình duyệt này có WebGPU không?"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "Hỏi trước, rồi tải xuống một lần"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "không bao giờ rời khỏi trình duyệt này"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "dựa theo thẻ giọng nói, các câu thoại và độ thô tục bạn chọn"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "Bạn thấy lần thử tốt nhất"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "do người kiểm tra, mỗi nhân vật một tệp"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "Đạt"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Có"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "THÔNG SỐ 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "khoảng 1 GB cho mô hình tiêu chuẩn"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "Mọi đoạn trích dẫn đều được lấy ra"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "Ngôn ngữ và Cỡ chữ"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "được dịch sau khi dựng"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "THÔNG SỐ 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "Thanh trượt độ thô tục thay đổi mức nhân vật được phép thô đến đâu, từ Sạch sẽ đến Tục tĩu. Nhân vật dưới 18 tuổi dừng ở mức Nhẹ, bất kể thanh trượt ở đâu."
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI viết ba lần thử"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "chỉ là phỏng đoán, để xem xét"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "Các tập đã xuất bản"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "để trang mở được khi ngoại tuyến; không bao giờ lưu hình ảnh"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "Không"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "chỉ lưu trong trình duyệt này"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "Một lần bấm Nói đi"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "Tiếp tục"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "Cả ý nghĩa lẫn giọng nói đều được đo bằng một mô hình thứ hai, nhỏ hơn nhiều, biến câu thành các con số để những câu có ý nghĩa giống nhau nằm gần nhau. Một lần thử phải giữ gần với những gì bạn gõ, và đủ gần với câu thoại của chính nhân vật. Các bản sao bị phát hiện bằng cách so sánh từng chữ cái, nên một lần thử không thể đạt bằng cách lặp lại một câu trong truyện hay trả lại nguyên văn bản của bạn."
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "kèm ghi chú rằng nó có thể chưa đúng"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "Chọn các câu thoại thật gần nhất và kiểm tra mỗi câu trả lời cần biến câu thành các con số, việc này nhanh và nhẹ (khoảng 23 MB). Mô hình lớn chỉ viết. Trên trang đã dịch, đó là một mô hình đọc được mọi ngôn ngữ trang có (khoảng 120 MB), và câu thoại thật đến từ bản dịch truyện sang ngôn ngữ đó."
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "từ kho mã HusbandOutWorld, không bao giờ bị sửa"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Mỗi nhân vật có một thẻ giọng nói: ghi chú riêng của tác giả về cách họ nói chuyện, cùng một tập câu thoại thật của họ trong các tập truyện đã xuất bản (Arc 1, Tập 1 đến 3). Khi bạn bấm Nói đi, trang tìm các câu thoại thật gần nhất với những gì bạn gõ, đưa chúng cho một mô hình AI nhỏ chạy trên máy tính của bạn, và yêu cầu nó nói văn bản của bạn theo cách đó. Chỉ những nhân vật có ít nhất 5 câu thoại thật trong truyện mới được đưa ra."
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "Sao lại là Qwen3.5?"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "Nó có giống giọng nhân vật không?"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "Tạm thời bỏ ra"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "chạy Qwen3.5 trên card đồ họa của bạn"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "Arc 1, Tập 1 đến 3"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "Khi không lần thử nào đạt"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "Thẻ giọng nói và câu thoại thật"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "Ít nhất 5 câu thoại thật?"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "Sao lại có hai worker?"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "Nạp chúng từ trình duyệt này"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "Một người kiểm tra từng câu"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "Ba lần thử, không lần nào đạt"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "Bản sao các trang bạn đã ghé"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "Mã nguồn có trên <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. Bước kiểm tra giọng nằm trong <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, còn kho câu thoại nằm trong <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "Điều gì xảy ra với mỗi lần thử"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "Trên trang đã dịch, các câu thoại đó đến từ bản dịch truyện sang ngôn ngữ đó của chính HusbandOutWorld. Mỗi câu được tìm trong đoạn văn đã dịch theo vị trí của nó giữa các trích dẫn ở đó. Khi đoạn văn có số trích dẫn khác, câu đó bị bỏ ra cho ngôn ngữ đó thay vì đoán. Nếu một nhân vật cuối cùng có ít hơn 5 câu đã dịch, các câu tiếng Anh sẽ được dùng."
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM cung cấp sẵn để chạy, với ba kích thước: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Mô hình tiêu chuẩn hợp với hầu hết laptop vài năm gần đây."
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "được ghi là văn bản mới, kèm các câu thoại AI đã được xem"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "Ba lần thử nữa"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "Các arc sau là ghi chú chưa xuất bản, nên chúng không bao giờ được đọc: không tiết lộ nội dung. Nếu một câu trong truyện thay đổi ở bản gốc, quá trình dựng sẽ dừng cho đến khi danh sách được kiểm tra lại, nên một câu đã thay đổi không bao giờ lọt lên trang mà không ai biết."
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "Nó có chép văn bản của bạn hay một câu trong truyện không?"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "8 câu gần với văn bản của bạn nhất, cộng 6 câu tiêu biểu"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "Hiển thị lần tốt nhất"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "Các mô hình đến từ <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, còn mã chạy chúng trên card đồ họa của bạn đến từ GitHub, nên các dịch vụ đó thấy địa chỉ IP của bạn khi bạn tải xuống. Mọi thứ khác có trong mục <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Quyền riêng tư</a>."
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "Các mô hình, trong bộ nhớ của trang này"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "so với câu thoại thật của họ"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "Cái gì đi đâu"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "Sao lại có mô hình thứ hai, nhỏ hơn?"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "THÔNG SỐ 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "Từ sách đến màn hình của bạn"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "dựng trang sau mỗi lần merge"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "THÔNG SỐ 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "dựng các trang thường"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "Bên trong có gì"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "Đây là một <strong data-astro-cid-mlhdqss3=\"\">trang tĩnh</strong>: không máy chủ, không cơ sở dữ liệu, không tài khoản và không cookie. Mỗi trang là một tệp thường được tạo sẵn. Phần cần suy nghĩ, tức việc viết lại, diễn ra trên chính máy tính của bạn, nên không có máy chủ nào phải trả tiền và không gì bạn gõ được gửi đi đâu cả."
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "Cách HusbandOutWorld Sound-Alike hoạt động: mô hình AI trong trình duyệt của bạn, bước kiểm tra giọng, câu thoại thật đến từ đâu và những gì ở lại trên máy tính của bạn, kèm lưu đồ."
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "tải xuống một lần, sau khi bạn đồng ý"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "Script đoán ai đã nói"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "Nó có còn giữ ý bạn đã viết không?"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "xóa tất cả những thứ đó"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "Có lần nào đạt không?"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "suy nghĩ và lời kể bị bỏ qua"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "Bị loại bỏ"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "chạy mô hình so khớp nhỏ"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "tự chạy mô hình AI"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "Nút Nói đi vẫn tắt và không gì được tải xuống"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "Một lần thử của AI"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "Bạn gõ và chọn một nhân vật"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "THÔNG SỐ 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 ngôn ngữ"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "Một nhân vật có giọng địa phương, như Sinoi, được kiểm tra bằng lời lẽ bình thường trước. Giọng địa phương được thêm vào sau bước kiểm tra, vì mô hình nhỏ hơn không đọc được nó. Trên trang đã dịch thì không có bước thêm nào: các câu thoại đã dịch vốn đã mang giọng mà bản dịch tạo cho chúng."
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "Những gì bạn gõ"
+ }
+}

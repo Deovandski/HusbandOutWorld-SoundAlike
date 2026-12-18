@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "Ele mantém o site estático e de hospedagem gratuita, e o que você digita fica privado. O preço é um download único e um navegador recente."
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Escolha:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "até 280 caracteres"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "A página avisa"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "mais uma rodada"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "Por que um modelo no navegador?"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "arquivos simples, nada mais"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "Os modelos já estão salvos?"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "Como uma fala chega ao site"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "Reprovada na checagem"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "Cada modelo roda no seu próprio worker em segundo plano, então a página nunca trava enquanto ele pensa."
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "No site"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "No site agora: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45)."
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "Encontra as falas reais mais próximas"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "só as reais entram na lista"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "A fala da IA é texto novo, não algo dos livros, e a página a marca assim. Embaixo dela, você pode abrir as falas reais que foram mostradas, com o volume e o capítulo de onde vêm."
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "Próxima pergunta"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "Mostra essa"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "Limpar os dados do site"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "O seu navegador"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "ver SPEC 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Salvo em:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "SPEC 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "Este navegador tem WebGPU?"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "Pergunta antes e baixa uma vez só"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "nunca sai deste navegador"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "guiada pela ficha de voz, pelas falas e pela grosseria que você escolheu"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "Você vê a melhor tentativa"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "conferidas por uma pessoa, um arquivo por personagem"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "Aprovada"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Sim"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "SPEC 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "cerca de 1 GB para o modelo padrão"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "Cada trecho entre aspas é extraído"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "Idioma e Tamanho do texto"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "traduzidos depois da build"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "SPEC 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "O controle de grosseria muda o quanto o personagem pode pegar pesado, de limpo a chulo. Personagens com menos de 18 anos param em leve, não importa o que o controle diga."
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "A IA escreve três tentativas"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "só um palpite, para revisão"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "Os livros publicados"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "para o site abrir offline; nunca imagens"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "Não"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "salvos só neste navegador"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "Um toque em Falar"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "Segue em frente"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "Tanto o sentido quanto a voz são medidos por um segundo modelo, bem menor, que transforma frases em números, de modo que frases com sentido parecido ficam perto umas das outras. Uma tentativa precisa ficar perto do que você digitou e perto o bastante das falas do próprio personagem. Cópias são pegas comparando as letras, então uma tentativa não passa repetindo uma fala dos livros nem devolvendo o seu texto."
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "com um aviso de que pode não estar certa"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "Escolher as falas reais mais próximas e checar cada resposta exige transformar frases em números, o que é rápido e pequeno (cerca de 23 MB). O modelo grande só escreve. Numa página traduzida, é um modelo que lê todos os idiomas que o site oferece (cerca de 120 MB), e as falas reais vêm da tradução dos livros para aquele idioma."
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "do repositório HusbandOutWorld, nunca editados"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Cada personagem tem uma ficha de voz: as anotações do próprio autor sobre como ele fala, mais um conjunto de falas reais dele nos livros publicados (Arco 1, volumes 1 a 3). Quando você aperta Falar, a página encontra as falas reais mais próximas do que você digitou, mostra essas falas a um pequeno modelo de IA rodando no seu computador e pede que ele diga o seu texto daquele jeito. Só são oferecidos personagens com pelo menos 5 falas reais nos livros."
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "Por que o Qwen3.5?"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "Ela soa como o personagem?"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "Fora por enquanto"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "roda o Qwen3.5 na sua placa de vídeo"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "Arco 1, volumes 1 a 3"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "Quando nenhuma tentativa passa"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "Fichas de voz e falas reais"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "Pelo menos 5 falas reais?"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "Por que dois workers?"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "Carrega a partir deste navegador"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "Uma pessoa confere cada fala"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "Três tentativas, nenhuma aprovada"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "Cópias das páginas que você visitou"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "O código está no <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. A checagem de voz está em <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, e o banco de falas em <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "O que acontece com cada tentativa"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "Numa página traduzida, as mesmas falas vêm da tradução dos livros para aquele idioma feita pelo próprio HusbandOutWorld. Cada fala é encontrada no parágrafo traduzido pela posição dela entre as aspas dali. Quando o parágrafo tem um número diferente de trechos entre aspas, a fala fica de fora naquele idioma em vez de ser adivinhada. Se um personagem acaba com menos de 5 falas traduzidas, são usadas as em inglês."
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "O WebLLM já o entrega pronto para rodar, em três tamanhos: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. O padrão serve para a maioria dos notebooks dos últimos anos."
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "marcada como texto novo, com as falas que foram mostradas a ela"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "Mais três tentativas"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "Os arcos seguintes são anotações não publicadas, então nunca são lidos: sem spoilers. Se uma fala dos livros muda no original, a build para até a lista ser conferida de novo, então uma fala alterada nunca chega ao site sem ninguém perceber."
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "Ela copia o seu texto ou uma fala dos livros?"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "as 8 falas mais próximas do seu texto, mais 6 típicas"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "Mostra a melhor"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "Os modelos vêm do <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, e o código que os roda na sua placa de vídeo vem do GitHub, então esses serviços veem o seu endereço IP quando você baixa. Todo o resto está na seção <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacidade</a>."
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "Os modelos, no armazenamento deste site"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "comparada com as falas reais dele"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "O que vai para onde"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "Por que um segundo modelo, menor?"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "SPEC 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "Dos livros para a sua tela"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "gera o site a cada merge"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "SPEC 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "gera páginas simples"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "O que tem por dentro"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "É um <strong data-astro-cid-mlhdqss3=\"\">site estático</strong>: sem servidor, sem banco de dados, sem conta e sem cookies. Cada página é um arquivo simples feito com antecedência. A parte que exige raciocínio, a reescrita, acontece no seu próprio computador, então não há servidor para pagar e nada do que você digita é enviado para lugar nenhum."
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "Como o HusbandOutWorld Sound-Alike funciona: o modelo de IA no seu navegador, a checagem de voz, de onde vêm as falas reais e o que fica no seu computador, com fluxogramas."
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "baixados uma vez, depois que você concorda"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "O script tenta adivinhar quem disse"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "Ela ainda quer dizer o que você escreveu?"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "remove tudo isso"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "Alguma passou?"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "pensamentos e narração ficam de fora"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "Jogada fora"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "roda o pequeno modelo de comparação"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "roda o próprio modelo de IA"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "Falar fica desativado e nada é baixado"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "Uma tentativa da IA"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "Você digita e escolhe um personagem"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "SPEC 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 idiomas"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "Um personagem com sotaque, como Sinoi, é checado primeiro em palavras simples. O sotaque é acrescentado depois da checagem, já que o modelo menor não consegue lê-lo. Numa página traduzida não há passo extra: as falas traduzidas já trazem o sotaque que a tradução deu a elas."
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "O que você digita"
+ }
+}

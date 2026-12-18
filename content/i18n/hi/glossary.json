@@ -16,7 +16,30 @@
   "Ganyrami": "गनिरामी",
   "Paulin": "पॉलिन",
   "Harry": "हैरी",
-  "The Prosperity Treaty": "समृद्धि संधि"
+  "The Prosperity Treaty": "समृद्धि संधि",
+  "Arukia": "अरुकिया",
+  "Aurora": "अरोरा",
+  "Coema": "कोएमा",
+  "Eiri": "एरी",
+  "Eori": "एओरी",
+  "Forway": "फ़ॉरवे",
+  "Gabiro": "गबीरो",
+  "Gandew": "गैंड्यू",
+  "Hiromi": "हिरोमी",
+  "Itagiba": "इटागीबा",
+  "Itanema": "इटानेमा",
+  "Kaiana": "काइआना",
+  "Kibe": "किबे",
+  "King-maid": "किंग-मेड",
+  "Maiara": "माइआरा",
+  "Neferteri": "नेफ़रटेरी",
+  "Nina": "नीना",
+  "Sanbi": "सनबी",
+  "Sinoi": "सिनोई",
+  "Sora": "सोरा",
+  "West March": "वेस्ट मार्च",
+  "Wozefaries": "वोज़फ़ेरीज़",
+  "Yacamim": "याकामिम"
  },
  "terms": {
   "Vraki typeface": "व्राकी टाइपफ़ेस",
@@ -24,6 +47,14 @@
   "converter": "कन्वर्टर",
   "Settings": "सेटिंग्स",
   "Text size": "टेक्स्ट का आकार",
-  "Language": "भाषा"
+  "Language": "भाषा",
+  "Soul Energy": "आत्मा-ऊर्जा",
+  "Arc / Vol / Chapter": "आर्क / खंड / अध्याय",
+  "Crudeness": "फूहड़पन",
+  "Crudeness levels (Clean, Mild, Rude, Crude)": "साफ़, हल्का, बदतमीज़, फूहड़",
+  "Say it (button)": "कहें",
+  "Tech Specs": "तकनीकी विवरण",
+  "Stats for nerds": "तकनीकी आँकड़े",
+  "SPEC (Tech Specs headings)": "स्पेक"
  }
 }

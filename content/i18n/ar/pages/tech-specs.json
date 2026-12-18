@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "يُبقي الموقع ثابتًا ومجانيّ الاستضافة، ويبقى ما تكتبه خاصًا. والثمن تنزيل لمرة واحدة ومتصفح حديث."
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "اختيار:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "حتى 280 حرفًا"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "تقول الصفحة ذلك"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "جولة أخرى"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "لماذا نموذج في المتصفح؟"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "ملفات عادية، لا شيء غير ذلك"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "هل النماذج محفوظة من قبل؟"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "كيف تصل جملة إلى الموقع"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "تفشل في الفحص"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "يعمل كل نموذج في عامل خلفي خاص به، فلا تتجمد الصفحة أبدًا وهو يفكر."
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "على الموقع"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "على الموقع الآن: أروكيا (52)، أورورا (7)، إيري (196)، إيوري (152)، غابيرو (24)، هاري (207)، هيرومي (54)، إيتاجيبا (184)، إيتانيما (5)، كايانا (9)، كيبي (69)، مايارا (9)، نفرتيري (140)، نينا (17)، سينوي (20)، سورا (45)."
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "ابحث عن أقرب الجمل الحقيقية"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "لا تُدرج إلا الجمل الحقيقية"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "جملة الذكاء الاصطناعي كتابة جديدة، وليست شيئًا من الكتب، والصفحة تسمها بذلك. وتحتها يمكنك فتح الجمل الحقيقية التي عُرضت عليه، مع المجلد والفصل اللذين جاءت منهما."
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "السؤال التالي"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "اعرضها"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "مسح بيانات الموقع"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "متصفحك"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "انظر المواصفة 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "تُحفظ في:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "المواصفة 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "هل يدعم هذا المتصفح WebGPU؟"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "اسأل أولًا، ثم نزّل مرة واحدة"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "لا يغادر هذا المتصفح أبدًا"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "بتوجيه من بطاقة الصوت والجمل ودرجة الفظاظة التي اخترتها"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "ترى أفضل محاولة"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "راجعها شخص، ملف واحد لكل شخصية"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "تنجح"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "نعم"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "المواصفة 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "نحو 1 غيغابايت للنموذج القياسي"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "يُستخرج كل مقطع بين علامتي اقتباس"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "اللغة وحجم النص"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "تُترجم بعد البناء"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "المواصفة 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "شريط الفظاظة يغيّر مدى الخشونة المسموح بها للشخصية، من «نظيف» إلى «بذيء». الشخصيات دون 18 عامًا تتوقف عند «خفيف»، مهما قال الشريط."
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "يكتب الذكاء الاصطناعي ثلاث محاولات"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "مجرد تخمين، للمراجعة"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "الكتب المنشورة"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "كي يفتح الموقع دون اتصال؛ دون الصور أبدًا"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "لا"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "محفوظان في هذا المتصفح فقط"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "ضغطة واحدة على «قُلها»"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "تابع"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "المعنى والصوت كلاهما يقيسهما نموذج ثانٍ أصغر بكثير يحوّل الجمل إلى أرقام، بحيث تقع الجمل المتشابهة في المعنى قريبة بعضها من بعض. يجب أن تبقى المحاولة قريبة مما كتبته، وقريبة بما يكفي من جمل الشخصية نفسها. وتُكتشف النسخ بمقارنة الحروف، فلا يمكن لمحاولة أن تنجح بتكرار جملة من الكتب أو بإعادة نصك إليك."
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "مع ملاحظة أنها قد تكون غير دقيقة"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "اختيار أقرب الجمل الحقيقية وفحص كل إجابة يحتاجان إلى تحويل الجمل إلى أرقام، وهذا سريع وصغير (نحو 23 ميغابايت). النموذج الكبير يكتب فقط. وفي الصفحة المترجمة يكون نموذجًا يقرأ كل لغة يقدّمها الموقع (نحو 120 ميغابايت)، وتأتي الجمل الحقيقية من ترجمة الكتب إلى تلك اللغة."
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "من مستودع HusbandOutWorld، دون أي تعديل أبدًا"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "لكل شخصية بطاقة صوت: ملاحظات المؤلف نفسه عن طريقة كلامها، إضافة إلى مجموعة من جملها الحقيقية من الكتب المنشورة (الجزء 1، المجلدات من 1 إلى 3). عندما تضغط «قُلها»، تجد الصفحة أقرب الجمل الحقيقية إلى ما كتبته، وتعرضها على نموذج ذكاء اصطناعي صغير يعمل على حاسوبك، وتطلب منه أن يقول نصك بتلك الطريقة. لا تُعرض إلا الشخصيات التي لها 5 جمل حقيقية على الأقل من الكتب."
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "لماذا Qwen3.5؟"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "هل تبدو مثل الشخصية؟"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "مستبعدة حاليًا"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "يشغّل Qwen3.5 على بطاقة الرسوميات"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "الجزء 1، المجلدات من 1 إلى 3"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "عندما لا تنجح أي محاولة"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "بطاقات الصوت والجمل الحقيقية"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "5 جمل حقيقية على الأقل؟"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "لماذا عاملان؟"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "حمّلها من هذا المتصفح"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "يراجع شخص كل جملة"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "ثلاث محاولات، لم تنجح أي منها"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "نسخ من الصفحات التي زرتها"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "الشيفرة على <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. فحص الصوت في <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>، وبنك الجمل في <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "ما يحدث لكل محاولة"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "في الصفحة المترجمة، تأتي الجمل نفسها من ترجمة HusbandOutWorld للكتب إلى تلك اللغة. تُحدَّد كل جملة في الفقرة المترجمة بموقعها بين الاقتباسات هناك. وإذا كان عدد الاقتباسات في الفقرة مختلفًا، تُستبعد الجملة في تلك اللغة بدل تخمينها. وإذا انتهى الأمر بشخصية لديها أقل من 5 جمل مترجمة، تُستخدم الجمل الإنجليزية."
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "يوفّره WebLLM جاهزًا للتشغيل، بثلاثة أحجام: Qwen3.5-0.8B وQwen3.5-2B وQwen3.5-4B. النموذج القياسي يناسب معظم الحواسيب المحمولة من السنوات القليلة الماضية."
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "موسومة على أنها كتابة جديدة، مع الجمل التي عُرضت عليه"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "ثلاث محاولات أخرى"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "الأجزاء اللاحقة ملاحظات غير منشورة، لذا لا تُقرأ أبدًا: لا حرق للأحداث. إذا تغيّرت جملة في الكتاب الأصلي، يتوقف البناء حتى تُراجع القائمة من جديد، فلا تصل جملة متغيّرة إلى الموقع دون أن يلاحظها أحد."
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "هل تنسخ نصك أو جملة من كتاب؟"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "أقرب 8 جمل إلى نصك، إضافة إلى 6 جمل نموذجية"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "اعرض أفضلها"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "تأتي النماذج من <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>، والشيفرة التي تشغّلها على بطاقة الرسوميات من GitHub، لذا ترى هذه الخدمات عنوان IP الخاص بك عند التنزيل. كل شيء آخر موجود في قسم <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">الخصوصية</a>."
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "النماذج، في تخزين هذا الموقع"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "مقارنةً بجملها الحقيقية"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "ما الذي يذهب إلى أين"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "لماذا نموذج ثانٍ أصغر؟"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "المواصفة 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "من الكتب إلى شاشتك"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "يبني الموقع عند كل دمج"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "المواصفة 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "يبني صفحات عادية"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "ما تحت الغطاء"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "إنه <strong data-astro-cid-mlhdqss3=\"\">موقع ثابت</strong>: لا خادم، ولا قاعدة بيانات، ولا حساب، ولا ملفات تعريف ارتباط. كل صفحة ملف عادي مُعدّ مسبقًا. الجزء الذي يحتاج إلى تفكير، أي إعادة الصياغة، يحدث على حاسوبك أنت، فلا يوجد خادم يُدفع ثمنه ولا يُرسَل أي شيء تكتبه إلى أي مكان."
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "كيف يعمل HusbandOutWorld Sound-Alike: نموذج الذكاء الاصطناعي في متصفحك، وفحص الصوت، ومن أين تأتي الجمل الحقيقية، وما الذي يبقى على حاسوبك، مع مخططات انسيابية."
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "تُنزَّل مرة واحدة، بعد موافقتك"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "يخمّن السكربت من قالها"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "هل ما زالت تعني ما كتبته؟"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "يزيل كل ذلك"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "هل نجحت واحدة؟"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "تُستبعد الأفكار والسرد"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "تُرمى"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "يشغّل نموذج المطابقة الصغير"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "يشغّل نموذج الذكاء الاصطناعي بنفسه"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "يبقى «قُلها» معطّلًا ولا يُنزَّل شيء"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "محاولة واحدة من الذكاء الاصطناعي"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "تكتب وتختار شخصية"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "المواصفة 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 لغة"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "الشخصية ذات اللكنة، مثل سينوي، تُفحص بكلمات عادية أولًا. تُضاف اللكنة بعد الفحص، لأن النموذج الأصغر لا يستطيع قراءتها. وفي الصفحة المترجمة لا توجد خطوة إضافية: الجمل المترجمة تحمل أصلًا اللكنة التي منحتها إياها الترجمة."
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "ما تكتبه"
+ }
+}

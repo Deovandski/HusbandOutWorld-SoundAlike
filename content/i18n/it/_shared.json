@@ -1,15 +1,91 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "Condividi questa pagina"
+ },
+ "013096ec2b0c": {
+  "en": "What happens when you press Say it",
+  "t": "Cosa succede quando premi “Dillo”"
+ },
  "0162a4a0be42": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "Realizzato da <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Codice sotto <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">licenza MIT</a>."
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "lingue"
+ },
+ "03ae770c9ae2": {
+  "en": "The first tries didn't sound right, so the AI is trying again…",
+  "t": "I primi tentativi non suonavano bene, quindi l’IA ci riprova…"
+ },
+ "04b2ff623c11": {
+  "en": "AI-written in the style of %name%. Not from the books.",
+  "t": "Scritto dall’IA nello stile di %name%. Non viene dai libri."
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "Foto precedente"
+ },
+ "13432871e76f": {
+  "en": "This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.",
+  "t": "Questo browser non può eseguire la riscrittura con l’IA. Serve WebGPU, presente nelle versioni recenti di Chrome ed Edge per desktop e in Safari 26. Non è stato scaricato niente."
+ },
+ "141e339ec566": {
+  "en": "Downloading the small matching model…",
+  "t": "Scarico il piccolo modello di confronto…"
+ },
+ "1525e089fa60": {
+  "en": "That's too long. Keep it to a few sentences.",
+  "t": "È troppo lungo. Bastano poche frasi."
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Stai usando l’app installata."
  },
+ "17538a96b8c3": {
+  "en": "Mild",
+  "t": "Leggero"
+ },
+ "1b8c7540352f": {
+  "en": "Something went wrong: %error%",
+  "t": "Qualcosa è andato storto: %error%"
+ },
+ "1bac7a110aed": {
+  "en": "This one may not sound much like the character. Press the button to try again.",
+  "t": "Questa potrebbe non somigliare molto al personaggio. Premi il pulsante per riprovare."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "Link copiato. Incollalo dove vuoi."
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "Sotto il cofano"
+ },
+ "236a41f97f39": {
+  "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
+  "t": "Stavolta l’IA non è riuscita a fare una vera riscrittura. Premi il pulsante per riprovare."
+ },
+ "340e89d039e6": {
+  "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
+  "t": "Premendo il pulsante scarichi in questo browser un modello di confronto che legge la lingua di questa pagina (circa 120 MB)."
+ },
+ "38593d886c2e": {
+  "en": "model sizes",
+  "t": "dimensioni del modello"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Dimensione del testo"
+ },
+ "3da636ffc5ce": {
+  "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
+  "t": "Come il sito trasforma ciò che scrivi nella voce di un personaggio: cosa gira dove, da dove vengono le battute e come una risposta sbagliata viene scartata prima che tu la veda."
+ },
+ "4414dc4de106": {
+  "en": "Type something first.",
+  "t": "Scrivi prima qualcosa."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -19,33 +95,101 @@
   "en": "Menu",
   "t": "Menu"
  },
+ "5d7ac1446052": {
+  "en": "Writing it in their voice…",
+  "t": "Lo scrivo con la sua voce…"
+ },
+ "602c3380912e": {
+  "en": "What stays on your computer",
+  "t": "Cosa resta sul tuo computer"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "Principale"
+ },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "Specifiche tecniche"
  },
  "6b21fb791ac0": {
   "en": "About",
   "t": "Informazioni"
  },
+ "6e80931a6890": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
+  "t": "Altro dalla serie: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">campagna Vraki West March</a>."
+ },
+ "6ff08835f559": {
+  "en": "Where the real lines come from",
+  "t": "Da dove vengono le battute vere"
+ },
  "70440046a3dc": {
   "en": "Notes",
   "t": "Note"
+ },
+ "754b1602d353": {
+  "en": "The voice check",
+  "t": "Il controllo della voce"
+ },
+ "79603a54e89b": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "Vuoi i numeri dal vivo di questa build? Sono in <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Statistiche per nerd</a>."
+ },
+ "7a596e51e00a": {
+  "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
+  "t": "Premendo il pulsante scarichi in questo browser un piccolo modello di confronto (circa 23 MB)."
+ },
+ "7ddd66b689c9": {
+  "en": "Try it",
+  "t": "Provalo"
+ },
+ "811938d4e1cf": {
+  "en": "servers that see your text",
+  "t": "server che vedono il tuo testo"
+ },
+ "893752efcb7f": {
+  "en": "real lines from the books",
+  "t": "battute vere dai libri"
  },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Lingua"
  },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "Tecnologie, e perché"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Il quadro generale"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Caricamento"
+ },
+ "9a3f719fb9f3": {
+  "en": "Getting the character's lines…",
+  "t": "Recupero le battute del personaggio…"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Non vedi il pulsante per installare? Apri questa pagina in Chrome (⋮ → Apri in Chrome), poi ⋮ → Installa app."
  },
+ "aa908a40ba51": {
+  "en": "characters",
+  "t": "personaggi"
+ },
+ "b26701674be9": {
+  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
+  "t": "Il modello di IA non è riuscito a funzionare sulla scheda grafica di questo computer. Una dimensione del modello più piccola potrebbe funzionare. (%error%)"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistiche per nerd"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "Ingrandisci"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,17 +203,41 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Installata! Aprila dalla schermata Home o dall’elenco delle app."
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "Non è stato possibile condividerla qui. L’indirizzo è {url}"
+ },
+ "c1d4ba3326d7": {
+  "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
+  "t": "Premendo il pulsante scarichi il modello di IA in questo browser. Servono circa %gb% GB di memoria grafica."
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "Scheda tecnica"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "Impostazioni"
+ },
+ "ca20ee1baff0": {
+  "en": "Crude",
+  "t": "Volgare"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Per installarla, apri questa pagina in Chrome, Edge o Samsung Internet. Su iPhone o iPad: Condividi → Aggiungi alla schermata Home."
  },
+ "ce1844114509": {
+  "en": "Rude",
+  "t": "Sgarbato"
+ },
  "cf01481f626d": {
   "en": "Privacy",
   "t": "Privacy"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "Foto"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -79,6 +247,14 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Su iPhone o iPad: tocca Condividi, poi Aggiungi alla schermata Home."
  },
+ "dccac7422693": {
+  "en": "Real lines it learned the voice from",
+  "t": "Battute vere da cui ha imparato la voce"
+ },
+ "e04869e4915e": {
+  "en": "Finding lines that fit…",
+  "t": "Cerco le battute adatte…"
+ },
  "e0aa31a2732c": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
   "t": "Realizzato con l'aiuto dell'IA a partire dagli originali dell'autore: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">dichiarazione sull'IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>."
@@ -87,8 +263,24 @@
   "en": "Install app",
   "t": "Installa app"
  },
+ "e96b8fe9803e": {
+  "en": "Loading the AI model…",
+  "t": "Carico il modello di IA…"
+ },
+ "f1674f707a3d": {
+  "en": "The site won't put that in a character's mouth. Try different words.",
+  "t": "Il sito non mette queste parole in bocca a un personaggio. Prova con parole diverse."
+ },
+ "fa893d87e1fa": {
+  "en": "Clean",
+  "t": "Pulito"
+ },
  "fc4a695f02a8": {
   "en": "App",
   "t": "App"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "Foto successiva"
  }
 }

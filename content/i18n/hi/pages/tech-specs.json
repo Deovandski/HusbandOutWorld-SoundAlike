@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "इससे साइट स्टैटिक और होस्ट करने में मुफ़्त रहती है, और आप जो लिखते हैं वह निजी रहता है। इसकी क़ीमत है एक बार का डाउनलोड और एक नया ब्राउज़र।"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "चुनाव:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "280 अक्षरों तक"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "पेज यह बता देता है"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "एक और दौर"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "ब्राउज़र में मॉडल क्यों?"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "सादी फ़ाइलें, और कुछ नहीं"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "क्या मॉडल पहले से सेव हैं?"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "एक पंक्ति साइट तक कैसे पहुँचती है"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "जाँच में फ़ेल"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "हर मॉडल अपने अलग बैकग्राउंड वर्कर में चलता है, इसलिए सोचते समय पेज कभी अटकता नहीं।"
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "साइट पर"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "अभी साइट पर: अरुकिया (52), अरोरा (7), एरी (196), एओरी (152), गबीरो (24), हैरी (207), हिरोमी (54), इटागीबा (184), इटानेमा (5), काइआना (9), किबे (69), माइआरा (9), नेफ़रटेरी (140), नीना (17), सिनोई (20), सोरा (45)।"
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "सबसे क़रीबी असली पंक्तियाँ ढूँढें"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "सिर्फ़ असली पंक्तियाँ सूची में आती हैं"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "AI की पंक्ति नया लेखन है, किताबों से कुछ नहीं, और पेज उसे ऐसा ही बताता है। उसके नीचे आप वे असली पंक्तियाँ खोल सकते हैं जो इसे दिखाई गई थीं, उनके खंड और अध्याय के साथ।"
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "अगला सवाल"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "उसे दिखाएँ"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "साइट का डेटा मिटाना"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "आपका ब्राउज़र"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "देखें स्पेक 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "सेव होता है:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "स्पेक 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "क्या इस ब्राउज़र में WebGPU है?"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "पहले पूछें, फिर एक बार डाउनलोड करें"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "कभी इस ब्राउज़र से बाहर नहीं जाता"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "आवाज़ कार्ड, पंक्तियों और आपके चुने फूहड़पन के हिसाब से"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "आपको सबसे अच्छी कोशिश दिखती है"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "एक व्यक्ति ने जाँचा, हर पात्र की एक फ़ाइल"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "पास"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "हाँ"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "स्पेक 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "स्टैंडर्ड मॉडल के लिए लगभग 1 GB"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "हर उद्धृत हिस्सा निकाला जाता है"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "भाषा और टेक्स्ट का आकार"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "बिल्ड के बाद अनुवादित"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "स्पेक 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "फूहड़पन का स्लाइडर तय करता है कि पात्र कितना रूखा हो सकता है, साफ़ से फूहड़ तक। 18 साल से कम उम्र के पात्र हल्का पर रुक जाते हैं, स्लाइडर चाहे जो कहे।"
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI तीन कोशिशें लिखता है"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "सिर्फ़ एक अंदाज़ा, समीक्षा के लिए"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "प्रकाशित किताबें"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "ताकि साइट ऑफ़लाइन खुले; तस्वीरें कभी नहीं"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "नहीं"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "सिर्फ़ इसी ब्राउज़र में सेव"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "\"कहें\" को एक बार दबाना"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "आगे बढ़ें"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "मतलब और आवाज़, दोनों को एक दूसरा, कहीं छोटा मॉडल मापता है जो वाक्यों को संख्याओं में बदलता है, ताकि मिलते-जुलते मतलब वाले वाक्य पास-पास आएँ। किसी कोशिश को आपके लिखे के क़रीब रहना होता है, और पात्र की अपनी पंक्तियों के भी काफ़ी क़रीब। नक़लें अक्षरों की तुलना से पकड़ी जाती हैं, इसलिए कोई कोशिश किताबों की कोई पंक्ति दोहराकर या आपका टेक्स्ट वैसे का वैसा लौटाकर पास नहीं हो सकती।"
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "इस नोट के साथ कि वह शायद ठीक न हो"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "सबसे क़रीबी असली पंक्तियाँ चुनने और हर जवाब जाँचने के लिए वाक्यों को संख्याओं में बदलना पड़ता है, जो तेज़ और छोटा काम है (लगभग 23 MB)। बड़ा मॉडल सिर्फ़ लिखता है। अनुवादित पेज पर यह ऐसा मॉडल है जो साइट की हर भाषा पढ़ता है (लगभग 120 MB), और असली पंक्तियाँ उस भाषा में किताबों के अनुवाद से आती हैं।"
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "HusbandOutWorld रिपॉज़िटरी से, कभी बदली नहीं जाती"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "हर पात्र का एक आवाज़ कार्ड है: वे कैसे बात करते हैं, इस पर लेखक के अपने नोट्स, और प्रकाशित किताबों (आर्क 1, खंड 1 से 3) से उनकी असली पंक्तियों का एक सेट। जब आप \"कहें\" दबाते हैं, तो पेज आपके लिखे के सबसे क़रीब असली पंक्तियाँ ढूँढता है, उन्हें आपके कंप्यूटर पर चल रहे एक छोटे AI मॉडल को दिखाता है, और उससे आपका टेक्स्ट उसी तरह कहने को कहता है। सिर्फ़ वही पात्र दिए जाते हैं जिनकी किताबों से कम से कम 5 असली पंक्तियाँ हैं।"
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "Qwen3.5 क्यों?"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "क्या यह पात्र जैसा लगता है?"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "फ़िलहाल छोड़ा गया"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "आपके ग्राफ़िक्स कार्ड पर Qwen3.5 चलाता है"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "आर्क 1, खंड 1 से 3"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "जब कोई कोशिश पास नहीं होती"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "आवाज़ कार्ड और असली पंक्तियाँ"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "कम से कम 5 असली पंक्तियाँ?"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "दो वर्कर क्यों?"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "उन्हें इस ब्राउज़र से लोड करें"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "एक व्यक्ति हर पंक्ति जाँचता है"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "तीन कोशिशें, कोई पास नहीं"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "आपके देखे पेजों की कॉपियाँ"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "कोड <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> पर है। आवाज़ की जाँच <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a> में है, और पंक्तियों का भंडार <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a> में।"
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "हर कोशिश के साथ क्या होता है"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "अनुवादित पेज पर, वही पंक्तियाँ उस भाषा में किताबों के HusbandOutWorld के अपने अनुवाद से आती हैं। हर पंक्ति अनुवादित पैराग्राफ़ में वहाँ के उद्धरणों के बीच उसकी जगह से ढूँढी जाती है। जब पैराग्राफ़ में उद्धरणों की संख्या अलग होती है, तो अंदाज़ा लगाने की बजाय उस भाषा के लिए वह पंक्ति छोड़ दी जाती है। अगर किसी पात्र के पास 5 से कम अनुवादित पंक्तियाँ बचती हैं, तो अंग्रेज़ी पंक्तियाँ इस्तेमाल होती हैं।"
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM इसे चलने के लिए तैयार देता है, तीन आकारों में: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B। स्टैंडर्ड मॉडल पिछले कुछ सालों के ज़्यादातर लैपटॉप पर ठीक चलता है।"
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "नए लेखन के रूप में चिह्नित, उन पंक्तियों के साथ जो इसे दिखाई गईं"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "तीन और कोशिशें"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "बाद के आर्क अप्रकाशित नोट्स हैं, इसलिए उन्हें कभी पढ़ा नहीं जाता: कोई स्पॉइलर नहीं। अगर मूल में किताब की कोई पंक्ति बदलती है, तो सूची दोबारा जाँचे जाने तक बिल्ड रुक जाता है, ताकि कोई बदली हुई पंक्ति बिना ध्यान में आए साइट तक न पहुँचे।"
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "क्या यह आपके टेक्स्ट या किताब की किसी पंक्ति की नक़ल है?"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "आपके टेक्स्ट के सबसे क़रीब 8 पंक्तियाँ, और 6 आम पंक्तियाँ"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "सबसे अच्छी दिखाएँ"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "मॉडल <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> से आते हैं, और उन्हें आपके ग्राफ़िक्स कार्ड पर चलाने वाला कोड GitHub से, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। बाक़ी सब <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">निजता</a> वाले हिस्से में है।"
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "मॉडल, इस साइट के स्टोरेज में"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "उनकी असली पंक्तियों से तुलना करके"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "क्या कहाँ जाता है"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "दूसरा, छोटा मॉडल क्यों?"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "स्पेक 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "किताबों से आपकी स्क्रीन तक"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "हर मर्ज पर साइट बनाता है"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "स्पेक 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "सादे पेज बनाता है"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "अंदर क्या-क्या है"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "यह एक <strong data-astro-cid-mlhdqss3=\"\">स्टैटिक साइट</strong> है: न सर्वर, न डेटाबेस, न अकाउंट और न कुकीज़। हर पेज पहले से बनी एक सादी फ़ाइल है। जिस हिस्से में सोचना पड़ता है, यानी री-राइट, वह आपके अपने कंप्यूटर पर होता है, इसलिए किसी सर्वर का ख़र्च नहीं और आप जो लिखते हैं वह कहीं नहीं भेजा जाता।"
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "HusbandOutWorld Sound-Alike कैसे काम करता है: आपके ब्राउज़र में AI मॉडल, आवाज़ की जाँच, असली पंक्तियाँ कहाँ से आती हैं और आपके कंप्यूटर पर क्या रहता है, फ़्लोचार्ट के साथ।"
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "आपकी सहमति के बाद, एक बार डाउनलोड"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "स्क्रिप्ट अंदाज़ा लगाती है कि किसने कहा"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "क्या इसका मतलब अब भी वही है जो आपने लिखा?"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "यह सब हटा देता है"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "क्या कोई पास हुई?"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "विचार और वर्णन छोड़ दिए जाते हैं"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "फेंक दी जाती है"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "छोटा मिलान मॉडल चलाता है"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "AI मॉडल ख़ुद चलाता है"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "\"कहें\" बंद रहता है और कुछ डाउनलोड नहीं होता"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "AI की एक कोशिश"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "आप लिखते हैं और पात्र चुनते हैं"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "स्पेक 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 भाषाएँ"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "लहजे वाले पात्र, जैसे सिनोई, की जाँच पहले सादे शब्दों में होती है। लहजा जाँच के बाद जोड़ा जाता है, क्योंकि छोटा मॉडल उसे पढ़ नहीं पाता। अनुवादित पेज पर कोई अतिरिक्त क़दम नहीं होता: अनुवादित पंक्तियों में पहले से वह लहजा है जो अनुवाद ने उन्हें दिया।"
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "आप जो लिखते हैं"
+ }
+}

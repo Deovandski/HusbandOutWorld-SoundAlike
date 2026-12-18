@@ -1,4 +1,12 @@
 {
+ "03f5b3c63036": {
+  "en": "Starts at the character's own level. Children can't go past Mild.",
+  "t": "캐릭터 본래의 수준에서 시작해요. 아이들은 ‘순함’을 넘을 수 없어요."
+ },
+ "087fef29493b": {
+  "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "t": "오로라는 인생에서 많은 일을 겪었지만 그 모든 걸 긍정적으로 버텨 낸 나이 든 여성이다. 그 경험 중 하나 때문에 그녀는 대신 산비 왕국을 집으로 삼게 되었다."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "본문으로 건너뛰기"
@@ -7,6 +15,134 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "언어와 글자 크기 선택은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 여러분의 기기 밖으로 나가지 않습니다."
  },
+ "0e3afed95d84": {
+  "en": "Your words, the way a character from the books would say them",
+  "t": "여러분의 말을, 책 속 캐릭터가 말하듯이"
+ },
+ "14602aa36653": {
+  "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
+  "t": "아루키아는 포웨이와 산비 왕국 사이 길에 있는 큰 다리를 중심으로 생긴 마을 출신이다. 더 나은 삶을 찾아, 그녀는 고생 끝에 가장 큰 교차로가 있는 도시로 왔다!"
+ },
+ "1744c59edc47": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
+  "t": "여러분의 컴퓨터에서 돌아가는 AI 모델이 다시 써요. WebGPU를 지원하는 최신 브라우저(데스크톱 Chrome이나 Edge, 또는 Safari 26)와 약 1GB의 한 번뿐인 다운로드가 필요해요."
+ },
+ "263024b5c777": {
+  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
+  "t": "큰 모델일수록 말투를 더 잘 따라 하지만 다운로드가 더 크고 더 강한 그래픽 카드가 필요해요. 표준 모델은 최근 몇 년 사이의 노트북 대부분에 맞아요."
+ },
+ "27c43321374a": {
+  "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "t": "가비로는 늘 영혼 에너지와 그 내부 작용에 대한 감이 있었지만, 남다른 능력을 가진 삶은 결국 그의 사회성에 영향을 미쳤다. 그는 누구보다도 연구 논문을 쏟아 내는 악명 높은 과학자가 되었지만, 이제는 아무도 술 한잔 하며 그 복잡한 세부 사항을 논의하려고 그와 마주 앉지 않는다."
+ },
+ "292116a02277": {
+  "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "t": "해리는 우리 세계 서쪽 어딘가에서 태어난 이방인이다. 평범한 삶을 살다가 심장마비로 쓰러져 죽었다."
+ },
+ "3867e52a1732": {
+  "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
+  "t": "입력한 내용은 이 브라우저 안에만 있어요. AI 모델은 여러분의 컴퓨터에서 돌아가므로, 여러분의 글은 어떤 서버에도 보내지지 않아요."
+ },
+ "3997732fc29f": {
+  "en": "Say it",
+  "t": "말해 줘"
+ },
+ "3c769675cd0f": {
+  "en": "Pilot",
+  "t": "시범"
+ },
+ "406d3ba6a406": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
+  "t": "어떻게 작동하는지 단계별 설명은 <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">기술 사양</a> 페이지에 있어요."
+ },
+ "4df02cc740c3": {
+  "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
+  "t": "연결 없이도 열리도록, 사이트는 방문한 페이지의 사본을 스타일과 스크립트와 함께 브라우저 저장소에 보관해요. 이미지는 절대 저장하지 않아요. 사본은 여러분의 기기에만 있고 어디에도 보내지지 않으며, 사이트 데이터를 지우면 함께 지워져요."
+ },
+ "517f821a3947": {
+  "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "t": "마이아라는 일란성 쌍둥이 자매인 야카밍과 똑같아 보인다. 무례한 말투까지도. 사실, 그녀는 야카밍보다 훨씬 더 무례하고 뻔뻔한 것 같다."
+ },
+ "5619551c3b35": {
+  "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
+  "t": "카이아나, 일명 “재치 있는 백색 시전자”—카이아나는 사람들이 자기를 그렇게 알아주길 바란다. 사람들 머릿속에 박히게 하려고 제복에 “QWWC”라고 수까지 놓았다."
+ },
+ "56e1a38b368b": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
+  "t": "이 웹사이트에는 쿠키도, 분석도, 광고도 없습니다. GitHub Pages에서 호스팅하므로 페이지를 보낼 때 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a>가 여러분의 IP 주소를 보게 됩니다. 질문은 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub 이슈</a>로 남겨 주세요."
+ },
+ "57dabad4d9cc": {
+  "en": "HusbandOutWorld Sound-Alike",
+  "t": "HusbandOutWorld Sound-Alike"
+ },
+ "5d165c18a201": {
+  "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "t": "이타지바는 오랫동안 산비를 다스려 온 왕이다. 그는 늘 하던 대로 직설적인 방식으로 백성을 돌보면서 하루하루 사는 걸 즐긴다. 중요한 건 어떻게 했느냐가 아니라 무엇을 했느냐니까—결국 사람들이 기억하는 건 그거니까."
+ },
+ "5fc81372c024": {
+  "en": "Large: for strong graphics cards, bigger download",
+  "t": "큼: 강한 그래픽 카드용, 더 큰 다운로드"
+ },
+ "671c9af13e0a": {
+  "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "t": "니나는 몸집이 가장 작지만, 에너지가 그걸 넘치도록 보상한다—어머니 네페르테리로서는 못마땅한 일이지만."
+ },
+ "75e65926f8f0": {
+  "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
+  "t": "뭔가를 입력하면 #HusbandOutWorld 캐릭터가 말하듯이 들려줘요. 여러분의 브라우저에서 직접 실행돼요."
+ },
+ "79b58c3e50f9": {
+  "en": "Who says it?",
+  "t": "누가 말할까요?"
+ },
+ "7dabb730e326": {
+  "en": "One-time download.",
+  "t": "한 번만 다운로드해요."
+ },
+ "87010b21d78f": {
+  "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "t": "이타네마는 가난한 어린 시절을 보냈고, 아버지 시노이의 도움으로 산비 성의 메이드가 되었다."
+ },
+ "8ce6e86172f4": {
+  "en": "What should they say?",
+  "t": "뭐라고 말하게 할까요?"
+ },
+ "8d2576338e64": {
+  "en": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "t": "네페르테리는 오랫동안 산비를 다스려 온 왕비이자, 왕에게 절실히 필요한 반쪽이다."
+ },
+ "8f6e8a12ea76": {
+  "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "t": "시노이는 은퇴 생활을 즐기며 이런저런 일을 하지만, 어쩌면 딸 이타네마를 더 나은 삶으로 키우느라 진 빚을 아직 갚고 있는지도 모른다. 그는 말이 많지도 않고, 다른 사람들과 어울리지도 않는다."
+ },
+ "9dc41099c5bd": {
+  "en": "Download and continue",
+  "t": "다운로드하고 계속하기"
+ },
+ "a1b744838d23": {
+  "en": "Model size",
+  "t": "모델 크기"
+ },
+ "adcaf8a3d5ef": {
+  "en": "Small: for older or weaker graphics cards",
+  "t": "작음: 오래되었거나 약한 그래픽 카드용"
+ },
+ "afd1201d3bb2": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "모델은 그렇다고 적힌 버튼을 누른 뒤에만 다운로드돼요. 모델은 <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a>(모델 파일)와 GitHub(그래픽 카드에서 AI 모델을 돌리는 코드)에서 오므로, 다운로드할 때 이 서비스들이 여러분의 IP 주소를 보게 돼요. 두 번 다운로드하지 않도록 브라우저가 모델을 이 사이트의 저장소에 보관하고, 사이트 데이터를 지우면 함께 지워져요."
+ },
+ "b22f667e73b7": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
+  "t": "거친 정도: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">무례함</span>"
+ },
+ "bce88162f7b5": {
+  "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
+  "t": "이 브라우저에 저장되니까 다음부터는 몇 초 만에 시작해요. 이 사이트의 데이터를 지우면 언제든 삭제할 수 있어요."
+ },
+ "bd835e1d2c7e": {
+  "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
+  "t": "히로미는 간듀에서 나고 자랐지만, 그의 마음은 어린 시절 그림책에서 본 넓고 푸른 바다를 늘 그리워했다. 세계를 탐험하기 시작하자 방랑벽이 너무 강해져서 같은 곳에서 그를 두 번 보기란 쉽지 않다!"
+ },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub 소스"
@@ -14,5 +150,29 @@
  "d9fcc47ab3dc": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
   "t": "이 웹사이트에는 쿠키도, 분석도, 광고도 없습니다. GitHub Pages에서 호스팅하므로 페이지를 보낼 때 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a>가 여러분의 IP 주소를 보게 됩니다. 질문은 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub 이슈</a>로 남겨 주세요."
+ },
+ "dba61e2e6478": {
+  "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
+  "t": "에이리는 최근 어머니 코에마의 뒤를 이어 산비의 새 킹 메이드로 뽑혔다. 그녀는 어머니가 남긴 큰 신발을 채울 뿐만 아니라, 다음 킹 메이드가 채워야 할 만큼 훨씬 더 크게 만들겠다고 모두에게 말한다."
+ },
+ "e22693e5511f": {
+  "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
+  "t": "에오리는 산비의 셋째 공주이자 공주들 중 가장 영리하다."
+ },
+ "ed6e6f8b862a": {
+  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "<a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>의 캐릭터를 고르고 뭔가를 입력하면, 그 캐릭터의 말투와 단어와 거친 정도로 돌려받을 수 있어요. 모든 것이 여러분의 브라우저에서 실행돼요: 입력한 내용은 어디에도 보내지지 않아요."
+ },
+ "eea31c53b8af": {
+  "en": "Standard: about 1 GB download",
+  "t": "표준: 약 1GB 다운로드"
+ },
+ "eed4434bab8c": {
+  "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "t": "키베는 고아원에서 자랐고, 가비로의 제자가 되면서 무에서 올라설 기회를 얻었다. 다소 무심한 태도 때문에 거칠어 보일 수도 있지만, 일은 해낸다—“엄밀히 말하면 끝냈다”는 식으로."
+ },
+ "f69ca0933cf7": {
+  "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "t": "소라는 사랑스러운 워제파리에스로, 메이드 일과 부모님의 비누 가게 일을 동시에 해내면서도 최선을 다하려는 열의 덕분에 많은 이들에게 사랑받는다. 왕국의 더 큰 이익을 위해서라면 수줍음도 제쳐 두고 일을 해낸다!"
  }
 }
