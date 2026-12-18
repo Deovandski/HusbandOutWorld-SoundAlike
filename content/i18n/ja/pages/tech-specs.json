@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "サイトを静的なまま無料でホストでき、入力した内容も外に出ないからです。代わりに、初回のダウンロードと新しいブラウザが必要です。"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "選択："
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "最大 280 文字"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "ページがそう伝える"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "もう 1 ラウンド"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "なぜブラウザの中でモデルを？"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "ただのファイルだけ"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "モデルはもう保存されている？"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "セリフがサイトに載るまで"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "チェック不合格"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "それぞれのモデルが専用のバックグラウンドワーカーで動くので、考えている間もページが固まりません。"
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "サイトに掲載"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "現在サイトに載っているキャラクター：アルキア（52）、アウロラ（7）、エイリ（196）、エオリ（152）、ガビロ（24）、ハリー（207）、ヒロミ（54）、イタジバ（184）、イタネマ（5）、カイアナ（9）、キベ（69）、マイアラ（9）、ネフェルテリ（140）、ニナ（17）、シノイ（20）、ソラ（45）。"
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "いちばん近い本物のセリフを探す"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "本物のセリフだけを載せる"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "AI のセリフは新しく書かれたもので、本からの引用ではありません。ページにもそう表示されます。その下で、AI が見せられた本物のセリフを、出典の巻と章と一緒に開いて見られます。"
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "次の質問へ"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "それを表示"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "サイトのデータを消去"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "あなたのブラウザ"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "仕様 03 を参照"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "保存先："
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "仕様 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "このブラウザは WebGPU に対応している？"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "先に確認してから、一度だけダウンロード"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "このブラウザから出ない"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "話し方カード、セリフ、選んだ下品さをもとに"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "いちばん良いものが表示される"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "人が確認、キャラクターごとに 1 ファイル"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "合格"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "はい"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "仕様 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "標準モデルで約 1 GB"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "引用部分をすべて取り出す"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "言語と文字サイズ"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "ビルドのあとで翻訳"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "仕様 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "下品さのスライダーは、キャラクターがどこまで乱暴になっていいかを、上品から下品まで変えます。18 歳未満のキャラクターは、スライダーがどうなっていても控えめまでです。"
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI が 3 回書いてみる"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "あくまで推測、確認用"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "出版済みの本"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "オフラインでも開けるように。画像は含まない"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "いいえ"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "このブラウザにだけ保存"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "「言わせる」を 1 回押すと"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "そのまま進む"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "意味と話し方は、どちらも 2 つめのずっと小さなモデルで測ります。このモデルは文を数値に変え、意味が近い文どうしが近くに並ぶようにします。試みは、あなたが入力した内容に近いままで、しかもキャラクター自身のセリフにも十分近くなければなりません。コピーは文字を比べて見つけるので、本のセリフを繰り返したり、あなたのテキストをそのまま返したりして合格することはできません。"
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "ずれているかもしれないという注意つきで"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "いちばん近い本物のセリフを選んだり、それぞれの答えをチェックしたりするには、文を数値に変える必要があります。これは速くて小さく済みます（約 23 MB）。大きいモデルは書くだけです。翻訳されたページでは、サイトが提供するすべての言語を読めるモデル（約 120 MB）を使い、本物のセリフはその言語に翻訳された本から取ります。"
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "HusbandOutWorld のリポジトリから、一切編集せずに"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "キャラクターにはそれぞれ話し方カードがあります。作者自身による話し方のメモと、出版された本（アーク 1、第 1〜3 巻）からの本物のセリフ一式です。「言わせる」を押すと、ページは入力した内容に最も近い本物のセリフを探し、あなたのパソコンで動く小さな AI モデルに見せて、あなたのテキストをその調子で言うよう頼みます。本の本物のセリフが 5 つ以上あるキャラクターだけが選べます。"
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "なぜ Qwen3.5？"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "キャラクターらしく聞こえる？"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "今は掲載しない"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "グラフィックカードで Qwen3.5 を動かす"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "アーク 1、第 1〜3 巻"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "どれも合格しなかったとき"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "話し方カードと本物のセリフ"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "本物のセリフが 5 つ以上？"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "なぜワーカーが 2 つ？"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "このブラウザから読み込む"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "人が 1 行ずつ確認"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "3 回試して、合格なし"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "訪れたページのコピー"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "コードは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> にあります。話し方チェックは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>、セリフのデータは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a> にあります。"
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "それぞれの試みに何が起きるか"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "翻訳されたページでは、同じセリフを、HusbandOutWorld 自身によるその言語への本の翻訳から取ります。それぞれのセリフは、翻訳された段落の中で、引用の並びの中での位置をもとに見つけます。段落の引用の数が違うときは、推測せずに、その言語ではそのセリフを外します。翻訳されたセリフが 5 つ未満になったキャラクターには、英語のセリフを使います。"
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM がすぐ動く形で、3 つのサイズで提供しています：Qwen3.5-0.8B、Qwen3.5-2B、Qwen3.5-4B。標準のモデルなら、ここ数年のたいていのノートパソコンで動きます。"
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "新しく書いたものと明記し、見せられたセリフも一緒に"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "さらに 3 回"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "後のアークは未出版のメモなので、一切読みません：ネタバレなしです。原作の本のセリフが変わると、リストをもう一度確認するまでビルドが止まるので、変わったセリフが気づかれないままサイトに載ることはありません。"
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "あなたのテキストや本のセリフをコピーしている？"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "あなたのテキストに最も近い 8 行と、典型的な 6 行"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "いちばん良いものを表示"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "モデルは <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> から、グラフィックカードでモデルを動かすコードは GitHub から取得するので、ダウンロードの際にはこれらのサービスにあなたの IP アドレスが伝わります。それ以外のことはすべて<a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">プライバシー</a>の欄にあります。"
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "モデル（このサイトのストレージ内）"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "本物のセリフと比べる"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "何がどこにあるか"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "なぜ 2 つめの小さなモデルが？"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "仕様 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "本からあなたの画面へ"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "マージのたびにサイトをビルド"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "仕様 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "ただのページをビルド"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "中で使っているもの"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "これは<strong data-astro-cid-mlhdqss3=\"\">静的サイト</strong>です：サーバーもデータベースもアカウントも Cookie もありません。どのページも前もって作ったただのファイルです。頭を使う部分、つまり書き換えはあなたのパソコンで行われるので、お金のかかるサーバーはなく、入力した内容もどこにも送られません。"
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "HusbandOutWorld Sound-Alike の仕組み：ブラウザの中の AI モデル、話し方チェック、本物のセリフの出どころ、あなたのパソコンに残るもの。フローチャート付き。"
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "同意したあと、一度だけダウンロード"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "誰が言ったかをスクリプトが推測"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "あなたが書いた意味のままになっている？"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "すべて削除される"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "合格したものはある？"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "心の声と地の文は除く"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "捨てる"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "小さな照合用モデルを動かす"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "AI モデルそのものを動かす"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "「言わせる」は押せないまま、何もダウンロードしない"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "AI の 1 回の試み"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "入力してキャラクターを選ぶ"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "仕様 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 言語"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "シノイのようになまりのあるキャラクターは、まず普通の言葉でチェックします。なまりはチェックのあとで付け加えます。小さいモデルではなまりが読めないからです。翻訳されたページではこの手順はありません。翻訳されたセリフには、翻訳でつけたなまりがすでに入っています。"
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "あなたが入力したもの"
+ }
+}

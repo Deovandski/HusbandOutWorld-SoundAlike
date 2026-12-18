@@ -1,4 +1,12 @@
 {
+ "03f5b3c63036": {
+  "en": "Starts at the character's own level. Children can't go past Mild.",
+  "t": "تبدأ من مستوى الشخصية نفسها. لا يمكن للأطفال تجاوز «خفيف»."
+ },
+ "087fef29493b": {
+  "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "t": "أورورا امرأة أكبر سنًا خبرت أشياء كثيرة في الحياة لكنها ظلت إيجابية رغم كل شيء. إحدى تلك التجارب أجبرتها على أن تتخذ مملكة سانبي وطنًا بدلًا من ذلك."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "انتقل إلى المحتوى"
@@ -7,6 +15,134 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "تُحفظ اختياراتك للغة وحجم النص في هذا المتصفح فقط، كي يتذكرها الموقع في المرة القادمة. ولا تغادر جهازك أبدًا."
  },
+ "0e3afed95d84": {
+  "en": "Your words, the way a character from the books would say them",
+  "t": "كلماتك، كما ستقولها شخصية من الكتب"
+ },
+ "14602aa36653": {
+  "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
+  "t": "جاءت أروكيا من قرية بُنيت حول جسر كبير على الطريق بين فورواي ومملكة سانبي. بحثًا عن حياة أفضل، شقّت طريقها بصعوبة إلى المدينة ذات أكبر مفترق طرق على الإطلاق!"
+ },
+ "1744c59edc47": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
+  "t": "نموذج ذكاء اصطناعي يعمل على حاسوبك أنت هو من يعيد الصياغة. يحتاج إلى متصفح حديث يدعم WebGPU (Chrome أو Edge على الحاسوب، أو Safari 26) وإلى تنزيل لمرة واحدة بحجم 1 غيغابايت تقريبًا."
+ },
+ "263024b5c777": {
+  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
+  "t": "النماذج الأكبر تتبع الصوت بشكل أفضل، لكن تنزيلها أكبر وتحتاج إلى بطاقة رسوميات أقوى. النموذج القياسي يناسب معظم الحواسيب المحمولة من السنوات القليلة الماضية."
+ },
+ "27c43321374a": {
+  "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "t": "كان لدى غابيرو دائمًا حدسٌ بطاقة الروح وآلياتها الداخلية، لكن حياةً من القدرات المتفوقة انتهت بالتأثير في مهاراته الاجتماعية؛ فجعلته عالمًا سيئ السمعة يُصدر الأوراق البحثية كما لا يفعل أحد، لكن لا أحد يجرؤ الآن على الجلوس معه لمناقشة تفاصيلها الدقيقة على كأس."
+ },
+ "292116a02277": {
+  "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "t": "هاري غريب وُلد في مكان ما في الجزء الغربي من عالمنا. كان يعيش حياة رتيبة حتى أصابته نوبة قلبية وسقط ميتًا."
+ },
+ "3867e52a1732": {
+  "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
+  "t": "ما تكتبه يبقى في هذا المتصفح. نماذج الذكاء الاصطناعي تعمل على حاسوبك أنت، لذا لا يُرسَل نصك أبدًا إلى أي خادم."
+ },
+ "3997732fc29f": {
+  "en": "Say it",
+  "t": "قُلها"
+ },
+ "3c769675cd0f": {
+  "en": "Pilot",
+  "t": "تجريبي"
+ },
+ "406d3ba6a406": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
+  "t": "طريقة العمل خطوة بخطوة موجودة في صفحة <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">المواصفات التقنية</a>."
+ },
+ "4df02cc740c3": {
+  "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
+  "t": "كي يفتح الموقع دون اتصال، يحفظ نسخًا من الصفحات التي تزورها، مع أنماطها وسكربتاتها، في تخزين متصفحك. لا تُحفظ الصور أبدًا. تبقى النسخ على جهازك ولا تُرسَل إلى أي مكان؛ ومسح بيانات الموقع يزيلها."
+ },
+ "517f821a3947": {
+  "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "t": "تبدو مايارا مطابقة لأختها التوأم ياكاميم، حتى في كلامها الفظ. بل تبدو أكثر فظاظة ووقاحة من ياكاميم بكثير."
+ },
+ "5619551c3b35": {
+  "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
+  "t": "كايانا، المعروفة أيضًا بـ «الساحرة البيضاء سريعة البديهة»، هكذا تريدك كايانا أن تعرفها. بل ذهبت إلى حد خياطة «QWWC» على زيها كي يلتصق الاسم بأذهان الناس."
+ },
+ "56e1a38b368b": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
+  "t": "لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات تحليل ولا إعلانات. الموقع مستضاف على GitHub Pages، لذا يرى <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> عنوان IP الخاص بك عندما يرسل إليك الصفحة. الأسئلة على <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">مشكلات GitHub</a>."
+ },
+ "57dabad4d9cc": {
+  "en": "HusbandOutWorld Sound-Alike",
+  "t": "HusbandOutWorld Sound-Alike"
+ },
+ "5d165c18a201": {
+  "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "t": "إيتاجيبا ملك سانبي منذ زمن طويل. يستمتع بالعيش يومًا بيوم بينما يرعى شعبه بطريقته المباشرة المعتادة، لأن المهم هو ما فعلته لا كيف فعلته، ففي النهاية هذا ما يتذكره الناس."
+ },
+ "5fc81372c024": {
+  "en": "Large: for strong graphics cards, bigger download",
+  "t": "كبير: لبطاقات الرسوميات القوية، تنزيل أكبر"
+ },
+ "671c9af13e0a": {
+  "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "t": "نينا الأصغر حجمًا، لكن طاقتها تعوّض ذلك وأكثر، مما يزعج أمها نفرتيري."
+ },
+ "75e65926f8f0": {
+  "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
+  "t": "اكتب شيئًا واسمعه كما ستقوله شخصية من #HusbandOutWorld. يعمل في متصفحك أنت."
+ },
+ "79b58c3e50f9": {
+  "en": "Who says it?",
+  "t": "من يقولها؟"
+ },
+ "7dabb730e326": {
+  "en": "One-time download.",
+  "t": "تنزيل لمرة واحدة."
+ },
+ "87010b21d78f": {
+  "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "t": "جاءت إيتانيما من طفولة فقيرة، وبمساعدة والدها سينوي أصبحت خادمة في قلعة سانبي."
+ },
+ "8ce6e86172f4": {
+  "en": "What should they say?",
+  "t": "ماذا تريدها أن تقول؟"
+ },
+ "8d2576338e64": {
+  "en": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "t": "نفرتيري ملكة سانبي منذ زمن طويل والنصف الآخر الذي يحتاجه الملك بشدة."
+ },
+ "8f6e8a12ea76": {
+  "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "t": "يعمل سينوي في أعمال متفرقة بينما يستمتع بتقاعده، لكن ربما ما زال يسدد ديونه بعد أن ربّى ابنته إيتانيما لتحظى بحياة أفضل. ليس ممن يتكلمون كثيرًا أو حتى يخالطون الآخرين."
+ },
+ "9dc41099c5bd": {
+  "en": "Download and continue",
+  "t": "نزّل وتابع"
+ },
+ "a1b744838d23": {
+  "en": "Model size",
+  "t": "حجم النموذج"
+ },
+ "adcaf8a3d5ef": {
+  "en": "Small: for older or weaker graphics cards",
+  "t": "صغير: لبطاقات الرسوميات الأقدم أو الأضعف"
+ },
+ "afd1201d3bb2": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "لا تُنزَّل النماذج إلا بعد أن تضغط زرًا يقول ذلك. وهي تأتي من <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (ملفات النماذج) ومن GitHub (الشيفرة التي تشغّل نموذج الذكاء الاصطناعي على بطاقة الرسوميات)، لذا ترى هذه الخدمات عنوان IP الخاص بك عند التنزيل. يحفظ المتصفح النماذج في تخزين هذا الموقع كي لا تنزّلها مرتين؛ ومسح بيانات الموقع يزيلها."
+ },
+ "b22f667e73b7": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
+  "t": "درجة الفظاظة: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">وقح</span>"
+ },
+ "bce88162f7b5": {
+  "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
+  "t": "يُحفظ في هذا المتصفح، فيبدأ في المرة القادمة خلال ثوانٍ. يمكنك حذفه متى شئت بمسح بيانات هذا الموقع."
+ },
+ "bd835e1d2c7e": {
+  "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
+  "t": "وُلد هيرومي ونشأ في غانديو، لكن قلبه كان يتوق إلى البحر الأزرق الواسع الذي رآه في كتب الصور في طفولته. وما إن بدأ يستكشف العالم حتى صار شغفه بالترحال قويًا لدرجة أنك نادرًا ما تراه في المكان نفسه مرتين!"
+ },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "الشيفرة المصدرية على GitHub"
@@ -14,5 +150,29 @@
  "d9fcc47ab3dc": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
   "t": "لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات تحليل ولا إعلانات. الموقع مستضاف على GitHub Pages، لذا يرى <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> عنوان IP الخاص بك عندما يرسل إليك الصفحة. الأسئلة على <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">مشكلات GitHub</a>."
+ },
+ "dba61e2e6478": {
+  "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
+  "t": "انتُخبت إيري مؤخرًا خادمةً ملكية جديدة لسانبي، خلفًا لأمها كويما. تقول للجميع إنها لن تملأ الحذاء الكبير الذي تركته أمها فحسب، بل ستجعله أكبر بكثير لتملأه الخادمة الملكية التالية."
+ },
+ "e22693e5511f": {
+  "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
+  "t": "إيوري الأميرة الثالثة لسانبي وأذكى الأميرات."
+ },
+ "ed6e6f8b862a": {
+  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "اختر شخصية من <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>، واكتب شيئًا، واستعده بنبرتها وألفاظها وفظاظتها. كل شيء يعمل في متصفحك أنت: لا يُرسَل أي شيء تكتبه إلى أي مكان."
+ },
+ "eea31c53b8af": {
+  "en": "Standard: about 1 GB download",
+  "t": "قياسي: تنزيل بحجم 1 غيغابايت تقريبًا"
+ },
+ "eed4434bab8c": {
+  "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "t": "نشأ كيبي في دار أيتام وحظي بفرصة للصعود من لا شيء بأن أصبح تلميذ غابيرو. قد يبدو سلوكه المنفصل نوعًا ما فظًّا، لكنه سينجز العمل، بطريقة «أُنجز من الناحية التقنية»."
+ },
+ "f69ca0933cf7": {
+  "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "t": "سورا ووزيفاريس محبوبة، يعشقها كثيرون لحرصها على بذل أفضل ما لديها وهي توفق بين عملها خادمةً ومتجر الصابون الخاص بوالديها في آن واحد. تضع خجلها جانبًا لتنجز الأمور من أجل المصلحة العليا للمملكة!"
  }
 }

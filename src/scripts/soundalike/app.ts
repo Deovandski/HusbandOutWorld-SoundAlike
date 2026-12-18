@@ -5,8 +5,8 @@ import { t } from '../i18n.ts';
 import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
-  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, guard, judge, maxCrudeness, modelId, pickExamples, slur,
-  voiceBar, type Line, type ModelSize, type Verdict, type Voice,
+  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, embedModelFor, guard, inLanguage, judge, maxCrudeness,
+  modelId, pickExamples, siteLang, slur, voiceBar, type Line, type ModelSize, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
 
@@ -17,6 +17,11 @@ const fill = (text: string, vars: Record<string, string>) => text.replace(/%(\w+
 
 /** Rounds of tries before the page shows its best answer anyway (each round asks the model for three). */
 const ROUNDS = 2;
+
+/** The page's language. On a translated page the character's real lines come from that translation of the books, and
+ *  a multilingual embedding model compares them (the English one can't read other languages). */
+const LANG = siteLang(document.documentElement.lang);
+const EMBED_MODEL = embedModelFor(LANG);
 
 const voices = new Map<string, SiteVoice>();
 const lineVecs = new Map<string, number[][]>();
@@ -32,14 +37,23 @@ async function getVoice(id: string): Promise<SiteVoice> {
   if (have) return have;
   const res = await fetch(url(`voices/${id}.json`));
   if (!res.ok) throw new Error(`voices/${id}.json: ${res.status}`);
-  const v = (await res.json()) as SiteVoice;
+  let v = (await res.json()) as SiteVoice;
+  if (LANG !== 'en') {
+    // The same lines in this page's language (voices/<lang>/<id>.json). Without it the English lines are used.
+    const tr = await fetch(url(`voices/${LANG}/${id}.json`));
+    if (tr.ok) v = inLanguage(v, (await tr.json()) as { h: string; text: string }[]);
+  }
   voices.set(id, v);
   return v;
 }
 
-/** transformers.js keeps its downloads in a Cache Storage bucket with this name. */
+/** transformers.js keeps its downloads in a Cache Storage bucket named transformers-cache, one entry per file. */
 async function embedSaved(): Promise<boolean> {
-  try { return 'caches' in self && (await caches.has('transformers-cache')); } catch { return false; }
+  try {
+    if (!('caches' in self) || !(await caches.has('transformers-cache'))) return false;
+    const keys = await (await caches.open('transformers-cache')).keys();
+    return keys.some((r) => r.url.includes(EMBED_MODEL) && r.url.endsWith('.onnx'));
+  } catch { return false; }
 }
 
 export function start(): void {
@@ -104,7 +118,7 @@ export function start(): void {
     let v = lineVecs.get(voice.id);
     if (!v) {
       step(t('sa-matching'));
-      v = await e.embed(voice.lines.map((l) => l.text), (f) => step(t('sa-loading-embed'), f));
+      v = await e.embed(voice.lines.map((l) => l.text), EMBED_MODEL, (f) => step(t('sa-loading-embed'), f));
       lineVecs.set(voice.id, v);
     }
     return v;
@@ -112,12 +126,12 @@ export function start(): void {
 
   async function rewrite(e: Engines, voice: SiteVoice, text: string, model: string) {
     const vecs = await vecsFor(e, voice);
-    const [q] = await e.embed([text]);
+    const [q] = await e.embed([text], EMBED_MODEL);
     const examples = pickExamples(q, voice.lines, vecs);
     await e.loadModel(model, (f) => step(t('sa-loading-model'), f));
     const shown = voice.dialect ? [] : examples;
     const level = Math.min(Number(crude.value), maxCrudeness(voice));
-    const messages = buildMessages(voice, shown, text, level);
+    const messages = buildMessages(voice, shown, text, level, LANG);
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
     // read the accent; their lines are compared by letters only, accent or not.
     const centre = voice.dialect ? null : centroid(vecs);
@@ -129,7 +143,7 @@ export function start(): void {
       step(round === 1 ? t('sa-writing') : t('sa-retrying'));
       const raw = await e.generate(messages, 3);
       const candidates = raw.map((r) => applySwaps(cleanOutput(r, voice), voice.swaps));
-      const candVecs = await e.embed(candidates.map((c) => c || ' '));
+      const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
       const verdict = judge(candidates, candVecs, q, centre, voice.lines, text, passBar);
       if (verdict.index < 0) continue;
       if (!best || (verdict.ok && !best.verdict.ok) || (verdict.ok === best.verdict.ok && verdict.meaning > best.verdict.meaning)) {
@@ -165,7 +179,7 @@ export function start(): void {
       if (!fromConsent && (needEmbed || needModel)) {
         $('sa-consent-text').textContent = needModel
           ? fill(t('sa-consent-model'), { gb: ((await e.vramNeeded(model)) / 1024).toFixed(1) })
-          : t('sa-consent-embed');
+          : t(LANG === 'en' ? 'sa-consent-embed' : 'sa-consent-embed-multi');
         consent.hidden = false;
         progress.hidden = true;
         return;

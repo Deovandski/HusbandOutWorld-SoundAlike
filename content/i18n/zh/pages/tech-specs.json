@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "这样网站可以保持静态、免费托管，你输入的内容也能保持私密。代价是一次性下载和一个新版浏览器。"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "选择："
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "最多 280 个字符"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "页面会说明"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "再来一轮"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "为什么在浏览器里运行模型？"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "只有普通文件，别无其他"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "模型已经保存了吗？"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "一句台词如何上到网站"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "未通过检查"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "每个模型都在各自的后台线程里运行，所以它思考时页面永远不会卡住。"
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "上线"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "目前在网站上的有：阿露琪娅（52）、奥萝拉（7）、艾莉（196）、埃奥丽（152）、加比罗（24）、哈利（207）、弘美（54）、伊塔吉巴（184）、伊塔内玛（5）、凯阿娜（9）、基贝（69）、迈阿拉（9）、奈菲尔特丽（140）、妮娜（17）、西诺伊（20）、索拉（45）。"
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "找出最接近的真实台词"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "只列出真正的台词"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "AI 写的台词是新写的内容，不是书里的，页面也会这样标注。在它下方，你可以展开它参考过的真实台词，并看到它们出自哪一卷哪一章。"
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "下一个问题"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "显示它"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "清除本站数据"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "你的浏览器"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "见规格 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "保存到："
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "规格 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "这个浏览器支持 WebGPU 吗？"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "先询问，然后只下载一次"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "永远不会离开这个浏览器"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "依据口吻卡、这些台词和你选择的粗俗程度"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "你会看到最好的一次"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "经人工检查，每个角色一个文件"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "通过"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "是"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "规格 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "标准模型约 1 GB"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "取出每一段引语"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "语言和文字大小"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "在构建之后翻译"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "规格 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "粗俗程度滑块决定角色可以有多粗，从干净到粗俗。未满 18 岁的角色最多只到温和，不管滑块怎么设。"
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI 尝试写三次"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "只是猜测，留待审核"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "已出版的书"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "让网站可以离线打开；从不包括图片"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "否"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "只保存在这个浏览器里"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "按一次“说出来”"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "继续"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "意思和口吻都由第二个小得多的模型来衡量，它会把句子变成数字，让意思相近的句子靠得很近。一次尝试必须和你输入的内容保持接近，也要和角色本人的台词足够接近。照抄是通过比较字母来发现的，所以一次尝试不能靠重复书中的台词或把你的文字原样交回来通过。"
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "并附注说明可能不太准"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "挑选最接近的真实台词并检查每个回答，需要把句子变成数字，这一步又快又小（约 23 MB）。大模型只负责写。在翻译页面上，它是一个能读懂本站所有语言的模型（约 120 MB），真实台词则来自该语言的书籍译本。"
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "来自 HusbandOutWorld 仓库，从不编辑"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "每个角色都有一张口吻卡：作者本人关于他们说话方式的笔记，加上一组他们在已出版书中（第 1 弧，第 1 至 3 卷）的真实台词。当你按下“说出来”时，页面会找出与你输入内容最接近的真实台词，把它们交给在你电脑上运行的小型 AI 模型，并让它用那种方式说出你的文字。只有在书中至少有 5 句真实台词的角色才会提供。"
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "为什么选 Qwen3.5？"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "它听起来像这个角色吗？"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "暂不收录"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "在你的显卡上运行 Qwen3.5"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "第 1 弧，第 1 至 3 卷"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "没有一次通过时"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "口吻卡和真实台词"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "至少有 5 句真实台词？"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "为什么用两个后台线程？"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "从这个浏览器加载"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "由人逐句检查"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "三次尝试，都没通过"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "你访问过的页面副本"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "代码在 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> 上。口吻检查在 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a> 中，台词库在 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a> 中。"
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "每次尝试会经历什么"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "在翻译页面上，同样的台词来自 HusbandOutWorld 自己把这些书翻译成该语言的译本。每句台词是根据它在翻译段落中各段引语里的位置找到的。如果段落中的引语数量不同，这句台词在该语言中就会被省略，而不是去猜。如果一个角色最后的翻译台词少于 5 句，就会改用英文台词。"
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM 提供了现成可运行的版本，共三种大小：Qwen3.5-0.8B、Qwen3.5-2B、Qwen3.5-4B。标准模型适合近几年的大多数笔记本电脑。"
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "标注为新写的内容，并附上它参考过的台词"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "再试三次"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "后面的弧还是未出版的笔记，所以从不读取：不会剧透。如果原作中的某句台词改变了，构建会停下来，直到清单重新检查过，所以改动过的台词绝不会在无人察觉的情况下出现在网站上。"
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "它是否照抄了你的文字或书中的台词？"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "与你的文字最接近的 8 句，外加 6 句典型台词"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "显示最好的一个"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>，在你的显卡上运行它们的代码来自 GitHub，所以下载时这些服务会看到你的 IP 地址。其他一切都在<a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">隐私</a>部分。"
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "模型，保存在本站的存储空间里"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "与他们的真实台词比较"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "什么放在哪里"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "为什么要第二个更小的模型？"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "规格 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "从书本到你的屏幕"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "每次合并都会构建网站"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "规格 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "构建普通页面"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "底层用了什么"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "这是一个<strong data-astro-cid-mlhdqss3=\"\">静态网站</strong>：没有服务器、没有数据库、没有账号，也没有 Cookie。每个页面都是事先做好的普通文件。需要动脑的部分，也就是改写，在你自己的电脑上进行，所以不用为服务器付钱，你输入的任何内容也不会被发送到任何地方。"
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "HusbandOutWorld Sound-Alike 的工作原理：浏览器里的 AI 模型、口吻检查、真实台词的来源，以及哪些内容留在你的电脑上，附流程图。"
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "在你同意后下载一次"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "脚本猜测是谁说的"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "它的意思还和你写的一样吗？"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "会删除以上全部"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "有通过的吗？"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "想法和叙述不包括在内"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "丢弃"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "运行小型匹配模型"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "自己运行 AI 模型"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "“说出来”保持关闭，不会下载任何内容"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "AI 的一次尝试"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "你输入内容并选一个角色"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "规格 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 种语言"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "像西诺伊这样有口音的角色，会先用普通的话来检查。口音在检查之后才加上，因为小模型读不懂它。在翻译页面上没有这一步：翻译后的台词已经带有译文赋予它们的口音。"
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "你输入的内容"
+ }
+}

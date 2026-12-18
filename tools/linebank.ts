@@ -150,6 +150,85 @@ export function serialize(lines: BankLine[]): string {
   return `[\n${lines.map((l) => `  ${JSON.stringify(l)}`).join(',\n')}\n]\n`;
 }
 
+/** Translated lines: the same lines in each language the site offers, taken from HusbandOutWorld's own translations of
+ *  the novels (content/i18n/<lang>/pages/novel/vol-<n>/, each segment {en, t}). A translated line is used only when
+ *  its paragraph is found and the translation has as many quotes as the English, so the same quote can be picked by
+ *  its place. Anything else is left out for that language, never guessed. */
+export function plain(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\\([!\-*_.#()[\]>+`~|])/g, '$1').replace(/\*/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+
+/** The quote marks each translation of the novels uses (checked against HusbandOutWorld's content/i18n). Only that
+ *  language's own marks are tried, since another pair can give the right count by chance and pick up narration. */
+const QUOTE_MARKS: Record<string, [string, string]> = { ja: ['「', '」'], de: ['„', '“'], fr: ['«', '»'], ar: ['«', '»'] };
+export const quoteMarks = (lang: string): [string, string] => QUOTE_MARKS[lang] ?? ['“', '”'];
+
+/** The quoted pieces of a translated paragraph for one pair of marks. A quote left open runs to the end. */
+export function quotesWith(text: string, [open, close]: [string, string]): string[] {
+  const out: string[] = [];
+  for (let i = text.indexOf(open); i >= 0; ) {
+    let j = text.indexOf(close, i + open.length);
+    if (j < 0) j = text.length;
+    const q = text.slice(i + open.length, j).trim();
+    if (q) out.push(q);
+    i = j >= text.length ? -1 : text.indexOf(open, j + close.length);
+  }
+  return out;
+}
+
+export interface Segment { en: string; t: string }
+
+/** Every translated segment of the three published volumes in one language, as plain text. */
+export function novelSegments(lore: string, lang: string): Segment[] {
+  const out: Segment[] = [];
+  const dir = path.join(lore, 'content/i18n', lang, 'pages/novel');
+  if (!fs.existsSync(dir)) return out;
+  const files: string[] = [];
+  for (const { vol } of VOLUMES) {
+    const sub = path.join(dir, `vol-${vol}`);
+    if (fs.existsSync(sub)) files.push(...fs.readdirSync(sub).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(sub, f)));
+  }
+  for (const f of files) {
+    const data = JSON.parse(fs.readFileSync(f, 'utf8')) as Record<string, { en: string; t?: string }>;
+    for (const key of Object.keys(data).sort()) {
+      const { en, t } = data[key];
+      if (t && en.includes('“')) out.push({ en: plain(en), t: plain(t) });
+    }
+  }
+  return out;
+}
+
+/** The translation of one English quote, or undefined when it can't be matched for sure. */
+export function translateQuote(q: Pick<Quote, 'text' | 'paragraph'>, segments: Segment[], byEn: Map<string, Segment>, lang: string): string | undefined {
+  const para = plain(q.paragraph);
+  const seg = byEn.get(para) ?? segments.find((s) => s.en.includes(para));
+  if (!seg) return undefined;
+  const en = quotesIn(seg.en).map((x) => clean(x.text));
+  const i = en.indexOf(q.text);
+  if (i < 0) return undefined;
+  const t = quotesWith(seg.t, quoteMarks(lang));
+  return t.length === en.length ? t[i] : undefined;
+}
+
+/** One character's lines in one language: { h, text } for every reviewed line that could be matched, sorted by hash. */
+export function translatedBank(reviewed: Record<string, string>, quotes: Quote[], segments: Segment[], lang: string): { h: string; text: string }[] {
+  const byEn = new Map(segments.map((s) => [s.en, s]));
+  const out: { h: string; text: string }[] = [];
+  for (const h of Object.keys(reviewed).sort()) {
+    // The same words can be said in more than one place: try each until one matches.
+    for (const q of quotes.filter((x) => x.h === h)) {
+      const text = translateQuote(q, segments, byEn, lang);
+      if (text) { out.push({ h, text }); break; }
+    }
+  }
+  return out;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -173,20 +252,31 @@ function main() {
     return;
   }
   const dir = path.join(ROOT, 'content/lines');
+  const languages = (JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8')) as { languages: string[] }).languages;
+  const segments = new Map(languages.map((lang) => [lang, novelSegments(lore, lang)] as const));
+  const write = (rel: string, text: string): boolean => {
+    const out = path.join(ROOT, rel);
+    const before = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+    if (args.includes('--check')) {
+      if (before !== text) { console.error(`out of date: ${rel}`); return false; }
+      return true;
+    }
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    if (before !== text) fs.writeFileSync(out, text);
+    return true;
+  };
   let stale = 0;
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     const id = file.replace(/\.json$/, '');
     const reviewed = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Record<string, string>;
-    const text = serialize(bankFor(id, reviewed, quotes));
-    const out = path.join(ROOT, 'src/data/lines', file);
-    const before = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
-    if (args.includes('--check')) {
-      if (before !== text) { console.error(`out of date: src/data/lines/${file}`); stale++; }
-      continue;
+    if (!write(`src/data/lines/${file}`, serialize(bankFor(id, reviewed, quotes)))) stale++;
+    const counts: string[] = [];
+    for (const lang of languages) {
+      const bank = translatedBank(reviewed, quotes, segments.get(lang) ?? [], lang);
+      if (!write(`src/data/lines/${lang}/${file}`, `[\n${bank.map((l) => `  ${JSON.stringify(l)}`).join(',\n')}\n]\n`)) stale++;
+      counts.push(`${lang} ${bank.length}`);
     }
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    if (before !== text) fs.writeFileSync(out, text);
-    console.log(`${id}: ${Object.keys(reviewed).length} lines`);
+    if (!args.includes('--check')) console.log(`${id}: ${Object.keys(reviewed).length} lines (${counts.join(', ')})`);
   }
   if (stale) process.exit(1);
 }

@@ -1,15 +1,91 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "شارك هذه الصفحة"
+ },
+ "013096ec2b0c": {
+  "en": "What happens when you press Say it",
+  "t": "ما يحدث عندما تضغط «قُلها»"
+ },
  "0162a4a0be42": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "من صنع <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. الشيفرة بموجب <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">ترخيص MIT</a>."
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "لغات"
+ },
+ "03ae770c9ae2": {
+  "en": "The first tries didn't sound right, so the AI is trying again…",
+  "t": "المحاولات الأولى لم تكن مقنعة، لذا يحاول الذكاء الاصطناعي من جديد…"
+ },
+ "04b2ff623c11": {
+  "en": "AI-written in the style of %name%. Not from the books.",
+  "t": "كتبها الذكاء الاصطناعي بأسلوب %name%. ليست من الكتب."
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "الصورة السابقة"
+ },
+ "13432871e76f": {
+  "en": "This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.",
+  "t": "لا يستطيع هذا المتصفح تشغيل إعادة الصياغة بالذكاء الاصطناعي. يحتاج إلى WebGPU، الموجود في الإصدارات الحديثة من Chrome وEdge على الحاسوب، وفي Safari 26. لم يُنزَّل أي شيء."
+ },
+ "141e339ec566": {
+  "en": "Downloading the small matching model…",
+  "t": "جارٍ تنزيل نموذج المطابقة الصغير…"
+ },
+ "1525e089fa60": {
+  "en": "That's too long. Keep it to a few sentences.",
+  "t": "هذا طويل جدًا. اكتفِ ببضع جمل."
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "أنت تستخدم التطبيق المثبَّت."
  },
+ "17538a96b8c3": {
+  "en": "Mild",
+  "t": "خفيف"
+ },
+ "1b8c7540352f": {
+  "en": "Something went wrong: %error%",
+  "t": "حدث خطأ ما: %error%"
+ },
+ "1bac7a110aed": {
+  "en": "This one may not sound much like the character. Press the button to try again.",
+  "t": "قد لا تشبه هذه النسخة الشخصية كثيرًا. اضغط الزر لتحاول مرة أخرى."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "تم نسخ الرابط. الصقه في أي مكان."
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "ما تحت الغطاء"
+ },
+ "236a41f97f39": {
+  "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
+  "t": "لم ينجح الذكاء الاصطناعي في إعادة صياغة حقيقية هذه المرة. اضغط الزر لتحاول مرة أخرى."
+ },
+ "340e89d039e6": {
+  "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
+  "t": "الضغط على الزر ينزّل نموذج مطابقة يقرأ لغة هذه الصفحة (نحو 120 ميغابايت) إلى هذا المتصفح."
+ },
+ "38593d886c2e": {
+  "en": "model sizes",
+  "t": "أحجام للنموذج"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "حجم النص"
+ },
+ "3da636ffc5ce": {
+  "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
+  "t": "كيف يحوّل الموقع ما تكتبه إلى صوت شخصية: ما الذي يعمل وأين، ومن أين تأتي الجمل، وكيف تُرمى الإجابة السيئة قبل أن تراها."
+ },
+ "4414dc4de106": {
+  "en": "Type something first.",
+  "t": "اكتب شيئًا أولًا."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -19,33 +95,101 @@
   "en": "Menu",
   "t": "القائمة"
  },
+ "5d7ac1446052": {
+  "en": "Writing it in their voice…",
+  "t": "جارٍ كتابتها بصوت الشخصية…"
+ },
+ "602c3380912e": {
+  "en": "What stays on your computer",
+  "t": "ما الذي يبقى على حاسوبك"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "القائمة الرئيسية"
+ },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "المواصفات التقنية"
  },
  "6b21fb791ac0": {
   "en": "About",
   "t": "حول"
  },
+ "6e80931a6890": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
+  "t": "المزيد من السلسلة: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">حملة فراكي ويست مارش</a>."
+ },
+ "6ff08835f559": {
+  "en": "Where the real lines come from",
+  "t": "من أين تأتي الجمل الحقيقية"
+ },
  "70440046a3dc": {
   "en": "Notes",
   "t": "ملاحظات"
+ },
+ "754b1602d353": {
+  "en": "The voice check",
+  "t": "فحص الصوت"
+ },
+ "79603a54e89b": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "هل تريد الأرقام الحية لهذا البناء بالذات؟ تجدها في <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">إحصاءات للمهووسين</a>."
+ },
+ "7a596e51e00a": {
+  "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
+  "t": "الضغط على الزر ينزّل نموذج مطابقة صغيرًا (نحو 23 ميغابايت) إلى هذا المتصفح."
+ },
+ "7ddd66b689c9": {
+  "en": "Try it",
+  "t": "جرّبها"
+ },
+ "811938d4e1cf": {
+  "en": "servers that see your text",
+  "t": "خوادم ترى نصك"
+ },
+ "893752efcb7f": {
+  "en": "real lines from the books",
+  "t": "جمل حقيقية من الكتب"
  },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "اللغة"
  },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "الأدوات، ولماذا"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "الصورة الكاملة"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "جارٍ التحميل"
+ },
+ "9a3f719fb9f3": {
+  "en": "Getting the character's lines…",
+  "t": "جارٍ جلب جمل الشخصية…"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "لا يوجد زر تثبيت؟ افتح هذه الصفحة في Chrome (⋮ ← فتح في Chrome)، ثم ⋮ ← تثبيت التطبيق."
  },
+ "aa908a40ba51": {
+  "en": "characters",
+  "t": "شخصيات"
+ },
+ "b26701674be9": {
+  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
+  "t": "لم يستطع نموذج الذكاء الاصطناعي العمل على بطاقة الرسوميات في هذا الحاسوب. قد ينجح حجم نموذج أصغر. (%error%)"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "إحصاءات للمهووسين"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "تكبير"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,17 +203,41 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "تم التثبيت! افتحه من الشاشة الرئيسية أو قائمة التطبيقات."
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "تعذّرت المشاركة هنا. العنوان هو {url}"
+ },
+ "c1d4ba3326d7": {
+  "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
+  "t": "الضغط على الزر ينزّل نموذج الذكاء الاصطناعي إلى هذا المتصفح. يحتاج إلى نحو %gb% غيغابايت من ذاكرة الرسوميات."
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "ورقة المواصفات"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "الإعدادات"
+ },
+ "ca20ee1baff0": {
+  "en": "Crude",
+  "t": "بذيء"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "لتثبيته، افتح هذه الصفحة في Chrome أو Edge أو Samsung Internet. على iPhone أو iPad: مشاركة ← إضافة إلى الشاشة الرئيسية."
  },
+ "ce1844114509": {
+  "en": "Rude",
+  "t": "وقح"
+ },
  "cf01481f626d": {
   "en": "Privacy",
   "t": "الخصوصية"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "صورة"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -79,6 +247,14 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "على iPhone أو iPad: اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية."
  },
+ "dccac7422693": {
+  "en": "Real lines it learned the voice from",
+  "t": "جمل حقيقية تعلّم منها الصوت"
+ },
+ "e04869e4915e": {
+  "en": "Finding lines that fit…",
+  "t": "جارٍ البحث عن جمل مناسبة…"
+ },
  "e0aa31a2732c": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
   "t": "صُنع بمساعدة الذكاء الاصطناعي انطلاقًا من أعمال المؤلف الأصلية: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">الإفصاح عن الذكاء الاصطناعي</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">الخصوصية</a>."
@@ -87,8 +263,24 @@
   "en": "Install app",
   "t": "تثبيت التطبيق"
  },
+ "e96b8fe9803e": {
+  "en": "Loading the AI model…",
+  "t": "جارٍ تحميل نموذج الذكاء الاصطناعي…"
+ },
+ "f1674f707a3d": {
+  "en": "The site won't put that in a character's mouth. Try different words.",
+  "t": "لن يضع الموقع هذا على لسان شخصية. جرّب كلمات أخرى."
+ },
+ "fa893d87e1fa": {
+  "en": "Clean",
+  "t": "نظيف"
+ },
  "fc4a695f02a8": {
   "en": "App",
   "t": "التطبيق"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "الصورة التالية"
  }
 }

@@ -1,4 +1,12 @@
 {
+ "03f5b3c63036": {
+  "en": "Starts at the character's own level. Children can't go past Mild.",
+  "t": "Bermula pada tahap watak itu sendiri. Kanak-kanak tidak boleh melebihi Ringan."
+ },
+ "087fef29493b": {
+  "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "t": "Aurora ialah wanita berusia yang telah mengalami banyak perkara dalam hidup tetapi kekal positif sepanjang semua itu. Salah satu pengalaman itu memaksanya menjadikan Kerajaan Sanbi sebagai rumahnya."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Langkau ke kandungan"
@@ -7,6 +15,134 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Pilihan Bahasa dan Saiz teks anda disimpan dalam pelayar ini sahaja, supaya laman ini mengingatinya lain kali. Ia tidak pernah keluar dari peranti anda."
  },
+ "0e3afed95d84": {
+  "en": "Your words, the way a character from the books would say them",
+  "t": "Kata-kata anda, seperti yang akan disebut oleh watak daripada buku"
+ },
+ "14602aa36653": {
+  "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
+  "t": "Arukia berasal dari sebuah kampung yang dibina di sekeliling sebuah jambatan besar di jalan antara Forway &amp; Kerajaan Sanbi. Mencari kehidupan yang lebih baik, dia bersusah payah ke bandar dengan persimpangan terbesar antara semuanya!"
+ },
+ "1744c59edc47": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
+  "t": "Model AI yang berjalan pada komputer anda sendiri yang menulis semula. Ia memerlukan pelayar terkini dengan WebGPU (Chrome atau Edge desktop, atau Safari 26) dan muat turun sekali sahaja kira-kira 1 GB."
+ },
+ "263024b5c777": {
+  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
+  "t": "Model yang lebih besar meniru suara dengan lebih baik tetapi muat turunnya lebih besar dan memerlukan kad grafik yang lebih kuat. Saiz standard sesuai untuk kebanyakan komputer riba dari beberapa tahun kebelakangan ini."
+ },
+ "27c43321374a": {
+  "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "t": "Gabiro sentiasa mempunyai gerak rasa terhadap Tenaga Jiwa dan cara ia berfungsi, tetapi kehidupan dengan kebolehan yang lebih hebat akhirnya menjejaskan kemahiran sosialnya; ia menjadikannya saintis terkenal yang menghasilkan kertas penyelidikan tidak seperti orang lain, tetapi kini tiada siapa berani duduk bersamanya untuk membincangkan butiran rumitnya sambil minum."
+ },
+ "292116a02277": {
+  "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "t": "Harry ialah orang asing yang lahir di suatu tempat di bahagian barat dunia kita. Dia menjalani hidup biasa sehingga diserang sakit jantung dan mati serta-merta."
+ },
+ "3867e52a1732": {
+  "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
+  "t": "Apa yang anda taip kekal dalam pelayar ini. Model AI berjalan pada komputer anda sendiri, jadi teks anda tidak pernah dihantar ke mana-mana pelayan."
+ },
+ "3997732fc29f": {
+  "en": "Say it",
+  "t": "Sebutkan"
+ },
+ "3c769675cd0f": {
+  "en": "Pilot",
+  "t": "Rintis"
+ },
+ "406d3ba6a406": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
+  "t": "Cara ia berfungsi, langkah demi langkah, ada di halaman <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Spesifikasi Teknikal</a>."
+ },
+ "4df02cc740c3": {
+  "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
+  "t": "Supaya boleh dibuka tanpa sambungan, laman ini menyimpan salinan halaman yang anda lawati, bersama gaya dan skripnya, dalam storan pelayar anda. Imej tidak pernah disimpan. Salinan itu kekal pada peranti anda dan tidak pernah dihantar ke mana-mana; mengosongkan data laman ini akan membuangnya."
+ },
+ "517f821a3947": {
+  "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "t": "Maiara nampak sama seperti kembar seirasnya, Yacamim, termasuk cara bercakapnya yang biadab. Sebenarnya, Dia nampaknya jauh lebih biadab dan kurang ajar daripada Yacamim."
+ },
+ "5619551c3b35": {
+  "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
+  "t": "Kaiana a.k.a \"Quick-Witted White Caster\" ialah gelaran yang Kaiana mahu kau kenali dirinya. Dia sampai menjahit \"QWWC\" pada pakaian seragamnya supaya ia melekat dalam otak orang."
+ },
+ "56e1a38b368b": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
+  "t": "Laman web ini tiada kuki, tiada analitik dan tiada iklan. Ia dihoskan di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> melihat alamat IP anda apabila menghantar halaman kepada anda. Soalan boleh dihantar ke <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">isu GitHub</a>."
+ },
+ "57dabad4d9cc": {
+  "en": "HusbandOutWorld Sound-Alike",
+  "t": "HusbandOutWorld Sound-Alike"
+ },
+ "5d165c18a201": {
+  "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "t": "Itagiba ialah raja Sanbi yang sudah lama memerintah. Dia suka menjalani hidup hari demi hari sambil menjaga rakyatnya dengan cara yang lazimnya terus terang kerana yang penting ialah apa yang kau lakukan, bukan bagaimana kau melakukannya—lagipun, itulah yang diingati orang pada akhirnya."
+ },
+ "5fc81372c024": {
+  "en": "Large: for strong graphics cards, bigger download",
+  "t": "Besar: untuk kad grafik yang kuat, muat turun lebih besar"
+ },
+ "671c9af13e0a": {
+  "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "t": "Nina paling kecil saiznya, tetapi tenaganya lebih daripada menebusnya—menyebabkan ibunya, Neferteri, tidak senang."
+ },
+ "75e65926f8f0": {
+  "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
+  "t": "Taip sesuatu dan dengar bagaimana watak #HusbandOutWorld akan menyebutnya. Berjalan dalam pelayar anda sendiri."
+ },
+ "79b58c3e50f9": {
+  "en": "Who says it?",
+  "t": "Siapa yang menyebutnya?"
+ },
+ "7dabb730e326": {
+  "en": "One-time download.",
+  "t": "Muat turun sekali sahaja."
+ },
+ "87010b21d78f": {
+  "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "t": "Itanema datang dari zaman kanak-kanak yang miskin, dan dengan bantuan ayahnya, Sinoi, dia menjadi pembantu rumah di istana Sanbi."
+ },
+ "8ce6e86172f4": {
+  "en": "What should they say?",
+  "t": "Apa yang patut mereka katakan?"
+ },
+ "8d2576338e64": {
+  "en": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "t": "Neferteri ialah Permaisuri Sanbi yang sudah lama bertakhta dan pasangan yang sangat diperlukan oleh Raja."
+ },
+ "8f6e8a12ea76": {
+  "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "t": "Sinoi melakukan pelbagai kerja sambil menikmati persaraannya, tetapi mungkin dia masih membayar hutangnya selepas membesarkan anak perempuannya, Itanema, supaya mendapat kehidupan yang lebih baik. Dia bukan jenis yang banyak bercakap atau bergaul dengan orang lain."
+ },
+ "9dc41099c5bd": {
+  "en": "Download and continue",
+  "t": "Muat turun dan teruskan"
+ },
+ "a1b744838d23": {
+  "en": "Model size",
+  "t": "Saiz model"
+ },
+ "adcaf8a3d5ef": {
+  "en": "Small: for older or weaker graphics cards",
+  "t": "Kecil: untuk kad grafik lama atau lemah"
+ },
+ "afd1201d3bb2": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Model dimuat turun hanya selepas anda menekan butang yang menyatakannya. Ia datang daripada <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (fail model) dan GitHub (kod yang menjalankan model AI pada kad grafik anda), jadi perkhidmatan tersebut melihat alamat IP anda semasa anda memuat turun. Pelayar menyimpan model dalam storan laman ini supaya anda tidak memuat turunnya dua kali; mengosongkan data laman ini akan membuangnya."
+ },
+ "b22f667e73b7": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
+  "t": "Tahap kasar: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Biadab</span>"
+ },
+ "bce88162f7b5": {
+  "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
+  "t": "Ia disimpan dalam pelayar ini, jadi lain kali ia bermula dalam beberapa saat. Anda boleh memadamnya bila-bila masa dengan mengosongkan data laman ini."
+ },
+ "bd835e1d2c7e": {
+  "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
+  "t": "Hiromi dilahirkan dan dibesarkan di Gandew, tetapi hatinya rindu untuk melihat laut biru yang luas yang dilihatnya dalam buku bergambar zaman kanak-kanaknya. Sebaik sahaja dia mula menjelajah dunia, keinginannya mengembara menjadi begitu kuat sehingga jarang sekali kau melihatnya di tempat yang sama dua kali!"
+ },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "Kod sumber di GitHub"
@@ -14,5 +150,29 @@
  "d9fcc47ab3dc": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
   "t": "Laman web ini tiada kuki, tiada analitik dan tiada iklan. Ia dihoskan di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP anda apabila menghantar halaman kepada anda. Soalan boleh dihantar ke <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">isu GitHub</a>."
+ },
+ "dba61e2e6478": {
+  "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
+  "t": "Eiri baru-baru ini diundi sebagai King-maid baharu Sanbi, mengikut jejak ibunya, Coema. Dia memberitahu semua orang bahawa dia bukan sahaja akan mengisi kasut besar yang ditinggalkan ibunya tetapi juga menjadikannya lebih besar untuk diisi oleh King-maid seterusnya."
+ },
+ "e22693e5511f": {
+  "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
+  "t": "Eori ialah puteri ketiga Sanbi dan puteri paling bijak antara mereka semua."
+ },
+ "ed6e6f8b862a": {
+  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Pilih watak daripada <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, taip sesuatu, dan dapatkannya semula dengan nada, pilihan kata dan tahap kasar mereka. Semuanya berjalan dalam pelayar anda sendiri: apa yang anda taip tidak dihantar ke mana-mana."
+ },
+ "eea31c53b8af": {
+  "en": "Standard: about 1 GB download",
+  "t": "Standard: muat turun kira-kira 1 GB"
+ },
+ "eed4434bab8c": {
+  "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "t": "Kibe dibesarkan di rumah anak yatim dan mendapat peluang untuk bangkit daripada tiada dengan menjadi perantis Gabiro. Tingkah lakunya yang agak dingin boleh dilihat sebagai kasar, tetapi dia akan menyiapkan kerja—dalam erti kata \"secara teknikalnya sudah siap\"."
+ },
+ "f69ca0933cf7": {
+  "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "t": "Sora ialah seorang Wozefaries yang disayangi, digemari ramai kerana kesungguhannya melakukan yang terbaik sambil mengimbangi kerja pembantu rumahnya dan kedai sabun ibu bapanya pada masa yang sama. Dia mengetepikan rasa malunya untuk menyiapkan kerja demi kebaikan kerajaan!"
  }
 }

@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "Situs tetap statis dan gratis di-host, dan apa yang Anda ketik tetap privat. Harganya adalah satu kali unduhan dan peramban yang cukup baru."
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Pilihan:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "hingga 280 karakter"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "Halaman memberi tahu"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "satu putaran lagi"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "Kenapa model di peramban?"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "file biasa, tidak ada yang lain"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "Apakah model sudah tersimpan?"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "Bagaimana sebuah kalimat sampai ke situs"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "Gagal pemeriksaan"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "Setiap model berjalan di worker latar belakangnya sendiri, jadi halaman tidak pernah macet saat model berpikir."
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "Di situs"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "Di situs sekarang: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45)."
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "Cari kalimat asli yang paling dekat"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "hanya yang asli yang dicantumkan"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "Kalimat dari AI adalah tulisan baru, bukan dari buku, dan halaman ini memberinya label begitu. Di bawahnya Anda bisa membuka kalimat asli yang ditunjukkan kepadanya, beserta jilid dan bab asalnya."
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "Pertanyaan berikutnya"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "Tampilkan"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "Menghapus data situs"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "Peramban Anda"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "lihat SPEK 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Disimpan di:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "SPEK 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "Apakah peramban ini punya WebGPU?"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "Tanya dulu, lalu unduh sekali"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "tidak pernah keluar dari peramban ini"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "dipandu kartu suara, kalimat-kalimat itu, dan kekasaran yang Anda pilih"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "Anda melihat percobaan terbaik"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "diperiksa oleh orang, satu file per tokoh"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "Lolos"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Ya"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "SPEK 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "sekitar 1 GB untuk model standar"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "Setiap bagian yang berupa kutipan diambil"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "Bahasa dan Ukuran teks"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "diterjemahkan setelah build"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "SPEK 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "Penggeser kekasaran mengatur seberapa kasar tokoh boleh bicara, dari bersih sampai vulgar. Tokoh di bawah 18 tahun berhenti di ringan, apa pun posisi penggesernya."
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI menulis tiga percobaan"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "hanya tebakan, untuk ditinjau"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "Buku-buku yang terbit"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "agar situs bisa dibuka offline; tidak pernah gambar"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "Tidak"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "hanya disimpan di peramban ini"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "Sekali tekan Ucapkan"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "Lanjut"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "Arti dan suara sama-sama diukur oleh model kedua yang jauh lebih kecil, yang mengubah kalimat menjadi angka, sehingga kalimat dengan arti yang mirip letaknya berdekatan. Sebuah percobaan harus tetap dekat dengan apa yang Anda ketik, dan cukup dekat dengan kalimat tokoh itu sendiri. Salinan ketahuan dengan membandingkan huruf, jadi sebuah percobaan tidak bisa lolos dengan mengulang kalimat dari buku atau mengembalikan teks Anda begitu saja."
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "dengan catatan bahwa hasilnya mungkin kurang pas"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "Memilih kalimat asli yang paling dekat dan memeriksa setiap jawaban memerlukan kalimat yang diubah menjadi angka, dan itu cepat serta kecil (sekitar 23 MB). Model besar hanya menulis. Di halaman terjemahan, ini adalah model yang bisa membaca setiap bahasa yang ditawarkan situs ini (sekitar 120 MB), dan kalimat aslinya berasal dari terjemahan buku-buku itu ke bahasa tersebut."
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "dari repositori HusbandOutWorld, tidak pernah diubah"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Setiap tokoh punya kartu suara: catatan penulis sendiri tentang cara mereka bicara, ditambah sekumpulan kalimat asli mereka dari buku-buku yang terbit (Arc 1, Jilid 1 sampai 3). Saat Anda menekan Ucapkan, halaman ini mencari kalimat asli yang paling dekat dengan apa yang Anda ketik, menunjukkannya kepada model AI kecil yang berjalan di komputer Anda, dan memintanya mengucapkan teks Anda dengan cara itu. Hanya tokoh dengan sedikitnya 5 kalimat asli dari buku yang ditawarkan."
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "Kenapa Qwen3.5?"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "Apakah terdengar seperti tokohnya?"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "Ditinggalkan untuk sementara"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "menjalankan Qwen3.5 di kartu grafis Anda"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "Arc 1, Jilid 1 sampai 3"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "Kalau tidak ada percobaan yang lolos"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "Kartu suara dan kalimat asli"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "Sedikitnya 5 kalimat asli?"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "Kenapa dua worker?"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "Muat dari peramban ini"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "Seseorang memeriksa setiap kalimat"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "Tiga percobaan, tidak ada yang lolos"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "Salinan halaman yang Anda kunjungi"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "Kodenya ada di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. Pemeriksaan suara ada di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, dan bank kalimat di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "Apa yang terjadi pada setiap percobaan"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "Di halaman terjemahan, kalimat yang sama berasal dari terjemahan buku-buku itu ke bahasa tersebut yang dibuat HusbandOutWorld sendiri. Setiap kalimat dicari di paragraf terjemahan berdasarkan urutannya di antara kutipan di sana. Kalau jumlah kutipan di paragraf itu berbeda, kalimat itu ditinggalkan untuk bahasa tersebut, bukan ditebak. Kalau seorang tokoh akhirnya punya kurang dari 5 kalimat terjemahan, kalimat bahasa Inggrisnya yang dipakai."
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM menyediakannya siap pakai, dalam tiga ukuran: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Yang standar cocok untuk kebanyakan laptop dari beberapa tahun terakhir."
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "diberi label sebagai tulisan baru, beserta kalimat yang ditunjukkan kepadanya"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "Tiga percobaan lagi"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "Arc-arc berikutnya masih berupa catatan yang belum terbit, jadi tidak pernah dibaca: tidak ada spoiler. Kalau sebuah kalimat buku berubah di versi aslinya, build berhenti sampai daftarnya diperiksa lagi, jadi kalimat yang berubah tidak pernah sampai ke situs tanpa ketahuan."
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "Apakah ia menyalin teks Anda atau kalimat dari buku?"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "8 kalimat yang paling dekat dengan teks Anda, ditambah 6 yang khas"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "Tampilkan yang terbaik"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "Model berasal dari <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, dan kode yang menjalankannya di kartu grafis Anda berasal dari GitHub, jadi layanan itu melihat alamat IP Anda saat Anda mengunduh. Selebihnya ada di bagian <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privasi</a>."
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "Model, di penyimpanan situs ini"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "dibandingkan dengan kalimat asli mereka"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "Apa disimpan di mana"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "Kenapa ada model kedua yang lebih kecil?"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "SPEK 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "Dari buku ke layar Anda"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "membangun situs di setiap merge"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "SPEK 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "membangun halaman biasa"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "Apa yang ada di balik layar"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "Ini adalah <strong data-astro-cid-mlhdqss3=\"\">situs statis</strong>: tanpa server, tanpa basis data, tanpa akun, dan tanpa cookie. Setiap halaman adalah file biasa yang dibuat lebih dulu. Bagian yang perlu berpikir, yaitu penulisan ulang, terjadi di komputer Anda sendiri, jadi tidak ada server yang perlu dibayar dan tidak ada yang Anda ketik dikirim ke mana pun."
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "Cara kerja HusbandOutWorld Sound-Alike: model AI di peramban Anda, pemeriksaan suara, asal kalimat-kalimat asli, dan apa yang tetap di komputer Anda, lengkap dengan diagram alir."
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "diunduh sekali, setelah Anda setuju"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "Skrip menebak siapa yang mengucapkannya"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "Apakah artinya masih sama dengan yang Anda tulis?"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "menghapus semuanya"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "Ada yang lolos?"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "pikiran dan narasi tidak diambil"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "Dibuang"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "menjalankan model pencocok kecil"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "menjalankan model AI sendiri"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "Ucapkan tetap nonaktif dan tidak ada yang diunduh"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "Satu percobaan dari AI"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "Anda mengetik dan memilih tokoh"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "SPEK 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 bahasa"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "Tokoh yang punya logat, seperti Sinoi, diperiksa dulu dengan kata-kata biasa. Logatnya ditambahkan setelah pemeriksaan, karena model yang lebih kecil tidak bisa membacanya. Di halaman terjemahan tidak ada langkah tambahan: kalimat terjemahannya sudah membawa logat yang diberikan oleh terjemahannya."
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "Yang Anda ketik"
+ }
+}

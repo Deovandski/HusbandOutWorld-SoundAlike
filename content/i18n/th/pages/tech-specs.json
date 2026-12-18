@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "ทำให้เว็บไซต์เป็นแบบสแตติกและโฮสต์ได้ฟรี และสิ่งที่คุณพิมพ์ก็เป็นความลับ ราคาที่ต้องจ่ายคือการดาวน์โหลดครั้งเดียวและเบราว์เซอร์รุ่นใหม่"
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "ทางเลือก:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "ไม่เกิน 280 ตัวอักษร"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "หน้าเว็บจะแจ้งให้ทราบ"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "อีกหนึ่งรอบ"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "ทำไมต้องเป็นโมเดลในเบราว์เซอร์?"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "ไฟล์ธรรมดา ไม่มีอะไรอื่น"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "บันทึกโมเดลไว้แล้วหรือยัง?"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "บทพูดหนึ่งบทขึ้นมาอยู่บนเว็บไซต์ได้อย่างไร"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "ไม่ผ่านการตรวจ"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "แต่ละโมเดลทำงานในเวิร์กเกอร์เบื้องหลังของตัวเอง หน้าเว็บจึงไม่ค้างระหว่างที่มันคิด"
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "อยู่บนเว็บไซต์"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "อยู่บนเว็บไซต์ตอนนี้: อารุเกีย (52) ออโรรา (7) เอรี (196) เอโอรี (152) กาบีโร (24) แฮร์รี (207) ฮิโรมิ (54) อิตากิบา (184) อิตาเนมา (5) ไคอานา (9) คิเบะ (69) ไมอารา (9) เนเฟอร์เตรี (140) นีนา (17) ซีนอย (20) โซระ (45)"
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "หาบทพูดจริงที่ใกล้เคียงที่สุด"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "ระบุเฉพาะบทที่เป็นของจริง"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "บทพูดของ AI เป็นงานเขียนใหม่ ไม่ได้มาจากหนังสือ และหน้าเว็บก็ติดป้ายไว้แบบนั้น ด้านล่างคุณเปิดดูบทพูดจริงที่ AI ได้เห็นได้ พร้อมเล่มและบทที่มา"
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "คำถามถัดไป"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "แสดงแบบนั้น"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "การล้างข้อมูลของเว็บไซต์"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "เบราว์เซอร์ของคุณ"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "ดู สเปก 03"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "บันทึกไปที่:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "สเปก 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "เบราว์เซอร์นี้มี WebGPU ไหม?"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "ถามก่อน แล้วดาวน์โหลดครั้งเดียว"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "ไม่เคยออกจากเบราว์เซอร์นี้"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "โดยอิงจากการ์ดน้ำเสียง บทพูด และระดับความหยาบที่คุณเลือก"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "คุณเห็นแบบที่ดีที่สุด"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "ตรวจโดยคน หนึ่งไฟล์ต่อหนึ่งตัวละคร"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "ผ่าน"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "มี"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "สเปก 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "ประมาณ 1 GB สำหรับโมเดลมาตรฐาน"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "ดึงทุกส่วนที่อยู่ในเครื่องหมายคำพูดออกมา"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "ภาษาและขนาดตัวอักษร"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "แปลหลังการบิลด์"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "สเปก 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "แถบเลื่อนระดับความหยาบเปลี่ยนว่าตัวละครหยาบได้แค่ไหน ตั้งแต่สุภาพไปจนถึงหยาบโลน ตัวละครที่อายุต่ำกว่า 18 จะหยุดที่หยาบนิดหน่อย ไม่ว่าแถบเลื่อนจะตั้งไว้ที่ไหน"
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI เขียนสามแบบ"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "แค่การเดา เพื่อให้ตรวจ"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "หนังสือที่ตีพิมพ์แล้ว"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "เพื่อให้เว็บไซต์เปิดได้แบบออฟไลน์ ไม่รวมรูปภาพ"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "ไม่มี"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "กดพูดเลยหนึ่งครั้ง"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "ไปต่อ"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "ทั้งความหมายและน้ำเสียงวัดด้วยโมเดลตัวที่สองซึ่งเล็กกว่ามาก โมเดลนี้แปลงประโยคเป็นตัวเลข เพื่อให้ประโยคที่มีความหมายคล้ายกันอยู่ใกล้กัน แต่ละแบบต้องใกล้กับสิ่งที่คุณพิมพ์ และใกล้พอกับบทพูดของตัวละครเอง การลอกจับได้ด้วยการเทียบตัวอักษร แบบที่แค่พูดซ้ำบทจากหนังสือหรือคืนข้อความของคุณกลับมาจึงผ่านไม่ได้"
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "พร้อมหมายเหตุว่าอาจไม่ค่อยตรง"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "การเลือกบทพูดจริงที่ใกล้ที่สุดและการตรวจแต่ละคำตอบต้องแปลงประโยคเป็นตัวเลข ซึ่งเร็วและเล็ก (ประมาณ 23 MB) โมเดลตัวใหญ่ทำหน้าที่เขียนอย่างเดียว ในหน้าที่แปลแล้ว จะเป็นโมเดลที่อ่านได้ทุกภาษาที่เว็บไซต์มี (ประมาณ 120 MB) และบทพูดจริงมาจากการแปลหนังสือเป็นภาษานั้น"
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "จากรีโพซิทอรี HusbandOutWorld ไม่เคยถูกแก้ไข"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "ตัวละครแต่ละตัวมีการ์ดน้ำเสียง: บันทึกของผู้เขียนเองว่าพวกเขาพูดอย่างไร บวกกับชุดบทพูดจริงจากหนังสือที่ตีพิมพ์แล้ว (ภาค 1 เล่ม 1 ถึง 3) เมื่อคุณกดพูดเลย หน้าเว็บจะหาบทพูดจริงที่ใกล้กับสิ่งที่คุณพิมพ์ที่สุด ส่งให้โมเดล AI ขนาดเล็กที่ทำงานบนคอมพิวเตอร์ของคุณดู แล้วขอให้มันพูดข้อความของคุณในแบบนั้น มีให้เลือกเฉพาะตัวละครที่มีบทพูดจริงจากหนังสืออย่างน้อย 5 บท"
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "ทำไมต้อง Qwen3.5?"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "ฟังดูเหมือนตัวละครไหม?"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "ยังไม่รวมไว้ตอนนี้"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "รัน Qwen3.5 บนการ์ดจอของคุณ"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "ภาค 1 เล่ม 1 ถึง 3"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "เมื่อไม่มีแบบไหนผ่าน"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "การ์ดน้ำเสียงและบทพูดจริง"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "มีบทจริงอย่างน้อย 5 บทไหม?"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "ทำไมต้องมีเวิร์กเกอร์สองตัว?"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "โหลดจากเบราว์เซอร์นี้"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "คนตรวจทุกบท"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "สามแบบ ไม่ผ่านสักแบบ"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "สำเนาของหน้าที่คุณเคยเข้าชม"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "โค้ดอยู่บน <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> การตรวจน้ำเสียงอยู่ใน <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a> และคลังบทพูดอยู่ใน <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>"
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "เกิดอะไรขึ้นกับแต่ละแบบ"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "ในหน้าที่แปลแล้ว บทพูดเดียวกันมาจากการแปลหนังสือเป็นภาษานั้นของ HusbandOutWorld เอง แต่ละบทหาได้ในย่อหน้าที่แปลแล้วจากลำดับของมันในบรรดาเครื่องหมายคำพูดในย่อหน้านั้น ถ้าย่อหน้ามีจำนวนเครื่องหมายคำพูดไม่เท่ากัน บทนั้นจะถูกตัดออกสำหรับภาษานั้นแทนที่จะเดา ถ้าตัวละครเหลือบทที่แปลแล้วน้อยกว่า 5 บท จะใช้บทภาษาอังกฤษแทน"
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM มีให้พร้อมใช้ในสามขนาด: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B ขนาดมาตรฐานเหมาะกับแล็ปท็อปส่วนใหญ่จากไม่กี่ปีที่ผ่านมา"
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "ติดป้ายว่าเป็นงานเขียนใหม่ พร้อมบทพูดที่ AI ได้เห็น"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "อีกสามแบบ"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "ภาคหลังๆ เป็นบันทึกที่ยังไม่ตีพิมพ์ จึงไม่ถูกอ่านเลย: ไม่มีสปอยล์ ถ้าบทในหนังสือต้นฉบับเปลี่ยน การบิลด์จะหยุดจนกว่าจะตรวจรายการอีกครั้ง บทที่เปลี่ยนจึงไม่มีทางหลุดขึ้นเว็บไซต์โดยไม่มีใครสังเกต"
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "ลอกข้อความของคุณหรือบทจากหนังสือหรือเปล่า?"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "8 บทที่ใกล้กับข้อความของคุณที่สุด บวกอีก 6 บทที่เป็นแบบฉบับ"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "แสดงแบบที่ดีที่สุด"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "โมเดลมาจาก <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> และโค้ดที่รันโมเดลบนการ์ดจอของคุณมาจาก GitHub บริการเหล่านั้นจึงเห็นที่อยู่ IP ของคุณตอนดาวน์โหลด เรื่องอื่นๆ ทั้งหมดอยู่ในส่วน<a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">ความเป็นส่วนตัว</a>"
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "โมเดล ในพื้นที่เก็บข้อมูลของเว็บไซต์นี้"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "เทียบกับบทพูดจริงของพวกเขา"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "อะไรไปอยู่ที่ไหน"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "ทำไมต้องมีโมเดลตัวที่สองที่เล็กกว่า?"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "สเปก 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "จากหนังสือสู่หน้าจอของคุณ"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "บิลด์เว็บไซต์ทุกครั้งที่มีการรวมโค้ด"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "สเปก 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "สร้างหน้าเว็บธรรมดา"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "ข้างในมีอะไรบ้าง"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "นี่คือ<strong data-astro-cid-mlhdqss3=\"\">เว็บไซต์แบบสแตติก</strong>: ไม่มีเซิร์ฟเวอร์ ไม่มีฐานข้อมูล ไม่มีบัญชี และไม่มีคุกกี้ ทุกหน้าเป็นไฟล์ธรรมดาที่สร้างไว้ล่วงหน้า ส่วนที่ต้องใช้ความคิด ซึ่งก็คือการเขียนใหม่ เกิดขึ้นบนคอมพิวเตอร์ของคุณเอง จึงไม่มีเซิร์ฟเวอร์ให้ต้องจ่ายเงิน และสิ่งที่คุณพิมพ์ก็ไม่ถูกส่งไปที่ไหน"
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "HusbandOutWorld Sound-Alike ทำงานอย่างไร: โมเดล AI ในเบราว์เซอร์ของคุณ การตรวจน้ำเสียง บทพูดจริงมาจากไหน และอะไรอยู่บนคอมพิวเตอร์ของคุณ พร้อมผังงาน"
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "ดาวน์โหลดครั้งเดียว หลังจากคุณยินยอม"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "สคริปต์เดาว่าใครพูด"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "ยังมีความหมายตามที่คุณเขียนอยู่ไหม?"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "ลบทั้งหมดนี้"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "มีแบบไหนผ่านไหม?"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "ไม่รวมความคิดและการบรรยาย"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "ทิ้งไป"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "รันโมเดลจับคู่ขนาดเล็ก"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "รันโมเดล AI เอง"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "ปุ่มพูดเลยจะปิดอยู่และไม่มีการดาวน์โหลด"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "AI เขียนมาหนึ่งแบบ"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "คุณพิมพ์และเลือกตัวละคร"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "สเปก 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15 ภาษา"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "ตัวละครที่มีสำเนียง อย่างซีนอย จะถูกตรวจด้วยคำธรรมดาก่อน สำเนียงจะเติมเข้าไปหลังการตรวจ เพราะโมเดลตัวเล็กอ่านสำเนียงไม่ออก ในหน้าที่แปลแล้วไม่มีขั้นตอนเพิ่ม: บทพูดที่แปลแล้วมีสำเนียงที่การแปลใส่ไว้อยู่แล้ว"
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "สิ่งที่คุณพิมพ์"
+ }
+}

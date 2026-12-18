@@ -187,7 +187,7 @@ const stats = [
       </p>
       <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
-        can't read it.
+        can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.
       </p>
     </section>
 
@@ -217,6 +217,11 @@ const stats = [
       </p>
       <p>
         On the site now: {VOICES.map((v) => `${v.short} (${v.lines.length})`).join(', ')}.
+      </p>
+      <p>
+        On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in
+        the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out
+        for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.
       </p>
     </section>
 
@@ -248,7 +253,7 @@ const stats = [
         steps={[
           { icon: '🚀', title: 'Astro', text: 'builds plain pages', code: 'astro' },
           { icon: '🧠', title: 'WebLLM', text: 'runs Qwen3.5 on your graphics card', code: '@mlc-ai/web-llm' },
-          { icon: '🔢', title: 'Transformers.js', text: 'runs the small matching model', code: 'all-MiniLM-L6-v2' },
+          { icon: '🔢', title: 'Transformers.js', text: 'runs the small matching model', code: 'all-MiniLM-L6-v2 · paraphrase-multilingual-MiniLM-L12-v2' },
           { icon: '🌐', title: `${languages} languages`, text: 'translated after the build', code: 'tools/i18n.ts' },
         ]}
       />
@@ -263,7 +268,8 @@ const stats = [
         <dt>Why a second, smaller model?</dt>
         <dd>
           Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The
-          big model only writes.
+          big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines
+          come from that language's translation of the books.
         </dd>
         <dt>Why two workers?</dt>
         <dd>Each model runs in its own background worker, so the page never freezes while it thinks.</dd>

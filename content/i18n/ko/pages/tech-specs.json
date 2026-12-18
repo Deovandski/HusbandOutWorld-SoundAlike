@@ -1,0 +1,434 @@
+{
+ "062da29b8f03": {
+  "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
+  "t": "사이트를 정적으로, 무료로 호스팅할 수 있게 하고, 입력한 내용은 비공개로 남아요. 대가는 한 번의 다운로드와 최신 브라우저예요."
+ },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "선택:"
+ },
+ "0b73b3e5c94e": {
+  "en": "up to 280 characters",
+  "t": "최대 280자"
+ },
+ "0b9d6883092e": {
+  "en": "The page says so",
+  "t": "페이지가 그렇다고 알려 줘요"
+ },
+ "0ce12c007921": {
+  "en": "one more round",
+  "t": "한 번 더"
+ },
+ "0d847791e8ec": {
+  "en": "Why a model in the browser?",
+  "t": "왜 브라우저 속 모델인가요?"
+ },
+ "101192707644": {
+  "en": "plain files, nothing else",
+  "t": "평범한 파일, 그 밖엔 없음"
+ },
+ "14dd4e785a50": {
+  "en": "Are the models already saved?",
+  "t": "모델이 이미 저장되어 있나요?"
+ },
+ "157794c7a4cd": {
+  "en": "How a line gets onto the site",
+  "t": "대사가 사이트에 올라오기까지"
+ },
+ "17bd5c98bbca": {
+  "en": "Fails the check",
+  "t": "검사 실패"
+ },
+ "183bdca3eb41": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
+  "t": "모델마다 자기 백그라운드 워커에서 돌아가니까, 모델이 생각하는 동안에도 페이지가 멈추지 않아요."
+ },
+ "184438383b1a": {
+  "en": "On the site",
+  "t": "사이트에 올림"
+ },
+ "1b0c19a04a96": {
+  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Itanema (5), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (20), Sora (45).",
+  "t": "지금 사이트에 있는 캐릭터: 아루키아(52), 오로라(7), 에이리(196), 에오리(152), 가비로(24), 해리(207), 히로미(54), 이타지바(184), 이타네마(5), 카이아나(9), 키베(69), 마이아라(9), 네페르테리(140), 니나(17), 시노이(20), 소라(45)."
+ },
+ "1c8abf7487d1": {
+  "en": "Find the closest real lines",
+  "t": "가장 가까운 실제 대사 찾기"
+ },
+ "1fde226050a7": {
+  "en": "only the real ones are listed",
+  "t": "실제 대사만 목록에 올려요"
+ },
+ "2568fc22eec3": {
+  "en": "The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.",
+  "t": "AI가 쓴 대사는 책에 있는 게 아니라 새로 쓴 글이고, 페이지에도 그렇게 표시돼요. 그 아래에서 AI가 참고한 실제 대사를, 나온 권과 장과 함께 펼쳐 볼 수 있어요."
+ },
+ "288eb2623f7f": {
+  "en": "Transformers.js",
+  "t": "Transformers.js"
+ },
+ "2cc42c6ef156": {
+  "en": "Next question",
+  "t": "다음 질문"
+ },
+ "2ce0388fd062": {
+  "en": "Show it",
+  "t": "보여 주기"
+ },
+ "2e8c3a2a4958": {
+  "en": "Clearing the site's data",
+  "t": "사이트 데이터 지우기"
+ },
+ "34b9767b44ad": {
+  "en": "Your browser",
+  "t": "여러분의 브라우저"
+ },
+ "3563e353641f": {
+  "en": "see SPEC 03",
+  "t": "사양 03 참고"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "저장 위치:"
+ },
+ "39540900bbfc": {
+  "en": "GitHub Actions",
+  "t": "GitHub Actions"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3e91ea9b5b21": {
+  "en": "SPEC 01",
+  "t": "사양 01"
+ },
+ "4254bb64d9d2": {
+  "en": "Does this browser have WebGPU?",
+  "t": "이 브라우저에 WebGPU가 있나요?"
+ },
+ "47d601468a11": {
+  "en": "Ask first, then download once",
+  "t": "먼저 묻고, 한 번만 다운로드"
+ },
+ "480a5ed79a17": {
+  "en": "never leaves this browser",
+  "t": "이 브라우저 밖으로 절대 나가지 않음"
+ },
+ "4918adff2bae": {
+  "en": "guided by the voice card, the lines and the crudeness you chose",
+  "t": "말투 카드, 대사, 고른 거친 정도에 따라"
+ },
+ "50e5d1584d0e": {
+  "en": "You see the best try",
+  "t": "가장 좋은 시도를 보여 줘요"
+ },
+ "514409f48b3c": {
+  "en": "checked by a person, one file per character",
+  "t": "사람이 확인, 캐릭터마다 파일 하나"
+ },
+ "52e1411b61b3": {
+  "en": "Passes",
+  "t": "통과"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "예"
+ },
+ "59cf4244073e": {
+  "en": "SPEC 02",
+  "t": "사양 02"
+ },
+ "62c8e12d27ff": {
+  "en": "about 1 GB for the standard model",
+  "t": "표준 모델은 약 1GB"
+ },
+ "6fd33996c86f": {
+  "en": "Every quoted piece is taken out",
+  "t": "따옴표 안의 글을 모두 뽑아내요"
+ },
+ "73694a6a78cf": {
+  "en": "Language and Text size",
+  "t": "언어와 글자 크기"
+ },
+ "75069454ac19": {
+  "en": "translated after the build",
+  "t": "빌드 후에 번역"
+ },
+ "7591a1b960cb": {
+  "en": "SPEC 06",
+  "t": "사양 06"
+ },
+ "75a9fd265929": {
+  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
+  "t": "거친 정도 슬라이더는 캐릭터가 얼마나 거칠어도 되는지를 ‘깨끗함’부터 ‘상스러움’까지 바꿔요. 18세 미만 캐릭터는 슬라이더가 어디에 있든 ‘순함’에서 멈춰요."
+ },
+ "77c7e8c6fdb5": {
+  "en": "The AI writes three tries",
+  "t": "AI가 세 번 시도해 써요"
+ },
+ "795e08d9e729": {
+  "en": "WebLLM",
+  "t": "WebLLM"
+ },
+ "7adee044b092": {
+  "en": "only a guess, for review",
+  "t": "검토를 위한 추측일 뿐"
+ },
+ "7c644a639ac7": {
+  "en": "The published books",
+  "t": "출간된 책"
+ },
+ "7c64b998c21a": {
+  "en": "so the site opens offline; never images",
+  "t": "오프라인에서도 열리도록; 이미지는 절대 저장하지 않음"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "아니요"
+ },
+ "82c62d7258b4": {
+  "en": "saved in this browser only",
+  "t": "이 브라우저에만 저장"
+ },
+ "882951967da1": {
+  "en": "One press of Say it",
+  "t": "‘말해 줘’ 한 번 누르기"
+ },
+ "89a58a1b5750": {
+  "en": "Carry on",
+  "t": "계속 진행"
+ },
+ "8f03eb529ed3": {
+  "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
+  "t": "뜻과 말투는 모두 문장을 숫자로 바꾸는 훨씬 작은 두 번째 모델로 재요. 그러면 뜻이 비슷한 문장끼리 가까이 모여요. 시도는 여러분이 입력한 글과 가까워야 하고, 캐릭터 자신의 대사와도 충분히 가까워야 해요. 베낀 글은 글자를 비교해서 잡아내니까, 책 속 대사를 되풀이하거나 여러분의 글을 그대로 돌려줘서는 통과할 수 없어요."
+ },
+ "8f9ed54cce33": {
+  "en": "with a note that it may be off",
+  "t": "다를 수도 있다는 안내와 함께"
+ },
+ "90373a1ab7c5": {
+  "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
+  "t": "가장 가까운 실제 대사를 고르고 답을 하나하나 검사하려면 문장을 숫자로 바꿔야 하는데, 이건 빠르고 작아요(약 23MB). 큰 모델은 쓰기만 해요. 번역된 페이지에서는 사이트가 제공하는 모든 언어를 읽는 모델(약 120MB)을 쓰고, 실제 대사는 그 언어로 옮긴 책 번역에서 가져와요."
+ },
+ "906534e0bea5": {
+  "en": "from the HusbandOutWorld repository, never edited",
+  "t": "HusbandOutWorld 저장소에서, 절대 고치지 않음"
+ },
+ "937ebe8b5a2c": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
+  "t": "캐릭터마다 말투 카드가 있어요: 그 캐릭터가 어떻게 말하는지에 대한 작가 본인의 메모와, 출간된 책(1부, 1~3권)에서 가져온 실제 대사 모음이에요. ‘말해 줘’를 누르면 페이지는 입력한 글과 가장 가까운 실제 대사를 찾아 여러분의 컴퓨터에서 돌아가는 작은 AI 모델에게 보여 주고, 여러분의 글을 그런 식으로 말해 달라고 해요. 책에서 가져온 실제 대사가 5개 이상인 캐릭터만 고를 수 있어요."
+ },
+ "93c34e47af3b": {
+  "en": "Why Qwen3.5?",
+  "t": "왜 Qwen3.5인가요?"
+ },
+ "93f619fcf0b3": {
+  "en": "Does it sound like the character?",
+  "t": "캐릭터처럼 들리나요?"
+ },
+ "99b339f897e5": {
+  "en": "Left out for now",
+  "t": "지금은 제외"
+ },
+ "9a5121f3009e": {
+  "en": "runs Qwen3.5 on your graphics card",
+  "t": "그래픽 카드에서 Qwen3.5 실행"
+ },
+ "9abacba6d297": {
+  "en": "Arc 1, Volumes 1 to 3",
+  "t": "1부, 1~3권"
+ },
+ "9afbf51ffd49": {
+  "en": "When no try passes",
+  "t": "통과한 시도가 없을 때"
+ },
+ "9c98af1a7e3a": {
+  "en": "Voice cards and real lines",
+  "t": "말투 카드와 실제 대사"
+ },
+ "9d34d8c15c6b": {
+  "en": "At least 5 real lines?",
+  "t": "실제 대사가 5개 이상?"
+ },
+ "a19bc1f0183d": {
+  "en": "Why two workers?",
+  "t": "왜 워커가 두 개인가요?"
+ },
+ "a23e24fe4670": {
+  "en": "Load them from this browser",
+  "t": "이 브라우저에서 불러오기"
+ },
+ "a5143c8f712c": {
+  "en": "A person checks each line",
+  "t": "사람이 대사를 하나하나 확인해요"
+ },
+ "a5ab9a567deb": {
+  "en": "Three tries, none passed",
+  "t": "세 번 시도, 통과 없음"
+ },
+ "a9d4eebcd470": {
+  "en": "Copies of pages you visited",
+  "t": "방문한 페이지의 사본"
+ },
+ "ab2f185e83ce": {
+  "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
+  "t": "코드는 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>에 있어요. 말투 검사는 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>에, 대사 모음은 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>에 있어요."
+ },
+ "add8a2c188c0": {
+  "en": "What happens to each try",
+  "t": "각 시도에 일어나는 일"
+ },
+ "b1362e4923e0": {
+  "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
+  "t": "번역된 페이지에서는 같은 대사를 HusbandOutWorld가 그 언어로 옮긴 책 번역에서 가져와요. 각 대사는 번역된 문단 안에서 따옴표 순서로 찾아요. 문단의 따옴표 개수가 다르면 추측하지 않고 그 언어에서는 그 대사를 빼요. 번역된 대사가 5개 미만으로 남은 캐릭터는 영어 대사를 써요."
+ },
+ "b7981ca447ce": {
+  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
+  "t": "WebLLM이 바로 실행할 수 있게 세 가지 크기로 제공해요: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. 표준 모델은 최근 몇 년 사이의 노트북 대부분에 맞아요."
+ },
+ "ba8be290fe94": {
+  "en": "labelled as new writing, with the lines it was shown",
+  "t": "새로 쓴 글이라는 표시와, 참고한 대사와 함께"
+ },
+ "bead53d9de3a": {
+  "en": "Three more tries",
+  "t": "세 번 더 시도"
+ },
+ "c26f56bfa133": {
+  "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
+  "t": "이후의 부는 출간되지 않은 메모라서 절대 읽지 않아요: 스포일러 없음. 원작에서 책 속 대사가 바뀌면 목록을 다시 확인할 때까지 빌드가 멈춰서, 바뀐 대사가 아무도 모르게 사이트에 올라가는 일은 없어요."
+ },
+ "c63e093440ee": {
+  "en": "Does it copy your text or a book line?",
+  "t": "여러분의 글이나 책 속 대사를 베꼈나요?"
+ },
+ "cb5bb2189c67": {
+  "en": "8 lines nearest your text, plus 6 typical ones",
+  "t": "여러분의 글과 가장 가까운 대사 8개, 그리고 대표적인 대사 6개"
+ },
+ "cbc13896e3fd": {
+  "en": "Show the best one",
+  "t": "가장 좋은 것 보여 주기"
+ },
+ "ce1262b6d16c": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
+  "t": "모델은 <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>에서, 그래픽 카드에서 모델을 돌리는 코드는 GitHub에서 오므로, 다운로드할 때 이 서비스들이 여러분의 IP 주소를 보게 돼요. 그 밖의 모든 내용은 <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">개인정보</a> 섹션에 있어요."
+ },
+ "d1c45cb03642": {
+  "en": "The models, in this site's storage",
+  "t": "모델, 이 사이트의 저장소에"
+ },
+ "d23af447d403": {
+  "en": "compared with their real lines",
+  "t": "실제 대사와 비교해서"
+ },
+ "d6b4a1f1d1da": {
+  "en": "What goes where",
+  "t": "무엇이 어디로 가나"
+ },
+ "d749c58edeaf": {
+  "en": "Why a second, smaller model?",
+  "t": "왜 더 작은 두 번째 모델인가요?"
+ },
+ "d9449fd5d081": {
+  "en": "SPEC 04",
+  "t": "사양 04"
+ },
+ "db9f9a88f9a2": {
+  "en": "From the books to your screen",
+  "t": "책에서 여러분의 화면까지"
+ },
+ "ddc311048474": {
+  "en": "builds the site on every merge",
+  "t": "병합할 때마다 사이트를 빌드"
+ },
+ "de21d920e178": {
+  "en": "SPEC 03",
+  "t": "사양 03"
+ },
+ "df8710124a2b": {
+  "en": "builds plain pages",
+  "t": "평범한 페이지를 빌드"
+ },
+ "e0a41283f97b": {
+  "en": "What's under the hood",
+  "t": "속에 들어 있는 것"
+ },
+ "e13746d8e250": {
+  "en": "It's a <strong data-astro-cid-mlhdqss3=\"\">static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.",
+  "t": "이 사이트는 <strong data-astro-cid-mlhdqss3=\"\">정적 사이트</strong>예요: 서버도, 데이터베이스도, 계정도, 쿠키도 없어요. 모든 페이지는 미리 만들어 둔 평범한 파일이에요. 생각이 필요한 부분인 다시 쓰기는 여러분의 컴퓨터에서 일어나니까, 돈을 낼 서버도 없고 입력한 내용은 어디에도 보내지지 않아요."
+ },
+ "e1b31be3b763": {
+  "en": "How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.",
+  "t": "HusbandOutWorld Sound-Alike의 작동 방식: 브라우저 속 AI 모델, 말투 검사, 실제 대사의 출처, 그리고 여러분의 컴퓨터에 남는 것까지, 순서도와 함께."
+ },
+ "e34c93c455a9": {
+  "en": "downloaded once, after you agree",
+  "t": "동의한 뒤 한 번만 다운로드"
+ },
+ "e3912175166f": {
+  "en": "The script guesses who said it",
+  "t": "스크립트가 누가 말했는지 추측해요"
+ },
+ "e3ca86948418": {
+  "en": "Does it still mean what you wrote?",
+  "t": "여전히 여러분이 쓴 뜻 그대로인가요?"
+ },
+ "e64289fb05bc": {
+  "en": "removes all of it",
+  "t": "전부 지워짐"
+ },
+ "e8551600cddd": {
+  "en": "Did one pass?",
+  "t": "하나라도 통과했나요?"
+ },
+ "e97a234da86a": {
+  "en": "thoughts and narration are left out",
+  "t": "생각과 서술은 빼요"
+ },
+ "eb07bef4690d": {
+  "en": "Thrown away",
+  "t": "버림"
+ },
+ "ed3857b3be16": {
+  "en": "runs the small matching model",
+  "t": "작은 매칭 모델 실행"
+ },
+ "ee1bb172f3ff": {
+  "en": "runs the AI model itself",
+  "t": "AI 모델을 직접 실행"
+ },
+ "eea68779f00e": {
+  "en": "Say it stays off and nothing downloads",
+  "t": "‘말해 줘’는 꺼진 채로 있고 아무것도 다운로드하지 않아요"
+ },
+ "efa698d28f2d": {
+  "en": "One try from the AI",
+  "t": "AI의 시도 하나"
+ },
+ "f05d7070cece": {
+  "en": "You type and pick a character",
+  "t": "글을 입력하고 캐릭터를 골라요"
+ },
+ "f972bb8cd5d8": {
+  "en": "SPEC 05",
+  "t": "사양 05"
+ },
+ "f980fb0ed189": {
+  "en": "Astro",
+  "t": "Astro"
+ },
+ "f9e1534a3fa4": {
+  "en": "15 languages",
+  "t": "15개 언어"
+ },
+ "fd3ba3473af9": {
+  "en": "A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model can't read it. On a translated page there's no extra step: the translated lines already carry the accent the translation gave them.",
+  "t": "시노이처럼 억양이 있는 캐릭터는 먼저 평범한 말로 검사해요. 억양은 검사가 끝난 뒤에 더해요. 작은 모델이 억양을 읽지 못하기 때문이에요. 번역된 페이지에는 별도 단계가 없어요: 번역된 대사에 이미 번역이 입힌 억양이 담겨 있으니까요."
+ },
+ "ff5a199d371c": {
+  "en": "What you type",
+  "t": "여러분이 입력한 내용"
+ }
+}

@@ -1,15 +1,91 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "यह पेज शेयर करें"
+ },
+ "013096ec2b0c": {
+  "en": "What happens when you press Say it",
+  "t": "जब आप \"कहें\" दबाते हैं तो क्या होता है"
+ },
  "0162a4a0be42": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> द्वारा बनाया गया। © 2026 Deovandski Skibinski Junior। कोड <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT लाइसेंस</a> के तहत।"
+ },
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "भाषाएँ"
+ },
+ "03ae770c9ae2": {
+  "en": "The first tries didn't sound right, so the AI is trying again…",
+  "t": "पहली कोशिशें ठीक नहीं लगीं, इसलिए AI फिर से कोशिश कर रहा है…"
+ },
+ "04b2ff623c11": {
+  "en": "AI-written in the style of %name%. Not from the books.",
+  "t": "%name% की शैली में AI का लिखा। किताबों से नहीं।"
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "पिछली फ़ोटो"
+ },
+ "13432871e76f": {
+  "en": "This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.",
+  "t": "यह ब्राउज़र AI वाला री-राइट नहीं चला सकता। इसके लिए WebGPU चाहिए, जो नए डेस्कटॉप Chrome और Edge, और Safari 26 में मिलता है। कुछ भी डाउनलोड नहीं हुआ।"
+ },
+ "141e339ec566": {
+  "en": "Downloading the small matching model…",
+  "t": "छोटा मिलान मॉडल डाउनलोड हो रहा है…"
+ },
+ "1525e089fa60": {
+  "en": "That's too long. Keep it to a few sentences.",
+  "t": "यह बहुत लंबा है। इसे कुछ वाक्यों तक रखें।"
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "आप इंस्टॉल किया हुआ ऐप इस्तेमाल कर रहे हैं।"
  },
+ "17538a96b8c3": {
+  "en": "Mild",
+  "t": "हल्का"
+ },
+ "1b8c7540352f": {
+  "en": "Something went wrong: %error%",
+  "t": "कुछ गड़बड़ हो गई: %error%"
+ },
+ "1bac7a110aed": {
+  "en": "This one may not sound much like the character. Press the button to try again.",
+  "t": "यह शायद पात्र जैसा ज़्यादा न लगे। दोबारा कोशिश करने के लिए बटन दबाएँ।"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "लिंक कॉपी हो गया। इसे कहीं भी पेस्ट करें।"
+ },
+ "218f37ac7c7d": {
+  "en": "Under the hood",
+  "t": "अंदर क्या चलता है"
+ },
+ "236a41f97f39": {
+  "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
+  "t": "इस बार AI सही मायने में दोबारा नहीं लिख पाया। दोबारा कोशिश करने के लिए बटन दबाएँ।"
+ },
+ "340e89d039e6": {
+  "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
+  "t": "बटन दबाने पर एक मिलान मॉडल, जो इस पेज की भाषा पढ़ता है (लगभग 120 MB), इस ब्राउज़र में डाउनलोड होता है।"
+ },
+ "38593d886c2e": {
+  "en": "model sizes",
+  "t": "मॉडल आकार"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "टेक्स्ट का आकार"
+ },
+ "3da636ffc5ce": {
+  "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
+  "t": "साइट आपके लिखे को किसी पात्र की आवाज़ में कैसे बदलती है: क्या कहाँ चलता है, पंक्तियाँ कहाँ से आती हैं, और कोई ख़राब जवाब आपके देखने से पहले कैसे फेंक दिया जाता है।"
+ },
+ "4414dc4de106": {
+  "en": "Type something first.",
+  "t": "पहले कुछ लिखें।"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -19,33 +95,101 @@
   "en": "Menu",
   "t": "मेनू"
  },
+ "5d7ac1446052": {
+  "en": "Writing it in their voice…",
+  "t": "उनकी आवाज़ में लिख रहे हैं…"
+ },
+ "602c3380912e": {
+  "en": "What stays on your computer",
+  "t": "आपके कंप्यूटर पर क्या रहता है"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "मुख्य"
+ },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "तकनीकी विवरण"
  },
  "6b21fb791ac0": {
   "en": "About",
   "t": "परिचय"
  },
+ "6e80931a6890": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
+  "t": "सीरीज़ से और भी: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">व्राकी वेस्ट मार्च कैंपेन</a>।"
+ },
+ "6ff08835f559": {
+  "en": "Where the real lines come from",
+  "t": "असली पंक्तियाँ कहाँ से आती हैं"
+ },
  "70440046a3dc": {
   "en": "Notes",
   "t": "नोट्स"
+ },
+ "754b1602d353": {
+  "en": "The voice check",
+  "t": "आवाज़ की जाँच"
+ },
+ "79603a54e89b": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "इसी बिल्ड के लाइव आँकड़े चाहिए? वे <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">तकनीकी आँकड़े</a> में हैं।"
+ },
+ "7a596e51e00a": {
+  "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
+  "t": "बटन दबाने पर एक छोटा मिलान मॉडल (लगभग 23 MB) इस ब्राउज़र में डाउनलोड होता है।"
+ },
+ "7ddd66b689c9": {
+  "en": "Try it",
+  "t": "आज़माएँ"
+ },
+ "811938d4e1cf": {
+  "en": "servers that see your text",
+  "t": "सर्वर जो आपका टेक्स्ट देखते हैं"
+ },
+ "893752efcb7f": {
+  "en": "real lines from the books",
+  "t": "किताबों की असली पंक्तियाँ"
  },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "भाषा"
  },
+ "8a72657011e1": {
+  "en": "Stack, and why",
+  "t": "स्टैक, और क्यों"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "पूरी तस्वीर"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "लोड हो रहा है"
+ },
+ "9a3f719fb9f3": {
+  "en": "Getting the character's lines…",
+  "t": "पात्र की पंक्तियाँ ला रहे हैं…"
  },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "इंस्टॉल बटन नहीं दिख रहा? यह पेज Chrome में खोलें (⋮ → Chrome में खोलें), फिर ⋮ → ऐप इंस्टॉल करें।"
  },
+ "aa908a40ba51": {
+  "en": "characters",
+  "t": "पात्र"
+ },
+ "b26701674be9": {
+  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
+  "t": "AI मॉडल इस कंप्यूटर के ग्राफ़िक्स कार्ड पर नहीं चल सका। छोटा मॉडल आकार शायद चल जाए। (%error%)"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "तकनीकी आँकड़े"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "बड़ा करें"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,17 +203,41 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "इंस्टॉल हो गया! इसे होम स्क्रीन या ऐप सूची से खोलें।"
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "यहाँ शेयर नहीं हो सका। पता यह है: {url}"
+ },
+ "c1d4ba3326d7": {
+  "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
+  "t": "बटन दबाने पर AI मॉडल इस ब्राउज़र में डाउनलोड होता है। इसके लिए लगभग %gb% GB ग्राफ़िक्स मेमोरी चाहिए।"
+ },
+ "c606f48648b6": {
+  "en": "Specs sheet",
+  "t": "स्पेक शीट"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "सेटिंग्स"
+ },
+ "ca20ee1baff0": {
+  "en": "Crude",
+  "t": "फूहड़"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "इंस्टॉल करने के लिए यह पेज Chrome, Edge या Samsung Internet में खोलें। iPhone या iPad पर: शेयर करें → होम स्क्रीन में जोड़ें।"
  },
+ "ce1844114509": {
+  "en": "Rude",
+  "t": "बदतमीज़"
+ },
  "cf01481f626d": {
   "en": "Privacy",
   "t": "निजता"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "फ़ोटो"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -79,6 +247,14 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone या iPad पर: शेयर करें दबाएँ, फिर होम स्क्रीन में जोड़ें।"
  },
+ "dccac7422693": {
+  "en": "Real lines it learned the voice from",
+  "t": "असली पंक्तियाँ, जिनसे इसने आवाज़ सीखी"
+ },
+ "e04869e4915e": {
+  "en": "Finding lines that fit…",
+  "t": "मेल खाती पंक्तियाँ ढूँढ रहे हैं…"
+ },
  "e0aa31a2732c": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
   "t": "लेखक की मूल कृतियों से AI की मदद से बनाया गया: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI प्रकटीकरण</a>। <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">निजता</a>।"
@@ -87,8 +263,24 @@
   "en": "Install app",
   "t": "ऐप इंस्टॉल करें"
  },
+ "e96b8fe9803e": {
+  "en": "Loading the AI model…",
+  "t": "AI मॉडल लोड हो रहा है…"
+ },
+ "f1674f707a3d": {
+  "en": "The site won't put that in a character's mouth. Try different words.",
+  "t": "साइट यह बात किसी पात्र के मुँह में नहीं डालेगी। कोई और शब्द आज़माएँ।"
+ },
+ "fa893d87e1fa": {
+  "en": "Clean",
+  "t": "साफ़"
+ },
  "fc4a695f02a8": {
   "en": "App",
   "t": "ऐप"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "अगली फ़ोटो"
  }
 }

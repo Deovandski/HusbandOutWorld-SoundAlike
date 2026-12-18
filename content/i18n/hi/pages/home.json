@@ -1,4 +1,12 @@
 {
+ "03f5b3c63036": {
+  "en": "Starts at the character's own level. Children can't go past Mild.",
+  "t": "पात्र के अपने स्तर से शुरू होता है। बच्चे \"हल्का\" से आगे नहीं जा सकते।"
+ },
+ "087fef29493b": {
+  "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "t": "अरोरा एक बड़ी उम्र की औरत है जिसने बहुत कुछ झेला है पर फिर भी सकारात्मक बनी रही। उन्हीं अनुभवों में से एक ने उसे सनबी राज्य को अपना घर मानने पर मजबूर किया।"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "सामग्री पर जाएँ"
@@ -7,6 +15,134 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद सिर्फ़ इसी ब्राउज़र में सेव होती है, ताकि साइट अगली बार उसे याद रखे। यह कभी आपके डिवाइस से बाहर नहीं जाती।"
  },
+ "0e3afed95d84": {
+  "en": "Your words, the way a character from the books would say them",
+  "t": "आपके शब्द, जैसे किताबों का कोई पात्र उन्हें कहता"
+ },
+ "14602aa36653": {
+  "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
+  "t": "अरुकिया फ़ॉरवे और सनबी राज्य के बीच के रास्ते पर एक बड़े पुल के आसपास बसे गाँव से थी। बेहतर ज़िंदगी की तलाश में, उसने अपने दम पर सबसे बड़े चौराहे वाले शहर तक का रास्ता बनाया!"
+ },
+ "1744c59edc47": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
+  "t": "आपके अपने कंप्यूटर पर चलने वाला एक AI मॉडल इसे दोबारा लिखता है। इसके लिए WebGPU वाला नया ब्राउज़र (डेस्कटॉप Chrome या Edge, या Safari 26) और लगभग 1 GB का एक बार का डाउनलोड चाहिए।"
+ },
+ "263024b5c777": {
+  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
+  "t": "बड़े मॉडल आवाज़ को बेहतर पकड़ते हैं, पर ज़्यादा डाउनलोड करते हैं और उन्हें ज़्यादा ताक़तवर ग्राफ़िक्स कार्ड चाहिए। स्टैंडर्ड मॉडल पिछले कुछ सालों के ज़्यादातर लैपटॉप पर ठीक चलता है।"
+ },
+ "27c43321374a": {
+  "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "t": "गबीरो को हमेशा से आत्मा-ऊर्जा और उसके भीतरी कामकाज की भनक थी, पर बेहतर क्षमताओं वाली ज़िंदगी ने आख़िरकार उसके सामाजिक हुनर पर असर डाला; इसने उसे एक बदनाम वैज्ञानिक बना दिया जो किसी और की तरह नहीं, धड़ाधड़ शोध-पत्र निकालता था, पर अब कोई उसके साथ बैठकर शराब पीते हुए उनकी पेचीदा बारीकियों पर बात करने की हिम्मत नहीं करता।"
+ },
+ "292116a02277": {
+  "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "t": "हैरी एक अजनबी है जो हमारी दुनिया के पश्चिमी हिस्से में कहीं पैदा हुआ। वह एक मामूली ज़िंदगी जी रहा था, जब तक उसे दिल का दौरा नहीं पड़ा और वह वहीं ढेर हो गया।"
+ },
+ "3867e52a1732": {
+  "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
+  "t": "आप जो लिखते हैं वह इसी ब्राउज़र में रहता है। AI मॉडल आपके अपने कंप्यूटर पर चलते हैं, इसलिए आपका टेक्स्ट कभी किसी सर्वर पर नहीं भेजा जाता।"
+ },
+ "3997732fc29f": {
+  "en": "Say it",
+  "t": "कहें"
+ },
+ "3c769675cd0f": {
+  "en": "Pilot",
+  "t": "पायलट"
+ },
+ "406d3ba6a406": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
+  "t": "यह क़दम-दर-क़दम कैसे काम करता है, यह <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">तकनीकी विवरण</a> पेज पर है।"
+ },
+ "4df02cc740c3": {
+  "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
+  "t": "बिना कनेक्शन के खुलने के लिए, साइट आपके देखे गए पेजों की कॉपियाँ, उनकी स्टाइल और स्क्रिप्ट के साथ, आपके ब्राउज़र के स्टोरेज में सेव करती है। तस्वीरें कभी सेव नहीं होतीं। ये कॉपियाँ आपके डिवाइस पर ही रहती हैं और कहीं नहीं भेजी जातीं; साइट का डेटा मिटाने से वे हट जाती हैं।"
+ },
+ "517f821a3947": {
+  "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "t": "माइआरा अपनी जुड़वाँ बहन याकामिम जैसी ही लगती है, अपनी गंदी ज़ुबान समेत। असल में, वह याकामिम से कहीं ज़्यादा बदज़ुबान और मुँहफट लगती है।"
+ },
+ "5619551c3b35": {
+  "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
+  "t": "काइआना, उर्फ़ \"Quick-Witted White Caster\", यही वह नाम है जिससे काइआना चाहती है कि तुम उसे जानो। उसने तो लोगों के दिमाग़ में बिठाने के लिए अपनी वर्दी पर \"QWWC\" तक सिलवा लिया।"
+ },
+ "56e1a38b368b": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
+  "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub इश्यू</a> में पूछें।"
+ },
+ "57dabad4d9cc": {
+  "en": "HusbandOutWorld Sound-Alike",
+  "t": "HusbandOutWorld Sound-Alike"
+ },
+ "5d165c18a201": {
+  "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "t": "इटागीबा लंबे समय से सनबी का राजा है। उसे अपने आम सीधे अंदाज़ में अपने लोगों का ख़याल रखते हुए दिन-ब-दिन जीना पसंद है, क्योंकि मायने यह रखता है कि तुमने क्या किया, यह नहीं कि कैसे किया—आख़िर, लोग अंत में यही याद रखते हैं।"
+ },
+ "5fc81372c024": {
+  "en": "Large: for strong graphics cards, bigger download",
+  "t": "बड़ा: ताक़तवर ग्राफ़िक्स कार्ड के लिए, बड़ा डाउनलोड"
+ },
+ "671c9af13e0a": {
+  "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "t": "नीना क़द में सबसे छोटी है, पर उसकी ऊर्जा इसकी भरपूर भरपाई करती है—उसकी माँ नेफ़रटेरी के बड़े अफ़सोस के लिए।"
+ },
+ "75e65926f8f0": {
+  "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
+  "t": "कुछ लिखें और सुनें कि #HusbandOutWorld का कोई पात्र उसे कैसे कहता। यह आपके अपने ब्राउज़र में चलता है।"
+ },
+ "79b58c3e50f9": {
+  "en": "Who says it?",
+  "t": "कौन कह रहा है?"
+ },
+ "7dabb730e326": {
+  "en": "One-time download.",
+  "t": "एक बार का डाउनलोड।"
+ },
+ "87010b21d78f": {
+  "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "t": "इटानेमा का बचपन ग़रीबी में बीता और अपने पिता सिनोई की मदद से वह सनबी क़िले में नौकरानी बनी।"
+ },
+ "8ce6e86172f4": {
+  "en": "What should they say?",
+  "t": "उन्हें क्या कहना चाहिए?"
+ },
+ "8d2576338e64": {
+  "en": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "t": "नेफ़रटेरी लंबे समय से सनबी की रानी है और वह जोड़ीदार जिसकी राजा को सख़्त ज़रूरत है।"
+ },
+ "8f6e8a12ea76": {
+  "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "t": "सिनोई अपने रिटायरमेंट का मज़ा लेते हुए छोटे-मोटे काम करता है, पर हो सकता है वह अब भी अपनी बेटी इटानेमा को पालने और उसे बेहतर ज़िंदगी देने के लिए लिए गए क़र्ज़ चुका रहा हो। वह ज़्यादा बोलने वाला, या दूसरों के साथ उठने-बैठने वाला भी आदमी नहीं है।"
+ },
+ "9dc41099c5bd": {
+  "en": "Download and continue",
+  "t": "डाउनलोड करें और आगे बढ़ें"
+ },
+ "a1b744838d23": {
+  "en": "Model size",
+  "t": "मॉडल का आकार"
+ },
+ "adcaf8a3d5ef": {
+  "en": "Small: for older or weaker graphics cards",
+  "t": "छोटा: पुराने या कमज़ोर ग्राफ़िक्स कार्ड के लिए"
+ },
+ "afd1201d3bb2": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "मॉडल सिर्फ़ तब डाउनलोड होते हैं जब आप ऐसा कहने वाला बटन दबाते हैं। वे <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (मॉडल फ़ाइलें) और GitHub (वह कोड जो AI मॉडल को आपके ग्राफ़िक्स कार्ड पर चलाता है) से आते हैं, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। ब्राउज़र मॉडलों को इस साइट के स्टोरेज में सेव करता है ताकि आपको उन्हें दोबारा डाउनलोड न करना पड़े; साइट का डेटा मिटाने से वे हट जाते हैं।"
+ },
+ "b22f667e73b7": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
+  "t": "फूहड़पन: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">बदतमीज़</span>"
+ },
+ "bce88162f7b5": {
+  "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
+  "t": "यह इसी ब्राउज़र में सेव हो जाता है, इसलिए अगली बार कुछ सेकंड में शुरू हो जाता है। आप इस साइट का डेटा मिटाकर इसे कभी भी हटा सकते हैं।"
+ },
+ "bd835e1d2c7e": {
+  "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
+  "t": "हिरोमी गैंड्यू में पैदा हुआ और पला-बढ़ा, पर उसका दिल उस विशाल नीले समंदर को देखने के सपने देखता था जो उसने बचपन की चित्र-किताबों में देखा था। जब उसने दुनिया घूमना शुरू किया, तो उसकी घुमक्कड़ी की चाह इतनी बढ़ गई कि वह शायद ही कभी एक जगह दो बार दिखता है!"
+ },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub पर सोर्स"
@@ -14,5 +150,29 @@
  "d9fcc47ab3dc": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
   "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub इश्यू</a> में पूछें।"
+ },
+ "dba61e2e6478": {
+  "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
+  "t": "एरी को हाल ही में अपनी माँ कोएमा की जगह सनबी की नई किंग-मेड चुना गया है। वह सबसे कहती है कि वह न सिर्फ़ अपनी माँ के छोड़े बड़े जूतों में पैर डालेगी, बल्कि अगली किंग-मेड के लिए उन्हें और भी बड़ा कर देगी।"
+ },
+ "e22693e5511f": {
+  "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
+  "t": "एओरी सनबी की तीसरी राजकुमारी है और सबमें सबसे तेज़ दिमाग़ वाली।"
+ },
+ "ed6e6f8b862a": {
+  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "<a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> से कोई पात्र चुनें, कुछ लिखें, और उसे उसी पात्र के लहजे, शब्दों और फूहड़पन में वापस पाएँ। सब कुछ आपके अपने ब्राउज़र में चलता है: आप जो भी लिखते हैं, वह कहीं नहीं भेजा जाता।"
+ },
+ "eea31c53b8af": {
+  "en": "Standard: about 1 GB download",
+  "t": "स्टैंडर्ड: लगभग 1 GB डाउनलोड"
+ },
+ "eed4434bab8c": {
+  "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "t": "किबे एक अनाथालय में पला और गबीरो का शागिर्द बनकर शून्य से ऊपर उठने का मौक़ा पाया। उसका थोड़ा अलग-थलग बर्ताव रूखा लग सकता है, पर वह काम कर देगा—\"तकनीकी रूप से हो गया\" वाले अंदाज़ में।"
+ },
+ "f69ca0933cf7": {
+  "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "t": "सोरा एक प्यारी वोज़फ़ेरीज़ है, जिसे नौकरानी के काम और अपने माँ-बाप के साबुन-कारख़ाने के बीच तालमेल बिठाते हुए अच्छा करने की उसकी लगन के लिए बहुत-से लोग पसंद करते हैं। वह राज्य की भलाई के लिए काम आगे बढ़ाने के लिए अपना शर्मीलापन एक तरफ़ रख देती है!"
  }
 }

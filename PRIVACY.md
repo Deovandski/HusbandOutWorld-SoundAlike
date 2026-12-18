@@ -18,7 +18,7 @@ The website is also offered in other languages. Those versions were translated a
 
 **Model downloads, only when you press the button.** Nothing downloads until you press a button that says it will. Then your browser fetches:
 
-- the small matching model (all-MiniLM-L6-v2, about 23 MB) and the AI model's files from [Hugging Face](https://huggingface.co/privacy) (`huggingface.co` and its file servers);
+- the small matching model (all-MiniLM-L6-v2, about 23 MB, or on a translated page paraphrase-multilingual-MiniLM-L12-v2, about 120 MB) and the AI model's files from [Hugging Face](https://huggingface.co/privacy) (`huggingface.co` and its file servers);
 - the code that runs the AI model on your graphics card from GitHub (`raw.githubusercontent.com`, the WebLLM project's prebuilt files).
 
 The code that runs the small model comes from this site itself.

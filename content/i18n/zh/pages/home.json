@@ -1,4 +1,12 @@
 {
+ "03f5b3c63036": {
+  "en": "Starts at the character's own level. Children can't go past Mild.",
+  "t": "从角色本身的程度开始。儿童最高只能到“温和”。"
+ },
+ "087fef29493b": {
+  "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
+  "t": "奥萝拉是一位上了年纪的女人，经历过人生中的许多事，却始终保持乐观。其中一段经历迫使她把桑比王国当成了家。"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "跳到正文"
@@ -7,6 +15,134 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "你在“语言”和“文字大小”中的选择只保存在这个浏览器里，方便网站下次记住。它们不会离开你的设备。"
  },
+ "0e3afed95d84": {
+  "en": "Your words, the way a character from the books would say them",
+  "t": "你的话，用书中角色的口吻说出来"
+ },
+ "14602aa36653": {
+  "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
+  "t": "阿露琪娅来自福威与桑比王国之间路上一座围绕大桥建起的村子。为了寻求更好的生活，她历尽艰辛来到了拥有最大十字路口的城市！"
+ },
+ "1744c59edc47": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
+  "t": "改写由运行在你自己电脑上的 AI 模型完成。它需要支持 WebGPU 的新版浏览器（桌面版 Chrome 或 Edge，或 Safari 26），并且需要一次性下载约 1 GB。"
+ },
+ "263024b5c777": {
+  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
+  "t": "模型越大，越能贴合角色的口吻，但下载量更大，也需要更强的显卡。标准模型适合近几年的大多数笔记本电脑。"
+ },
+ "27c43321374a": {
+  "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "t": "加比罗一直对灵魂能量及其内部运作有着敏锐的直觉，但拥有超凡能力的一生最终影响了他的社交能力；这让他成了一位臭名昭著的科学家，发表研究论文的速度无人能及，可如今没人敢坐下来和他一边喝酒一边讨论其中的复杂细节。"
+ },
+ "292116a02277": {
+  "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
+  "t": "哈利是一个出生在我们世界西部某处的陌生人。他一直过着平凡的生活，直到心脏病发作，倒地身亡。"
+ },
+ "3867e52a1732": {
+  "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
+  "t": "你输入的内容会留在这个浏览器里。AI 模型在你自己的电脑上运行，所以你的文字永远不会被发送到任何服务器。"
+ },
+ "3997732fc29f": {
+  "en": "Say it",
+  "t": "说出来"
+ },
+ "3c769675cd0f": {
+  "en": "Pilot",
+  "t": "试行版"
+ },
+ "406d3ba6a406": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
+  "t": "详细的工作原理请看<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">技术规格</a>页面。"
+ },
+ "4df02cc740c3": {
+  "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
+  "t": "为了能在没有网络时打开，本站会把你访问过的页面连同它们的样式和脚本一起保存在浏览器的存储空间里。图片从不保存。这些副本留在你的设备上，永远不会被发送到任何地方；清除本站数据就会删除它们。"
+ },
+ "517f821a3947": {
+  "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
+  "t": "迈阿拉看起来和她的同卵姐妹娅卡敏一模一样，包括那口粗鲁的说话方式。实际上，她似乎比娅卡敏还要粗鲁放肆得多。"
+ },
+ "5619551c3b35": {
+  "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
+  "t": "凯阿娜，又名“机智的白色施法者”——这是凯阿娜希望你记住她的称号。她甚至把“QWWC”缝在制服上，好让这个名字刻进人们的脑子里。"
+ },
+ "56e1a38b368b": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
+  "t": "本网站没有 Cookie、没有统计分析，也没有广告。网站托管在 GitHub Pages 上，因此 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> 在向你发送页面时会看到你的 IP 地址。有问题请到 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>。"
+ },
+ "57dabad4d9cc": {
+  "en": "HusbandOutWorld Sound-Alike",
+  "t": "HusbandOutWorld Sound-Alike"
+ },
+ "5d165c18a201": {
+  "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
+  "t": "伊塔吉巴是桑比在位多年的国王。他喜欢过一天算一天，同时以一贯直截了当的方式关心他的人民，因为重要的是你做了什么，而不是你怎么做的——毕竟，那才是人们最终记住的东西。"
+ },
+ "5fc81372c024": {
+  "en": "Large: for strong graphics cards, bigger download",
+  "t": "大：适合强劲的显卡，下载量更大"
+ },
+ "671c9af13e0a": {
+  "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
+  "t": "妮娜个头最小，但她的精力绰绰有余地弥补了这一点——这让她的母亲奈菲尔特丽很是头疼。"
+ },
+ "75e65926f8f0": {
+  "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
+  "t": "输入一句话，听听 #HusbandOutWorld 的角色会怎么说。完全在你自己的浏览器里运行。"
+ },
+ "79b58c3e50f9": {
+  "en": "Who says it?",
+  "t": "谁来说？"
+ },
+ "7dabb730e326": {
+  "en": "One-time download.",
+  "t": "一次性下载。"
+ },
+ "87010b21d78f": {
+  "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
+  "t": "伊塔内玛童年贫穷，在她父亲西诺伊的帮助下，她成了桑比城堡的一名女仆。"
+ },
+ "8ce6e86172f4": {
+  "en": "What should they say?",
+  "t": "他们该说什么？"
+ },
+ "8d2576338e64": {
+  "en": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
+  "t": "奈菲尔特丽是桑比在位多年的王后，也是国王迫切需要的另一半。"
+ },
+ "8f6e8a12ea76": {
+  "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "t": "西诺伊在享受退休生活的同时打着各种零工，不过也许他仍在偿还为了让女儿伊塔内玛过上更好的生活而欠下的债。他不爱多说话，甚至也不怎么和别人来往。"
+ },
+ "9dc41099c5bd": {
+  "en": "Download and continue",
+  "t": "下载并继续"
+ },
+ "a1b744838d23": {
+  "en": "Model size",
+  "t": "模型大小"
+ },
+ "adcaf8a3d5ef": {
+  "en": "Small: for older or weaker graphics cards",
+  "t": "小：适合较旧或较弱的显卡"
+ },
+ "afd1201d3bb2": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "只有在你按下写明要下载的按钮之后，才会下载模型。模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a>（模型文件）和 GitHub（在你的显卡上运行 AI 模型的代码），所以下载时这些服务会看到你的 IP 地址。浏览器会把模型保存在本站的存储空间里，这样你就不用下载两次；清除本站数据就会删除它们。"
+ },
+ "b22f667e73b7": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
+  "t": "粗俗程度：<span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">粗鲁</span>"
+ },
+ "bce88162f7b5": {
+  "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
+  "t": "它会保存在这个浏览器里，所以下次几秒钟就能启动。你随时可以通过清除本站数据来删除它。"
+ },
+ "bd835e1d2c7e": {
+  "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
+  "t": "弘美在甘杜出生长大，但他的心一直向往着小时候图画书里看到的那片辽阔的蓝色大海。一旦开始探索世界，他的漫游癖就变得强烈到你很难在同一个地方见到他两次！"
+ },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub 上的源代码"
@@ -14,5 +150,29 @@
  "d9fcc47ab3dc": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
   "t": "本网站没有 Cookie、没有统计分析，也没有广告。网站托管在 GitHub Pages 上，因此 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> 在向你发送页面时会看到你的 IP 地址。有问题请到 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>。"
+ },
+ "dba61e2e6478": {
+  "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
+  "t": "艾莉最近被选为桑比的新任国王女仆，继承了她母亲科埃玛的衣钵。她告诉每个人，她不仅要接下母亲留下的这个重担，还要把它变得更重，留给下一任国王女仆去担。"
+ },
+ "e22693e5511f": {
+  "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
+  "t": "埃奥丽是桑比的三公主，也是几位公主里最聪明的一个。"
+ },
+ "ed6e6f8b862a": {
+  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "从 <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> 中选一个角色，输入一句话，就能得到带着他们的语气、措辞和粗俗程度的版本。一切都在你自己的浏览器里运行：你输入的任何内容都不会被发送到任何地方。"
+ },
+ "eea31c53b8af": {
+  "en": "Standard: about 1 GB download",
+  "t": "标准：下载约 1 GB"
+ },
+ "eed4434bab8c": {
+  "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
+  "t": "基贝在孤儿院长大，通过成为加比罗的学徒，得到了一个从一无所有中崛起的机会。他有些疏离的举止可能会显得粗鲁，但他会把工作完成——以“技术上算是完成了”的那种方式。"
+ },
+ "f69ca0933cf7": {
+  "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
+  "t": "索拉是一位可爱的沃泽法里斯，因为她在兼顾女仆工作和父母的肥皂店时总是渴望尽力做到最好，深受许多人喜爱。为了王国的更大利益，她会把害羞放在一边，把事情办好！"
  }
 }

@@ -25,13 +25,13 @@ function getEmbedWorker(): Worker {
   return embedWorker;
 }
 
-/** Vectors for some texts, in the same order. The first call downloads the small model. */
-export function embed(texts: string[], onProgress?: Progress): Promise<number[][]> {
+/** Vectors for some texts, in the same order, from `model` (see EMBED_MODELS). The first call downloads that model. */
+export function embed(texts: string[], model: string, onProgress?: Progress): Promise<number[][]> {
   embedProgress = onProgress;
   const id = nextId++;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
-    getEmbedWorker().postMessage({ id, texts });
+    getEmbedWorker().postMessage({ id, texts, model });
   });
 }
 
