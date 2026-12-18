@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "至少有 5 句真实台词？"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "一个列出很多东西的长句会分几次写，每次写几项，因为小型 AI 在一个长句里会漏掉一些项。在英文中，如果一次尝试拒绝了，或者说你的文字不是真的，或者漏掉了你写的名字中不止一个，这次尝试就会被丢掉。一句话里和你的句子没有一个相同词的部分会被删掉，你没写的问候或问题也一样。你最后一个要点之后附加的喊叫会被删掉，不过可能留下一个声音。AI 还被要求绝不对你文字中的真实人物说带性意味的话或开这方面的玩笑。如果整个回答听起来仍然平淡，AI 会再试一次，这次给它的真实台词是按角色说话的样子挑的，而不是按你的话题挑的；只有当这个回答听起来更像角色、又保住了你的意思时，才会采用它。"
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "为什么用两个后台线程？"

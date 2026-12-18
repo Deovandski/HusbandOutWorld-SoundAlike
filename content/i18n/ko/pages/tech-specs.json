@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "실제 대사가 5개 이상?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "여러 가지를 나열하는 긴 문장은 몇 개씩 나눠서 써요. 작은 AI는 긴 문장 하나에서 항목을 빠뜨리기 때문이에요. 영어에서는 시도가 거절하거나 여러분의 글이 사실이 아니라고 하거나, 여러분이 쓴 이름 중 둘 이상을 빠뜨리면 버려요. 여러분의 문장과 겹치는 단어가 하나도 없는 문장 부분은 잘라 내고, 여러분이 쓰지 않은 인사말이나 질문도 잘라 내요. 마지막 요점 뒤에 덧붙인 외침은 빠지지만, 소리 하나는 남을 수 있어요. AI에게는 여러분의 글에 나오는 실제 사람에 대해 성적인 말이나 농담을 절대 하지 말라고도 일러 둬요. 답 전체가 여전히 밋밋하게 들리면, AI가 한 번 더 써요. 이번에는 여러분의 주제가 아니라 캐릭터의 말투를 보고 고른 실제 대사를 보여 주고, 그 답은 캐릭터에 더 가깝게 들리면서 여러분의 뜻을 지킬 때만 써요."
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "왜 워커가 두 개인가요?"

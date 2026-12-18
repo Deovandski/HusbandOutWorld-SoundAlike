@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "nhân vật"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% trong %total% phần của văn bản bạn được giữ nguyên như bạn viết, vì không lần thử nào giữ được ý của chúng. Bấm nút để thử lại."
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "Lần này AI không viết được gì. Bấm nút để thử lại; nếu chuyện này cứ lặp lại, một kích thước mô hình nhỏ hơn có thể giúp ích."
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "Với Tất cả, mỗi nhân vật nói ở mức riêng của mình."
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% trong %total% câu của bạn được giữ nguyên như bạn viết, vì không lần thử nào giữ được ý của chúng. Bấm nút để thử lại."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

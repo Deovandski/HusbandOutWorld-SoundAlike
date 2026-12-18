@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "ตัวละคร"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% จาก %total% ส่วนของข้อความคุณยังคงเป็นแบบที่คุณเขียน เพราะไม่มีแบบไหนรักษาความหมายไว้ได้ กดปุ่มเพื่อลองใหม่"
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "รอบนี้ AI ไม่ได้เขียนอะไรออกมาเลย กดปุ่มเพื่อลองอีกครั้ง ถ้ายังเป็นแบบนี้อยู่ ลองเลือกขนาดโมเดลที่เล็กลงอาจช่วยได้"
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "เมื่อเลือกทั้งหมด ตัวละครแต่ละตัวจะพูดในระดับของตัวเอง"
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% จาก %total% ประโยคของคุณยังคงเป็นแบบที่คุณเขียน เพราะไม่มีแบบไหนรักษาความหมายไว้ได้ กดปุ่มเพื่อลองใหม่"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

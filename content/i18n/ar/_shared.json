@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "شخصيات"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% من أجزاء نصك الـ %total% أُبقيت كما كتبتها، لأن أي محاولة لم تحافظ على معناها. اضغط الزر لتحاول مرة أخرى."
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "لم يكتب الذكاء الاصطناعي شيئًا هذه المرة. اضغط الزر لتحاول مرة أخرى؛ وإن تكرر ذلك، فقد يساعد حجم نموذج أصغر."
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "مع «الكل»، تتكلم كل شخصية بدرجتها الخاصة."
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% من جملك الـ %total% أُبقيت كما كتبتها، لأن أي محاولة لم تحافظ على معناها. اضغط الزر لتحاول مرة أخرى."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "पात्र"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "आपके टेक्स्ट के %total% हिस्सों में से %n% वैसे ही रखे गए हैं जैसे आपने लिखे थे, क्योंकि किसी भी कोशिश ने उनका मतलब नहीं बचाया। दोबारा कोशिश करने के लिए बटन दबाएँ।"
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "इस बार AI ने कुछ नहीं लिखा। फिर से कोशिश करने के लिए बटन दबाएँ; अगर ऐसा बार-बार हो, तो छोटा मॉडल साइज़ मदद कर सकता है।"
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "सभी चुनने पर, हर पात्र अपने स्तर पर बोलता है।"
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "आपके %total% वाक्यों में से %n% वैसे ही रखे गए हैं जैसे आपने लिखे थे, क्योंकि किसी भी कोशिश ने उनका मतलब नहीं बचाया। दोबारा कोशिश करने के लिए बटन दबाएँ।"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

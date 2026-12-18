@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "5 جمل حقيقية على الأقل؟"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "الجملة الطويلة التي تعدّد أشياء كثيرة تُكتب ببضعة عناصر في كل مرة، لأن الذكاء الاصطناعي الصغير يُسقط عناصر من الجملة الطويلة الواحدة. في الإنجليزية، تُستبعد المحاولة إذا رفضت أو قالت إن نصك غير صحيح، أو إذا أسقطت أكثر من اسم واحد من الأسماء التي كتبتها. يُحذف جزء الجملة الذي لا يشترك مع جملتك في أي كلمة، وكذلك التحية أو السؤال الذي لم تكتبه. تُحذف الصيحات المضافة بعد آخر نقطة لك، وإن كان قد يبقى صوت واحد. ويُطلب من الذكاء الاصطناعي أيضًا ألا يقول أبدًا كلامًا جنسيًا أو يمزح مزاحًا جنسيًا عن أشخاص حقيقيين في نصك. وحين يبقى الجواب كله باهتًا، يحصل الذكاء الاصطناعي على فرصة أخرى بجمل حقيقية مختارة بحسب طريقة كلام الشخصية لا بحسب موضوعك، ولا يُستخدم ذلك الجواب إلا إذا بدا أقرب إلى صوتها وحافظ على معناك."
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "لماذا عاملان؟"

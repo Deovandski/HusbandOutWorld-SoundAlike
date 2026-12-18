@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "tokoh"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% dari %total% bagian teks Anda dibiarkan seperti yang Anda tulis, karena tidak ada percobaan yang mempertahankan artinya. Tekan tombol untuk mencoba lagi."
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "Kali ini AI tidak menulis apa pun. Tekan tombol untuk mencoba lagi; jika terus terjadi, ukuran model yang lebih kecil mungkin membantu."
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "Dengan Semua, setiap tokoh bicara di tingkatnya sendiri."
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% dari %total% kalimat Anda dibiarkan seperti yang Anda tulis, karena tidak ada percobaan yang mempertahankan artinya. Tekan tombol untuk mencoba lagi."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

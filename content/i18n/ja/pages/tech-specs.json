@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "本物のセリフが 5 つ以上？"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "たくさんのものを並べた長い文は、いくつかずつに分けて書きます。小さい AI は長い文 1 つから項目を落としてしまうからです。英語では、断ったり、あなたの文は本当ではないと言ったり、あなたが書いた名前を 2 つ以上落としたりした試みは捨てられます。あなたの文と同じ単語がひとつもない文の部分は削られ、あなたが書いていないあいさつや質問も削られます。最後の要点のあとに付け足された叫び声は消えますが、ひとつの声は残ることがあります。AI には、あなたの文に出てくる実在の人について、性的なことを言ったり冗談にしたりしないようにも指示しています。答え全体がまだ平凡に聞こえるときは、AI にもう一度だけ書かせます。このときの本物のセリフは、あなたの話題ではなくキャラクターの話し方で選んだものです。その答えは、よりキャラクターらしく聞こえて、あなたの意味も保っている場合にだけ使います。"
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "なぜワーカーが 2 つ？"

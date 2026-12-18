@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "角色"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "你的文字共 %total% 个部分，其中 %n% 个保留了你写的原样，因为没有一次尝试保住它们的意思。按下按钮再试一次。"
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "这次 AI 什么都没写出来。请再按一次按钮；如果总是这样，换小一点的模型可能会有帮助。"
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "选择“全部”时，每个角色都按各自的程度说话。"
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "你的 %total% 句话中有 %n% 句保留了你写的原样，因为没有一次尝试保住它们的意思。按下按钮再试一次。"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

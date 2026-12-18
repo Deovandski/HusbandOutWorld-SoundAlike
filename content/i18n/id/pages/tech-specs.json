@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "Sedikitnya 5 kalimat asli?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "Kalimat panjang yang menyebutkan banyak hal ditulis beberapa butir sekaligus, karena AI kecil melewatkan butir dari satu kalimat panjang. Dalam bahasa Inggris, sebuah percobaan dibuang jika menolak atau mengatakan teks Anda tidak benar, atau jika melewatkan lebih dari satu nama yang Anda tulis. Bagian kalimat yang tidak punya satu kata pun yang sama dengan kalimat Anda dipotong, begitu pula sapaan atau pertanyaan yang tidak Anda tulis. Teriakan yang ditambahkan setelah poin terakhir Anda dihapus, meski satu bunyi boleh tetap ada. AI juga diberi tahu agar tidak pernah membuat klaim atau lelucon seksual tentang orang sungguhan dalam teks Anda. Jika seluruh jawaban masih terdengar hambar, AI mendapat satu kesempatan lagi dengan kalimat asli yang dipilih berdasarkan cara tokoh itu berbicara, bukan berdasarkan topik Anda, dan jawaban itu hanya dipakai jika lebih mirip tokoh itu dan tetap mempertahankan arti Anda."
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Kenapa dua worker?"

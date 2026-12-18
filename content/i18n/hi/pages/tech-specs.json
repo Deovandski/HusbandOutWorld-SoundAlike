@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "कम से कम 5 असली पंक्तियाँ?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "कई चीज़ें गिनाने वाला लंबा वाक्य कुछ-कुछ चीज़ें करके लिखा जाता है, क्योंकि छोटा AI एक लंबे वाक्य में से चीज़ें छोड़ देता है। अंग्रेज़ी में, कोई कोशिश तब हटा दी जाती है जब वह मना कर दे या कहे कि आपका टेक्स्ट सच नहीं है, या जब वह आपके लिखे नामों में से एक से ज़्यादा छोड़ दे। वाक्य का वह हिस्सा जिसमें आपके वाक्य का एक भी शब्द नहीं है, काट दिया जाता है, और वह अभिवादन या सवाल भी जो आपने नहीं लिखा। आपकी आख़िरी बात के बाद जोड़ी गई चीख़ें हटा दी जाती हैं, हालाँकि एक आवाज़ रह सकती है। AI को यह भी कहा जाता है कि वह आपके टेक्स्ट में आए असली लोगों के बारे में कभी कोई यौन दावा या मज़ाक न करे। जब पूरा जवाब फिर भी फीका लगता है, तो AI को एक और मौक़ा मिलता है, ऐसी असली पंक्तियों के साथ जो आपके विषय के बजाय पात्र के बोलने के ढंग के हिसाब से चुनी गई हों, और वह जवाब तभी इस्तेमाल होता है जब वह पात्र जैसा ज़्यादा लगे और आपका मतलब बनाए रखे।"
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "दो वर्कर क्यों?"
