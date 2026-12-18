@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "Ít nhất 5 câu thoại thật?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "Một câu dài liệt kê nhiều thứ sẽ được viết vài mục một lần, vì AI nhỏ hay bỏ sót mục trong một câu dài. Trong tiếng Anh, một lần thử bị loại nếu nó từ chối hoặc nói văn bản của bạn không đúng sự thật, hoặc nếu nó bỏ sót hơn một cái tên bạn đã viết. Phần câu không có chữ nào chung với câu của bạn sẽ bị cắt, lời chào hoặc câu hỏi bạn không viết cũng vậy. Những tiếng hét thêm vào sau ý cuối cùng của bạn sẽ bị bỏ, dù có thể giữ lại một tiếng. AI cũng được dặn không bao giờ nói điều gì mang tính tình dục hay đùa cợt kiểu đó về người thật trong văn bản của bạn. Khi cả câu trả lời vẫn nghe nhạt, AI được thử thêm một lần nữa với các câu thoại thật được chọn theo cách nhân vật nói chứ không theo chủ đề của bạn, và câu trả lời đó chỉ được dùng nếu nó nghe giống nhân vật hơn và vẫn giữ ý của bạn."
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Sao lại có hai worker?"

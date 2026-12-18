@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "캐릭터"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "어떤 시도도 뜻을 지키지 못해서, 여러분의 글 %total%부분 중 %n%부분은 쓴 그대로 두었어요. 버튼을 눌러 다시 해 보세요."
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "이번에는 AI가 아무것도 쓰지 못했어요. 버튼을 다시 눌러 보세요. 계속 그러면 더 작은 모델 크기가 도움이 될 수 있어요."
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "‘전체’에서는 캐릭터마다 자기 수준으로 말해요."
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "어떤 시도도 뜻을 지키지 못해서, 여러분의 문장 %total%개 중 %n%개는 쓴 그대로 두었어요. 버튼을 눌러 다시 해 보세요."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

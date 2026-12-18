@@ -361,6 +361,7 @@ export function buildMessages(
       '- If you mention a token like [L1], keep it exactly as it is: each stands for a link.',
       '- The text may stop in the middle of a word or a sentence. Answer what is there, and never say that it is cut off or unfinished.',
       '- Never use slurs or hateful words about real groups of people.',
+      '- Never make sexual claims or jokes about real people named in the text.',
     );
     if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
     // The author's gold examples are rewrites, not replies, so they aren't shown here.
@@ -382,6 +383,7 @@ export function buildMessages(
     '- Use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
     '- The text may stop in the middle of a word or a sentence. Rewrite only what is there, and never say that it is cut off or unfinished.',
     '- Never use slurs or hateful words about real groups of people.',
+    '- Never make sexual claims or jokes about real people named in the text.',
   );
   if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
   const msgs: ChatMessage[] = [{ role: 'system', content: parts.join('\n') }];
@@ -1037,4 +1039,171 @@ export function dropBroken(text: string, lang = 'en'): string {
   return joinSentences(sentences(text)
     .map((s) => s.replace(/^[\s\-—–‐‑]+/u, ''))
     .filter((s) => /[\p{L}\p{N}]/u.test(s) && (lang !== 'en' || !/^(?:is|are|am|was|were)\b/.test(s))));
+}
+
+// ---- Round seven (Deovandski, Dec 18, 2026: "Send all seven") --------------------------------------------------------
+
+/** A sentence longer than this many characters, with commas in it, is written a few items at a time. A first guess. */
+export const LONG_SENTENCE = 160;
+/** About how long each of those parts may be, in characters. A first guess. */
+export const LIST_PART = 100;
+
+/**
+ * Splits a long list sentence into parts of a few items each, at its commas (and semicolons), so a small model keeps
+ * every item: it drops items from one long sentence. A sentence under `LONG_SENTENCE`, or one with no commas, stays
+ * whole. Every part but the last ends with a full stop (the last keeps the sentence's own end mark). Commas inside a
+ * number ("1,000") or a token like [L1] are not split.
+ */
+export function splitLong(sentence: string, long = LONG_SENTENCE, part = LIST_PART): string[] {
+  const s = sentence.trim();
+  if (s.length <= long) return [s];
+  const items = s.split(/(?<=[,;，；、])\s*(?!\d)/u).filter(Boolean);
+  if (items.length < 2) return [s];
+  const out: string[] = [];
+  let cur = '';
+  for (const item of items) {
+    const next = cur ? `${cur}${/[，；、]$/u.test(cur) ? '' : ' '}${item}` : item;
+    if (cur && next.length > part) { out.push(cur); cur = item; } else cur = next;
+  }
+  if (cur) out.push(cur);
+  return out.map((p, i) => {
+    const t = p.trim();
+    if (i === out.length - 1) return t;
+    const bare = t.replace(/[\s,;，；、]+$/u, '');
+    return /[。！？]/u.test(s) ? `${bare}。` : `${bare}.`;
+  });
+}
+
+/**
+ * The names in a text (English only): words with a capital letter that don't start a sentence, and words in capitals
+ * ("MAGA"), minus "I". Returned lower-cased, once each.
+ */
+export function keyNames(text: string): string[] {
+  const found = new Set<string>();
+  for (const s of sentences(text)) {
+    const words = s.match(/[\p{L}][\p{L}\p{N}'’-]*/gu) ?? [];
+    words.forEach((w, i) => {
+      const bare = w.replace(/['’]s$/u, '');
+      if (/^I(?:['’].*)?$/u.test(w)) return;
+      const caps = bare.length >= 2 && bare === bare.toUpperCase() && /\p{Lu}/u.test(bare);
+      if ((i > 0 && /^\p{Lu}/u.test(bare)) || caps) found.add(bare.toLowerCase());
+    });
+  }
+  return [...found];
+}
+
+/** How many of the reader's names a try left out (English only). */
+export function lostNames(answer: string, piece: string, lang = 'en'): number {
+  if (lang !== 'en') return 0;
+  const said = answer.toLowerCase();
+  return keyNames(piece).filter((n) => !new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(said)).length;
+}
+
+/** A try that drops more than one of the reader's names (Lutnick, McConnell…) has lost points. */
+export const dropsNames = (answer: string, piece: string, lang = 'en'): boolean => lostNames(answer, piece, lang) > 1;
+
+/** The model refusing or saying the text isn't true, instead of rewriting it (Nina: "I am not permitted to invent"). */
+const REFUSAL = /\b(?:not (?:permitted|allowed|able) to|(?:i|we) (?:can(?:no|['’])t|cannot|am unable to|['’]m unable to|won['’]t) (?:help|do|write|rewrite|invent|make up|fabricate|provide|create|comply)|fabricat(?:e|ed|ing)|as an ai|language model|i['’]m sorry,? but|i apologi[sz]e)\b/i;
+
+/** Does a try refuse instead of rewriting? English only; a reader whose own text says such words is allowed them. */
+export function refuses(answer: string, piece: string, lang = 'en'): boolean {
+  if (lang !== 'en') return false;
+  return REFUSAL.test(answer) && !REFUSAL.test(piece);
+}
+
+const STOP = new Set(['about', 'after', 'again', 'also', 'been', 'before', 'being', 'came', 'come', 'could', 'does',
+  'doing', 'done', 'down', 'each', 'even', 'every', 'from', 'gets', 'gave', 'give', 'goes', 'going', 'gone', 'good',
+  'have', 'having', 'here', 'into', 'just', 'like', 'made', 'make', 'many', 'more', 'most', 'much', 'must', 'never',
+  'only', 'over', 'really', 'said', 'same', 'says', 'should', 'some', 'such', 'than', 'that', 'their', 'them', 'then',
+  'there', 'these', 'they', 'thing', 'things', 'this', 'those', 'through', 'very', 'want', 'well', 'went', 'were',
+  'what', 'when', 'where', 'which', 'while', 'whole', 'will', 'with', 'would', 'your', 'yeah', 'okay', 'gonna']);
+
+/** The words of a text that carry meaning (four letters or more, not "about", "there"…), as their first five letters. */
+function contentWords(text: string): Set<string> {
+  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return new Set(words.filter((w) => w.length >= 4 && !STOP.has(w)).map((w) => w.slice(0, 5)));
+}
+
+/** Does a bit of the answer share a meaning-carrying word with the reader's text? */
+export function sharesWords(bit: string, piece: string): boolean {
+  const own = contentWords(piece);
+  return [...contentWords(bit)].some((w) => own.has(w));
+}
+
+/**
+ * Cuts clauses the model made up (English only): in a sentence of two clauses or more (split at commas, "and", "but",
+ * "so"), a clause of four words or more that shares no meaning-carrying word with the reader's text is dropped
+ * (Hiromi's "they had a great time together", Arukia's remark about the universe). Short clauses ("Well, you know")
+ * are the character's colour and stay. When no clause shares a word, the sentence is left to the other checks.
+ */
+export function cutClaims(sentence: string, piece: string, lang = 'en'): string {
+  if (lang !== 'en') return sentence;
+  const end = sentence.match(/[.!?…]+["”’)\]]*\s*$/u)?.[0].trim() ?? '';
+  const body = end ? sentence.slice(0, sentence.length - end.length - (sentence.endsWith(' ') ? 1 : 0)).trimEnd() : sentence;
+  const clauses = body.split(/(,\s*|\s+(?=(?:and|but|so)\s))/i).filter((c) => c !== undefined);
+  // clauses alternates text and separators; pair them up.
+  const parts: { sep: string; text: string }[] = [];
+  for (let i = 0; i < clauses.length; i += 2) parts.push({ sep: i ? clauses[i - 1] : '', text: clauses[i] });
+  if (parts.length < 2) return sentence;
+  const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
+  const keepIt = parts.map((p) => words(p.text) < 4 || sharesWords(p.text, piece));
+  if (!parts.some((p, i) => keepIt[i] && words(p.text) >= 4)) return sentence;
+  const kept = parts.filter((_, i) => keepIt[i]);
+  let out = kept.map((p, i) => (i ? p.sep : '') + p.text).join('').replace(/^\s*(?:and|but|so)\s+/i, '').replace(/[\s,;:—–-]+$/u, '');
+  out = out.charAt(0).toUpperCase() + out.slice(1);
+  return out + (end || '.');
+}
+
+/** A greeting the reader didn't write ("Hey!", "Yo, Jimmy here!", "Hi there"). */
+const GREETING = /^(?:hey|hi|hello|yo|howdy|greetings|hiya|sup)\b/i;
+
+/**
+ * Drops a greeting or a question the reader didn't write (Aurora's "Everything okay, honey?", "Hey!"), in English.
+ * A question that carries the reader's words becomes a statement instead, so its point stays.
+ */
+export function dropAdded(text: string, piece: string, lang = 'en'): string {
+  if (lang !== 'en') return text;
+  const asks = /[?？]/u.test(piece);
+  const greets = sentences(piece).some((s) => GREETING.test(s));
+  const out: string[] = [];
+  for (const s of sentences(text)) {
+    if (!greets && GREETING.test(s) && s.split(/\s+/).length <= 5) continue;
+    if (!asks && /[?？]["”’)\]]*$/u.test(s)) {
+      if (!sharesWords(s, piece)) continue;
+      out.push(s.replace(/[?？!]+(["”’)\]]*)$/u, '.$1'));
+      continue;
+    }
+    out.push(s);
+  }
+  return joinSentences(out);
+}
+
+/**
+ * Shouts tacked on after the last sentence that carries the reader's words (Itagiba's "shit! Okay—okay! EYE OR HAND!
+ * Oh!"): a short sentence (four words or fewer) taken from a book line, or a phrase of two words or more all in
+ * capitals, is dropped; of the plain sounds left, one is kept. Openers before the reader's words stay ("Aiight!").
+ */
+export function dropTailShouts(text: string, piece: string, lines: Pick<Line, 'text'>[]): string {
+  const list = sentences(text);
+  let last = -1;
+  list.forEach((s, i) => { if (sharesWords(s, piece)) last = i; });
+  if (last < 0) return text;
+  const fromBook = (s: string) => {
+    const l = letters(s);
+    return l.length >= 6 && lines.some(({ text: t }) => letters(t).includes(l));
+  };
+  const caps = (s: string) => {
+    const w = s.match(/[\p{L}]+/gu) ?? [];
+    return w.length >= 2 && w.every((x) => x === x.toUpperCase() && /\p{Lu}/u.test(x));
+  };
+  const tail = list.slice(last + 1).filter((s) => {
+    const short = s.split(/\s+/).length <= 4;
+    return !(short && (fromBook(s) || caps(s)));
+  });
+  return joinSentences([...list.slice(0, last + 1), ...tail.slice(0, 1)]);
+}
+
+/** Lines picked for how the character sounds, not for the topic: the ones closest to their typical line. */
+export function voiceExamples(lines: Line[], vecs: ArrayLike<number>[], n = 14): Line[] {
+  return topK(centroid(vecs), lines, vecs, n).map((x) => x.item);
 }

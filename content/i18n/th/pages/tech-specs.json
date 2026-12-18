@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "มีบทจริงอย่างน้อย 5 บทไหม?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "ประโยคยาวที่ไล่รายการหลายอย่างจะถูกเขียนทีละไม่กี่รายการ เพราะ AI ตัวเล็กมักทำรายการหล่นหายจากประโยคยาวประโยคเดียว ในภาษาอังกฤษ แบบที่ปฏิเสธ หรือบอกว่าข้อความของคุณไม่จริง หรือทำชื่อที่คุณเขียนหายไปมากกว่าหนึ่งชื่อ จะถูกทิ้ง ส่วนของประโยคที่ไม่มีคำไหนตรงกับประโยคของคุณเลยจะถูกตัดออก คำทักทายหรือคำถามที่คุณไม่ได้เขียนก็เช่นกัน เสียงตะโกนที่ต่อท้ายหลังประเด็นสุดท้ายของคุณจะถูกตัดออก แต่อาจเหลือไว้หนึ่งเสียง AI ยังถูกสั่งไว้ด้วยว่าห้ามพูดเรื่องทางเพศหรือเล่นมุกทางเพศเกี่ยวกับคนจริงในข้อความของคุณ ถ้าคำตอบทั้งหมดยังฟังดูจืด AI จะได้เขียนอีกครั้ง โดยใช้บทพูดจริงที่เลือกตามวิธีพูดของตัวละครแทนที่จะเลือกตามหัวข้อของคุณ และจะใช้คำตอบนั้นก็ต่อเมื่อฟังดูเหมือนตัวละครมากกว่าและยังรักษาความหมายของคุณไว้"
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "ทำไมต้องมีเวิร์กเกอร์สองตัว?"

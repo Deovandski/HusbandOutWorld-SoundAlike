@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "Mindestens 5 echte Sätze?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "Ein langer Satz, der viele Dinge aufzählt, wird ein paar Punkte auf einmal geschrieben, weil eine kleine KI aus einem einzigen langen Satz Punkte weglässt. Auf Englisch wird ein Versuch verworfen, wenn er ablehnt oder sagt, dein Text sei nicht wahr, oder wenn er mehr als einen der Namen weglässt, die du geschrieben hast. Ein Teil eines Satzes, der kein einziges Wort mit deinem teilt, wird gestrichen, ebenso eine Begrüßung oder eine Frage, die du nicht geschrieben hast. Ausrufe, die nach deinem letzten Punkt angehängt werden, fallen weg, ein Laut darf aber bleiben. Die KI wird außerdem angewiesen, nie sexuelle Behauptungen oder Witze über echte Menschen in deinem Text zu machen. Klingt die ganze Antwort dann immer noch farblos, bekommt die KI noch einen Anlauf, mit echten Sätzen, die danach ausgewählt sind, wie die Figur klingt, statt nach deinem Thema, und diese Antwort wird nur genommen, wenn sie mehr nach der Figur klingt und deine Bedeutung behält."
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Warum zwei Worker?"

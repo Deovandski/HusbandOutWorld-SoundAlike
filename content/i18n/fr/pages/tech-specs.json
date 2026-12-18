@@ -271,6 +271,10 @@
   "en": "At least 5 real lines?",
   "t": "Au moins 5 vraies répliques ?"
  },
+ "a08a7557b2e2": {
+  "en": "A long sentence that lists many things is written a few items at a time, since a small AI drops items from one long sentence. In English, a try is thrown out if it refuses or says your text isn't true, or if it drops more than one of the names you wrote. A part of a sentence that shares no word with yours is cut, and so is a greeting or a question you didn't write. Shouts tacked on after your last point go, though one sound may stay. The AI is also told never to make sexual claims or jokes about real people in your text. When the whole answer still sounds plain, the AI gets one more go with real lines picked for how the character sounds instead of for your topic, and that answer is used only if it sounds more like them and keeps your meaning.",
+  "t": "Une longue phrase qui énumère beaucoup de choses est écrite quelques éléments à la fois, car une petite IA oublie des éléments dans une seule longue phrase. En anglais, un essai est écarté s’il refuse ou dit que ton texte n’est pas vrai, ou s’il oublie plus d’un des noms que tu as écrits. La partie d’une phrase qui n’a aucun mot en commun avec la tienne est coupée, tout comme une salutation ou une question que tu n’as pas écrite. Les cris ajoutés après ton dernier point disparaissent, même si un son peut rester. On demande aussi à l’IA de ne jamais faire d’affirmations ni de blagues sexuelles sur les vraies personnes de ton texte. Quand la réponse entière sonne encore plate, l’IA a droit à un nouvel essai, avec de vraies répliques choisies pour la façon dont le personnage parle plutôt que pour ton sujet, et cette réponse n’est gardée que si elle ressemble davantage au personnage et garde ton sens."
+ },
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Pourquoi deux workers ?"

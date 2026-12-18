@@ -179,6 +179,10 @@
   "en": "characters",
   "t": "Figuren"
  },
+ "adc0d41c1c4b": {
+  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% von den %total% Teilen deines Textes bleiben so, wie du sie geschrieben hast, weil kein Versuch ihre Bedeutung behalten hat. Drück den Button, um es noch mal zu versuchen."
+ },
  "afba3a27f357": {
   "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
   "t": "Die KI hat diesmal nichts geschrieben. Drück den Knopf, um es noch einmal zu versuchen; wenn es immer wieder passiert, hilft vielleicht eine kleinere Modellgröße."
@@ -274,10 +278,6 @@
  "de12fd78262c": {
   "en": "With All, every character speaks at their own level.",
   "t": "Bei „Alle“ spricht jede Figur auf ihrer eigenen Stufe."
- },
- "dfd5bf7b6b05": {
-  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% von deinen %total% Sätzen bleiben so, wie du sie geschrieben hast, weil kein Versuch ihre Bedeutung behalten hat. Drück den Button, um es noch mal zu versuchen."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",
