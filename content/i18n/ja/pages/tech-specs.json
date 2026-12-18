@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "サイトに掲載"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "文章を一部分ずつ書くとき、AI は各部分のすぐ前と後ろの文も見るので、その部分に答えるのではなく書き直します。どの試みもあなたの言葉をそのまま返すだけなら、次のラウンドでは AI にそう伝え、キャラクター自身の言葉で言うよう求めます。長い文は括弧の中で分けられることも、6語より短い断片に分けられることもなく、あなたが書いたまま残された断片には読点が戻ります。英語では、あなたが書いた名前はすべて残さなければならず、「Mentour Pilot」のような2語の名前は全部そろって初めて残ったと数えます。「No surprise」や「no wonder」は否定として数えません。あなたの言葉を一つも含まない短い文は、ただの音でない限り消え、ばらばらの文字（「A B R E」）や空の括弧も取り除かれます。シノイの決まり文句は必ずそれだけで一つの文になります。"
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "いちばん近い本物のセリフを探す"

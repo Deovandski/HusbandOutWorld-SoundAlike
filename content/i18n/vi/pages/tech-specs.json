@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "Có trên trang"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "Khi văn bản của bạn được viết từng phần một, AI cũng thấy các câu ngay trước và ngay sau mỗi phần, để nó viết lại phần đó thay vì trả lời nó. Nếu mọi lần thử chỉ trả lại nguyên lời của bạn, vòng tiếp theo sẽ nói cho AI biết điều đó và yêu cầu dùng lời của chính nhân vật. Một câu dài không bao giờ bị tách bên trong dấu ngoặc hay thành những mẩu ngắn hơn sáu từ, và một mẩu được giữ nguyên như bạn viết sẽ có lại dấu phẩy của nó. Trong tiếng Anh, mọi cái tên của bạn đều phải được giữ lại, và một cái tên gồm hai từ, như \"Mentour Pilot\", chỉ được tính khi còn đầy đủ. \"No surprise\" và \"no wonder\" không được tính là một lời phủ định. Một câu ngắn không có từ nào của bạn sẽ bị bỏ, trừ khi nó chỉ là một âm thanh, và các chữ cái rời rạc (\"A B R E\") cùng dấu ngoặc rỗng sẽ được dọn đi. Câu cửa miệng của Sinoi luôn là một câu riêng."
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "Tìm các câu thoại thật gần nhất"

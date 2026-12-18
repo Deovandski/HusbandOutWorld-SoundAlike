@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "साइट पर"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "जब आपका पाठ एक-एक हिस्सा करके लिखा जाता है, तो AI हर हिस्से के ठीक पहले और ठीक बाद के वाक्य भी देखता है, ताकि वह उस हिस्से का जवाब देने के बजाय उसे दोबारा लिखे। अगर हर कोशिश आपके शब्द ही वापस लौटा दे, तो अगला दौर AI को यह बताता है और किरदार के अपने शब्द माँगता है। लंबा वाक्य कभी कोष्ठक के अंदर नहीं तोड़ा जाता और न ही छह शब्दों से छोटे टुकड़ों में, और जो टुकड़ा जैसा आपने लिखा वैसा ही रखा जाता है, उसे उसका अल्पविराम वापस मिल जाता है। अंग्रेज़ी में आपका हर नाम बना रहना चाहिए, और दो शब्दों वाला नाम, जैसे \"Mentour Pilot\", तभी गिना जाता है जब वह पूरा रहे। \"No surprise\" और \"no wonder\" को \"नहीं\" नहीं गिना जाता। आपके किसी भी शब्द के बिना कोई छोटा वाक्य हटा दिया जाता है, जब तक कि वह सिर्फ़ एक आवाज़ न हो, और बिखरे अक्षर (\"A B R E\") और खाली कोष्ठक साफ़ कर दिए जाते हैं। सिनोई का तकिया-कलाम हमेशा अपना अलग वाक्य होता है।"
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "सबसे क़रीबी असली पंक्तियाँ ढूँढें"

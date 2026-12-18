@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "อยู่บนเว็บไซต์"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "เมื่อข้อความของคุณถูกเขียนทีละส่วน AI จะเห็นประโยคที่อยู่ก่อนและหลังแต่ละส่วนด้วย เพื่อให้มันเขียนส่วนนั้นใหม่แทนที่จะตอบกลับ ถ้าทุกครั้งที่ลองแค่ส่งคำของคุณกลับมาเหมือนเดิม รอบถัดไปจะบอก AI ว่าเป็นเช่นนั้นและขอให้ใช้คำพูดของตัวละครเอง ประโยคยาวจะไม่ถูกแบ่งภายในวงเล็บหรือแบ่งเป็นท่อนที่สั้นกว่าหกคำ และท่อนที่คงไว้ตามที่คุณเขียนจะได้เครื่องหมายจุลภาคกลับคืน ในภาษาอังกฤษ ชื่อทุกชื่อของคุณต้องคงอยู่ และชื่อที่มีสองคำ เช่น \"Mentour Pilot\" จะนับก็ต่อเมื่อคงไว้ครบทั้งชื่อ \"No surprise\" และ \"no wonder\" ไม่นับเป็นการปฏิเสธ ประโยคสั้นที่ไม่มีคำของคุณเลยจะถูกตัดออก เว้นแต่เป็นแค่เสียง และตัวอักษรที่กระจัดกระจาย (\"A B R E\") กับวงเล็บว่างจะถูกเก็บกวาด คำติดปากของซีนอยจะเป็นประโยคของมันเองเสมอ"
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "หาบทพูดจริงที่ใกล้เคียงที่สุด"

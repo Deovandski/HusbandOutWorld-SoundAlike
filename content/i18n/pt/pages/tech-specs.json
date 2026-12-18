@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "No site"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "Quando o seu texto é escrito uma parte de cada vez, a IA também vê as frases logo antes e logo depois de cada parte, para reescrever a parte em vez de respondê-la. Se todas as tentativas só devolvem as suas palavras, a rodada seguinte avisa a IA disso e pede as palavras do próprio personagem. Uma frase longa nunca é dividida dentro de parênteses nem em pedaços com menos de seis palavras, e um pedaço mantido como você escreveu recebe a vírgula de volta. Em inglês, todos os seus nomes precisam ficar, e um nome de duas palavras, como \"Mentour Pilot\", só conta se ficar inteiro. \"No surprise\" e \"no wonder\" não contam como um não. Uma frase curta sem nenhuma palavra sua sai, a menos que seja só um som, e letras soltas (\"A B R E\") e parênteses vazios são limpos. O bordão de Sinoi é sempre uma frase só dele."
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "Encontra as falas reais mais próximas"

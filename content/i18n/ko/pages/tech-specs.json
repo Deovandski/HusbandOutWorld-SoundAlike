@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "사이트에 올림"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "글을 한 부분씩 쓸 때, AI는 각 부분의 바로 앞뒤 문장도 함께 보므로 그 부분에 대답하지 않고 다시 씁니다. 모든 시도가 당신의 말을 그대로 돌려주기만 하면, 다음 라운드에서 AI에게 그렇다고 알려 주고 캐릭터 자신의 말로 해 달라고 합니다. 긴 문장은 괄호 안에서 나뉘지 않고, 여섯 단어보다 짧은 조각으로도 나뉘지 않으며, 당신이 쓴 그대로 남은 조각은 쉼표를 되찾습니다. 영어에서는 당신이 쓴 이름이 모두 남아야 하고, \"Mentour Pilot\"처럼 두 단어로 된 이름은 온전히 남아야만 남은 것으로 칩니다. \"No surprise\"와 \"no wonder\"는 부정으로 치지 않습니다. 당신의 단어가 하나도 없는 짧은 문장은 그저 소리가 아니라면 빠지고, 흩어진 글자(\"A B R E\")와 빈 괄호도 정리됩니다. 시노이의 입버릇은 언제나 따로 한 문장이 됩니다."
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "가장 가까운 실제 대사 찾기"

@@ -54,6 +54,7 @@
     "dropIng": true,
     "maxRun": 4,
     "joinShort": 2,
+    "alone": ["Ah’wi’do"],
     "breakBefore": [
       "and",
       "but",

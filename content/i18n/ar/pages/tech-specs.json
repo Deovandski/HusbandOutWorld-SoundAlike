@@ -43,6 +43,10 @@
   "en": "On the site",
   "t": "على الموقع"
  },
+ "1aa41fdcb18f": {
+  "en": "When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its comma back. In English, every one of your names has to stay, and a name of two words, like \"Mentour Pilot\", counts only in full. \"No surprise\" and \"no wonder\" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray letters (\"A B R E\") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.",
+  "t": "عندما يُكتب نصك جزءًا جزءًا، يرى الذكاء الاصطناعي أيضًا الجملتين اللتين تسبقان كل جزء وتليانه مباشرة، فيعيد كتابة الجزء بدل أن يرد عليه. وإذا كانت كل المحاولات تعيد كلماتك كما هي، تخبر الجولة التالية الذكاء الاصطناعي بذلك وتطلب كلمات الشخصية نفسها. لا تُقسَّم الجملة الطويلة أبدًا داخل الأقواس ولا إلى أجزاء أقصر من ست كلمات، والجزء الذي يبقى كما كتبته تعود إليه فاصلته. في الإنجليزية يجب أن يبقى كل اسم من أسمائك، والاسم المكوّن من كلمتين، مثل \"Mentour Pilot\"، لا يُحسب إلا إذا بقي كاملًا. لا تُحسب \"No surprise\" و\"no wonder\" نفيًا. تُحذف الجملة القصيرة التي لا تحتوي أيًّا من كلماتك إلا إذا كانت مجرد صوت، وتُنظَّف الحروف المتناثرة (\"A B R E\") والأقواس الفارغة. لازمة سينوي تكون دائمًا جملة قائمة بذاتها."
+ },
  "1c8abf7487d1": {
   "en": "Find the closest real lines",
   "t": "ابحث عن أقرب الجمل الحقيقية"
