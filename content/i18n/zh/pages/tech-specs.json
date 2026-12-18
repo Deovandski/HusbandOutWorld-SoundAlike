@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "选择："
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "最多 280 个字符"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "页面会说明"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "只保留你写的内容"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "它听起来像这个角色吗？"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "删掉添加故事内容的句子，然后在大约你的长度处停下"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "暂不收录"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "标注为新写的内容，并附上它参考过的台词"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "检查之前，每次尝试都会按你写的内容修剪。如果一句话提到了你的文字里没有的故事人物或地点，或者和你的文字哪部分都对不上，或者只是说你的文字没写完，这句话就会被删掉。然后，这次尝试会在大约你文字的长度处停下。给 AI 看的真实台词也会先去掉故事里的名字，这样它模仿的是角色说话的方式，而不是书里发生的事。"
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "再试三次"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "为什么要第二个更小的模型？"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "最多 939 个字符"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

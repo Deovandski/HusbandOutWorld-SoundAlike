@@ -137,6 +137,7 @@ const stats = [
         title="What happens to each try"
         steps={[
           { kind: 'start', title: 'One try from the AI' },
+          { icon: '✂️', title: 'Keep it to your text', text: 'drop sentences that add story, then stop at about your length', code: 'keepToInput()' },
           {
             kind: 'decision',
             title: 'Does it copy your text or a book line?',
@@ -184,6 +185,12 @@ const stats = [
         Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with
         similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are
         caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.
+      </p>
+      <p>
+        Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text
+        doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of
+        your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened
+        in the books.
       </p>
       <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model

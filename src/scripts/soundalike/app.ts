@@ -5,8 +5,9 @@ import { t } from '../i18n.ts';
 import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
-  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, embedModelFor, guard, inLanguage, judge, maxCrudeness,
-  modelId, pickExamples, siteLang, slur, voiceBar, type Line, type ModelSize, type Verdict, type Voice,
+  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, cosine, embedModelFor, guard, inLanguage, judge,
+  keepToInput, limitDashes, maxCrudeness, maxTokensFor, modelId, pickExamples, sentences, siteLang, slur, stripNames,
+  voiceBar, type Line, type NameGroup, type ModelSize, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
 
@@ -46,6 +47,12 @@ async function getVoice(id: string): Promise<SiteVoice> {
   voices.set(id, v);
   return v;
 }
+
+let names: Promise<NameGroup[]> | undefined;
+/** The story names (names.json), fetched once with the first rewrite. Without them the name checks are skipped. */
+const getNames = () => (names ??= fetch(url('names.json'))
+  .then((r) => (r.ok ? (r.json() as Promise<NameGroup[]>) : []))
+  .catch(() => []));
 
 /** transformers.js keeps its downloads in a Cache Storage bucket named transformers-cache, one entry per file. */
 async function embedSaved(): Promise<boolean> {
@@ -131,7 +138,22 @@ export function start(): void {
     await e.loadModel(model, (f) => step(t('sa-loading-model'), f));
     const shown = voice.dialect ? [] : examples;
     const level = Math.min(Number(crude.value), maxCrudeness(voice));
-    const messages = buildMessages(voice, shown, text, level, LANG);
+    const groups = await getNames();
+    // The model sees the lines without story names, so it copies the style and not the story. The reader still sees
+    // the lines as written, under the answer.
+    const forModel = shown.map((l) => ({ ...l, text: stripNames(l.text, groups) || l.text }));
+    const messages = buildMessages(voice, forModel, text, level, LANG);
+    // The reader's text and each of its sentences, to check every sentence of an answer against.
+    const parts = sentences(text);
+    const partVecs = parts.length > 1 ? await e.embed(parts, EMBED_MODEL) : [];
+    const closeness = (v: ArrayLike<number>) => Math.max(cosine(v, q), ...partVecs.map((p) => cosine(v, p)));
+    /** Drops what the model added (story names, made-up sentences, comments on the text) and keeps it to length. */
+    const keep = async (answer: string): Promise<string> => {
+      const said = sentences(answer);
+      const scores = said.length ? (await e.embed(said, EMBED_MODEL)).map(closeness) : [];
+      const kept = keepToInput(answer, text, groups, scores);
+      return voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
+    };
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
     // read the accent; their lines are compared by letters only, accent or not.
     const centre = voice.dialect ? null : centroid(vecs);
@@ -141,8 +163,9 @@ export function start(): void {
     let best: { text: string; verdict: Verdict } | undefined;
     for (let round = 1; round <= ROUNDS; round++) {
       step(round === 1 ? t('sa-writing') : t('sa-retrying'));
-      const raw = await e.generate(messages, 3);
-      const candidates = raw.map((r) => applySwaps(cleanOutput(r, voice), voice.swaps));
+      const raw = await e.generate(messages, 3, maxTokensFor(text));
+      const candidates: string[] = [];
+      for (const r of raw) candidates.push(await keep(applySwaps(cleanOutput(r, voice), voice.swaps)));
       const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
       const verdict = judge(candidates, candVecs, q, centre, voice.lines, text, passBar);
       if (verdict.index < 0) continue;

@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "اختيار:"
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "حتى 280 حرفًا"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "تقول الصفحة ذلك"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "الالتزام بنصك"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "هل تبدو مثل الشخصية؟"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "حذف الجمل التي تضيف قصة، ثم التوقف عند طول نصك تقريبًا"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "مستبعدة حاليًا"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "موسومة على أنها كتابة جديدة، مع الجمل التي عُرضت عليه"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "قبل الفحص، تُشذَّب كل محاولة لتلتزم بما كتبته. تُحذف الجملة إذا ذكرت أشخاصًا أو أماكن من القصة لا يذكرها نصك، أو إذا لم تطابق أي جزء من نصك، أو إذا اكتفت بالتعليق على أن نصك ينقطع. ثم تتوقف المحاولة عند طول نصك تقريبًا. وتُحذف أسماء القصة أيضًا من الجمل الحقيقية التي تُعرض على الذكاء الاصطناعي، حتى يقلّد طريقة كلام الشخصية لا ما حدث في الكتب."
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "ثلاث محاولات أخرى"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "لماذا نموذج ثانٍ أصغر؟"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "حتى 939 حرفًا"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",

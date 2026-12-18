@@ -229,6 +229,41 @@ export function translatedBank(reviewed: Record<string, string>, quotes: Quote[]
   return out;
 }
 
+/** Story names made only of everyday English words: real names, but too common to use as a sign of drift. */
+const COMMON_NAMES = new Set([
+  'Body Heal', 'Body Restore', 'Fake Eye', 'Fanged Love', 'Fishing Tree', 'Mind Enabler', 'My', 'No Breath', 'Old Wharf',
+  'Royal', 'Sapphire', 'Smooth Gut', 'Soul Send Away', 'Sweet', 'Time Slower', 'Tree', 'Water Breath', 'Waterfall',
+]);
+
+/**
+ * The story names the page watches for (src/data/names.json): every name in HusbandOutWorld's glossaries that the
+ * site's characters say in their lines, plus the characters themselves, each with its spelling in every language.
+ * The page takes them out of the lines the model sees, and drops an answer's sentence that brings one in.
+ */
+export function storyNames(lore: string, languages: string[], lineTexts: string[], characters: string[]): Record<string, string[]> {
+  const glossaries = languages.map((lang) => {
+    const file = path.join(lore, 'content/i18n', lang, 'glossary.json');
+    if (!fs.existsSync(file)) return {} as Record<string, string>;
+    const g = JSON.parse(fs.readFileSync(file, 'utf8')) as { names?: Record<string, string>; landmarks?: Record<string, string> };
+    return { ...(g.landmarks ?? {}), ...(g.names ?? {}) };
+  });
+  const all = new Set(glossaries.flatMap((g) => Object.keys(g)));
+  const text = lineTexts.join('\n');
+  const said = [...all].filter((n) => /^\p{Lu}/u.test(n) && !COMMON_NAMES.has(n)
+    && new RegExp(`(?<![\\p{L}\\p{N}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(text));
+  const out: Record<string, string[]> = {};
+  for (const name of [...new Set([...said, ...characters])].sort()) {
+    const spellings = new Set([name]);
+    for (const g of glossaries) {
+      const t = g[name];
+      // A spelling with notes in brackets or several options is left out: only plain spellings are matched.
+      if (t && !/[()/]/.test(t)) spellings.add(t.trim());
+    }
+    out[name] = [...spellings];
+  }
+  return out;
+}
+
 function main() {
   const args = process.argv.slice(2);
   const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -278,6 +313,14 @@ function main() {
     }
     if (!args.includes('--check')) console.log(`${id}: ${Object.keys(reviewed).length} lines (${counts.join(', ')})`);
   }
+  const lineTexts = fs.readdirSync(path.join(ROOT, 'src/data/lines')).filter((f) => f.endsWith('.json'))
+    .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/lines', f), 'utf8')) as { text: string }[]).map((l) => l.text));
+  const characters = fs.readdirSync(path.join(ROOT, 'content/characters')).filter((f) => f.endsWith('.json'))
+    .map((f) => String(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/characters', f), 'utf8')).short));
+  const names = storyNames(lore, languages, lineTexts, characters);
+  const namesText = `{\n${Object.entries(names).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`;
+  if (!write('src/data/names.json', namesText)) stale++;
+  else if (!args.includes('--check')) console.log(`names: ${Object.keys(names).length}`);
   if (stale) process.exit(1);
 }
 

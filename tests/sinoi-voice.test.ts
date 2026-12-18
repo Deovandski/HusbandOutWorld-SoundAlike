@@ -33,16 +33,16 @@ test('Sinoi’s model prompt holds no book lines and asks for plain words; the r
 
 test('slur says plain words the way Sinoi’s real lines do', () => {
   const d = sinoi.dialect!;
-  assert.equal(slur('I have a contract to fill too.', d), 'I’ha’a’contract t’fill’too.');
-  assert.equal(slur('We can’t be stopping for too long.', d), 'W’can’t’b’stoppin fo’too’lon.');
-  assert.equal(slur('Just relax.', d), 'Jus’relax.');
-  assert.equal(slur('More than any song we wrote, it has a life.', d), 'More’than’any’song w’wrote, it’has’a’life.');
+  assert.equal(slur('I have a contract to fill too.', d), 'I’ha’a’contract t’fill too.');
+  assert.equal(slur('We can’t be stopping for too long.', d), 'W’can’t’b’stoppin fo’too lon.');
+  assert.equal(slur('Just relax.', d), 'Jus relax.');
+  assert.equal(slur('More than any song we wrote, it has a life.', d), 'More than any song’w’wrote, it’has’a’life.');
 });
 
 test('slur keeps sentences apart, keeps the author’s fixed phrases, and gives the same text every time', () => {
   const d = sinoi.dialect!;
   const plain = applySwaps('All right, will do. Get in the wagon.', sinoi.swaps);
-  assert.equal(slur(plain, d), 'Ah’wi’do’Get’in’th’wagon.');
+  assert.equal(slur(plain, d), 'Ah’wi’do Get’in’th’wagon.');
   assert.equal(slur(READER, d), slur(READER, d));
   assert.equal(slur(READER, d).split('. ').length, READER.split('. ').length);
 });

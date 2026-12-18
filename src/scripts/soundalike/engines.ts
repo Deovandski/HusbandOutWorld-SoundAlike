@@ -70,14 +70,14 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
 }
 
 /** Asks the loaded model for `n` different rewrites of the chat's last message. */
-export async function generate(messages: ChatMessage[], n = 3): Promise<string[]> {
+export async function generate(messages: ChatMessage[], n = 3, maxTokens = 220): Promise<string[]> {
   if (!engine) throw new Error('model not loaded');
   const reply = await engine.chat.completions.create({
     messages,
     n,
     temperature: 0.8,
     top_p: 0.95,
-    max_tokens: 220,
+    max_tokens: maxTokens,
     extra_body: { enable_thinking: false },
   });
   return reply.choices.map((c) => c.message.content ?? '');

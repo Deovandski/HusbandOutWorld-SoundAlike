@@ -7,10 +7,6 @@
   "en": "Choice: ",
   "t": "Entscheidung:"
  },
- "0b73b3e5c94e": {
-  "en": "up to 280 characters",
-  "t": "bis zu 280 Zeichen"
- },
  "0b9d6883092e": {
   "en": "The page says so",
   "t": "Die Seite sagt es dir"
@@ -94,6 +90,10 @@
  "39540900bbfc": {
   "en": "GitHub Actions",
   "t": "GitHub Actions"
+ },
+ "3a9bcc5be21e": {
+  "en": "Keep it to your text",
+  "t": "Bei deinem Text bleiben"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -227,6 +227,10 @@
   "en": "Does it sound like the character?",
   "t": "Klingt er nach der Figur?"
  },
+ "960c2a5faa3c": {
+  "en": "drop sentences that add story, then stop at about your length",
+  "t": "Sätze streichen, die Geschichte dazudichten, dann etwa bei deiner Länge aufhören"
+ },
  "99b339f897e5": {
   "en": "Left out for now",
   "t": "Vorerst draußen"
@@ -291,6 +295,10 @@
   "en": "labelled as new writing, with the lines it was shown",
   "t": "als neuer Text gekennzeichnet, mit den Sätzen, die ihr gezeigt wurden"
  },
+ "be7c9d7f0111": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Vor der Prüfung wird jeder Versuch auf das gekürzt, was du geschrieben hast. Ein Satz fliegt raus, wenn er Personen oder Orte aus der Geschichte nennt, die dein Text nicht nennt, wenn er zu keinem Teil deines Textes passt oder wenn er nur anmerkt, dass dein Text abbricht. Danach hört der Versuch etwa bei der Länge deines Textes auf. Auch aus den echten Zeilen, die die KI sieht, werden die Namen aus der Geschichte entfernt, damit sie nachahmt, wie die Figur spricht, und nicht, was in den Büchern passiert ist."
+ },
  "bead53d9de3a": {
   "en": "Three more tries",
   "t": "Drei weitere Versuche"
@@ -330,6 +338,10 @@
  "d749c58edeaf": {
   "en": "Why a second, smaller model?",
   "t": "Warum ein zweites, kleineres Modell?"
+ },
+ "d8efbc68d6b5": {
+  "en": "up to 939 characters",
+  "t": "bis zu 939 Zeichen"
  },
  "d9449fd5d081": {
   "en": "SPEC 04",
