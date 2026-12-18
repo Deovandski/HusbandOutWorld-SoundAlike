@@ -65,9 +65,6 @@ const sections: { title: string; rows: Row[] }[] = [
     <div class="term-gap"></div>
     <div class="term-hi">READY.</div>
   </TerminalScreen>
-  <!-- Round ten: the smoke test lives on the home page (it needs the AI there); this opens it. -->
-  <p class="debug-smoke"><a class="btn small" href={url('?smoke#sa-smoke')}>Smoke test</a>
-    <span>Runs set texts through every character with the AI on this computer, and checks each answer.</span></p>
   <!-- Words src/scripts/debug.ts writes into the terminal (kept in the page, per "Translations" in CLAUDE.md). -->
   <div class="debug-words" hidden translate="no" data-llms-skip>
     <span data-k="na">n/a</span><span data-k="local">local build</span><span data-k="public">public</span><span data-k="private">private (hidden)</span>

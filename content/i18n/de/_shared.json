@@ -23,6 +23,10 @@
   "en": "AI-written in the style of %name%. Not from the books.",
   "t": "Von KI im Stil von %name% geschrieben. Nicht aus den Büchern."
  },
+ "04bc2fa5afd0": {
+  "en": "%character% on text %n%: %name%",
+  "t": "%character% bei Text %n%: %name%"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Vorheriges Foto"
@@ -67,13 +71,17 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "Diesmal hat die KI keine echte Umschreibung geschafft. Drück den Button, um es noch mal zu versuchen."
  },
- "3400ada1d109": {
-  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
-  "t": "Schnelltest fertig: Bei %clean% von %cards% Antworten ist nichts markiert. Der Bericht steht unten."
+ "2867c7bf5b68": {
+  "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
+  "t": "Fertig: %pass% grün, %warn% gelb und %fail% rot. Drück auf ein Licht, um seine Antwort zu sehen, oder lade das Log herunter."
  },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "Wenn du den Button drückst, wird ein Abgleichmodell, das die Sprache dieser Seite liest (etwa 120 MB), in diesen Browser heruntergeladen."
+ },
+ "378737a72c71": {
+  "en": "The smoke test stopped with an error. The log has what finished before it.",
+  "t": "Der Schnelltest ist mit einem Fehler stehen geblieben. Das Log enthält, was davor fertig wurde."
  },
  "38593d886c2e": {
   "en": "model sizes",
@@ -91,6 +99,10 @@
   "en": "Type something first.",
   "t": "Tipp zuerst etwas ein."
  },
+ "4b8bd11bf81f": {
+  "en": "Text %n% of %total%: %name%. Now writing: %character%.",
+  "t": "Text %n% von %total%: %name%. Schreibt gerade: %character%."
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menü"
@@ -106,10 +118,6 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "Jede auf ihrer Stufe"
- },
- "62a4f6c5180b": {
-  "en": "Smoke test: text %n% of %total%, %name%…",
-  "t": "Schnelltest: Text %n% von %total%, %name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -183,9 +191,13 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Kein Installieren-Button? Öffne diese Seite in Chrome (⋮ → In Chrome öffnen), dann ⋮ → App installieren."
  },
- "a1b5225fc112": {
-  "en": "Wait for the run on the page to finish first.",
-  "t": "Warte erst, bis der Lauf auf der Seite fertig ist."
+ "9e5cc1b13abe": {
+  "en": "Tick at least one text.",
+  "t": "Hak mindestens einen Text an."
+ },
+ "a9c16dd084ce": {
+  "en": "No answer",
+  "t": "Keine Antwort"
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -235,6 +247,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "Wenn du den Button drückst, wird das KI-Modell in diesen Browser heruntergeladen. Es braucht etwa %gb% GB Grafikspeicher."
  },
+ "c205b2785c36": {
+  "en": "No answer for this light yet.",
+  "t": "Für dieses Licht gibt es noch keine Antwort."
+ },
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "Angehalten. Die bisher fertigen Figuren stehen unten."
@@ -242,6 +258,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Datenblatt"
+ },
+ "c6b892fc08e1": {
+  "en": "Stopped: %pass% green, %warn% yellow and %fail% red so far. The log has what finished.",
+  "t": "Angehalten: bisher %pass% grün, %warn% gelb und %fail% rot. Das Log enthält, was fertig wurde."
  },
  "c7f73bb54d92": {
   "en": "Settings",
@@ -311,17 +331,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
   "t": "Mit KI-Unterstützung aus den Originalen des Autors erstellt: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">KI-Offenlegung</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Datenschutz</a>."
  },
+ "f29dbf8432f0": {
+  "en": "The AI is busy. Wait for it to finish, then press the button again.",
+  "t": "Die KI ist beschäftigt. Warte, bis sie fertig ist, und drück den Button dann noch mal."
+ },
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "Sauber"
  },
- "fb63821a502b": {
-  "en": "Report copied. Paste it anywhere.",
-  "t": "Bericht kopiert. Füge ihn ein, wo du willst."
- },
  "fc4a695f02a8": {
   "en": "App",
   "t": "App"
+ },
+ "fc4c9c879e5e": {
+  "en": "Text %n% of %total%: %name%. Getting the AI ready.",
+  "t": "Text %n% von %total%: %name%. Die KI wird vorbereitet."
  },
  "fe6687820101": {
   "en": "Next photo",

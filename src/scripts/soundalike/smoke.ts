@@ -1,129 +1,157 @@
-// Round ten: the smoke test. Stats for nerds › "Smoke test" opens the home page with ?smoke, and app.ts loads this file
-// only then. It runs set texts (src/data/smoke-texts.json) through every character with the real AI, in this browser,
-// and checks each answer with checkCard() from voice.ts: the problems earlier test runs found. The report is machine
-// output in English (like the log), to copy into a message. Nothing is saved or sent; "Save the AI's tries" downloads a
-// file to this device only when pressed (tests/replays/ reads it).
+// Round eleven: the Smoke test tab (src/pages/smoke-test.astro). app.ts loads this file only on that page. It runs the
+// texts ticked on the page (src/data/smoke-texts.json) through every character with the real AI, in this browser, and
+// lights the panel: purple while a character writes, then green, yellow or red (lightOf() in replay.ts). Pressing a
+// light shows that answer. "Download the log" saves the whole run (smokeLog() in replay.ts) to this device; nothing is
+// saved or sent before that. The facts under an answer are machine output, like the log, so they stay in English.
 import { t } from '../i18n.ts';
 import texts from '../../data/smoke-texts.json' with { type: 'json' };
-import { checkCard } from './voice.ts';
-import { replayFile, type Made, type Recorded, type ReplayFile } from './replay.ts';
+import {
+  lightOf, replayFile, smokeLog, textOf, type Light, type Made, type Recorded, type ReplayFile, type SmokeResult, type SmokeText,
+} from './replay.ts';
 
 export interface SmokeApi {
   busy(): boolean;
-  /** Runs All on one text (no thinking) and resolves when it is done, with the cards and the AI's tries. */
-  runAll(text: string): Promise<{ cards: Made[]; tries: Recorded[]; model: string }>;
+  /** Runs All on one text (no thinking), calling `on.turn` as each character starts and `on.card` as each answer lands. */
+  runAll(text: string, on?: { turn?: (id: string) => void; card?: (made: Made) => void }): Promise<{
+    cards: Made[]; tries: Recorded[]; model: string; error: string;
+  }>;
   stop(): void;
   stopped(): boolean;
   lang: string;
 }
 
-interface SmokeText { id: string; name: string; lines: string[] }
-
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const fill = (text: string, vars: Record<string, string>) => text.replace(/%(\w+)%/g, (_, k) => vars[k] ?? '');
-/** Lines are joined with a line break; an empty line is a paragraph break. */
-const textOf = (s: SmokeText) => s.lines.join('\n');
+const fill = (text: string, vars: Record<string, string | number>) => text.replace(/%(\w+)%/g, (_, k) => String(vars[k] ?? ''));
+const two = (n: number | null | undefined) => (typeof n === 'number' ? n.toFixed(2) : 'n/a');
 
 export function start(api: SmokeApi): void {
-  const panel = $('sa-smoke');
-  const list = $('sa-smoke-texts');
-  const go = $<HTMLButtonElement>('sa-smoke-go');
-  const stop = $<HTMLButtonElement>('sa-smoke-stop');
-  const status = $('sa-smoke-status');
-  const report = $('sa-smoke-report');
-  const copy = $<HTMLButtonElement>('sa-smoke-copy');
-  const save = $<HTMLButtonElement>('sa-smoke-save');
   const all = texts.texts as SmokeText[];
-  panel.hidden = false;
-  if (location.hash === '#sa-smoke') panel.scrollIntoView();
+  const panel = document.querySelector<HTMLElement>('.status-matrix')!;
+  const go = $<HTMLButtonElement>('st-go');
+  const stop = $<HTMLButtonElement>('st-stop');
+  const status = $('st-status');
+  const saveLog = $<HTMLButtonElement>('st-log');
+  const pick = $('st-pick');
+  const lights = () => [...panel.querySelectorAll<HTMLElement>('.status-matrix__light')];
+  const cell = (row: string, col: string) => panel.querySelector<HTMLElement>(`[data-row="${CSS.escape(row)}"][data-col="${CSS.escape(col)}"]`);
+  // A character's name as the page shows it (translated where its language writes names by sound).
+  const nameOf = (row: string) => cell(row, all[0].id)?.closest('tr')?.querySelector('th')?.textContent?.trim() ?? row;
+  const rows = [...new Set(lights().map((l) => l.dataset.row!))];
 
-  // One checkbox per text, all ticked: the names are labels for the report, so they stay in English.
-  for (const s of all) {
-    const label = document.createElement('label');
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.value = s.id;
-    box.checked = true;
-    const name = document.createElement('span');
-    name.textContent = s.name;
-    name.translate = false;
-    label.append(box, ' ', name);
-    list.append(label);
-  }
-
+  let results: SmokeResult[] = [];
   let runs: ReplayFile[] = [];
-  const out: string[] = [];
-  const write = (line: string) => { out.push(line); report.textContent = out.join('\n'); report.hidden = false; };
+  let picked: SmokeText[] = [];
+  let model = '';
+  let ended = '';
+
+  const set = (el: HTMLElement | null, state: Light | 'off' | 'wait' | 'run', note = '') => {
+    if (!el) return;
+    el.dataset.state = state;
+    if (note) el.dataset.note = note;
+    else delete el.dataset.note;
+  };
+  const counts = () => ({
+    pass: results.filter((r) => r.light === 'pass').length,
+    warn: results.filter((r) => r.light === 'warn').length,
+    fail: results.filter((r) => r.light === 'fail').length,
+  });
 
   go.addEventListener('click', async () => {
-    if (api.busy()) { status.textContent = t('sa-smoke-busy'); return; }
-    const picked = all.filter((s) => list.querySelector<HTMLInputElement>(`input[value="${s.id}"]`)?.checked);
-    if (!picked.length) return;
+    if (api.busy()) { status.textContent = t('st-busy'); return; }
+    const ticked = new Set([...document.querySelectorAll<HTMLInputElement>('input[name="st-text"]:checked')].map((b) => b.value));
+    picked = all.filter((s) => ticked.has(s.id));
+    if (!picked.length) { status.textContent = t('st-none'); return; }
+    results = [];
+    runs = [];
+    model = '';
+    ended = '';
+    pick.hidden = true;
+    saveLog.hidden = true;
+    for (const l of lights()) set(l, ticked.has(l.dataset.col!) ? 'wait' : 'off');
     go.disabled = true;
     stop.hidden = false;
     stop.disabled = false;
-    copy.hidden = true;
-    save.hidden = true;
-    runs = [];
-    out.length = 0;
-    const when = new Date().toISOString().slice(0, 16).replace('T', ' ');
-    let cards = 0;
-    let clean = 0;
     try {
-      for (let i = 0; i < picked.length; i++) {
-        const s = picked[i];
-        status.textContent = fill(t('sa-smoke-running'), { n: String(i + 1), total: String(picked.length), name: s.name });
+      for (const [i, s] of picked.entries()) {
+        const n = all.indexOf(s) + 1;
         const text = textOf(s);
-        const got = await api.runAll(text);
-        if (!out.length) write(`SoundAlike smoke test · ${when} UTC · ${got.model || 'model n/a'} · page language ${api.lang}`);
-        write('');
-        write(`== ${s.id}: ${s.name} (${got.cards.length} answers) ==`);
-        if (!got.cards.length) { write('no answers: see the error on the page'); break; }
-        const width = Math.max(...got.cards.map((c) => c.short.length));
-        for (const c of got.cards) {
-          const problems = c.text ? checkCard(c.text, text, c.voice, api.lang, c.parts ?? {}) : [{ kind: 'no answer', detail: c.note }];
-          cards++;
-          if (!problems.length) clean++;
-          write(`${problems.length ? 'check' : 'ok   '}  ${c.short.padEnd(width)}  ${problems.map((p) => `${p.kind}: ${p.detail}`).join('; ')}`.trimEnd());
-        }
-        runs.push(replayFile({ input: text, model: got.model, mode: 'rewrite' }, got.tries, api.lang));
-        if (api.stopped()) { write('stopped by you'); break; }
+        status.textContent = fill(t('st-starting'), { n: i + 1, total: picked.length, name: s.name });
+        let started = performance.now();
+        const got = await api.runAll(text, {
+          turn: (id) => {
+            started = performance.now();
+            set(cell(id, s.id), 'run');
+            status.textContent = fill(t('st-running'), { n: i + 1, total: picked.length, name: s.name, character: nameOf(id) });
+          },
+          card: (made) => {
+            const { light, problems } = lightOf(made, text, api.lang);
+            set(cell(made.id, s.id), light, problems.map((p) => p.kind).join(', '));
+            results.push({
+              text: s.id, n, character: made.id, light, problems, answer: made.text, note: made.note,
+              ...(made.parts ? { parts: made.parts } : {}),
+              seconds: Math.round((performance.now() - started) / 100) / 10,
+              ...(made.detail ? { detail: made.detail } : {}),
+            });
+          },
+        });
+        model ||= got.model;
+        if (got.tries.length) runs.push(replayFile({ input: text, model: got.model, mode: 'rewrite' }, got.tries, api.lang));
+        // A character that never answered: red when the run went on without it, dark when you stopped first.
+        const missed = rows.filter((r) => !results.some((x) => x.text === s.id && x.character === r));
+        if (got.error) ended = got.error;
+        for (const r of missed) set(cell(r, s.id), api.stopped() && !got.error ? 'off' : 'fail', api.stopped() && !got.error ? '' : t('st-no-answer'));
+        if (got.error && !results.some((x) => x.text === s.id)) break;
+        if (api.stopped()) { ended ||= 'stopped by you'; break; }
       }
-      write('');
-      write(`summary: ${clean} of ${cards} answers have nothing flagged`);
-      status.textContent = fill(t('sa-smoke-done'), { clean: String(clean), cards: String(cards) });
+      // Lights for texts that never started go dark again.
+      for (const l of lights()) if (l.dataset.state === 'wait' || l.dataset.state === 'run') set(l, 'off');
+      status.textContent = fill(t(ended ? 'st-stopped' : 'st-done'), counts());
     } catch (err) {
-      // A failed download or run: the page shows the error, and the report keeps what finished before it.
-      write(`error: ${err instanceof Error ? err.message : String(err)}`);
-      status.textContent = '';
+      ended = err instanceof Error ? err.message : String(err);
+      for (const l of lights()) if (l.dataset.state === 'wait' || l.dataset.state === 'run') set(l, 'off');
+      status.textContent = t('st-failed');
     } finally {
       go.disabled = false;
       stop.hidden = true;
-      copy.hidden = !out.length;
-      save.hidden = !runs.length;
+      saveLog.hidden = !results.length && !runs.length;
     }
   });
 
   stop.addEventListener('click', () => { api.stop(); stop.disabled = true; });
 
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(out.join('\n'));
-      status.textContent = t('sa-smoke-copied');
-    } catch {
-      // The clipboard was refused: select the report so it can be copied by hand.
-      const range = document.createRange();
-      range.selectNodeContents(report);
-      getSelection()?.removeAllRanges();
-      getSelection()?.addRange(range);
-    }
+  // Pressing a light: that character's answer to that text, with the facts the log keeps about it.
+  panel.addEventListener('status-matrix:pick', (e) => {
+    const { row, col } = (e as CustomEvent<{ row: string; col: string }>).detail;
+    const s = all.find((x) => x.id === col);
+    const r = results.find((x) => x.text === col && x.character === row);
+    if (!s) return;
+    $('st-pick-title').textContent = fill(t('st-pick-title'), { character: nameOf(row), n: all.indexOf(s) + 1, name: s.name });
+    $('st-pick-answer').textContent = r ? r.answer || r.note : t('st-pick-none');
+    $('st-pick-facts').textContent = r ? facts(r) : '';
+    pick.hidden = false;
   });
 
-  save.addEventListener('click', () => {
+  saveLog.addEventListener('click', () => {
+    const planned = picked.length * rows.length;
+    const log = smokeLog({ model, lang: api.lang, ...(ended ? { stopped: ended } : {}) }, picked, results, runs, planned);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([`${JSON.stringify({ runs }, null, 1)}\n`], { type: 'application/json' }));
-    a.download = `soundalike-smoke-tries-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`;
+    a.href = URL.createObjectURL(new Blob([`${JSON.stringify(log, null, 1)}\n`], { type: 'application/json' }));
+    a.download = `soundalike-smoke-log-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
   });
+}
+
+/** The facts under an answer, as machine output (the log has the same and more). */
+function facts(r: SmokeResult): string {
+  const d = r.detail ?? {};
+  const out = [`light: ${r.light}`];
+  out.push(r.problems.length ? `flagged: ${r.problems.map((p) => `${p.kind}${p.detail ? ` (${p.detail})` : ''}`).join('; ')}` : 'flagged: nothing');
+  out.push(`meaning ${two(d.meaning)} · voice ${two(d.voice)}${d.needs != null ? ` (needs ${two(d.needs)})` : ''}`);
+  if (r.parts) out.push(`parts kept as written: ${r.parts.asWritten} of ${r.parts.total}`);
+  if (d.secondGo) out.push('second go: yes, with lines picked for how the character sounds');
+  if (d.like) out.push(`sounds most like (${two(d.like.score)}, ${d.like.src}): ${d.like.text}`);
+  if (d.plain) out.push(`before the accent: ${d.plain}`);
+  out.push(`time: ${r.seconds} s`);
+  return out.join('\n');
 }

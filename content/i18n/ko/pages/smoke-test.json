@@ -1,0 +1,226 @@
+{
+ "0272e60af6fd": {
+  "en": "Smoke test · HusbandOutWorld Sound-Alike",
+  "t": "스모크 테스트 · HusbandOutWorld Sound-Alike"
+ },
+ "07a1637ad644": {
+  "en": "Runs set texts through every character with the AI on your own computer, then checks each answer for the problems earlier test runs found.",
+  "t": "정해진 글을 당신의 컴퓨터에서 AI로 모든 캐릭터에 돌린 뒤, 이전 테스트에서 찾은 문제가 있는지 각 답을 확인합니다."
+ },
+ "114a46995c9e": {
+  "en": "From Vol. 1, Failed Experiment",
+  "t": "출처: 1권 '실패한 실험'"
+ },
+ "16294ad946b0": {
+  "en": "The log is a file for the next round of fixes: every answer with its light and why, how it scored, the real line it sounds most like, and every try the AI wrote. It's saved to this device only when you press the button, and the site never sends it anywhere.",
+  "t": "로그는 다음 수정을 위한 파일입니다. 모든 답의 불빛 색과 이유, 점수, 가장 닮은 진짜 대사, AI가 쓴 모든 시도가 들어 있습니다. 버튼을 누를 때만 이 기기에 저장되고, 사이트는 어디에도 보내지 않습니다."
+ },
+ "1baa06b4c8bc": {
+  "en": "Problem",
+  "t": "문제 있음"
+ },
+ "1fdbf63d1c60": {
+  "en": "The maid's entrance",
+  "t": "메이드의 등장"
+ },
+ "27bbcef16995": {
+  "en": "Hiromi",
+  "t": "히로미"
+ },
+ "2b94d32db2f4": {
+  "en": "What I believe",
+  "t": "내가 믿는 것"
+ },
+ "3104eda5d858": {
+  "en": "<i data-state=\"pass\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Nothing flagged",
+  "t": "<i data-state=\"pass\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>걸린 것 없음"
+ },
+ "33cfd5d598aa": {
+  "en": "Running now",
+  "t": "실행 중"
+ },
+ "33d30632848d": {
+  "en": "Waiting",
+  "t": "대기 중"
+ },
+ "34613196f19b": {
+  "en": "Arukia",
+  "t": "아루키아"
+ },
+ "37c48f906187": {
+  "en": "What it's doing",
+  "t": "지금 하는 일"
+ },
+ "3826f20aeea9": {
+  "en": "From Deovandski, a test run (Dec 18, 2026)",
+  "t": "출처: Deovandski, 테스트 실행(2026년 12월 18일)"
+ },
+ "3971b9e9111b": {
+  "en": "From deovandski.com, Mentor",
+  "t": "출처: deovandski.com '멘토'"
+ },
+ "4b7e8c694467": {
+  "en": "Maiara",
+  "t": "마이아라"
+ },
+ "4d0cbcfc0d26": {
+  "en": "<i data-state=\"run\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Running now",
+  "t": "<i data-state=\"run\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>실행 중"
+ },
+ "4ec8855f7085": {
+  "en": "<i data-state=\"wait\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Waiting",
+  "t": "<i data-state=\"wait\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>대기 중"
+ },
+ "4f0919dac51a": {
+  "en": "Neferteri",
+  "t": "네페르테리"
+ },
+ "50eaaa760605": {
+  "en": "Nothing flagged",
+  "t": "걸린 것 없음"
+ },
+ "567473167687": {
+  "en": "The village elder's letter",
+  "t": "마을 촌장의 편지"
+ },
+ "59aa2440b334": {
+  "en": "Eiri",
+  "t": "에이리"
+ },
+ "5bca20f7ebb2": {
+  "en": "Kibe",
+  "t": "키베"
+ },
+ "5ca85ee148d6": {
+  "en": "From deovandski.com, Cooking",
+  "t": "출처: deovandski.com '요리'"
+ },
+ "61291cf32932": {
+  "en": "Sinoi",
+  "t": "시노이"
+ },
+ "646a059adb5e": {
+  "en": "Lights",
+  "t": "불빛"
+ },
+ "6a553ae7f88b": {
+  "en": "Sora",
+  "t": "소라"
+ },
+ "710fdb16cc83": {
+  "en": "From Vol. 3, Third Wheel",
+  "t": "출처: 3권 '꼽사리'"
+ },
+ "76fe4af606f2": {
+  "en": "Runs twelve set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light.",
+  "t": "정해진 글 12개를 당신 컴퓨터의 AI로 모든 캐릭터에 돌리고, 각 답을 초록·노랑·빨강 불빛으로 보여 줍니다."
+ },
+ "78cdb03de63d": {
+  "en": "Each light is one character and one text. It flashes purple while that character is writing, then turns green when nothing was flagged, yellow when an answer is worth a look, and red when a check found a real problem. Press a light to see its answer.",
+  "t": "불빛 하나는 캐릭터 하나와 글 하나입니다. 그 캐릭터가 쓰는 동안 보라색으로 깜박이고, 걸린 것이 없으면 초록, 한번 볼 만하면 노랑, 확인에서 진짜 문제가 나오면 빨강으로 바뀝니다. 불빛을 누르면 그 답을 볼 수 있습니다."
+ },
+ "7d436e7114d8": {
+  "en": "<i data-state=\"off\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Not run",
+  "t": "<i data-state=\"off\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>실행 안 함"
+ },
+ "868657e908ac": {
+  "en": "Harry",
+  "t": "해리"
+ },
+ "8821dfe7a583": {
+  "en": "Gabiro",
+  "t": "가비로"
+ },
+ "94f6c123e272": {
+  "en": "Aviation",
+  "t": "항공"
+ },
+ "9e019cd5521f": {
+  "en": "Not run",
+  "t": "실행 안 함"
+ },
+ "a670f530c7a9": {
+  "en": "Itagiba",
+  "t": "이타지바"
+ },
+ "a929df0d4881": {
+  "en": "Worth a look",
+  "t": "볼 만함"
+ },
+ "adc0752adbfd": {
+  "en": "Cooking",
+  "t": "요리"
+ },
+ "b73b53d58ebf": {
+  "en": "Tattoos",
+  "t": "문신"
+ },
+ "bc4359231d61": {
+  "en": "Gym",
+  "t": "헬스장"
+ },
+ "c1b816b40ad0": {
+  "en": "Smoke test results: one row per character, one column per text",
+  "t": "스모크 테스트 결과: 행은 캐릭터, 열은 글"
+ },
+ "c36299b9028c": {
+  "en": "From deovandski.com, Gym",
+  "t": "출처: deovandski.com '헬스장'"
+ },
+ "c7f3be20b571": {
+  "en": "Kaiana",
+  "t": "카이아나"
+ },
+ "c9c65891c4ea": {
+  "en": "Eori",
+  "t": "에오리"
+ },
+ "ca8b32fee186": {
+  "en": "Download the log",
+  "t": "로그 내려받기"
+ },
+ "cc7323a7b914": {
+  "en": "Pigs",
+  "t": "돼지"
+ },
+ "d2d8a4310f39": {
+  "en": "<i data-state=\"fail\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Problem",
+  "t": "<i data-state=\"fail\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>문제 있음"
+ },
+ "d5b1685c0d93": {
+  "en": "Harry's brew",
+  "t": "해리의 물약"
+ },
+ "e05c079ddd4f": {
+  "en": "From deovandski.com, Tattoos",
+  "t": "출처: deovandski.com '문신'"
+ },
+ "e3332c316369": {
+  "en": "Lifemaxxing",
+  "t": "Lifemaxxing"
+ },
+ "e44eb0e4dbbf": {
+  "en": "From deovandski.com, Death",
+  "t": "출처: deovandski.com '죽음'"
+ },
+ "e6609d8617b6": {
+  "en": "<i data-state=\"warn\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Worth a look",
+  "t": "<i data-state=\"warn\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>볼 만함"
+ },
+ "eb11b8a75473": {
+  "en": "Mantra",
+  "t": "좌우명"
+ },
+ "eeee9b76ec5d": {
+  "en": "Aurora",
+  "t": "오로라"
+ },
+ "f4904bf63ad4": {
+  "en": "Nina",
+  "t": "니나"
+ },
+ "f885db91f07a": {
+  "en": "Fruit knockout",
+  "t": "과일 케이오"
+ }
+}

@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "ออโรราเป็นหญิงสูงวัยที่ผ่านอะไรมามากในชีวิตแต่ยังมองโลกในแง่ดีตลอด ประสบการณ์หนึ่งในนั้นบีบให้เธอเรียกอาณาจักรซันบีว่าบ้านแทน"
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "เลือกตัวละครจาก <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> พิมพ์อะไรสักอย่าง แล้วรับกลับมาในน้ำเสียง ถ้อยคำ และความหยาบแบบของพวกเขา ทุกอย่างทำงานในเบราว์เซอร์ของคุณเอง: สิ่งที่คุณพิมพ์จะไม่ถูกส่งไปที่ไหนเลย"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "ข้ามไปยังเนื้อหา"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "บทพูดจริงที่สำเนียงมาจาก (AI ไม่เห็นบทเหล่านี้)"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "คัดลอกรายงาน"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "แฮร์รี #1: แฮร์รีด้านหน้าและด้านหลัง เท้าเปล่าในกางเกงขาสั้นสีขาวลายดาวแดง"
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "ไปที่ <span translate=\"no\">#HusbandOutWorld</span>"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "สิ่งที่โมเดลจับคู่กำลังทำ"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "เลือกตัวละครจาก <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> พิมพ์อะไรสักอย่าง แล้วรับกลับมาในน้ำเสียง ถ้อยคำ และความหยาบแบบของพวกเขา ทุกอย่างทำงานในเบราว์เซอร์ของคุณเอง: สิ่งที่คุณพิมพ์จะไม่ถูกส่งไปที่ไหนเลย"
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "สิ่งที่โมเดล AI กำลังทำ"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "ดูวิธีการทำงานทีละขั้นได้ที่หน้า<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">สเปกทางเทคนิค</a>"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "อารุเกียในภาค 1: ชุดสองแบบของหญิงสาวผมสีน้ำตาล ชุดแม่บ้านสีดำและน้ำเงิน และเสื้อสีน้ำเงินลำลองกับกระโปรงสีม่วง"
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "การทดสอบแบบเร็วจะส่งข้อความที่กำหนดไว้สองสามชิ้นให้ทุกตัวละครทีละตัว แล้วตรวจคำตอบแต่ละข้อหาปัญหาที่เคยเจอในการรันครั้งก่อน ได้แก่ ชื่อหาย คำว่าใช่กลายเป็นไม่ใช่ การพูดตอบโต้คุณ ประโยคจากหนังสือ ตัวอักษรหลงมา และประโยคที่ไม่จบ ถ้าเลือกทุกข้อความอาจใช้เวลาหนึ่งชั่วโมงหรือมากกว่า"
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "ดูวิธีการทำงานทีละขั้นได้ที่หน้า<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">สเปกทางเทคนิค</a>"
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "บันทึกของผู้เขียนเรื่องวิธีพูด กฎด้านสไตล์ และระดับความหยาบ ตรงตามที่โมเดล AI ได้รับก่อนข้อความของคุณ"
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "ระดับความหยาบ: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">หยาบคาย</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "ระดับความหยาบ: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">หยาบคาย</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "นีนา: เด็กหญิงตัวเล็กผมสีม่วงอ่อนในชุดคลุมสีชมพูแขนสีฟ้า"
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "ใช้ AI ตัวเดียวกับส่วนอื่นของหน้านี้ บนคอมพิวเตอร์เครื่องนี้ ถ้าเบราว์เซอร์นี้ยังไม่มีโมเดล AI การกดปุ่มจะดาวน์โหลดโมเดลนั้น (ประมาณ 1 GB)"
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "ไปที่ <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

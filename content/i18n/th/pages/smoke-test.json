@@ -1,0 +1,226 @@
+{
+ "0272e60af6fd": {
+  "en": "Smoke test · HusbandOutWorld Sound-Alike",
+  "t": "การทดสอบแบบเร็ว · HusbandOutWorld Sound-Alike"
+ },
+ "07a1637ad644": {
+  "en": "Runs set texts through every character with the AI on your own computer, then checks each answer for the problems earlier test runs found.",
+  "t": "ส่งข้อความที่กำหนดไว้ให้ทุกตัวละครด้วย AI บนคอมพิวเตอร์ของคุณเอง แล้วตรวจคำตอบแต่ละข้อว่ามีปัญหาแบบที่การทดสอบครั้งก่อน ๆ เคยเจอหรือไม่"
+ },
+ "114a46995c9e": {
+  "en": "From Vol. 1, Failed Experiment",
+  "t": "จากเล่ม 1 - การทดลองที่ล้มเหลว"
+ },
+ "16294ad946b0": {
+  "en": "The log is a file for the next round of fixes: every answer with its light and why, how it scored, the real line it sounds most like, and every try the AI wrote. It's saved to this device only when you press the button, and the site never sends it anywhere.",
+  "t": "บันทึกคือไฟล์สำหรับการแก้รอบถัดไป มีคำตอบทุกข้อพร้อมสีไฟและเหตุผล คะแนน บทพูดจริงที่ใกล้เคียงที่สุด และทุกครั้งที่ AI ลองเขียน จะบันทึกลงอุปกรณ์นี้ก็ต่อเมื่อคุณกดปุ่มเท่านั้น และเว็บไซต์ไม่เคยส่งไปที่ไหน"
+ },
+ "1baa06b4c8bc": {
+  "en": "Problem",
+  "t": "มีปัญหา"
+ },
+ "1fdbf63d1c60": {
+  "en": "The maid's entrance",
+  "t": "การปรากฏตัวของสาวใช้"
+ },
+ "27bbcef16995": {
+  "en": "Hiromi",
+  "t": "ฮิโรมิ"
+ },
+ "2b94d32db2f4": {
+  "en": "What I believe",
+  "t": "สิ่งที่ฉันเชื่อ"
+ },
+ "3104eda5d858": {
+  "en": "<i data-state=\"pass\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Nothing flagged",
+  "t": "<i data-state=\"pass\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>ไม่พบอะไร"
+ },
+ "33cfd5d598aa": {
+  "en": "Running now",
+  "t": "กำลังทำงาน"
+ },
+ "33d30632848d": {
+  "en": "Waiting",
+  "t": "รออยู่"
+ },
+ "34613196f19b": {
+  "en": "Arukia",
+  "t": "อารุเกีย"
+ },
+ "37c48f906187": {
+  "en": "What it's doing",
+  "t": "กำลังทำอะไรอยู่"
+ },
+ "3826f20aeea9": {
+  "en": "From Deovandski, a test run (Dec 18, 2026)",
+  "t": "จาก Deovandski การทดสอบครั้งหนึ่ง (18 ธ.ค. 2026)"
+ },
+ "3971b9e9111b": {
+  "en": "From deovandski.com, Mentor",
+  "t": "จาก deovandski.com หัวข้อพี่เลี้ยง"
+ },
+ "4b7e8c694467": {
+  "en": "Maiara",
+  "t": "ไมอารา"
+ },
+ "4d0cbcfc0d26": {
+  "en": "<i data-state=\"run\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Running now",
+  "t": "<i data-state=\"run\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>กำลังทำงาน"
+ },
+ "4ec8855f7085": {
+  "en": "<i data-state=\"wait\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Waiting",
+  "t": "<i data-state=\"wait\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>รออยู่"
+ },
+ "4f0919dac51a": {
+  "en": "Neferteri",
+  "t": "เนเฟอร์เตรี"
+ },
+ "50eaaa760605": {
+  "en": "Nothing flagged",
+  "t": "ไม่พบอะไร"
+ },
+ "567473167687": {
+  "en": "The village elder's letter",
+  "t": "จดหมายของผู้ใหญ่บ้าน"
+ },
+ "59aa2440b334": {
+  "en": "Eiri",
+  "t": "เอรี"
+ },
+ "5bca20f7ebb2": {
+  "en": "Kibe",
+  "t": "คิเบะ"
+ },
+ "5ca85ee148d6": {
+  "en": "From deovandski.com, Cooking",
+  "t": "จาก deovandski.com หัวข้อการทำอาหาร"
+ },
+ "61291cf32932": {
+  "en": "Sinoi",
+  "t": "ซีนอย"
+ },
+ "646a059adb5e": {
+  "en": "Lights",
+  "t": "ไฟสถานะ"
+ },
+ "6a553ae7f88b": {
+  "en": "Sora",
+  "t": "โซระ"
+ },
+ "710fdb16cc83": {
+  "en": "From Vol. 3, Third Wheel",
+  "t": "จากเล่ม 3 - ก้างขวางคอ"
+ },
+ "76fe4af606f2": {
+  "en": "Runs twelve set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light.",
+  "t": "ส่งข้อความที่กำหนดไว้ 12 ชิ้นให้ทุกตัวละครด้วย AI บนคอมพิวเตอร์ของคุณ แล้วแสดงคำตอบแต่ละข้อเป็นไฟสีเขียว เหลือง หรือแดง"
+ },
+ "78cdb03de63d": {
+  "en": "Each light is one character and one text. It flashes purple while that character is writing, then turns green when nothing was flagged, yellow when an answer is worth a look, and red when a check found a real problem. Press a light to see its answer.",
+  "t": "ไฟหนึ่งดวงคือตัวละครหนึ่งตัวกับข้อความหนึ่งชิ้น ไฟจะกะพริบสีม่วงระหว่างที่ตัวละครนั้นกำลังเขียน แล้วเปลี่ยนเป็นสีเขียวเมื่อไม่พบอะไร สีเหลืองเมื่อคำตอบควรดูอีกที และสีแดงเมื่อการตรวจเจอปัญหาจริง กดที่ไฟเพื่อดูคำตอบนั้น"
+ },
+ "7d436e7114d8": {
+  "en": "<i data-state=\"off\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Not run",
+  "t": "<i data-state=\"off\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>ยังไม่ได้รัน"
+ },
+ "868657e908ac": {
+  "en": "Harry",
+  "t": "แฮร์รี"
+ },
+ "8821dfe7a583": {
+  "en": "Gabiro",
+  "t": "กาบีโร"
+ },
+ "94f6c123e272": {
+  "en": "Aviation",
+  "t": "การบิน"
+ },
+ "9e019cd5521f": {
+  "en": "Not run",
+  "t": "ยังไม่ได้รัน"
+ },
+ "a670f530c7a9": {
+  "en": "Itagiba",
+  "t": "อิตากิบา"
+ },
+ "a929df0d4881": {
+  "en": "Worth a look",
+  "t": "ควรดูอีกที"
+ },
+ "adc0752adbfd": {
+  "en": "Cooking",
+  "t": "การทำอาหาร"
+ },
+ "b73b53d58ebf": {
+  "en": "Tattoos",
+  "t": "รอยสัก"
+ },
+ "bc4359231d61": {
+  "en": "Gym",
+  "t": "ยิม"
+ },
+ "c1b816b40ad0": {
+  "en": "Smoke test results: one row per character, one column per text",
+  "t": "ผลการทดสอบแบบเร็ว: แถวละหนึ่งตัวละคร คอลัมน์ละหนึ่งข้อความ"
+ },
+ "c36299b9028c": {
+  "en": "From deovandski.com, Gym",
+  "t": "จาก deovandski.com หัวข้อยิม"
+ },
+ "c7f3be20b571": {
+  "en": "Kaiana",
+  "t": "ไคอานา"
+ },
+ "c9c65891c4ea": {
+  "en": "Eori",
+  "t": "เอโอรี"
+ },
+ "ca8b32fee186": {
+  "en": "Download the log",
+  "t": "ดาวน์โหลดบันทึก"
+ },
+ "cc7323a7b914": {
+  "en": "Pigs",
+  "t": "หมู"
+ },
+ "d2d8a4310f39": {
+  "en": "<i data-state=\"fail\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Problem",
+  "t": "<i data-state=\"fail\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>มีปัญหา"
+ },
+ "d5b1685c0d93": {
+  "en": "Harry's brew",
+  "t": "ยาต้มของแฮร์รี"
+ },
+ "e05c079ddd4f": {
+  "en": "From deovandski.com, Tattoos",
+  "t": "จาก deovandski.com หัวข้อรอยสัก"
+ },
+ "e3332c316369": {
+  "en": "Lifemaxxing",
+  "t": "Lifemaxxing"
+ },
+ "e44eb0e4dbbf": {
+  "en": "From deovandski.com, Death",
+  "t": "จาก deovandski.com หัวข้อความตาย"
+ },
+ "e6609d8617b6": {
+  "en": "<i data-state=\"warn\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>Worth a look",
+  "t": "<i data-state=\"warn\" aria-hidden=\"true\" data-astro-cid-2svhsug4=\"\"></i>ควรดูอีกที"
+ },
+ "eb11b8a75473": {
+  "en": "Mantra",
+  "t": "คติประจำใจ"
+ },
+ "eeee9b76ec5d": {
+  "en": "Aurora",
+  "t": "ออโรรา"
+ },
+ "f4904bf63ad4": {
+  "en": "Nina",
+  "t": "นีนา"
+ },
+ "f885db91f07a": {
+  "en": "Fruit knockout",
+  "t": "ผลไม้น็อกเอาต์"
+ }
+}

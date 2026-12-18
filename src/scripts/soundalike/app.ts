@@ -22,6 +22,8 @@ const fill = (text: string, vars: Record<string, string>) => text.replace(/%(\w+
 
 /** Rounds of tries before the page shows its best answer anyway (each round asks the model for three). */
 const ROUNDS = 2;
+/** A score with two decimals, for the logs. */
+const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** The page's language. On a translated page the character's real lines come from that translation of the books, and
  *  a multilingual embedding model compares them (the English one can't read other languages). */
@@ -94,6 +96,8 @@ export function start(): void {
   let recording: Recorded[] = [];
   let cardsMade: Made[] = [];
   let runInfo = { input: '', model: '', mode: 'rewrite' as Mode };
+  // The smoke test tab (src/scripts/soundalike/smoke.ts) listens for each character's turn and card through these.
+  let hooks: { turn?: (id: string) => void; card?: (made: Made) => void } = {};
 
   // ---- The log: four panes ------------------------------------------------------------------------------------------
   // The page's steps; the AI model (its own worker thread); the matching model (its own worker thread); and what the
@@ -212,10 +216,17 @@ export function start(): void {
     text?: string; tag?: string; lines?: Line[]; accent?: boolean; brief?: string; thought?: string; note?: string;
     /** How many parts the reader's text had, and how many were kept as written (the smoke test reads these). */
     parts?: { asWritten: number; total: number };
+    /** For the smoke test's log: how the whole answer scored, and the real line it sounds most like. */
+    detail?: Made['detail'];
   }
   /** One answer card, copied from the hidden one on the page, with the character's name on it. */
   function addCard(voice: SiteVoice, a: Answer): void {
-    cardsMade.push({ id: voice.id, short: voice.short, voice, text: a.text ?? '', note: a.note ?? '', parts: a.parts });
+    const made: Made = {
+      id: voice.id, short: voice.short, voice, text: a.text ?? '', note: a.note ?? '', parts: a.parts,
+      detail: { ...a.detail, shown: (a.lines ?? []).map((l) => ({ text: l.text, src: l.src })), brief: a.brief ?? '' },
+    };
+    cardsMade.push(made);
+    hooks.card?.(made);
     const card = proto.cloneNode(true) as HTMLElement;
     card.removeAttribute('id');
     card.hidden = false;
@@ -390,8 +401,16 @@ export function start(): void {
         const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply));
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
         const candidates = kept.map((k, i) => (why[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
-        if (recording) recording.push({ character: voice.id, piece, ...near, tries: split.map((r) => r.answer) });
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
+        // Round eleven: with each try, what the checks left of it, why it was thrown out and how it scored, so a smoke
+        // test log says why an answer sounds off, not only that it does.
+        const record: Recorded = {
+          character: voice.id, piece, ...near, tries: split.map((r) => r.answer), round, kept, why,
+          meaning: candidates.map((c, i) => (c ? round2(cosine(candVecs[i], pieceVec)) : null)),
+          voice: candidates.map((c, i) => (c && centre ? round2(cosine(candVecs[i], centre)) : null)),
+          chosen: -1,
+        };
+        recording.push(record);
         kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${why[i] ? ` [${why[i]}]` : ''}${lost[i].length ? ' [lost the link, put back]' : ''}`, 'term-dim', 'checks'));
         // A character with an accent is meant to say the reader's sentence in plain words (the accent comes after), so
         // a plain copy of it isn't thrown out for them.
@@ -410,6 +429,8 @@ export function start(): void {
         const needs = !centre ? 'n/a' : thin ? 'not required' : `needs ${fullBar.toFixed(2)}`;
         say(`${label}round ${round}: best is try ${index + 1}; meaning ${meaning.toFixed(2)} (needs ${meaningMin.toFixed(2)}), voice ${voiceScore === null ? 'n/a' : `${voiceScore.toFixed(2)} (${needs})`}: ${ok ? 'passes' : 'does not pass'}`, ok ? 'term-hi' : 'term-amber', 'checks');
         if (lost[index].length) say(`${label}this try lost your link, so it is put back where it sat in your sentence`, 'term-amber', 'checks');
+        record.chosen = index;
+        record.passes = ok;
         const scored: Try = { ok, covered: candidates[index] ? 1 : 0, meaning, text: candidates[index], thought: split[index].thought };
         if (better(scored, best)) best = scored;
         if (ok) break;
@@ -427,7 +448,7 @@ export function start(): void {
     // never sees (the card says they are where the accent comes from).
     let base = { brief: briefText, lines: examples, accent: !!voice.dialect };
     const partVecs = parts.length > 1 ? await e.embed(parts, EMBED_MODEL) : [q];
-    interface Pass { answer: string; texts: string[]; thought: string; weak: boolean; asWritten: number; voiceScore: number; meaning: number }
+    interface Pass { answer: string; texts: string[]; thought: string; weak: boolean; asWritten: number; voiceScore: number; meaning: number; like?: { text: string; src: string; score: number } }
     /** Writes every part with the given lines shown to the model, then scores the whole answer. */
     const writeParts = async (lines: Line[], rounds: number, tag: string): Promise<Pass> => {
       // What each of the reader's lines became; a title stays as written.
@@ -464,9 +485,12 @@ export function start(): void {
       if (once.join('|') !== written.join('|')) say(`${tag}a catchphrase or sentence said twice is kept once: ${short(answer)}`, 'term-dim', 'checks');
       let voiceScore = 0;
       let meaning = 0;
+      let like: Pass['like'];
       if (answer) {
         const [whole] = await e.embed([answer], EMBED_MODEL);
         meaning = cosine(whole, q);
+        // The real line the answer sounds most like (for the smoke test's log).
+        vecs.forEach((v, i) => { const s = cosine(whole, v); if (!like || s > like.score) like = { text: voice.lines[i].text, src: voice.lines[i].src, score: round2(s) }; });
         if (centre) {
           voiceScore = cosine(whole, centre);
           // The voice check for a text written in pieces: the whole answer against the character's lines.
@@ -474,10 +498,11 @@ export function start(): void {
           if (parts.length > 1) say(`${tag}whole answer: meaning ${meaning.toFixed(2)}, voice ${voiceScore.toFixed(2)}${thin ? '' : ` (needs ${fullBar.toFixed(2)}): ${judgeWhole && voiceScore < fullBar ? 'does not pass' : 'passes'}`}`, judgeWhole && voiceScore < fullBar ? 'term-amber' : 'term-hi', 'checks');
         }
       }
-      return { answer, texts, thought, weak, asWritten, voiceScore, meaning };
+      return { answer, texts, thought, weak, asWritten, voiceScore, meaning, like };
     };
 
     let pass = await writeParts(forModel, ROUNDS, '');
+    let secondGo = false;
     // Round seven: when the answer sounds plain, the model gets one more go with lines picked for how the character
     // sounds instead of for the topic. The new answer is kept when it sounds more like them and keeps the meaning.
     if (centre && !thin && pass.answer && pass.weak && !pass.asWritten) {
@@ -488,19 +513,24 @@ export function start(): void {
       if (again.answer && !again.asWritten && again.voiceScore > pass.voiceScore && keepsMeaning) {
         say(`the voice-lines answer sounds more like ${voice.short} (voice ${again.voiceScore.toFixed(2)} against ${pass.voiceScore.toFixed(2)}), so it is used`, 'term-hi', 'checks');
         pass = again;
+        secondGo = true;
         base = { ...base, lines: typical, brief: buildMessages(voice, forModelOf(typical), said, level, LANG, mode)[0].content };
       } else say(`the first answer is kept (voice ${pass.voiceScore.toFixed(2)}, meaning ${pass.meaning.toFixed(2)})`, 'term-dim', 'checks');
     }
     const { answer, texts, thought, weak, asWritten } = pass;
-    if (!answer || asWritten === parts.length) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, note: t('sa-no-rewrite') }); return; }
+    const detail: Made['detail'] = {
+      level, mode, meaning: round2(pass.meaning), voice: centre ? round2(pass.voiceScore) : null, needs: centre && !thin ? round2(fullBar) : null,
+      lineCount: voice.lines.length, secondGo, like: pass.like, plain: voice.dialect ? answer : undefined,
+    };
+    if (!answer || asWritten === parts.length) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, detail, note: t('sa-no-rewrite') }); return; }
     // The accent goes on each line the model wrote; a title stays as the reader wrote it.
     const spoken = voice.dialect
       ? joinBlocks(layout.map((b, bi) => ({ gap: b.gap, text: b.heading || !texts[bi] ? texts[bi] : slur(texts[bi], voice.dialect!) })))
       : answer;
     const chosen = tidy(restore(spoken, prot.kept, !!voice.dialect, bare), text);
     // Nothing left that reads as words: no answer on the card, only the note.
-    if (!chosen) { say('nothing left that reads as words', 'term-warn'); addCard(voice, { ...base, thought, note: t('sa-nothing') }); return; }
-    if (containsBlocked(chosen, blocklist)) { say('the answer has a blocked word', 'term-warn'); addCard(voice, { ...base, note: t('sa-blocked') }); return; }
+    if (!chosen) { say('nothing left that reads as words', 'term-warn'); addCard(voice, { ...base, detail, thought, note: t('sa-nothing') }); return; }
+    if (containsBlocked(chosen, blocklist)) { say('the answer has a blocked word', 'term-warn'); addCard(voice, { ...base, detail, note: t('sa-blocked') }); return; }
     say(`done: ${chosen.length} characters`, 'term-hi');
     addCard(voice, {
       ...base,
@@ -509,6 +539,7 @@ export function start(): void {
       tag: fill(t(reply ? 'sa-tag-reply' : 'sa-tag-ai'), { name: voice.short }),
       note: asWritten ? fill(t('sa-as-written'), { n: String(asWritten), total: String(parts.length) }) : weak ? t('sa-weak') : undefined,
       parts: { asWritten, total: parts.length },
+      detail,
     });
   }
 
@@ -589,6 +620,7 @@ export function start(): void {
           continue;
         }
         const say = sayFor(all ? prep.voice.short : '');
+        hooks.turn?.(prep.voice.id);
         turn = all ? { name: prep.voice.short, n: i + 1, total: order.length } : null;
         const level = all
           ? Math.min(prep.voice.crudeness, maxCrudeness(prep.voice))
@@ -631,18 +663,20 @@ export function start(): void {
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
   });
 
-  // Round ten: /?smoke (the Smoke test button on Stats for nerds) opens the smoke test panel. Its code loads only then.
-  if (new URLSearchParams(location.search).has('smoke')) {
+  // Round eleven: the Smoke test tab (src/pages/smoke-test.astro) has the same parts as Try it, with the reader's controls
+  // hidden. Its code (smoke.ts) loads only on that page.
+  if (document.getElementById('try')?.dataset.smoke !== undefined) {
     void import('./smoke.ts').then((m) => m.start({
       busy: () => busy,
-      runAll: async (text: string) => {
+      runAll: async (text: string, on = {}) => {
         input.value = text;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         const all = document.querySelector<HTMLInputElement>(`input[name="voice"][value="${ALL}"]`);
         if (all) { all.checked = true; all.dispatchEvent(new Event('change', { bubbles: true })); }
         if (think.checked) { think.checked = false; think.dispatchEvent(new Event('change', { bubbles: true })); }
-        await run(true);
-        return { cards: cardsMade, tries: recording, model: runInfo.model };
+        hooks = on;
+        try { await run(true); } finally { hooks = {}; }
+        return { cards: cardsMade, tries: recording, model: runInfo.model, error: error.hidden ? '' : error.textContent ?? '' };
       },
       stop: () => { if (busy) { stopAsked = true; stop.disabled = true; } },
       stopped: () => stopAsked,

@@ -319,10 +319,6 @@
   "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
   "t": "قبل الفحص، تُشذَّب كل محاولة لتلتزم بما كتبته. تُحذف الجملة إذا ذكرت أشخاصًا أو أماكن من القصة لا يذكرها نصك، أو إذا لم تطابق أي جزء من نصك، أو إذا اكتفت بالتعليق على أن نصك ينقطع. وتُحذف الجملة أيضًا إذا أعادت إليك إحدى جملك أو طابقت جملة من الكتب مهما كانت قصيرة، وتتوقف المحاولة عند أول جملة تكرر جملة سابقة. ثم تتوقف المحاولة عند طول نصك تقريبًا. وتُحذف أسماء القصة أيضًا من الجمل الحقيقية التي تُعرض على الذكاء الاصطناعي، حتى يقلّد طريقة كلام الشخصية لا ما حدث في الكتب."
  },
- "b0a33d05bc67": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The smoke test on the Stats for nerds page runs set texts through every character with the real AI on your own computer, then marks each answer as fine or worth a look and says why.",
-  "t": "تُختبر هذه الفحوص بطريقتين. لا يستطيع GitHub تشغيل الذكاء الاصطناعي لأن أجهزته بلا بطاقة رسومات، لذلك يمرّر كل تغيير محاولات حقيقية كتبها الذكاء الاصطناعي، محفوظة من تشغيلات سابقة، على الفحوص نفسها، ويفشل إن بقيت محاولة اجتازتها ترد عليك أو تُسقط اسمًا أو تقلب «نعم» إلى «لا». أما الاختبار السريع في صفحة إحصاءات للمهووسين فيمرّر نصوصًا ثابتة على كل الشخصيات بالذكاء الاصطناعي الحقيقي على حاسوبك، ثم يعلّم كل إجابة بأنها سليمة أو تستحق النظر ويذكر السبب."
- },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "في الصفحة المترجمة، تأتي الجمل نفسها من ترجمة HusbandOutWorld للكتب إلى تلك اللغة. تُحدَّد كل جملة في الفقرة المترجمة بموقعها بين الاقتباسات هناك. وإذا كان عدد الاقتباسات في الفقرة مختلفًا، تُستبعد الجملة في تلك اللغة بدل تخمينها. وإذا انتهى الأمر بشخصية لديها أقل من 5 جمل مترجمة، تُستخدم الجمل الإنجليزية."
@@ -458,6 +454,10 @@
  "eea68779f00e": {
   "en": "Say it stays off and nothing downloads",
   "t": "يبقى «قُلها» معطّلًا ولا يُنزَّل شيء"
+ },
+ "eeab4c0196b2": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "تُختبر هذه الفحوص بطريقتين. لا يستطيع GitHub تشغيل الذكاء الاصطناعي لأن أجهزته بلا بطاقة رسومات، لذلك يمرّر كل تغيير محاولات حقيقية كتبها الذكاء الاصطناعي، محفوظة من تشغيلات سابقة، على الفحوص نفسها، ويفشل إن بقيت محاولة اجتازتها ترد عليك أو تُسقط اسمًا أو تقلب «نعم» إلى «لا». أما تبويب <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">اختبار سريع</a> فيمرّر اثني عشر نصًا ثابتًا على كل الشخصيات بالذكاء الاصطناعي الحقيقي على حاسوبك، ويضيء كل إجابة بالأخضر أو الأصفر أو الأحمر، مع السبب وسجل للتنزيل."
  },
  "efa698d28f2d": {
   "en": "One try from the AI",

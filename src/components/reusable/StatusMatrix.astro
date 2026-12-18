@@ -1,0 +1,186 @@
+---
+/**
+ * StatusMatrix: a panel of round status lights, one row per thing and one column per test, like an LED board. Each
+ * light is off, waiting, running (flashing purple), green, yellow or red. Built for SoundAlike's smoke test (rows are
+ * characters, columns are test texts); the look comes from LedMatrix.astro in Deovandski/Deovandski (the painting
+ * board: round LEDs on a dark panel, each glowing in its own colour). No painting here: a script sets the states.
+ *
+ * Usage:
+ *   <StatusMatrix label="Smoke test results" rows={[{ id: 'eori', label: 'Eori' }]} cols={[{ id: 't1', label: '1', title: 'Mantra' }]} />
+ *   // later, in a script:
+ *   const cell = root.querySelector('[data-row="eori"][data-col="t1"]');
+ *   cell.dataset.state = 'run'; // off | wait | run | pass | warn | fail
+ *   cell.dataset.note = 'lost names: Maiara';   // optional, read out after the state and shown as a tooltip
+ *
+ * Options (props):
+ *   label    The table's caption, for screen readers (also shown when `caption` is true).
+ *   rows     [{ id, label, translate? }]. translate: false keeps a name as written (default true).
+ *   cols     [{ id, label, title? }]. label is short (a number); title is the full name, read out and shown on hover.
+ *   words    What each state is called, read out by screen readers and shown in the legend:
+ *            { off, wait, run, pass, warn, fail }. Pass them in the page's language (or let the page be translated).
+ *   legend   Show a legend of the states under the panel (default true).
+ *   caption  Show the label above the panel (default false).
+ *   class    Extra class on the root.
+ *
+ * Every light is a button; its script names it ("Eori, Mantra: Worth a look") from the row and column headings and the
+ * state's word, so the name reads in the page's language and the built page carries no copy per light.
+ * Every light is a button. Pressing one fires a `status-matrix:pick` event on the root with { row, col } in `detail`.
+ * The arrow keys move between lights. Theme with --sm-bg, --sm-ink, --sm-off, --sm-wait, --sm-run, --sm-pass,
+ * --sm-warn, --sm-fail and --sm-size (light size). With prefers-reduced-motion the running light stays lit instead of
+ * flashing, with a ring around it. Works several times on one page.
+ */
+interface Row { id: string; label: string; translate?: boolean }
+interface Col { id: string; label: string; title?: string }
+interface Props {
+  label: string;
+  rows: Row[];
+  cols: Col[];
+  words?: Partial<Record<'off' | 'wait' | 'run' | 'pass' | 'warn' | 'fail', string>>;
+  legend?: boolean;
+  caption?: boolean;
+  class?: string;
+}
+const { label, rows, cols, legend = true, caption = false, class: extra = '' } = Astro.props;
+const words = { off: 'Not run', wait: 'Waiting', run: 'Running now', pass: 'Nothing flagged', warn: 'Worth a look', fail: 'Problem', ...Astro.props.words };
+const states = ['pass', 'warn', 'fail', 'run', 'wait', 'off'] as const;
+---
+<div class:list={['status-matrix', extra]} dir="ltr">
+  <div class="status-matrix__panel">
+    <table>
+      <caption class:list={[{ 'status-matrix__sr': !caption }]}>{label}</caption>
+      <thead>
+        <tr>
+          <td></td>
+          {cols.map((c) => <th scope="col" title={c.title}><span aria-hidden={c.title ? 'true' : undefined}>{c.label}</span>{c.title && <span class="status-matrix__sr">{c.title}</span>}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" translate={r.translate === false ? 'no' : undefined}>{r.label}</th>
+            {cols.map((c) => (
+              <td>
+                <button type="button" class="status-matrix__light" data-row={r.id} data-col={c.id} data-state="off"><i aria-hidden="true"></i></button>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {legend && (
+    <ul class="status-matrix__legend">
+      {states.map((s) => <li><i data-state={s} aria-hidden="true"></i>{words[s]}</li>)}
+    </ul>
+  )}
+  <div hidden class="status-matrix__words">
+    {states.map((s) => <span data-word={s}>{words[s]}</span>)}
+  </div>
+</div>
+
+<style>
+  .status-matrix {
+    --_off: var(--sm-off, #45484e);
+    --_wait: var(--sm-wait, #6b7078);
+    --_run: var(--sm-run, #b45cff);
+    --_pass: var(--sm-pass, #3ddc84);
+    --_warn: var(--sm-warn, #ffd23f);
+    --_fail: var(--sm-fail, #ff4b4b);
+    --_size: var(--sm-size, 16px);
+    margin: 1rem 0;
+  }
+  .status-matrix__panel {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--sm-bg, #1c1e22);
+    color: var(--sm-ink, #e8e8e8);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .status-matrix table { border-collapse: separate; border-spacing: 0; margin: 0 auto; }
+  .status-matrix th { font: 600 0.8em/1.2 ui-monospace, Consolas, monospace; padding: 2px 6px; white-space: nowrap; }
+  .status-matrix thead th { text-align: center; }
+  .status-matrix tbody th { text-align: end; }
+  .status-matrix td { padding: 2px; text-align: center; }
+  .status-matrix__light {
+    display: grid;
+    place-items: center;
+    width: calc(var(--_size) + 10px);
+    height: calc(var(--_size) + 10px);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .status-matrix__light:focus-visible { outline: 2px solid var(--_run); outline-offset: 1px; }
+  .status-matrix i {
+    display: block;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    --c: var(--_off);
+    background: var(--c);
+    transition: background-color 0.25s, box-shadow 0.25s;
+  }
+  .status-matrix [data-state='wait'] i, .status-matrix i[data-state='wait'] { --c: var(--_wait); }
+  .status-matrix [data-state='run'] i, .status-matrix i[data-state='run'] { --c: var(--_run); }
+  .status-matrix [data-state='pass'] i, .status-matrix i[data-state='pass'] { --c: var(--_pass); }
+  .status-matrix [data-state='warn'] i, .status-matrix i[data-state='warn'] { --c: var(--_warn); }
+  .status-matrix [data-state='fail'] i, .status-matrix i[data-state='fail'] { --c: var(--_fail); }
+  /* A lit light glows in its own colour, as on the LED board. */
+  .status-matrix :is([data-state='run'], [data-state='pass'], [data-state='warn'], [data-state='fail']) i,
+  .status-matrix i:is([data-state='run'], [data-state='pass'], [data-state='warn'], [data-state='fail']) {
+    box-shadow: 0 0 6px color-mix(in srgb, var(--c) 75%, transparent), 0 0 14px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  .status-matrix__light[data-state='run'] i { animation: status-matrix-flash 0.9s ease-in-out infinite; }
+  @keyframes status-matrix-flash { 50% { background: color-mix(in srgb, var(--c) 25%, #000); box-shadow: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .status-matrix__light[data-state='run'] i { animation: none; outline: 2px solid var(--c); outline-offset: 2px; }
+  }
+  .status-matrix__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.85em; }
+  .status-matrix__legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .status-matrix__legend i { width: 12px; height: 12px; }
+  .status-matrix__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+
+<script>
+  // Keeps each light's spoken name and tooltip in step with its state, and lets the arrow keys move between lights.
+  document.querySelectorAll<HTMLElement>('.status-matrix').forEach((root) => {
+    const word = (s: string) => root.querySelector<HTMLElement>(`.status-matrix__words [data-word="${s}"]`)?.textContent?.trim() ?? s;
+    const heads = [...root.querySelectorAll<HTMLElement>('thead th')];
+    // The light's name comes from its row and column headings, so it reads in the page's language.
+    const nameOf = (b: HTMLElement) => {
+      const td = b.closest('td') as HTMLTableCellElement;
+      const row = td.parentElement!.querySelector('th')?.textContent?.trim() ?? '';
+      const head = heads[td.cellIndex - 1];
+      const col = (head?.querySelector('.status-matrix__sr') ?? head)?.textContent?.trim() ?? '';
+      return `${row}, ${col}`;
+    };
+    const say = (b: HTMLElement) => {
+      const text = `${nameOf(b)}: ${word(b.dataset.state ?? 'off')}${b.dataset.note ? ` (${b.dataset.note})` : ''}`;
+      b.setAttribute('aria-label', text);
+      b.title = text;
+    };
+    root.querySelectorAll<HTMLElement>('.status-matrix__light').forEach(say);
+    new MutationObserver((changes) => {
+      for (const c of changes) if (c.target instanceof HTMLElement && c.target.classList.contains('status-matrix__light')) say(c.target);
+    }).observe(root, { subtree: true, attributes: true, attributeFilter: ['data-state', 'data-note'] });
+    root.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>('.status-matrix__light');
+      if (b) root.dispatchEvent(new CustomEvent('status-matrix:pick', { detail: { row: b.dataset.row, col: b.dataset.col } }));
+    });
+    root.addEventListener('keydown', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLElement>('.status-matrix__light');
+      const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[ev.key];
+      if (!b || !step) return;
+      const td = b.closest('td')!;
+      const tr = td.parentElement as HTMLTableRowElement;
+      const rowsEl = [...tr.parentElement!.children] as HTMLTableRowElement[];
+      const r = rowsEl.indexOf(tr) + step[0];
+      const c = td.cellIndex + step[1];
+      const next = rowsEl[r]?.cells[c]?.querySelector<HTMLElement>('.status-matrix__light');
+      if (next) { ev.preventDefault(); next.focus(); }
+    });
+  });
+</script>

@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "Aurora adalah perempuan yang lebih tua yang telah mengalami banyak hal dalam hidup tapi tetap positif melewati semuanya. Salah satu pengalaman itu memaksanya menjadikan Kerajaan Sanbi sebagai rumah."
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Pilih tokoh dari <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, ketik sesuatu, dan dapatkan kembali dengan nada, pilihan kata, dan kekasaran tokoh itu. Semuanya berjalan di peramban Anda sendiri: tidak ada yang Anda ketik dikirim ke mana pun."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Langsung ke konten"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Kalimat asli sumber logatnya (AI tidak melihatnya)"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "Salin laporan"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry dari depan dan belakang, bertelanjang kaki dengan celana pendek putih berbintang merah."
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "Kunjungi <span translate=\"no\">#HusbandOutWorld</span>"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "Apa yang sedang dilakukan model pencocok"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Pilih tokoh dari <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, ketik sesuatu, dan dapatkan kembali dengan nada, pilihan kata, dan kekasaran tokoh itu. Semuanya berjalan di peramban Anda sendiri: tidak ada yang Anda ketik dikirim ke mana pun."
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "Apa yang sedang dilakukan model AI"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "Cara kerjanya, langkah demi langkah, ada di halaman <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Spesifikasi Teknis</a>."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia di Arc 1: dua pakaian seorang wanita muda berambut cokelat, gaun pelayan hitam dan biru serta pakaian biru santai dengan rok ungu."
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "Uji cepat menjalankan beberapa teks tetap lewat setiap karakter, satu per satu, lalu memeriksa setiap jawaban untuk masalah yang ditemukan di percobaan sebelumnya: nama hilang, ya berubah jadi tidak, membalas ke kamu, kalimat dari buku, huruf nyasar, dan kalimat yang tidak selesai. Jika semua teks dicentang, ini bisa makan waktu satu jam atau lebih."
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "Cara kerjanya, langkah demi langkah, ada di halaman <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Spesifikasi Teknis</a>."
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Catatan penulis tentang cara karakter ini berbicara, aturan gayanya, dan tingkat kekasarannya, persis seperti yang diterima model AI sebelum teks Anda."
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "Kekasaran: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Kasar</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "Kekasaran: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Kasar</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: seorang gadis kecil berambut lavender dalam jubah merah muda berlengan biru."
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "Uji ini memakai AI yang sama dengan bagian lain halaman ini, di komputer ini. Jika peramban ini belum punya model AI, menekan tombol akan mengunduhnya (sekitar 1 GB)."
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "Kunjungi <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

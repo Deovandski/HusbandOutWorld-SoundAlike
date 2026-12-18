@@ -23,6 +23,10 @@
   "en": "AI-written in the style of %name%. Not from the books.",
   "t": "Do AI viết theo phong cách của %name%. Không có trong truyện."
  },
+ "04bc2fa5afd0": {
+  "en": "%character% on text %n%: %name%",
+  "t": "%character% với đoạn %n%: %name%"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Ảnh trước"
@@ -67,13 +71,17 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "Lần này AI chưa viết lại được thật sự. Bấm nút để thử lại."
  },
- "3400ada1d109": {
-  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
-  "t": "Đã xong kiểm tra nhanh: %clean% / %cards% câu trả lời không bị đánh dấu gì. Báo cáo ở bên dưới."
+ "2867c7bf5b68": {
+  "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
+  "t": "Xong: %pass% xanh lá, %warn% vàng và %fail% đỏ. Nhấn vào một đèn để xem câu trả lời, hoặc tải nhật ký xuống."
  },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "Bấm nút sẽ tải một mô hình so khớp đọc được ngôn ngữ của trang này (khoảng 120 MB) vào trình duyệt này."
+ },
+ "378737a72c71": {
+  "en": "The smoke test stopped with an error. The log has what finished before it.",
+  "t": "Kiểm tra nhanh đã dừng vì lỗi. Nhật ký có những phần đã xong trước đó."
  },
  "38593d886c2e": {
   "en": "model sizes",
@@ -91,6 +99,10 @@
   "en": "Type something first.",
   "t": "Hãy gõ gì đó trước."
  },
+ "4b8bd11bf81f": {
+  "en": "Text %n% of %total%: %name%. Now writing: %character%.",
+  "t": "Đoạn %n%/%total%: %name%. Đang viết: %character%."
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
@@ -106,10 +118,6 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "Mỗi người một mức"
- },
- "62a4f6c5180b": {
-  "en": "Smoke test: text %n% of %total%, %name%…",
-  "t": "Kiểm tra nhanh: đoạn %n% / %total%, %name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -183,9 +191,13 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Không thấy nút cài đặt? Mở trang này bằng Chrome (⋮ → Mở trong Chrome), rồi ⋮ → Cài đặt ứng dụng."
  },
- "a1b5225fc112": {
-  "en": "Wait for the run on the page to finish first.",
-  "t": "Hãy đợi lần chạy trên trang xong trước đã."
+ "9e5cc1b13abe": {
+  "en": "Tick at least one text.",
+  "t": "Hãy chọn ít nhất một đoạn văn."
+ },
+ "a9c16dd084ce": {
+  "en": "No answer",
+  "t": "Không có câu trả lời"
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -235,6 +247,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "Bấm nút sẽ tải mô hình AI vào trình duyệt này. Nó cần khoảng %gb% GB bộ nhớ đồ họa."
  },
+ "c205b2785c36": {
+  "en": "No answer for this light yet.",
+  "t": "Đèn này chưa có câu trả lời."
+ },
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "Đã dừng. Các nhân vật đã xong nằm bên dưới."
@@ -242,6 +258,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Bảng thông số"
+ },
+ "c6b892fc08e1": {
+  "en": "Stopped: %pass% green, %warn% yellow and %fail% red so far. The log has what finished.",
+  "t": "Đã dừng: đến giờ có %pass% xanh lá, %warn% vàng và %fail% đỏ. Nhật ký có những phần đã xong."
  },
  "c7f73bb54d92": {
   "en": "Settings",
@@ -311,17 +331,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
   "t": "Được làm với sự hỗ trợ của AI từ bản gốc của tác giả: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">công bố về AI</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Quyền riêng tư</a>."
  },
+ "f29dbf8432f0": {
+  "en": "The AI is busy. Wait for it to finish, then press the button again.",
+  "t": "AI đang bận. Hãy đợi nó xong rồi nhấn nút lại."
+ },
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "Sạch sẽ"
  },
- "fb63821a502b": {
-  "en": "Report copied. Paste it anywhere.",
-  "t": "Đã sao chép báo cáo. Dán vào đâu cũng được."
- },
  "fc4a695f02a8": {
   "en": "App",
   "t": "Ứng dụng"
+ },
+ "fc4c9c879e5e": {
+  "en": "Text %n% of %total%: %name%. Getting the AI ready.",
+  "t": "Đoạn %n%/%total%: %name%. Đang chuẩn bị AI."
  },
  "fe6687820101": {
   "en": "Next photo",

@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "Aurora là một phụ nữ lớn tuổi đã trải qua nhiều điều trong đời nhưng vẫn lạc quan qua tất cả. Một trong những trải nghiệm đó đã buộc bà phải coi Vương quốc Sanbi là nhà."
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Chọn một nhân vật trong <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, gõ gì đó, và nhận lại theo giọng điệu, cách dùng từ và độ thô tục của họ. Mọi thứ chạy ngay trong trình duyệt của bạn: không gì bạn gõ được gửi đi đâu cả."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Chuyển đến nội dung"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Câu thoại thật làm nguồn cho giọng địa phương (AI không thấy chúng)"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "Sao chép báo cáo"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry nhìn từ trước và sau, đi chân trần, mặc quần đùi trắng in sao đỏ."
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "Ghé thăm <span translate=\"no\">#HusbandOutWorld</span>"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "Mô hình so khớp đang làm gì"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Chọn một nhân vật trong <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, gõ gì đó, và nhận lại theo giọng điệu, cách dùng từ và độ thô tục của họ. Mọi thứ chạy ngay trong trình duyệt của bạn: không gì bạn gõ được gửi đi đâu cả."
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "Mô hình AI đang làm gì"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "Cách hoạt động từng bước có ở trang <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Thông số kỹ thuật</a>."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia trong Arc 1: hai bộ trang phục của một cô gái trẻ tóc nâu, một bộ váy hầu gái đen xanh và một áo xanh thường ngày với váy tím."
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "Kiểm tra nhanh chạy vài đoạn văn cố định qua lần lượt từng nhân vật, rồi kiểm tra từng câu trả lời xem có những lỗi mà các lần chạy trước đã gặp hay không: mất tên, câu có thành câu không, nói ngược lại với bạn, câu trong sách, chữ cái lạc và câu bỏ dở. Nếu chọn tất cả các đoạn, việc này có thể mất một giờ hoặc lâu hơn."
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "Cách hoạt động từng bước có ở trang <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Thông số kỹ thuật</a>."
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Ghi chú của tác giả về cách nhân vật nói, các quy tắc văn phong và mức độ thô tục, đúng như mô hình AI nhận được trước văn bản của bạn."
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "Độ thô tục: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Thô lỗ</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "Độ thô tục: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Thô lỗ</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: một cô bé tóc màu oải hương mặc áo choàng hồng với tay áo xanh."
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "Nó dùng cùng AI với phần còn lại của trang, trên máy tính này. Nếu trình duyệt này chưa có mô hình AI, bấm nút sẽ tải mô hình về (khoảng 1 GB)."
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "Ghé thăm <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

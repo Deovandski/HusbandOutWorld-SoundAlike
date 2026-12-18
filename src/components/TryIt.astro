@@ -1,0 +1,175 @@
+---
+// "Try it": the character picker, the text box, the model size, the download, the progress bar, the four-pane log and
+// the answer cards. app.ts runs it. The home page shows all of it; the Smoke test tab (smoke: true) hides the reader's
+// own controls and cards and keeps the model size, the download, the progress bar and the log.
+// Its script-written words are TryItStrings.astro, which a page puts in Base's "ui-strings" slot.
+import { url } from '../lib/site';
+import PictureChoice from './reusable/PictureChoice.astro';
+import TerminalScreen from './reusable/TerminalScreen.astro';
+import ModelSize from './ModelSize.astro';
+import { VOICES } from '../lib/voices';
+import portraits from '../data/portraits.json';
+import { ALL, MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
+
+const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
+// Each character's picture: src/assets/characters/<id>.webp, cut from the author's sheets by tools/portraits.ts,
+// with the author's alt text in src/data/portraits.json.
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/characters/*.webp', { eager: true });
+const pictureOf = (id: string) => pictures[`../assets/characters/${id}.webp`]?.default;
+const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]?.alt;
+type Tile = { value: string; label: string; image?: ImageMetadata; alt?: string; icon?: string; translate?: boolean; note?: string; text?: string; data?: Record<string, string | number> };
+const items: Tile[] = [
+  ...VOICES.map((v) => ({
+    value: v.id,
+    label: v.short,
+    image: pictureOf(v.id),
+    alt: altOf(v.id),
+    note: crudeness[v.crudeness],
+    text: v.blurb,
+    data: { crudeness: Math.min(v.crudeness, maxCrudeness(v)), max: maxCrudeness(v) },
+  })),
+  // Every character, one after another, each at their own crudeness: one answer card each, with their name.
+  { value: ALL, label: 'All', translate: true, icon: String(VOICES.length), text: 'Every character, one after another, each at their own crudeness. Takes a few minutes.' },
+];
+
+interface Props { smoke?: boolean }
+const { smoke = false } = Astro.props;
+---
+  <section id="try" class="sa" data-smoke={smoke ? '' : undefined}>
+    {!smoke && <h2>Try it</h2>}
+
+    <div class="sa-reader" hidden={smoke}>
+
+    <PictureChoice name="voice" legend="Who says it?" class="sa-voices" items={items} />
+
+    <div class="sa-crude">
+      <label class="sa-label" for="sa-crude">Crudeness: <span id="sa-crude-name">{crudeness[VOICES[0]?.crudeness ?? 0]}</span></label>
+      <input id="sa-crude" type="range" min="0" max="3" step="1" value={VOICES[0]?.crudeness ?? 0} />
+      <p class="sa-hint" id="sa-crude-hint">Starts at the character's own level. Children can't go past Mild.</p>
+    </div>
+
+    <div class="sa-think">
+      <label class="sa-switch"><input id="sa-think" type="checkbox" /> <span><strong>Think-Alike Experiment</strong></span></label>
+      <p class="sa-hint">The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.</p>
+    </div>
+
+    <label class="sa-label" for="sa-input" id="sa-input-label">What should they say?</label>
+    <textarea id="sa-input" maxlength={MAX_INPUT} rows="3" placeholder="All right, I will drive you to the market. Get in the cart."></textarea>
+    <p class="sa-count"><span id="sa-count">0</span> / {MAX_INPUT}</p>
+
+    </div>
+
+    <p class="lede" hidden={smoke}>An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.</p>
+    <p class="lede" hidden={smoke}>How it works, step by step, is on the <a href={url('tech-specs/')}>Tech Specs</a> page.</p>
+
+    {!smoke && <ModelSize />}
+
+    <div id="sa-consent" class="sa-panel" hidden>
+      <p><strong>One-time download.</strong> <span id="sa-consent-text"></span></p>
+      <p class="lede">It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.</p>
+      <button class="btn small" id="sa-download" type="button">Download and continue</button>
+    </div>
+
+    <p class="sa-buttons" hidden={smoke}><button class="btn" id="sa-go" type="button">Say it</button>
+      <button class="btn ghost small" id="sa-stop" type="button" hidden>Stop after this character</button></p>
+
+    <div id="sa-progress" class="sa-progress" hidden>
+      <progress id="sa-bar" max="1"></progress>
+      <span id="sa-status" aria-live="polite"></span>
+    </div>
+
+    <!-- Everything the page does while it works, as it happens (app.ts writes the lines), split four ways by job. The AI
+         model and the matching model each run in their own background thread (a web worker); the page and the voice
+         checks run on the page itself. Machine output, so it stays in English. -->
+    <div id="sa-log-box" class="sa-log" hidden>
+      <div data-pane="page">
+        <TerminalScreen label="What the page is doing" title="page" wait class="sa-log-term">
+          <div class="term-dim">Ready.</div>
+        </TerminalScreen>
+      </div>
+      <div data-pane="ai">
+        <TerminalScreen label="What the AI model is doing" title="ai model · worker thread" wait class="sa-log-term">
+          <div class="term-dim">Waiting.</div>
+        </TerminalScreen>
+      </div>
+      <div data-pane="match">
+        <TerminalScreen label="What the matching model is doing" title="matching model · worker thread" wait class="sa-log-term">
+          <div class="term-dim">Waiting.</div>
+        </TerminalScreen>
+      </div>
+      <div data-pane="checks">
+        <TerminalScreen label="What the voice checks found" title="voice checks" wait class="sa-log-term">
+          <div class="term-dim">Waiting.</div>
+        </TerminalScreen>
+      </div>
+    </div>
+
+    <!-- Round ten: every try the AI wrote in the last run, as a file for tests/replays/. Shown after a run. -->
+    <p class="sa-buttons" hidden={smoke}><button class="btn ghost small" id="sa-save-tries" type="button" hidden>Save the AI's tries</button></p>
+
+    <!-- One card per answer (app.ts copies this one, which stays hidden): one for a character, one per character for All. -->
+    <article id="sa-card" class="sa-card" hidden>
+      <h3 class="sa-card-name" translate="no"></h3>
+      <blockquote class="sa-out"></blockquote>
+      <p class="sa-tag"></p>
+      <p class="sa-note" role="status" hidden></p>
+      <details class="sa-think-box" hidden>
+        <summary>What the AI thought before answering</summary>
+        <p class="sa-hint">The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.</p>
+        <pre class="sa-brief sa-thought" translate="no"></pre>
+      </details>
+      <details class="sa-sources-box">
+        <summary><span class="sa-src-voice">Real lines it learned the voice from</span><span class="sa-src-accent" hidden>Real lines the accent comes from (the AI doesn't see them)</span></summary>
+        <ul class="sa-sources"></ul>
+      </details>
+      <details class="sa-brief-box">
+        <summary>What the AI was told about the character</summary>
+        <p class="sa-hint">The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.</p>
+        <pre class="sa-brief" translate="no"></pre>
+      </details>
+    </article>
+    <div id="sa-results" class="sa-results" aria-live="polite" hidden={smoke}></div>
+    <p id="sa-done" class="sa-hint" role="status" hidden></p>
+
+    <p id="sa-error" class="sa-error" role="alert" hidden></p>
+  </section>
+
+<style>
+  .sa fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .sa legend, .sa-label { font-weight: 700; margin-bottom: 8px; display: block; }
+  /* The character picker (reusable PictureChoice), in the site's colours. */
+  .sa :global(.sa-voices) { --pick-color: var(--accent); --pick-face: var(--card); --pick-ink: var(--ink); --pick-soft: var(--ink-soft); --pick-edge: color-mix(in srgb, var(--paper) 70%, #000); margin-bottom: 18px; }
+  .sa-crude { margin: 0 0 18px; max-width: 24rem; }
+  .sa-crude input { width: 100%; accent-color: var(--red); }
+  .sa-hint { margin: 2px 0 0; font-size: .85em; color: var(--ink-soft); }
+  #sa-input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); resize: vertical; }
+  .sa-count { margin: 4px 0 16px; text-align: end; font-size: .85em; color: var(--ink-soft); }
+  .sa-panel { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+  
+  .sa-progress { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .sa-progress progress { flex: 1 1 12rem; }
+  .sa-progress span { font-size: .9em; color: var(--ink-soft); }
+  .sa-think { margin: 0 0 18px; }
+  .sa-switch { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .sa-switch input { width: 1.15em; height: 1.15em; accent-color: var(--accent); }
+  .sa-buttons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .sa-results { display: grid; gap: 14px; margin-top: 12px; }
+  .sa-card { padding: 4px 0 8px; border-bottom: 1px solid var(--rule); }
+  .sa-card:last-child { border-bottom: 0; }
+  .sa-card-name { margin: 8px 0 0; font-size: 1.1em; }
+  .sa-note { color: var(--red); font-weight: 600; font-family: var(--sans); margin: 0 0 8px; }
+  .sa-card blockquote { margin: 16px 0 6px; padding: 14px 18px; border-inline-start: 3px solid var(--violet); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.15em; font-style: italic; white-space: pre-line; }
+  .sa-tag { font-size: .85em; color: var(--ink-soft); margin: 0 0 10px; }
+  .sa-card li { margin: 6px 0; }
+  .sa-card li small { color: var(--ink-soft); }
+  .sa-error { color: var(--red); font-weight: 600; font-family: var(--sans); }
+  .sa-card details { margin-top: 8px; }
+  .sa-brief { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--rule); font: calc(13px * var(--scale))/1.5 ui-monospace, Consolas, monospace; }
+  /* The log: four panes, two by two on a wide screen, one under another on a phone. */
+  .sa-log { margin: 12px 0 16px; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .sa-log { grid-template-columns: 1fr 1fr; } }
+  .sa-log[hidden] { display: none; }
+  .sa-log :global(.terminal) { min-width: 0; }
+  .sa-log :global(.terminal__screen) { min-height: 6em; height: 14rem; max-height: 14rem; overflow-y: auto; }
+  .sa-log :global(.sa-log-term) { --term-size: calc(13px * var(--scale)); --term-size-phone: calc(12px * var(--scale)); --term-key: 9ch; --term-key-phone: 9ch; }
+</style>

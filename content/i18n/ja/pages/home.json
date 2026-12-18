@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "アウロラは人生でいろいろなことを経験してきた年配の女性だが、そのすべてを通して前向きなままでいる。そうした経験のひとつが、彼女にサンビ王国を故郷にさせることになった。"
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> からキャラクターを選んで何か入力すると、そのキャラクターの口調、言葉づかい、下品さで返ってきます。すべてあなたのブラウザの中で動くので、入力した内容はどこにも送られません。"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "本文へスキップ"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "なまりのもとになった本物のセリフ（AI には見えません）"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "レポートをコピー"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "ハリー #1：赤い星柄の白い短パンをはいた裸足のハリーの前と後ろ。"
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "<span translate=\"no\">#HusbandOutWorld</span> を見る"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "照合用モデルがしていること"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> からキャラクターを選んで何か入力すると、そのキャラクターの口調、言葉づかい、下品さで返ってきます。すべてあなたのブラウザの中で動くので、入力した内容はどこにも送られません。"
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI モデルがしていること"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "仕組みの詳しい流れは<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">技術仕様</a>のページにあります。"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "アーク1のアルキア：茶髪の若い女性の2つの衣装、黒と青のメイド服と、紫のスカートを合わせたカジュアルな青いトップス。"
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "スモークテストは、いくつかの決まった文章を全キャラクターに順番に通し、これまでの実行で見つかった問題がないか答えを一つずつ確認します。名前の抜け、「はい」が「いいえ」に変わること、あなたへの言い返し、本のセリフ、余計な文字、途中で終わる文です。すべての文章にチェックを入れると、1 時間以上かかることがあります。"
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "仕組みの詳しい流れは<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">技術仕様</a>のページにあります。"
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "話し方についての作者のメモ、スタイルのルール、下品さのレベル。AI モデルがあなたの文章より先に受け取ったものそのままです。"
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "下品さ：<span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">乱暴</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "下品さ：<span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">乱暴</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "ニナ：青い袖のピンクのローブを着た、ラベンダー色の髪の小さな女の子。"
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "このページのほかの部分と同じ AI を、このコンピューター上で使います。このブラウザーにまだ AI モデルがない場合、ボタンを押すとダウンロードされます（約 1 GB）。"
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> を見る"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

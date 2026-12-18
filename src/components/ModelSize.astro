@@ -1,0 +1,19 @@
+---
+// The model size picker (app.ts reads #sa-size). On the home page it's part of "Try it"; the Smoke test tab shows it
+// with its own controls, above the lights. One per page.
+---
+<div class="sa-advanced">
+  <label for="sa-size" class="sa-size-label">Model size</label>
+  <p class="lede">Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.</p>
+  <select id="sa-size">
+    <option value="small">Small: for older or weaker graphics cards</option>
+    <option value="standard" selected>Standard: about 1 GB download</option>
+    <option value="large">Large: for strong graphics cards, bigger download</option>
+  </select>
+</div>
+
+<style>
+  .sa-advanced { margin-bottom: 18px; }
+  .sa-size-label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .sa-advanced select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); max-width: 100%; }
+</style>

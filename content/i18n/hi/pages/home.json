@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "अरोरा एक बड़ी उम्र की औरत है जिसने बहुत कुछ झेला है पर फिर भी सकारात्मक बनी रही। उन्हीं अनुभवों में से एक ने उसे सनबी राज्य को अपना घर मानने पर मजबूर किया।"
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> से कोई पात्र चुनें, कुछ लिखें, और उसे उसी पात्र के लहजे, शब्दों और फूहड़पन में वापस पाएँ। सब कुछ आपके अपने ब्राउज़र में चलता है: आप जो भी लिखते हैं, वह कहीं नहीं भेजा जाता।"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "सामग्री पर जाएँ"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "असली पंक्तियाँ, जिनसे लहजा आता है (AI इन्हें नहीं देखता)"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "रिपोर्ट कॉपी करें"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "हैरी #1: हैरी आगे और पीछे से, नंगे पैर, लाल सितारों वाले सफ़ेद शॉर्ट्स में।"
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "<span translate=\"no\">#HusbandOutWorld</span> देखें"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "मिलान मॉडल क्या कर रहा है"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> से कोई पात्र चुनें, कुछ लिखें, और उसे उसी पात्र के लहजे, शब्दों और फूहड़पन में वापस पाएँ। सब कुछ आपके अपने ब्राउज़र में चलता है: आप जो भी लिखते हैं, वह कहीं नहीं भेजा जाता।"
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI मॉडल क्या कर रहा है"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "यह क़दम-दर-क़दम कैसे काम करता है, यह <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">तकनीकी विवरण</a> पेज पर है।"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "आर्क 1 में अरुकिया: भूरे बालों वाली एक नौजवान औरत की दो पोशाकें, एक काली-नीली नौकरानी पोशाक और बैंगनी स्कर्ट के साथ एक आम नीला टॉप।"
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "स्मोक टेस्ट कुछ तय किए गए टेक्स्ट एक-एक करके हर किरदार से गुज़ारता है, और हर जवाब में वे समस्याएँ ढूँढता है जो पिछले रन में मिली थीं: छूटे हुए नाम, हाँ का ना बन जाना, आपको पलटकर जवाब देना, किताबों की पंक्तियाँ, फ़ालतू अक्षर और अधूरे वाक्य। सारे टेक्स्ट चुनने पर इसमें एक घंटा या उससे ज़्यादा लग सकता है।"
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "यह क़दम-दर-क़दम कैसे काम करता है, यह <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">तकनीकी विवरण</a> पेज पर है।"
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "किरदार के बोलने के ढंग पर लेखक के नोट्स, शैली के नियम और अभद्रता का स्तर, ठीक वैसे ही जैसे AI मॉडल को आपके पाठ से पहले मिले।"
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "फूहड़पन: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">बदतमीज़</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "फूहड़पन: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">बदतमीज़</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "नीना: नीली आस्तीनों वाली गुलाबी पोशाक में लैवेंडर रंग के बालों वाली एक छोटी लड़की।"
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "यह इस पेज के बाक़ी हिस्से वाला ही AI इस्तेमाल करता है, इसी कंप्यूटर पर। अगर इस ब्राउज़र में अभी AI मॉडल नहीं है, तो बटन दबाने पर वह डाउनलोड होगा (लगभग 1 GB)।"
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> देखें"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

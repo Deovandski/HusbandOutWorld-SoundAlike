@@ -319,10 +319,6 @@
   "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
   "t": "ก่อนการตรวจ แต่ละแบบจะถูกตัดแต่งให้อยู่กับสิ่งที่คุณเขียน ประโยคจะถูกตัดออกถ้าเอ่ยถึงคนหรือสถานที่ในเรื่องที่ข้อความของคุณไม่ได้เอ่ยถึง ถ้าไม่ตรงกับส่วนไหนของข้อความคุณเลย หรือถ้าแค่บอกว่าข้อความของคุณขาดไป ประโยคจะถูกตัดออกด้วยถ้าส่งประโยคของคุณกลับมาเหมือนเดิม หรือตรงกับบทพูดในหนังสือ ไม่ว่าจะสั้นแค่ไหน และแบบนั้นจะหยุดที่ประโยคแรกที่พูดซ้ำประโยคก่อนหน้า จากนั้นแบบนั้นจะหยุดที่ความยาวพอ ๆ กับข้อความของคุณ บทพูดจริงที่ให้ AI ดูก็ถูกตัดชื่อในเรื่องออกด้วย เพื่อให้มันเลียนแบบวิธีพูดของตัวละคร ไม่ใช่เหตุการณ์ในหนังสือ"
  },
- "b0a33d05bc67": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The smoke test on the Stats for nerds page runs set texts through every character with the real AI on your own computer, then marks each answer as fine or worth a look and says why.",
-  "t": "การตรวจเหล่านี้ถูกทดสอบสองแบบ GitHub รัน AI ไม่ได้ เพราะเครื่องของมันไม่มีการ์ดจอ ทุกการเปลี่ยนแปลงจึงนำสิ่งที่ AI เคยเขียนจริงซึ่งบันทึกไว้จากการรันครั้งก่อนมาผ่านการตรวจเดียวกัน และจะล้มเหลวถ้าสิ่งที่ผ่านไปได้ยังพูดตอบโต้คุณ ทำชื่อหาย หรือเปลี่ยนใช่เป็นไม่ใช่ ส่วนการทดสอบแบบเร็วในหน้าสถิติสำหรับคนเนิร์ดจะส่งข้อความที่กำหนดไว้ให้ทุกตัวละครด้วย AI จริงบนคอมพิวเตอร์ของคุณเอง แล้วทำเครื่องหมายคำตอบแต่ละข้อว่าเรียบร้อยหรือควรดูอีกที พร้อมบอกเหตุผล"
- },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "ในหน้าที่แปลแล้ว บทพูดเดียวกันมาจากการแปลหนังสือเป็นภาษานั้นของ HusbandOutWorld เอง แต่ละบทหาได้ในย่อหน้าที่แปลแล้วจากลำดับของมันในบรรดาเครื่องหมายคำพูดในย่อหน้านั้น ถ้าย่อหน้ามีจำนวนเครื่องหมายคำพูดไม่เท่ากัน บทนั้นจะถูกตัดออกสำหรับภาษานั้นแทนที่จะเดา ถ้าตัวละครเหลือบทที่แปลแล้วน้อยกว่า 5 บท จะใช้บทภาษาอังกฤษแทน"
@@ -458,6 +454,10 @@
  "eea68779f00e": {
   "en": "Say it stays off and nothing downloads",
   "t": "ปุ่มพูดเลยจะปิดอยู่และไม่มีการดาวน์โหลด"
+ },
+ "eeab4c0196b2": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "การตรวจเหล่านี้ถูกทดสอบสองแบบ GitHub รัน AI ไม่ได้ เพราะเครื่องของมันไม่มีการ์ดจอ ทุกการเปลี่ยนแปลงจึงนำสิ่งที่ AI เคยเขียนจริงซึ่งบันทึกไว้จากการรันครั้งก่อนมาผ่านการตรวจเดียวกัน และจะล้มเหลวถ้าสิ่งที่ผ่านไปได้ยังพูดตอบโต้คุณ ทำชื่อหาย หรือเปลี่ยนใช่เป็นไม่ใช่ ส่วนแท็บ<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">การทดสอบแบบเร็ว</a>จะส่งข้อความที่กำหนดไว้ 12 ชิ้นให้ทุกตัวละครด้วย AI จริงบนคอมพิวเตอร์ของคุณเอง แล้วให้ไฟแต่ละคำตอบเป็นสีเขียว เหลือง หรือแดง พร้อมเหตุผลและบันทึกให้ดาวน์โหลด"
  },
  "efa698d28f2d": {
   "en": "One try from the AI",
