@@ -2,9 +2,9 @@
 
 ## The website
 
-The website at https://deovandski.github.io/REPO-NAME/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
+The website at https://deovandski.github.io/HusbandOutWorld-SoundAlike/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
 
-The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `REPO-NAME-site`, so they are remembered next time. They never leave your device; clearing the site's data removes them.
+The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `HusbandOutWorld-SoundAlike-site`, so they are remembered next time. They never leave your device; clearing the site's data removes them.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser's Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.
 
@@ -12,8 +12,22 @@ The Settings menu (the gear, top right) saves your Language and Text size choice
 
 The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.
 
-<!-- If the project also ships an app, add a section for it: what it stores, where, and what it sends (if anything). -->
+## The sound-alike tool
 
-Questions: open an [issue](https://github.com/Deovandski/REPO-NAME/issues).
+**What you type stays in your browser.** The AI models run on your own computer (in a background worker of the page), so your text is never sent to any server, and the site doesn't save it.
+
+**Model downloads, only when you press the button.** Nothing downloads until you press a button that says it will. Then your browser fetches:
+
+- the small matching model (all-MiniLM-L6-v2, about 23 MB) and the AI model's files from [Hugging Face](https://huggingface.co/privacy) (`huggingface.co` and its file servers);
+- the code that runs the AI model on your graphics card from GitHub (`raw.githubusercontent.com`, the WebLLM project's prebuilt files);
+- the code that runs the small model from the [jsDelivr](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) network (`cdn.jsdelivr.net`).
+
+Those services see your IP address when you download, as any website does. They don't see what you type.
+
+**Saved on your device.** Your browser keeps the downloaded models in this site's storage (Cache Storage, under names like `webllm/model` and `transformers-cache`), so you don't download them again. They stay on your device and are never sent anywhere; clearing the site's data removes them.
+
+**Read aloud** uses your browser's own speech voices. Some browsers send the text to their maker's speech service to make the sound (for example, a few online voices in Chrome and Edge); if you'd rather not, don't press Read aloud.
+
+Questions: open an [issue](https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues).
 
 Copyright (c) 2026, Deovandski Skibinski Junior.

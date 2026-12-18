@@ -58,12 +58,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Look for REPO-NAME left over from the template
+      # The placeholder is written in two halves so `npm run init` (which replaces it everywhere) leaves this check alone.
+      - name: Look for the repo-name placeholder left over from the template
         shell: bash
         run: |
-          left=$(git grep -l 'REPO-NAME' -- ':!README.md' || true)
+          placeholder="REPO-""NAME"
+          left=$(git grep -l "$placeholder" -- ':!README.md' || true)
           if [ -n "$left" ]; then
-            echo "::warning::REPO-NAME is still in these files; see 'Starting a new repo' in README.md:"
+            echo "::warning::$placeholder is still in these files; see 'Starting a new repo' in README.md:"
             echo "$left"
           fi
 

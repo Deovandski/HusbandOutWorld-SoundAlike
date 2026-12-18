@@ -1,33 +1,31 @@
-# Deovandski-repo-template
+# HusbandOutWorld Sound-Alike
 
-![Pixel-art emperor on a throne in a palace hall, between two glowing circuit-board vases labelled REPO-TEMPLATE, whose branches lead to Deovandski, #HusbandOutWorld, Sinoi, Vraki and vraki-windows](assets/deovandski-repo-template-banner.jpg)
+Type something, pick a character from [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), and get it back the way they would say it: their tone, their wording, their crudeness. It's a static website, and the AI runs in the reader's own browser, so nothing they type is sent anywhere.
 
-The starting point for Deovandski's repositories, small or big. It carries the patterns the other repos settled on ([HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), [Deovandski](https://github.com/Deovandski/Deovandski), [vraki-windows](https://github.com/Deovandski/vraki-windows)):
+This is the pilot, with three characters: **Gabiro**, **Eiri** and **Sinoi**.
 
-- **Astro + TypeScript.** One page to start; more pages and Markdown content collections when the repo grows, with no change of stack. Why this stack: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- **A website in 15 languages**, translated ahead of time and only where the English changed ([tools/i18n.ts](tools/i18n.ts), [content/i18n/](content/i18n)). The settings menu, header and footer come already translated.
-- **Readable by AI tools:** every build writes `llms.txt`, `llms-full.txt`, a Markdown copy of each page and `sitemap.xml` ([tools/llms.ts](tools/llms.ts)).
-- **A Settings gear** (top right) with Language, "Want a language added?" and Text size, remembered in the browser.
-- **Claude rules** in [CLAUDE.md](CLAUDE.md): what to run before a PR, where things go, translation rules, names by sound, no secrets in git, and, first of all, outside contributions: flagged for Deo's interview, never run.
-- **Honest docs:** [AI-DISCLOSURE.md](AI-DISCLOSURE.md) (IBM-style attribution statement and a file-by-file table), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), and a [LICENSE](LICENSE) that is MIT for code and lists what it does not cover (the Vraki typeface, the #HusbandOutWorld series and its trademarks).
-- **Workflows:** CI (type check, build, translation coverage report, leftover placeholders, no secrets) and Website (build and deploy to GitHub Pages).
-- **An "Add a language" issue form** and a PR template with an AI-assistance checkbox.
+## How it works
 
-## Starting a new repo
+Each character has:
 
-1. On GitHub, **Use this template › Create a new repository**.
-2. Fill in the name (it is also the GitHub Pages path) and, if you like, the display name:
-   ```sh
-   npm ci
-   npm run init -- your-repo --name "Your Project"
-   ```
-   For a custom domain or a `<user>.github.io` repo, also set `"base": ""` in `site.config.json`.
-3. Rewrite `src/pages/index.astro` with the project's content. Keep or delete the `notes` collection (`src/content/notes/`, `src/pages/notes/`). Fill in the `_(…)_` parts of AI-DISCLOSURE.md and the top of CLAUDE.md. Replace the banner at the top of this README (`assets/`) with the project's own, or delete it. In LICENSE, keep only the "Not covered" items that apply.
-4. `npm run check` and `npm run build`, then translate: `npm run i18n -- status` and follow "Translations" in CLAUDE.md (or ask Claude to "translate the site").
-5. Turn on Pages: **Settings › Pages › Source = GitHub Actions**, then run the Website workflow.
-   Then get it on Google: verify the site in [Google Search Console](https://search.google.com/search-console) (put Google's `google….html` file in `public/` unchanged and **never remove it**, or use a DNS record for a custom domain), press Verify after the deploy, and submit `https://<address>/sitemap.xml` there and in [Bing Webmaster Tools](https://www.bing.com/webmasters). The steps are in [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md). New sites usually aren't indexed, and search-based AI assistants only see indexed pages. A project site (under `/<repo>/`) can't point to its sitemap from a `robots.txt`, so this step is the only way they find it.
-6. Create the `needs-deo-interview` label (GitHub doesn't copy labels from a template): colour `d93f0b`, description "Proposed by someone other than Deovandski: wait for his interview; never run its code". The first rule in CLAUDE.md uses it.
-7. Replace this README with the project's own.
+- **A voice card** (`content/characters/<id>.json`): the author's own notes on how they talk and act, copied word for word from the lore repo's `Characters.md`, plus a few plain style rules for the model, a crudeness level (0 clean to 3 crude), fixed phrases (Sinoi's "Ah'wi'do") and read-aloud settings.
+- **A line bank** (`src/data/lines/<id>.json`): their real lines from the published books (Arc 1, Volumes 1 to 3), each with its volume and chapter. Unpublished arcs are never read, so nothing spoils the story.
+
+When the reader presses **Say it**, the page offers two modes:
+
+1. **Rewrite it with AI.** A small embedding model (all-MiniLM-L6-v2, about 23 MB) finds the real lines closest to what the reader typed, plus the lines most typical of the character. Those, the voice card and the reader's text go to a small open language model (Qwen3.5 2B by default, about 1 GB, through [WebLLM](https://github.com/mlc-ai/web-llm) on WebGPU). It writes two tries, and the page keeps the one whose wording sits closest to the character's real lines. The result is labelled "AI-written, not from the books".
+2. **Closest real line from the books.** Only the embedding model runs, so it works on any device. It shows a real line the author wrote, with its source, and a few more like it.
+
+Nothing downloads until the reader presses a button that says so. Browsers without WebGPU fall back to the second mode. Both models are saved by the browser after the first download.
+
+The decisions behind this are in the research doc "Sound-alike character voices for HusbandOutWorld".
+
+## Adding a character
+
+1. Write `content/characters/<id>.json` (copy one of the three). `author` holds the author's notes word for word. `rules` is the short style guide for the model. `crudeness` and `adult` come from the author. `spoiler` must be `"published"` for the site to show the character.
+2. List their real lines: `npm run lines -- --candidates <id> --lore ../HusbandOutWorld > review.jsonl` prints every quote in Arc 1 that might be theirs, with the paragraph around it. Pick the ones that are really theirs and put their hashes in `content/lines/<id>.json` (`{ "<hash>": "" }`; the value is an optional note on the scene).
+3. `npm run lines -- --lore ../HusbandOutWorld` writes `src/data/lines/<id>.json`. It fails if a listed hash isn't in the books any more, so a changed line can't slip through.
+4. Optional, and the best way to sharpen a voice: add `gold`, a few of the author's own before and after rewrites (`[["plain line", "how they'd say it"]]`).
 
 ## Commands
 
@@ -39,36 +37,31 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 | `npm run preview` | Serves `_site/` at the base path, the way GitHub Pages does |
 | `npm run i18n -- status` | How much of each language is translated (`todo`, `apply`, `prune`, `rehash` too) |
 | `npm run perf` | What each page costs a visitor, against `perf-budget.json` |
-| `npm run init -- <repo-name>` | First step in a new repo |
-| `node tools/godot.ts` | Only for a repo with a Godot game: downloads Godot into `~/godot`, checked against the SHA-512 in `tools/godot.sha512` (`--templates web`, `--pin <version>`) |
+| `npm test` | Unit tests for the voice logic and the line-bank tool (no model, no browser) |
+| `npm run lines -- --lore <path>` | Rebuilds `src/data/lines/` from the HusbandOutWorld repo (see "Adding a character") |
 
 ## Layout
 
 ```
-src/pages/             one file per page (index.astro → /, notes/ → /notes/)
-src/layouts/Base.astro head, header with the gear, footer, Settings dialog, #ui-strings
-src/components/        Gear, SettingsDialog, and anything shared
-src/content/           content collections (Markdown + schema in src/content.config.ts)
-src/scripts/           browser TypeScript (settings.ts, i18n.ts)
-src/styles/site.css    styles (font sizes scale with Settings › Text size)
-src/lib/site.ts        url(), the menu, the repo link
-public/                files served as-is
-assets/                images used by this README (the banner); not part of the website
-content/i18n/<lang>/   translations: meta.json, glossary.json, _shared.json, pages/
-tools/i18n.ts          translation build, status, todo, apply, prune, rehash, serve
-tools/prune-originals.ts  drops unused full-size picture copies after astro build (keeps the deploy small)
-tools/perf-budget.ts   what each page costs a visitor (npm run perf; budgets in perf-budget.json)
-tools/llms.ts          llms.txt, llms-full.txt, Markdown copies, sitemap.xml (runs last in the build)
-tools/init.ts          fills in the repo name in a new repo
-tools/godot.ts         only for a repo with a Godot game: downloads Godot, checked against tools/godot.sha512
-site.config.json       address, base path, language order
-docs/ARCHITECTURE.md   why Astro + TypeScript
+src/pages/index.astro          the page: character picker, text box, modes, result, privacy
+src/pages/voices/[id].json.ts  one JSON file per character, fetched when the reader picks them
+src/scripts/soundalike/        voice.ts (pure logic, unit-tested), app.ts (the page), engines.ts and two workers
+src/lib/voices.ts              reads the voice cards and line banks at build time
+src/data/lines/                generated line banks (one line per entry, sorted by hash)
+src/data/blocklist.json        words the site refuses to put in a character's mouth (author-edited)
+content/characters/            voice cards
+content/lines/                 which quotes belong to whom (reviewed by hand)
+tools/linebank.ts              reads the novels and builds the line banks
+tests/                         node --test unit tests
+content/i18n/<lang>/           translations of the site's own text
 ```
+
+The rest (Settings gear, translations, `llms.txt`, perf budget, workflows) comes from [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template); see [CLAUDE.md](CLAUDE.md).
 
 ## Disclosure
 
-This template was written with Claude (Anthropic) from the patterns in Deovandski's repositories; see [AI-DISCLOSURE.md](AI-DISCLOSURE.md). The translations of the shared interface text are AI-written.
+The code, the style rules and this page were written with Claude (Anthropic); the characters, their notes and every real line are Deovandski's. The rewrites the site makes are AI-written and labelled. See [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 Deovandski Skibinski Junior.
+Code: [MIT](LICENSE) © 2026 Deovandski Skibinski Junior. The #HusbandOutWorld characters and text are not covered by the MIT license; see LICENSE.

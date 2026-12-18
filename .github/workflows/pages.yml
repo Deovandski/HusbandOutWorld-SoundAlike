@@ -46,11 +46,11 @@ jobs:
         env:
           REPO_NAME: ${{ github.event.repository.name }}
         run: |
-          # The template repo itself (or a new repo that hasn't run `npm run init` yet) still says REPO-NAME, so its
-          # CSS, links and GitHub links would point at /REPO-NAME/ and the live site would load unstyled. Fill in the
+          # The template repo itself (or a new repo that hasn't run `npm run init` yet) still says HusbandOutWorld-SoundAlike, so its
+          # CSS, links and GitHub links would point at /HusbandOutWorld-SoundAlike/ and the live site would load unstyled. Fill in the
           # real name here, in the build copy only; nothing is committed. init also re-keys the translations.
-          if grep -q '"/REPO-NAME"' site.config.json; then
-            echo "::notice::site.config.json still has the REPO-NAME placeholder; building as $REPO_NAME."
+          if grep -q '"/HusbandOutWorld-SoundAlike"' site.config.json; then
+            echo "::notice::site.config.json still has the HusbandOutWorld-SoundAlike placeholder; building as $REPO_NAME."
             npm run init -- "$REPO_NAME"
           fi
           npm run build

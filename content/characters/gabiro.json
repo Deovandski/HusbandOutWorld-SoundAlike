@@ -1,0 +1,44 @@
+{
+  "name": "Gabiro Sanbi Royal",
+  "short": "Gabiro",
+  "adult": true,
+  "age": 102,
+  "spoiler": "published",
+  "crudeness": 3,
+  "blurb": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
+  "author": {
+    "verbal": [
+      "Curse words, questioning, but at the same time gives up when his mind catches up and realizes what the answer will be.",
+      "Choice words. He hates avoiding repeating himself."
+    ],
+    "action": [
+      "He is somewhat aggressive, enough to somewhat physically hurt other people.",
+      "He sighs a lot around Kibe, and mumbles as well."
+    ],
+    "traits": [
+      "Idealistic",
+      "Responsible",
+      "Pioneering",
+      "Frank",
+      "Educated",
+      "Insulting",
+      "Thin skin",
+      "Outrageous",
+      "Opinionated",
+      "Difficult",
+      "Vague",
+      "Secretive"
+    ]
+  },
+  "rules": [
+    "Short, impatient sentences. Questions that he answers himself.",
+    "Swears freely and insults whoever he is talking to.",
+    "Never repeats a word if a sharper one exists.",
+    "Sounds like a scientist who thinks everyone else is slow."
+  ],
+  "swaps": [],
+  "speech": {
+    "rate": 1.1,
+    "pitch": 0.8
+  }
+}
