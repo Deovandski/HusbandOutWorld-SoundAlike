@@ -6,7 +6,7 @@ import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
   ALL, applySwaps, better, buildMessages, centroid, cleanOutput, closestInMeaning, containsBlocked, copiesInputSentence,
-  addLinks, cosine, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
+  addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
   missingLinks, onceEach, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
@@ -200,7 +200,7 @@ export function start(): void {
   };
 
   // ---- Answer cards -------------------------------------------------------------------------------------------------
-  interface Answer { text?: string; tag?: string; lines?: Line[]; brief?: string; thought?: string; note?: string }
+  interface Answer { text?: string; tag?: string; lines?: Line[]; accent?: boolean; brief?: string; thought?: string; note?: string }
   /** One answer card, copied from the hidden one on the page, with the character's name on it. */
   function addCard(voice: SiteVoice, a: Answer): void {
     const card = proto.cloneNode(true) as HTMLElement;
@@ -224,6 +224,9 @@ export function start(): void {
       return li;
     }));
     q('.sa-sources-box').hidden = !lines.length;
+    // Two headings for the lines: the voice the AI learned, or (for an accent the page adds) where the accent comes from.
+    q('.sa-src-voice').hidden = !!a.accent;
+    q('.sa-src-accent').hidden = !a.accent;
     // Both the brief and the thought use the .sa-brief look, and the thought comes first on the card, so each is
     // looked up inside its own box.
     q('.sa-brief-box .sa-brief').textContent = a.brief ?? '';
@@ -300,12 +303,16 @@ export function start(): void {
     const keep = async (answer: string, piece: string, pieceVec: ArrayLike<number>): Promise<string> => {
       // Hashtags and emoji the reader didn't write go; in a rewrite, so do remarks about the message, made-up "and
       // then…" chains and a "he" or "she" the reader never mentioned, and dashes that break a word apart.
-      const own = sentences(stopLoops(dropExtras(answer, piece)))
+      // In a rewrite, a leading dash and a verb with nobody doing it ("is dead!") go first, then words the model split
+      // apart are joined back into their sentence.
+      const tidied = stopLoops(dropExtras(answer, piece));
+      const own = sentences(reply ? tidied : rejoinSplit(dropBroken(tidied, LANG), piece))
         .map((s) => (reply ? s : fixWordDashes(cutMadeUp(s, piece, LANG))))
         .filter((s) => s && !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, piece))
-          && (reply || !talksAboutText(s, piece, LANG)));
+          && (reply || (!talksAboutText(s, piece, LANG) && !talksToReader(s, piece, LANG))));
       const ownVecs = own.length && !reply ? await e.embed(own, EMBED_MODEL) : [];
-      const kept = keepToInput(joinSentences(own), piece, groups, reply ? undefined : ownVecs.map((v) => cosine(v, pieceVec)));
+      const fitted = keepToInput(joinSentences(own), piece, groups, reply ? undefined : ownVecs.map((v) => cosine(v, pieceVec)));
+      const kept = reply ? fitted : trimRunOn(fitted, piece);
       return voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
     };
     type Try = Scored & { text: string; thought: string };
@@ -333,15 +340,17 @@ export function start(): void {
         });
         const kept: string[] = [];
         for (const r of split) kept.push(await keep(applySwaps(cleanOutput(r.answer, voice), voice.swaps), piece, pieceVec));
-        // A rewrite that talks back to the writer is never used. One that lost the reader's link is used only when every
-        // other try lost it too, and then the link is put back at the end of the sentence.
+        // A rewrite that talks back to the writer is never used, and neither is one that is only outcries for a sentence
+        // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
         const flipped = kept.map((k) => !reply && !!k && flipsSpeaker(k, piece, LANG));
+        const outcry = kept.map((k) => !reply && !!k && onlyOutcries(k, piece));
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
-        const someKeep = kept.some((k, i) => k && !flipped[i] && !lost[i].length);
-        const candidates = kept.map((k, i) => (flipped[i] || (someKeep && lost[i].length) ? '' : k));
+        const candidates = kept.map((k, i) => (flipped[i] || outcry[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
-        kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${flipped[i] ? ' [talks back to you]' : ''}${lost[i].length ? ' [lost the link]' : ''}`, 'term-dim', 'checks'));
-        const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, piece, passBar, meaningMin);
+        kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${flipped[i] ? ' [talks back to you]' : ''}${outcry[i] ? ' [only outcries]' : ''}${lost[i].length ? ' [lost the link, put back]' : ''}`, 'term-dim', 'checks'));
+        // A character with an accent is meant to say the reader's sentence in plain words (the accent comes after), so
+        // a plain copy of it isn't thrown out for them.
+        const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, voice.dialect ? '' : piece, passBar, meaningMin);
         if (verdict.index < 0) { say(`${label}round ${round}: no usable try`, 'term-amber', 'checks'); continue; }
         const ok = verdict.ok && !flipped[verdict.index];
         // When none passes, the try closest in meaning (the one that carries the most of the text) is kept.
@@ -351,16 +360,22 @@ export function start(): void {
         const voiceScore = centre ? cosine(candVecs[index], centre) : null;
         const needs = !centre ? 'n/a' : thin ? 'not required' : `needs ${fullBar.toFixed(2)}`;
         say(`${label}round ${round}: best is try ${index + 1}; meaning ${meaning.toFixed(2)} (needs ${meaningMin.toFixed(2)}), voice ${voiceScore === null ? 'n/a' : `${voiceScore.toFixed(2)} (${needs})`}: ${ok ? 'passes' : 'does not pass'}`, ok ? 'term-hi' : 'term-amber', 'checks');
-        const picked = lost[index].length ? addLinks(candidates[index], lost[index]) : candidates[index];
-        if (lost[index].length) say(`${label}every try lost your link, so it is put back at the end of the sentence`, 'term-amber', 'checks');
-        const scored: Try = { ok, covered: candidates[index] ? 1 : 0, meaning, text: picked, thought: split[index].thought };
+        if (lost[index].length) say(`${label}this try lost your link, so it is put back where it sat in your sentence`, 'term-amber', 'checks');
+        const scored: Try = { ok, covered: candidates[index] ? 1 : 0, meaning, text: candidates[index], thought: split[index].thought };
         if (better(scored, best)) best = scored;
         if (ok) break;
+      }
+      // A best try that lost the sentence's point (far from it in meaning) is not used: the sentence is kept as written.
+      if (best && !best.ok && !reply && best.meaning < LOST_MIN) {
+        say(`${label}the best try lost your point (meaning ${best.meaning.toFixed(2)}, under ${LOST_MIN})`, 'term-amber', 'checks');
+        return undefined;
       }
       return best;
     };
 
-    const base = { brief: briefText, lines: shown };
+    // The reader sees the real lines under the answer, also for a character with an accent whose lines the model
+    // never sees (the card says they are where the accent comes from).
+    const base = { brief: briefText, lines: examples, accent: !!voice.dialect };
     let answer = '';
     let thought = '';
     let weak = false;
@@ -379,8 +394,10 @@ export function start(): void {
         // No try kept this sentence: it stays as the reader wrote it (with the character's word swaps), so no point
         // is lost, and the card says so.
         answer = joinSentences([answer, applySwaps(parts[i], voice.swaps)].filter(Boolean));
-        asWritten++;
-        say(`${label}no usable try, so your sentence is kept as you wrote it`, 'term-warn', 'checks');
+        // For a character with an accent, plain words are the point: the accent is still added to this sentence, so
+        // the card doesn't call it kept as written.
+        if (!voice.dialect) asWritten++;
+        say(`${label}no usable try, so your sentence is kept${voice.dialect ? ' in plain words, and the accent is added after' : ' as you wrote it'}`, 'term-warn', 'checks');
       }
     }
     if (!answer || asWritten === parts.length) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, note: t('sa-no-rewrite') }); return; }

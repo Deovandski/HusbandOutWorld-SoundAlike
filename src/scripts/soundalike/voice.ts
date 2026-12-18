@@ -793,13 +793,47 @@ export function missingLinks(answer: string, piece: string, bare = true): string
   return linksIn(piece).filter((n) => !has.has(n));
 }
 
-/** Puts lost links back at the end of a sentence, before its end mark, so the reader's link is never dropped. */
-export function addLinks(sentence: string, numbers: string[]): string {
-  if (!numbers.length) return sentence;
-  const tokens = numbers.map((n) => `[L${n}]`).join(' ');
+/** Puts links at the end of one sentence, before its end mark. */
+function linksAtEnd(sentence: string, tokens: string): string {
   const m = sentence.match(/^([\s\S]*?)([.!?…。！？]+["”’」』)\]]*)?\s*$/u);
   const body = (m?.[1] ?? sentence).trimEnd(), end = m?.[2] ?? '';
   return `${body}${body ? ' ' : ''}${tokens}${end}`;
+}
+
+/** A whole word (or two) in a text, any case: where it starts and ends, or undefined. Latin letters only. */
+function findWords(text: string, words: string): { start: number; end: number } | undefined {
+  if (!words) return undefined;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}'’])${words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}'’])`, 'iu');
+  const m = re.exec(text);
+  return m ? { start: m.index, end: m.index + m[0].length } : undefined;
+}
+
+/**
+ * Puts lost links back, so the reader's link is never dropped. Given the reader's `piece`, each link goes where it sat
+ * there: after the words before it ("chatbot for [L1]"), or else before the word after it; when the answer has neither,
+ * at the end of its longest sentence ("Tsk." is no place for a link). Without `piece`, at the end of the text.
+ */
+export function addLinks(text: string, numbers: string[], piece = ''): string {
+  if (!numbers.length) return text;
+  if (!piece) return linksAtEnd(text, numbers.map((n) => `[L${n}]`).join(' '));
+  let out = text;
+  for (const n of numbers) {
+    const token = `[L${n}]`;
+    const at = piece.match(new RegExp(`\\[\\s*L\\s*${n}\\s*\\]`))?.index ?? -1;
+    const before = at < 0 ? [] : (piece.slice(0, at).match(/[\p{L}\p{N}'’]+/gu) ?? []);
+    const after = at < 0 ? '' : (piece.slice(at).replace(/^\[[^\]]*\]/, '').match(/[\p{L}\p{N}'’]+/u)?.[0] ?? '');
+    const two = findWords(out, before.slice(-2).join(' ')) ?? findWords(out, before.slice(-1).join(' '));
+    if (two) { out = `${out.slice(0, two.end)} ${token}${out.slice(two.end)}`; continue; }
+    const next = findWords(out, after);
+    if (next) { out = `${out.slice(0, next.start)}${token} ${out.slice(next.start)}`; continue; }
+    const list = sentences(out);
+    if (!list.length) { out = token; continue; }
+    let longest = 0;
+    list.forEach((s, i) => { if (s.length > list[longest].length) longest = i; });
+    list[longest] = linksAtEnd(list[longest], token);
+    out = joinSentences(list);
+  }
+  return out;
 }
 
 /**
@@ -922,3 +956,85 @@ export function onceEach(answer: string, input: string): string {
 
 /** One or two words and a comma at the start of a sentence ("Well, …", "Oh man, …"). */
 const OPENER = /^([\p{L}'’]+(?:\s+[\p{L}'’]+)?),\s+(?=\S)/u;
+
+// ---- Round six (Deovandski, Dec 18, 2026: "Send all seven") ----------------------------------------------------------
+
+/** Below this closeness to the reader's sentence, the best try has lost its point and the sentence is kept as written. */
+export const LOST_MIN = 0.3;
+
+/**
+ * A try that is only outcries ("damn! WHAT?! Fuck! AWW") for a sentence of six words or more: every sentence of it is
+ * three words or fewer, and it has fewer than half the reader's words. It carries none of the reader's points.
+ */
+export function onlyOutcries(answer: string, piece: string): boolean {
+  const words = (t: string) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const inWords = words(piece);
+  if (inWords < 6) return false;
+  const list = sentences(answer);
+  return list.length > 0 && list.every((s) => words(s) <= 3) && words(answer) < inWords / 2;
+}
+
+/** "You" that isn't the reader: "you know", "you see", "mind you", "thank you". */
+const KEEP_YOU = /\b(?:you know|you see|mind you|thank you)\b/gi;
+
+/**
+ * A sentence that speaks to the reader when theirs speaks to nobody (English only): the reader's sentence has no
+ * "you", and this one has a "you" or "your" that isn't "you know" and the like.
+ */
+export function talksToReader(sentence: string, piece: string, lang = 'en'): boolean {
+  if (lang !== 'en' || count(piece, SECOND) > 0) return false;
+  return count(sentence.replace(KEEP_YOU, ''), SECOND) > 0;
+}
+
+/** One word with one plain full stop: a word the model cut off from its sentence ("From. That. a. new."). */
+const BIT = /^[\p{L}\p{N}'’-]+\.$/u;
+
+/**
+ * Puts a sentence the model split word by word back together: a run of two or more one-word sentences joins the
+ * sentence after it, and a sentence that starts with a small letter joins the one before ("From. That. a. new. website
+ * was born today!" becomes "From that a new website was born today!"). A word is lower-cased only when the reader wrote
+ * it that way, so names keep their capital. A lone "Ack." stays.
+ */
+export function rejoinSplit(text: string, input: string): string {
+  const list = sentences(text);
+  const bit = list.map((s) => BIT.test(s));
+  const inRun = bit.map((b, i) => b && (bit[i - 1] || bit[i + 1]));
+  const lower = (s: string) => {
+    const word = s.match(/^[\p{L}'’]+/u)?.[0] ?? '';
+    const small = word.charAt(0).toLowerCase() + word.slice(1);
+    return word && small !== word && new RegExp(`(?<![\\p{L}])${small}(?![\\p{L}])`, 'u').test(input)
+      ? small + s.slice(word.length) : s;
+  };
+  const out: string[] = [];
+  list.forEach((s, i) => {
+    const last = out.length - 1;
+    const joins = last >= 0 && /[^.]\.$/u.test(out[last]) && (/^\p{Ll}/u.test(s) || (i > 0 && inRun[i - 1]));
+    if (joins) out[last] = `${out[last].slice(0, -1)} ${lower(s)}`;
+    else out.push(s);
+  });
+  return joinSentences(out);
+}
+
+/**
+ * Keeps one try to about the reader's length: a last sentence the model didn't finish (no end mark, when the reader's
+ * has one) is dropped, and a single sentence that runs on past the length is cut at a clause break near it.
+ */
+export function trimRunOn(text: string, piece: string, ratio = 1.25): string {
+  let list = sentences(text);
+  const ends = (s: string) => /[.!?…。！？]["”’」』)\]]*$/u.test(s.trim());
+  if (list.length > 1 && !ends(list[list.length - 1]) && ends(piece)) list = list.slice(0, -1);
+  const limit = Math.max(40, Math.ceil(piece.length * ratio));
+  if (list.length === 1 && list[0].length > limit) {
+    const cut = cutBefore(list[0], limit);
+    if (cut) list = [cut];
+  }
+  return joinSentences(list);
+}
+
+/** Bits that are no part of a sentence: a dash or hyphen it starts with ("-— Tsk."), and in English a sentence with no
+ *  one doing anything, that starts with a small "is", "are", "was" or "were" ("is dead!"). */
+export function dropBroken(text: string, lang = 'en'): string {
+  return joinSentences(sentences(text)
+    .map((s) => s.replace(/^[\s\-—–‐‑]+/u, ''))
+    .filter((s) => /[\p{L}\p{N}]/u.test(s) && (lang !== 'en' || !/^(?:is|are|am|was|were)\b/.test(s))));
+}

@@ -115,6 +115,10 @@
   "en": "Tech Specs",
   "t": "技术规格"
  },
+ "6b738518130c": {
+  "en": "real lines from the books and the game",
+  "t": "书中和游戏中的真实台词"
+ },
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "本系列的更多内容：<a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">弗拉基西境战役</a>。"
@@ -146,10 +150,6 @@
  "811938d4e1cf": {
   "en": "servers that see your text",
   "t": "能看到你文字的服务器"
- },
- "893752efcb7f": {
-  "en": "real lines from the books",
-  "t": "书中的真实台词"
  },
  "89b86ab0e66f": {
   "en": "Language",
