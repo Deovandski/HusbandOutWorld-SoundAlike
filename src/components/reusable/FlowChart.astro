@@ -1,0 +1,350 @@
+---
+/**
+ * FlowChart: a flowchart drawn with plain HTML and CSS. Copied unchanged from Deovandski/Deovandski
+ * (src/components/reusable/FlowChart.astro, Deovandski#401, first used on its Tech Specs page). No chart library, so
+ * the text is ordinary page text: the translation step, search engines and screen readers all read it, and it flips
+ * for right-to-left languages by itself. Steps are an ordered list; a step can split into branches (each a labeled
+ * column with its own steps).
+ *
+ * Usage:
+ *   <FlowChart
+ *     title="What happens on git push"
+ *     across
+ *     steps={[
+ *       { kind: 'start', icon: '⬆️', title: 'git push', text: 'to main' },
+ *       { title: 'npm run build', code: 'astro build' },
+ *       { kind: 'decision', title: 'Did it build?', branches: [
+ *         { label: 'Yes', steps: [{ kind: 'end', title: 'Live on GitHub Pages' }] },
+ *         { label: 'No', steps: [{ kind: 'warn', title: 'Nothing changes', text: 'the old site stays up' }] },
+ *       ] },
+ *       { kind: 'store', title: 'stats.json' },
+ *     ]}
+ *   />
+ *
+ * Props:
+ *   steps    (required) [{ title, text?, icon?, code?, kind?, branches? }] in order.
+ *            kind: 'step' (default, a box), 'start' / 'end' (a pill), 'decision' (a six-sided box), 'store' (a file or
+ *            database, a drum), 'warn' (dashed, warm colour). branches: [{ label, steps }], drawn side by side under it.
+ *   title    A caption over the chart (its <figcaption>, so screen readers name the list by it).
+ *   caption  A small line under the chart.
+ *   across   On a wide box (46rem+), the top-level steps run across in a row instead of down. Keep these short (≤ 6).
+ *   words    { decision, store } read out before those kinds by screen readers. Defaults: "Choice:", "Saved to:".
+ *   class    Extra class.
+ *
+ * Theme with --fc-line (lines and borders), --fc-node (box fill), --fc-ink, --fc-muted, --fc-accent (start/end and
+ * branch labels), --fc-decision (decision fill), --fc-warn. The arrows' dashes flow while the pointer is over the chart
+ * (or focus is inside it), never with prefers-reduced-motion.
+ */
+export type FlowStep = {
+  title: string;
+  text?: string;
+  icon?: string;
+  code?: string;
+  kind?: 'step' | 'start' | 'end' | 'decision' | 'store' | 'warn';
+  branches?: { label: string; steps: FlowStep[] }[];
+};
+
+interface Props {
+  steps: FlowStep[];
+  title?: string;
+  caption?: string;
+  across?: boolean;
+  words?: { decision?: string; store?: string };
+  class?: string;
+  /** Internal: a branch's own list inside a parent chart. */
+  nested?: boolean;
+}
+
+const { steps, title, caption, across = false, words = {}, class: cls, nested = false } = Astro.props;
+const w = { decision: 'Choice:', store: 'Saved to:', ...words };
+const shape = (k: FlowStep['kind']) => (k === 'end' ? 'start' : (k ?? 'step'));
+---
+
+{
+  nested ? (
+    <ol class="fc__chain">
+      {steps.map((s, i) => (
+        <li class={`fc__item fc__item--${s.kind ?? 'step'}`}>
+          {i > 0 && <span class="fc__arrow" aria-hidden="true" />}
+          <div class={`fc__node fc__node--${shape(s.kind)}${s.kind === 'warn' ? ' fc__node--warn' : ''}`}>
+            {s.kind === 'decision' && <span class="fc__sr">{w.decision} </span>}
+            {s.kind === 'store' && <span class="fc__sr">{w.store} </span>}
+            {s.icon && <span class="fc__icon" aria-hidden="true">{s.icon}</span>}
+            <b class="fc__t">{s.title}</b>
+            {s.text && <span class="fc__x">{s.text}</span>}
+            {s.code && <code class="fc__c" translate="no">{s.code}</code>}
+          </div>
+          {s.branches && (
+            <ul class="fc__branches" style={`--fc-n: ${s.branches.length}`}>
+              {s.branches.map((b) => (
+                <li class="fc__branch">
+                  <span class="fc__arrow" aria-hidden="true" />
+                  <span class="fc__label">{b.label}</span>
+                  <Astro.self steps={b.steps} words={words} nested />
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <figure class:list={['fc', cls]} data-across={across ? '' : undefined}>
+      {title && <figcaption class="fc__title">{title}</figcaption>}
+      <div class="fc__box">
+        <Astro.self steps={steps} words={words} nested />
+      </div>
+      {caption && <p class="fc__caption">{caption}</p>}
+    </figure>
+  )
+}
+
+<style>
+  .fc {
+    --_line: var(--fc-line, #9ec5ff);
+    --_node: var(--fc-node, rgba(255, 255, 255, 0.04));
+    --_ink: var(--fc-ink, #e6edf3);
+    --_muted: var(--fc-muted, #9aa3b5);
+    --_accent: var(--fc-accent, #39c5bb);
+    --_decision: var(--fc-decision, rgba(158, 197, 255, 0.16));
+    --_warn: var(--fc-warn, #ffb454);
+    margin: 1.2rem 0;
+    container: fc / inline-size;
+    color: var(--_ink);
+  }
+  .fc__title {
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+    color: var(--_ink);
+  }
+  .fc__caption {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--_muted);
+    text-align: center;
+  }
+  .fc :global(.fc__chain) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .fc :global(.fc__item) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .fc :global(.fc__node) {
+    box-sizing: border-box;
+    width: min(100%, 30rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.55rem 0.9rem;
+    border: 2px solid var(--_line);
+    border-radius: 6px;
+    background: var(--_node);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .fc :global(.fc__node--start) {
+    border-color: var(--_accent);
+    border-radius: 999px;
+    padding-inline: 1.4rem;
+  }
+  .fc :global(.fc__node--decision) {
+    border: 0;
+    background: var(--_decision);
+    padding-inline: 2rem;
+    clip-path: polygon(1.1rem 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 1.1rem 100%, 0 50%);
+    /* The six-sided box has no border, so a line drawn inside the shape keeps it visible on any background. */
+    box-shadow: inset 0 2px 0 var(--_line), inset 0 -2px 0 var(--_line);
+  }
+  .fc :global(.fc__node--store) {
+    border-radius: 50% / 0.8rem;
+    padding-block: 0.8rem;
+  }
+  .fc :global(.fc__node--warn) {
+    border-style: dashed;
+    border-color: var(--_warn);
+  }
+  .fc :global(.fc__icon) {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .fc :global(.fc__t) {
+    font-weight: 700;
+  }
+  .fc :global(.fc__x) {
+    font-size: 0.85rem;
+    color: var(--_muted);
+  }
+  .fc :global(.fc__c) {
+    font-size: 0.78rem;
+    color: var(--_accent);
+    overflow-wrap: anywhere;
+  }
+  .fc :global(.fc__sr) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The arrow between two steps: a dashed line and a head pointing to the next step. */
+  .fc :global(.fc__arrow) {
+    position: relative;
+    display: block;
+    width: 2px;
+    height: 1.5rem;
+    margin-bottom: 7px;
+    background: repeating-linear-gradient(to bottom, var(--_line) 0 5px, transparent 5px 9px);
+    background-size: 2px 9px;
+    flex: none;
+  }
+  .fc :global(.fc__arrow)::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    border: 6px solid transparent;
+    border-top: 7px solid var(--_line);
+    border-bottom: 0;
+  }
+
+  /* Branches sit side by side (never wrapped, so the bar lines up): a short stem down from the step, a bar across to
+     the middle of the first and last branch, then an arrow down into each one. */
+  .fc :global(.fc__branches) {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0.8rem 0 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--fc-n, 2), minmax(0, 1fr));
+    align-items: start;
+  }
+  .fc :global(.fc__branches)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -1px 0;
+    height: 0.8rem;
+    border-inline-start: 2px dashed var(--_line);
+  }
+  .fc :global(.fc__branch) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 0.3rem;
+    min-width: 0;
+  }
+  .fc :global(.fc__branch)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    border-top: 2px dashed var(--_line);
+  }
+  .fc :global(.fc__branch:first-child)::before {
+    inset-inline-start: 50%;
+  }
+  .fc :global(.fc__branch:last-child)::before {
+    inset-inline-end: 50%;
+  }
+  .fc :global(.fc__branch:only-child)::before {
+    display: none;
+  }
+  /* Inside a branch the boxes get narrow, so they get tighter too. A box never grows past its column: a long word that
+     can't break (a file name) would otherwise set its width and push it over the next branch (#573, from
+     Deovandski/Sinoi-the-fisherman#794). A word only breaks when it wouldn't fit. */
+  .fc :global(.fc__branch > .fc__chain) {
+    max-width: 100%;
+  }
+  .fc :global(.fc__branch .fc__node) {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.92em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .fc :global(.fc__branch .fc__node--start) {
+    border-radius: 1rem;
+    padding-inline: 0.6rem;
+  }
+  .fc :global(.fc__branch .fc__node--decision) {
+    padding-inline: 1.2rem;
+    clip-path: polygon(0.7rem 0, calc(100% - 0.7rem) 0, 100% 50%, calc(100% - 0.7rem) 100%, 0.7rem 100%, 0 50%);
+  }
+  .fc :global(.fc__label) {
+    margin-bottom: 0.35rem;
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--_accent);
+    color: var(--_accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* Across: the top-level steps in a row on a wide box. Branches and nested lists stay vertical. */
+  @container fc (min-width: 46rem) {
+    .fc[data-across] > .fc__box > :global(.fc__chain) {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .fc[data-across] > .fc__box > :global(.fc__chain > .fc__item) {
+      flex-direction: row;
+      align-items: center;
+      width: auto;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .fc[data-across] > .fc__box > :global(.fc__chain > .fc__item > .fc__node) {
+      height: 100%;
+      justify-content: center;
+    }
+    .fc[data-across] > .fc__box > :global(.fc__chain > .fc__item > .fc__arrow) {
+      width: 1.2rem;
+      height: 2px;
+      margin: 0;
+      margin-inline-end: 7px;
+      background: repeating-linear-gradient(to right, var(--_line) 0 5px, transparent 5px 9px);
+      background-size: 9px 2px;
+    }
+    .fc[data-across] > .fc__box > :global(.fc__chain > .fc__item > .fc__arrow)::after {
+      top: 50%;
+      left: auto;
+      inset-inline-start: 100%;
+      translate: 0 -50%;
+      border: 6px solid transparent;
+      border-inline-start: 7px solid var(--_line);
+      border-inline-end: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fc:hover :global(.fc__arrow),
+    .fc:focus-within :global(.fc__arrow) {
+      animation: fc-flow 0.6s linear infinite;
+    }
+    /* Arabic: a row runs right to left, so its dashes do too (arrows going down keep flowing down). */
+    @container fc (min-width: 46rem) {
+      :global([dir='rtl']) .fc[data-across] > .fc__box > :global(.fc__chain > .fc__item > .fc__arrow) {
+        animation-direction: reverse;
+      }
+    }
+    @keyframes fc-flow {
+      to {
+        background-position: 18px 18px;
+      }
+    }
+  }
+</style>

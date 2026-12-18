@@ -80,8 +80,8 @@ code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-rad
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px;
        background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); margin-bottom: 24px; font-family: var(--sans); }
 .brand { flex: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink); line-height: 1.2; white-space: nowrap; font-size: 17px; }
-/* The emblem's colours as a small round mark next to the name. */
-.brand::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--emblem); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--paper) 40%, transparent); flex: none; }
+/* The Forway city emblem next to the name, as on husbandoutworld.com (public/icons/emblem-128.png, from tools/icons.py). */
+.brand::before { content: ""; width: 28px; height: 28px; background: url(../icons/emblem-128.png) center / contain no-repeat; flex: none; }
 /* The menu and the gear share everything right of the logo, so the menu knows how much room it has. */
 .top-end { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
 /* The header menu (NavMenu, CLAUDE.md "Change the header menu"): a row of pills while they fit, one drop-down button

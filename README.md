@@ -17,7 +17,7 @@ When the reader presses **Say it**, a small embedding model (all-MiniLM-L6-v2, a
 
 Nothing downloads until the reader presses a button that says so. Browsers without WebGPU get a notice and the button is turned off; nothing is downloaded. Both models are saved by the browser after the first download.
 
-The decisions behind this are in the research doc "Sound-alike character voices for HusbandOutWorld".
+The site's [Tech Specs](https://deovandski.github.io/HusbandOutWorld-SoundAlike/tech-specs/) page explains all this with flowcharts. The decisions behind it are in the research doc "Sound-alike character voices for HusbandOutWorld".
 
 ## Adding a character
 
@@ -42,7 +42,8 @@ The decisions behind this are in the research doc "Sound-alike character voices 
 ## Layout
 
 ```
-src/pages/index.astro          the page: character picker, text box, modes, result, privacy
+src/pages/index.astro          the page: character picker, text box, crudeness, result, privacy
+src/pages/tech-specs.astro     how it works, with flowcharts (FlowChart, from Deovandski/Deovandski)
 src/pages/voices/[id].json.ts  one JSON file per character, fetched when the reader picks them
 src/scripts/soundalike/        voice.ts (pure logic, unit-tested), app.ts (the page), engines.ts and two workers
 src/lib/voices.ts              reads the voice cards and line banks at build time
@@ -51,6 +52,7 @@ src/data/blocklist.json        words the site refuses to put in a character's mo
 content/characters/            voice cards
 content/lines/                 which quotes belong to whom (reviewed by hand)
 tools/linebank.ts              reads the novels and builds the line banks
+tools/icons.py                 the site's icons, from HusbandOutWorld's Forway city emblem
 tests/                         node --test unit tests
 content/i18n/<lang>/           translations of the site's own text
 ```
