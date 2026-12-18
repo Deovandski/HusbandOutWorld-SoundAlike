@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Les modèles ne sont téléchargés qu’après que tu as appuyé sur un bouton qui le dit. Ils viennent de <a href=\"https://huggingface.co/\">Hugging Face</a> (les fichiers des modèles) et de GitHub (le code qui fait tourner le modèle d’IA sur ta carte graphique), donc ces services voient ton adresse IP quand tu télécharges. Le navigateur enregistre les modèles dans le stockage de ce site pour que tu ne les télécharges pas deux fois ; effacer les données du site les supprime."
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "Confidentialité · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "Ce que HusbandOutWorld Sound-Alike garde et envoie : pas de cookies, pas de statistiques, et ton texte ne quitte jamais ton navigateur."
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "Ce site n’a ni cookies, ni statistiques, ni publicités. Il est hébergé sur GitHub Pages, donc <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> voit ton adresse IP quand il t’envoie la page. Les questions vont dans les <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">issues GitHub</a>."
+ }
+}

@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "再试三次"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>，在你的显卡上运行它们的代码来自 GitHub，所以下载时这些服务会看到你的 IP 地址。其他一切都在<a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">隐私</a>页面上。"
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "后面的弧还是未出版的笔记，所以从不读取：不会剧透。如果原作中的某句台词改变了，构建会停下来，直到清单重新检查过，所以改动过的台词绝不会在无人察觉的情况下出现在网站上。"
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "显示最好的一个"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>，在你的显卡上运行它们的代码来自 GitHub，所以下载时这些服务会看到你的 IP 地址。其他一切都在<a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">隐私</a>部分。"
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

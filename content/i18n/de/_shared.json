@@ -167,6 +167,10 @@
   "en": "characters",
   "t": "Figuren"
  },
+ "afba3a27f357": {
+  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
+  "t": "Die KI hat diesmal nichts geschrieben. Drück den Knopf, um es noch einmal zu versuchen; wenn es immer wieder passiert, hilft vielleicht eine kleinere Modellgröße."
+ },
  "b26701674be9": {
   "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
   "t": "Das KI-Modell konnte auf der Grafikkarte dieses Computers nicht laufen. Eine kleinere Modellgröße könnte funktionieren. (%error%)"
@@ -247,10 +251,6 @@
   "en": "Finding lines that fit…",
   "t": "Passende Sätze werden gesucht…"
  },
- "e0aa31a2732c": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "Mit KI-Unterstützung aus den Originalen des Autors erstellt: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">KI-Offenlegung</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Datenschutz</a>."
- },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "App installieren"
@@ -262,6 +262,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "Die Seite legt das keiner Figur in den Mund. Versuch es mit anderen Worten."
+ },
+ "f18f99ccf3e0": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
+  "t": "Mit KI-Unterstützung aus den Originalen des Autors erstellt: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">KI-Offenlegung</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Datenschutz</a>."
  },
  "fa893d87e1fa": {
   "en": "Clean",

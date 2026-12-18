@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "ثلاث محاولات أخرى"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "تأتي النماذج من <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>، والشيفرة التي تشغّلها على بطاقة الرسوميات من GitHub، لذا ترى هذه الخدمات عنوان IP الخاص بك عند التنزيل. كل شيء آخر موجود في صفحة <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">الخصوصية</a>."
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "الأجزاء اللاحقة ملاحظات غير منشورة، لذا لا تُقرأ أبدًا: لا حرق للأحداث. إذا تغيّرت جملة في الكتاب الأصلي، يتوقف البناء حتى تُراجع القائمة من جديد، فلا تصل جملة متغيّرة إلى الموقع دون أن يلاحظها أحد."
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "اعرض أفضلها"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "تأتي النماذج من <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>، والشيفرة التي تشغّلها على بطاقة الرسوميات من GitHub، لذا ترى هذه الخدمات عنوان IP الخاص بك عند التنزيل. كل شيء آخر موجود في قسم <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">الخصوصية</a>."
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

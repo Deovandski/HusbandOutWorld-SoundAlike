@@ -24,7 +24,8 @@ The site's [Tech Specs](https://deovandski.github.io/HusbandOutWorld-SoundAlike/
 1. Write `content/characters/<id>.json` (copy one of the three). `author` holds the author's notes word for word. `rules` is the short style guide for the model. `crudeness` and `adult` come from the author. `spoiler` must be `"published"` for the site to show the character.
 2. List their real lines: `npm run lines -- --candidates <id> --lore ../HusbandOutWorld > review.jsonl` prints every quote in Arc 1 that might be theirs, with the paragraph around it. Pick the ones that are really theirs and put their hashes in `content/lines/<id>.json` (`{ "<hash>": "" }`; the value is an optional note on the scene).
 3. `npm run lines -- --lore ../HusbandOutWorld` writes `src/data/lines/<id>.json`. It fails if a listed hash isn't in the books any more, so a changed line can't slip through.
-4. Optional, and the best way to sharpen a voice: add `gold`, a few of the author's own before and after rewrites (`[["plain line", "how they'd say it"]]`).
+4. Add their picture: put the path of their character sheet in `SHEETS` in `tools/portraits.ts` and run `npm run portraits -- --lore ../HusbandOutWorld`. The sheet needs alt text in HusbandOutWorld's `content/alt-text.json`.
+5. Optional, and the best way to sharpen a voice: add `gold`, a few of the author's own before and after rewrites (`[["plain line", "how they'd say it"]]`).
 
 ## Commands
 
@@ -38,11 +39,13 @@ The site's [Tech Specs](https://deovandski.github.io/HusbandOutWorld-SoundAlike/
 | `npm run perf` | What each page costs a visitor, against `perf-budget.json` |
 | `npm test` | Unit tests for the voice logic and the line-bank tool (no model, no browser) |
 | `npm run lines -- --lore <path>` | Rebuilds `src/data/lines/` from the HusbandOutWorld repo (see "Adding a character") |
+| `npm run portraits -- --lore <path>` | Rebuilds the picker's pictures in `src/assets/characters/` from HusbandOutWorld's character sheets (`--check` to see if they're current) |
 
 ## Layout
 
 ```
-src/pages/index.astro          the page: character picker, text box, crudeness, result, privacy
+src/pages/index.astro          the page: character picker, text box, crudeness, result, log
+src/pages/privacy.astro        what the site keeps and sends (PRIVACY.md says the same: change both)
 src/pages/tech-specs.astro     how it works, with flowcharts (FlowChart, from Deovandski/Deovandski)
 src/pages/voices/[id].json.ts  one JSON file per character, fetched when the reader picks them
 src/scripts/soundalike/        voice.ts (pure logic, unit-tested), app.ts (the page), engines.ts and two workers
@@ -53,6 +56,7 @@ content/characters/            voice cards
 content/lines/                 which quotes belong to whom (reviewed by hand)
 tools/linebank.ts              reads the novels and builds the line banks
 tools/icons.py                 the site's icons, from HusbandOutWorld's Forway city emblem
+tools/portraits.ts             the picker's character pictures, cut from HusbandOutWorld's character sheets
 tests/                         node --test unit tests
 content/i18n/<lang>/           translations of the site's own text
 ```

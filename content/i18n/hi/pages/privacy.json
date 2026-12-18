@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "मॉडल सिर्फ़ तब डाउनलोड होते हैं जब आप ऐसा कहने वाला बटन दबाते हैं। वे <a href=\"https://huggingface.co/\">Hugging Face</a> (मॉडल फ़ाइलें) और GitHub (वह कोड जो AI मॉडल को आपके ग्राफ़िक्स कार्ड पर चलाता है) से आते हैं, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। ब्राउज़र मॉडलों को इस साइट के स्टोरेज में सेव करता है ताकि आपको उन्हें दोबारा डाउनलोड न करना पड़े; साइट का डेटा मिटाने से वे हट जाते हैं।"
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "निजता · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "HusbandOutWorld Sound-Alike क्या सहेजता और भेजता है: कोई कुकी नहीं, कोई एनालिटिक्स नहीं, और आपका पाठ कभी आपके ब्राउज़र से बाहर नहीं जाता।"
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub इश्यू</a> में पूछें।"
+ }
+}

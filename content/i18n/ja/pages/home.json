@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "「言語」と「文字サイズ」の選択はこのブラウザにだけ保存され、次回も覚えておけるようにしています。あなたの端末の外に出ることはありません。"
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "キベ：青と黒のストライプの長いコートを着た、ツンツンの銀髪の男性。"
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "あなたの言葉を、本のキャラクターの話し方で"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "ソラ：黒と青のメイド服に黒いブーツの、赤いショートヘアの若い女性。"
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "アルキアは、フォーウェイとサンビ王国を結ぶ道の大きな橋の周りにできた村の出身だ。よりよい暮らしを求めて、彼女は苦労しながら、いちばん大きな交差点のある街へとたどり着いた！"
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "エオリ：黄色い帯と黄色い靴下に、ノースリーブの青いドレスを着た、長い紫の髪の若い女性。"
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "書き換えは、あなたのパソコンで動く AI モデルが行います。WebGPU に対応した新しいブラウザ（デスクトップ版の Chrome か Edge、または Safari 26）と、約 1 GB の初回ダウンロードが必要です。"
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "マイアラ：青い服の上に茶色のベストを着た、長い黒髪のポニーテールの女性。"
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "ハリー #1：赤い星柄の白い短パンをはいた裸足のハリーの前と後ろ。"
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "ハリーは、私たちの世界の西のどこかで生まれた異邦人だ。心臓発作でぽっくり死ぬまで、平凡な人生を送っていた。"
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "AI がキャラクターについて受け取った内容"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "入力した内容はこのブラウザから出ません。AI モデルはあなたのパソコンで動くので、テキストがサーバーに送られることはありません。"
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "オフラインでも開けるように、このサイトは訪れたページのコピーを、スタイルやスクリプトと一緒にブラウザのストレージに保存します。画像は保存しません。コピーはあなたの端末に残り、どこにも送られません。サイトのデータを消去すると削除されます。"
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "イタジバ：青と黄色のうろこ模様のチュニックに白いマントを着た、濃い青の髪の男性。"
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "マイアラは、粗野な話し方も含めて、一卵性の姉妹ヤカミンと同じに見える。実際には、ヤカミンよりはるかに粗野で厚かましいようだ。"
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "ネフェルテリ：金の肩飾りが付いた体にぴったりした濃紺のガウンを着た、長く波打つ黒髪の女性。"
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "エイリ：青いフードと、青と黄色のフリルのドレスを着た金髪の若い女性。"
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "カイアナ、別名「機転の利く白魔術師」は、カイアナが自分をそう呼んでほしい名前だ。人々の頭に刷り込むために、制服に「QWWC」と縫いつけるほどだった。"
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "このサイトには Cookie も解析もなく、広告もありません。GitHub Pages でホストしているため、ページを送るときに <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> があなたの IP アドレスを知ることになります。質問は <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub の issue</a> へどうぞ。"
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "カイアナ：白い魔女帽子と白い衣装の金髪の女性。大きな緑の杖を持ち、脚にポーチを付けている。"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "イタジバは長年サンビを治めている王だ。いつもの率直なやり方で民を大切にしながら、その日その日を楽しんで生きている。大事なのは何をしたかで、どうやったかではないからだ——結局、人々が覚えているのはそこなんだ。"
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "シノイ：パイプをくわえた白髪の老人。青い柄物のベストとズボン。"
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "大：強力なグラフィックカード向け、ダウンロードも大きめ"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "ヒロミ：毛皮の襟が付いた緑と赤の鎧をまとい、槍を持つ筋骨隆々の巨漢の戦士。そばには盾と鎌槍。"
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "ニナは体はいちばん小さいが、そのエネルギーはそれを補って余りある——母親のネフェルテリにはうんざりされているが。"
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "AI がしていること"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "モデルのサイズ"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "アウロラ：黒と青のコルセットドレスにブーツ、つばの広い赤い帽子の、グラマーな女性。"
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "アーク1のアルキア：茶髪の若い女性の2つの衣装、黒と青のメイド服と、紫のスカートを合わせたカジュアルな青いトップス。"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "小：古いグラフィックカードや性能の低いもの向け"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "モデルは、ダウンロードすると書かれたボタンを押したあとにだけダウンロードされます。<a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a>（モデルファイル）と GitHub（グラフィックカードで AI モデルを動かすコード）から取得するため、ダウンロードの際にはこれらのサービスにあなたの IP アドレスが伝わります。ブラウザはモデルをこのサイトのストレージに保存するので、二度ダウンロードすることはありません。サイトのデータを消去すると削除されます。"
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "話し方についての作者のメモ、スタイルのルール、下品さのレベル。AI モデルがあなたの文章より先に受け取ったものそのままです。"
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "下品さ：<span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">乱暴</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "ガビロ：頭に青い筋のある禿げた老人。黒いフード付きのローブを着て杖をつき、魚のアイコンのメモが添えられている。"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "エオリはサンビの第三王女で、王女たちの中でいちばん頭が切れる。"
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "ニナ：青い袖のピンクのローブを着た、ラベンダー色の髪の小さな女の子。"
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> を見る"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "キベは孤児院で育ち、ガビロの弟子になることで、何もないところから成り上がるチャンスを得た。どこかよそよそしい態度はとげとげしく見えることもあるが、仕事はやり遂げる——「技術的には終わっている」というやり方でな。"
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "イタネマ：黒と青のドレスにロングブーツの、長い黒髪の色白の女性。"
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",

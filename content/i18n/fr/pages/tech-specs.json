@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "Trois essais de plus"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "Les modèles viennent de <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, et le code qui les fait tourner sur ta carte graphique vient de GitHub, donc ces services voient ton adresse IP quand tu télécharges. Tout le reste est sur la page <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Confidentialité</a>."
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Les Arcs suivants sont des notes non publiées, donc ils ne sont jamais lus : pas de spoilers. Si une réplique d’un livre change dans l’original, le build s’arrête jusqu’à ce que la liste soit revérifiée, pour qu’une réplique modifiée n’arrive jamais sur le site sans qu’on le remarque."
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "Afficher le meilleur"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "Les modèles viennent de <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, et le code qui les fait tourner sur ta carte graphique vient de GitHub, donc ces services voient ton adresse IP quand tu télécharges. Tout le reste est dans la section <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Confidentialité</a>."
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

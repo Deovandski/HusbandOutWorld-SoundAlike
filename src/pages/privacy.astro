@@ -1,0 +1,16 @@
+---
+// Privacy (/privacy/): what the site keeps and sends, moved off the home page into its own page (linked from the header
+// and the footer). PRIVACY.md says the same for the repository: change both.
+import Base from '../layouts/Base.astro';
+import { REPO_URL, SITE_NAME } from '../lib/site';
+---
+<Base title="Privacy" section={SITE_NAME} description="What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.">
+  <section class="page">
+    <h1>Privacy</h1>
+    <p>This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href={`${REPO_URL}/issues`}>GitHub issues</a>.</p>
+    <p>What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.</p>
+    <p>The models are downloaded only after you press a button that says so. They come from <a href="https://huggingface.co/">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.</p>
+    <p>Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.</p>
+    <p>To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.</p>
+  </section>
+</Base>

@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "อีกสามแบบ"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "โมเดลมาจาก <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> และโค้ดที่รันโมเดลบนการ์ดจอของคุณมาจาก GitHub บริการเหล่านั้นจึงเห็นที่อยู่ IP ของคุณตอนดาวน์โหลด เรื่องอื่นๆ ทั้งหมดอยู่ในหน้า<a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">ความเป็นส่วนตัว</a>"
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "ภาคหลังๆ เป็นบันทึกที่ยังไม่ตีพิมพ์ จึงไม่ถูกอ่านเลย: ไม่มีสปอยล์ ถ้าบทในหนังสือต้นฉบับเปลี่ยน การบิลด์จะหยุดจนกว่าจะตรวจรายการอีกครั้ง บทที่เปลี่ยนจึงไม่มีทางหลุดขึ้นเว็บไซต์โดยไม่มีใครสังเกต"
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "แสดงแบบที่ดีที่สุด"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "โมเดลมาจาก <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> และโค้ดที่รันโมเดลบนการ์ดจอของคุณมาจาก GitHub บริการเหล่านั้นจึงเห็นที่อยู่ IP ของคุณตอนดาวน์โหลด เรื่องอื่นๆ ทั้งหมดอยู่ในส่วน<a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">ความเป็นส่วนตัว</a>"
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

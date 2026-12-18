@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Pilihan Bahasa dan Ukuran teks Anda hanya disimpan di peramban ini, agar situs mengingatnya di kunjungan berikutnya. Pilihan itu tidak pernah meninggalkan perangkat Anda."
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "Kibe: seorang pria berambut perak jabrik dalam mantel panjang bergaris biru dan hitam."
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "Kata-kata Anda, seperti yang akan diucapkan seorang tokoh dari buku-bukunya"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "Sora: seorang perempuan muda berambut merah pendek dalam gaun pelayan hitam-biru dan sepatu bot hitam."
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "Arukia berasal dari desa yang dibangun di sekitar jembatan besar di jalan antara Forway &amp; Kerajaan Sanbi. Demi mencari hidup yang lebih baik, ia berjuang keras sampai ke kota dengan persimpangan terbesar dari semuanya!"
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "Eori: seorang perempuan muda berambut ungu panjang dalam gaun biru tanpa lengan dengan selempang kuning dan kaus kaki kuning."
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Model AI yang berjalan di komputer Anda sendiri yang menulis ulang. Diperlukan peramban terbaru dengan WebGPU (Chrome atau Edge desktop, atau Safari 26) dan unduhan sekali sekitar 1 GB."
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "Maiara: seorang perempuan berkuncir kuda gelap yang panjang dalam rompi cokelat di atas pakaian biru."
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "Harry #1: Harry dari depan dan belakang, bertelanjang kaki dengan celana pendek putih berbintang merah."
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "Harry adalah orang asing yang lahir di suatu tempat di bagian barat dunia kita. Ia menjalani hidup biasa sampai terkena serangan jantung dan langsung mati."
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "Apa yang diberitahukan kepada AI tentang karakter ini"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "Apa yang Anda ketik tetap di peramban ini. Model AI berjalan di komputer Anda sendiri, jadi teks Anda tidak pernah dikirim ke server mana pun."
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "Agar bisa dibuka tanpa koneksi, situs ini menyimpan salinan halaman yang Anda kunjungi, beserta gaya dan skripnya, di penyimpanan peramban Anda. Gambar tidak pernah disimpan. Salinan itu tetap di perangkat Anda dan tidak pernah dikirim ke mana pun; menghapus data situs akan menghapusnya."
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "Itagiba: seorang pria berambut biru tua dengan tunik bermotif sisik biru dan kuning serta jubah putih."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "Maiara tampak identik dengan saudari kembarnya, Yacamim, termasuk cara bicaranya yang kasar. Malah, ia tampak jauh lebih kasar dan kurang ajar daripada Yacamim."
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "Neferteri: seorang wanita berambut gelap panjang bergelombang dengan gaun biru tua ketat berhias bahu emas."
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "Eiri: seorang perempuan muda pirang berkerudung biru dan bergaun berumbai biru-kuning."
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "Kaiana alias \"Quick-Witted White Caster\" adalah julukan yang Kaiana ingin kamu kenal darinya. Ia sampai menjahit \"QWWC\" di seragamnya supaya melekat di otak orang."
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "Situs web ini tidak memakai cookie, analitik, maupun iklan. Situs ini di-host di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> melihat alamat IP Anda saat mengirimkan halamannya. Pertanyaan bisa diajukan di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">isu GitHub</a>."
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "Kaina: seorang perempuan pirang bertopi penyihir putih dan berpakaian putih, membawa tongkat hijau besar dan tas kecil di kaki."
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "Itagiba sudah lama menjadi raja Sanbi. Ia suka menjalani hidup hari demi hari sambil mengurus rakyatnya dengan caranya yang biasa, lugas, karena yang penting adalah apa yang kamu lakukan, bukan bagaimana kamu melakukannya—lagi pula, itulah yang diingat orang pada akhirnya."
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "Sinoi: seorang pria tua berambut kelabu dengan pipa, memakai rompi dan celana bermotif biru."
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "Besar: untuk kartu grafis kuat, unduhan lebih besar"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "Hiromi: pejuang raksasa berotot dalam zirah hijau dan merah dengan kerah bulu, memegang tombak, dengan perisai dan tombak sabit di sampingnya."
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "Nina paling kecil ukurannya, tapi energinya lebih dari cukup menebusnya—membuat ibunya, Neferteri, kewalahan."
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "Apa yang sedang dilakukan AI"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "Ukuran model"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "Aurora: seorang perempuan berlekuk tubuh menawan dalam gaun korset hitam-biru dan sepatu bot, dengan topi merah lebar."
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "Arukia di Arc 1: dua pakaian seorang wanita muda berambut cokelat, gaun pelayan hitam dan biru serta pakaian biru santai dengan rok ungu."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Kecil: untuk kartu grafis lama atau lemah"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "Model hanya diunduh setelah Anda menekan tombol yang menyatakannya. Model berasal dari <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (file model) dan GitHub (kode yang menjalankan model AI di kartu grafis Anda), jadi layanan itu melihat alamat IP Anda saat Anda mengunduh. Peramban menyimpan model di penyimpanan situs ini agar Anda tidak mengunduhnya dua kali; menghapus data situs akan menghapusnya."
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "Catatan penulis tentang cara karakter ini berbicara, aturan gayanya, dan tingkat kekasarannya, persis seperti yang diterima model AI sebelum teks Anda."
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "Kekasaran: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Kasar</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "Gabiro: seorang pria tua botak dengan garis biru di kepala dalam jubah gelap bertudung, bertumpu pada tongkat, dengan catatan berikon ikan."
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori adalah putri ketiga Sanbi dan yang paling cerdas di antara semuanya."
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "Nina: seorang gadis kecil berambut lavender dalam jubah merah muda berlengan biru."
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "Kunjungi <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "Kibe dibesarkan di panti asuhan dan mendapat kesempatan untuk bangkit dari nol dengan menjadi murid Gabiro. Sikapnya yang agak dingin bisa terkesan ketus, tapi ia akan menyelesaikan pekerjaannya—dalam arti \"secara teknis sudah beres\"."
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "Itanema: seorang wanita pucat berambut hitam panjang dengan gaun hitam dan biru serta sepatu bot tinggi."
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",

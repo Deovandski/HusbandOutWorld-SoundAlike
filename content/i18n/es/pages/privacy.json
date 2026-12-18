@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Los modelos solo se descargan después de que pulses un botón que lo dice. Vienen de <a href=\"https://huggingface.co/\">Hugging Face</a> (los archivos de los modelos) y de GitHub (el código que ejecuta el modelo de IA en tu tarjeta gráfica), así que esos servicios ven tu dirección IP cuando descargas. El navegador guarda los modelos en el almacenamiento de este sitio para que no los descargues dos veces; borrar los datos del sitio los elimina."
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "Privacidad · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "Qué guarda y envía HusbandOutWorld Sound-Alike: sin cookies, sin analíticas, y tu texto nunca sale de tu navegador."
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "Este sitio no tiene cookies, ni analíticas, ni anuncios. Está alojado en GitHub Pages, así que <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> ve tu dirección IP cuando te envía la página. Las preguntas, en las <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">incidencias de GitHub</a>."
+ }
+}

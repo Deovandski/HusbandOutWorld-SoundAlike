@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "Ba lần thử nữa"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "Các mô hình đến từ <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, còn mã chạy chúng trên card đồ họa của bạn đến từ GitHub, nên các dịch vụ đó thấy địa chỉ IP của bạn khi bạn tải xuống. Mọi thứ khác có trên trang <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Quyền riêng tư</a>."
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Các arc sau là ghi chú chưa xuất bản, nên chúng không bao giờ được đọc: không tiết lộ nội dung. Nếu một câu trong truyện thay đổi ở bản gốc, quá trình dựng sẽ dừng cho đến khi danh sách được kiểm tra lại, nên một câu đã thay đổi không bao giờ lọt lên trang mà không ai biết."
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "Hiển thị lần tốt nhất"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "Các mô hình đến từ <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, còn mã chạy chúng trên card đồ họa của bạn đến từ GitHub, nên các dịch vụ đó thấy địa chỉ IP của bạn khi bạn tải xuống. Mọi thứ khác có trong mục <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Quyền riêng tư</a>."
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

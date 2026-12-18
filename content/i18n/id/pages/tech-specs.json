@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "Tiga percobaan lagi"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "Model berasal dari <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, dan kode yang menjalankannya di kartu grafis Anda berasal dari GitHub, jadi layanan itu melihat alamat IP Anda saat Anda mengunduh. Selebihnya ada di halaman <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privasi</a>."
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Arc-arc berikutnya masih berupa catatan yang belum terbit, jadi tidak pernah dibaca: tidak ada spoiler. Kalau sebuah kalimat buku berubah di versi aslinya, build berhenti sampai daftarnya diperiksa lagi, jadi kalimat yang berubah tidak pernah sampai ke situs tanpa ketahuan."
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "Tampilkan yang terbaik"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "Model berasal dari <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, dan kode yang menjalankannya di kartu grafis Anda berasal dari GitHub, jadi layanan itu melihat alamat IP Anda saat Anda mengunduh. Selebihnya ada di bagian <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privasi</a>."
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

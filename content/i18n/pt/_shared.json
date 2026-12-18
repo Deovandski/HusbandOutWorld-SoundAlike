@@ -167,6 +167,10 @@
   "en": "characters",
   "t": "personagens"
  },
+ "afba3a27f357": {
+  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
+  "t": "Desta vez a IA não escreveu nada. Aperte o botão para tentar de novo; se continuar acontecendo, um tamanho de modelo menor pode ajudar."
+ },
  "b26701674be9": {
   "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
   "t": "O modelo de IA não conseguiu rodar na placa de vídeo deste computador. Um tamanho de modelo menor pode funcionar. (%error%)"
@@ -247,10 +251,6 @@
   "en": "Finding lines that fit…",
   "t": "Procurando falas que combinem…"
  },
- "e0aa31a2732c": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacidade</a>."
- },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Instalar app"
@@ -262,6 +262,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "O site não vai colocar isso na boca de um personagem. Tente outras palavras."
+ },
+ "f18f99ccf3e0": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
+  "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacidade</a>."
  },
  "fa893d87e1fa": {
   "en": "Clean",

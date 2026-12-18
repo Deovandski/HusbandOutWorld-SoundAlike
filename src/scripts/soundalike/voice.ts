@@ -276,6 +276,23 @@ export function cleanOutput(raw: string, voice: Pick<Voice, 'name' | 'short'>): 
   return s;
 }
 
+/**
+ * Tidies what is left of an answer after the checks: stray double quote marks (the model is told not to quote, so when
+ * the reader's text has none, every one is a leftover from a dropped sentence), the same mark twice in a row ("! !"),
+ * spaces before a mark, and a line that is only marks. Returns "" when no word is left, so the page shows an error
+ * instead of an empty or garbled answer.
+ */
+export function tidy(answer: string, input: string): string {
+  let s = answer;
+  if (!/["“”„«»]/.test(input)) s = s.replace(/["“”„«»]/g, '');
+  s = s
+    .replace(/([!?.。！？])(?:\s*\1)+/g, '$1')
+    .replace(/\s+([!?.,;:。！？、，])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return /[\p{L}\p{N}]/u.test(s) ? s : '';
+}
+
 export type GuardResult = { ok: true; text: string } | { ok: false; reason: 'empty' | 'too-long' | 'blocked' };
 
 /** Does the text contain a blocked word or phrase? Whole words only, case and punctuation ignored. */

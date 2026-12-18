@@ -167,6 +167,10 @@
   "en": "characters",
   "t": "角色"
  },
+ "afba3a27f357": {
+  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
+  "t": "这次 AI 什么都没写出来。请再按一次按钮；如果总是这样，换小一点的模型可能会有帮助。"
+ },
  "b26701674be9": {
   "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
   "t": "AI 模型无法在这台电脑的显卡上运行。换个更小的模型大小也许可以。（%error%）"
@@ -247,10 +251,6 @@
   "en": "Finding lines that fit…",
   "t": "正在寻找合适的台词…"
  },
- "e0aa31a2732c": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/HusbandOutWorld-SoundAlike/#privacy\">隐私</a>。"
- },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "安装应用"
@@ -262,6 +262,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "本站不会让角色说出这样的话。换个说法试试。"
+ },
+ "f18f99ccf3e0": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
+  "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/HusbandOutWorld-SoundAlike/privacy/\">隐私</a>。"
  },
  "fa893d87e1fa": {
   "en": "Clean",

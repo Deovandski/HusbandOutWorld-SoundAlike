@@ -1,0 +1,165 @@
+---
+/**
+ * PictureChoice: a grid of picture tiles to pick one from, each a chunky 3D button that sinks in when pressed and stays
+ * down while it's the one picked (a radio group underneath, so forms, keyboards and screen readers work as usual).
+ * The 3D push and glow follow ArcadeButton from Deovandski/Deovandski (src/components/reusable/ArcadeButton.astro),
+ * made into tiles that stay pressed. First used for the character picker on HusbandOutWorld-SoundAlike.
+ *
+ *   ---
+ *   import PictureChoice from '../components/reusable/PictureChoice.astro';
+ *   import gabiro from '../assets/characters/gabiro.webp';
+ *   ---
+ *   <PictureChoice name="voice" legend="Who says it?" checked="gabiro" items={[
+ *     { value: 'gabiro', label: 'Gabiro', image: gabiro, alt: 'Gabiro: an old bald man in a dark robe.',
+ *       note: 'Rude', text: 'A grumpy old wizard.', data: { crudeness: '2' } },
+ *   ]} />
+ *
+ * Props:
+ *   name     the radio group's name (required); read the pick with input[name="…"]:checked
+ *   legend   the group's heading (required)
+ *   items    [{ value, label, image?, alt?, note?, text?, data? }] (required)
+ *            value: what the form gets; label: the big name (kept as is: translate="no", it's a name)
+ *            image: an imported picture (resized here, lazy-loaded); alt: its alt text (needed with image)
+ *            note: a small tag in the corner; text: a short line under the name (three lines at most)
+ *            data: extra data-* attributes on that tile's input, e.g. { crudeness: '2' } → data-crudeness="2"
+ *   checked  the value picked at first (default: the first item)
+ *   size     the picture's height in CSS pixels (default 132)
+ *   class    extra class
+ * Theming: --pick-color (the pressed glow and edge, default #7b9cf0), --pick-face (tile face, default #1b282b),
+ *   --pick-edge (the 3D side, default #0b1214), --pick-ink (#e8eef0), --pick-soft (#9fb0b3),
+ *   --pick-window (behind the picture, #f7f1e7), --pick-min (narrowest tile, 9.5rem).
+ * Pictures don't open in the photo viewer (data-no-zoom): a press picks the tile.
+ * Reduced motion: the tile still shows it's down, with no movement. Works several times on a page.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Item {
+  value: string;
+  label: string;
+  image?: ImageMetadata;
+  alt?: string;
+  note?: string;
+  text?: string;
+  data?: Record<string, string | number>;
+}
+interface Props {
+  name: string;
+  legend: string;
+  items: Item[];
+  checked?: string;
+  size?: number;
+  class?: string;
+}
+const { name, legend, items, checked = items[0]?.value, size = 132, class: className } = Astro.props;
+// Ids come from the group's name (unique on a page anyway), so the same page builds the same HTML every time.
+const uid = `pick-${name}`;
+const dataAttrs = (d: Item['data'] = {}) => Object.fromEntries(Object.entries(d).map(([k, v]) => [`data-${k}`, String(v)]));
+---
+
+<fieldset class:list={['pick', className]} style={`--_size:${size}px`} data-no-zoom>
+  <legend class="pick__legend">{legend}</legend>
+  <div class="pick__grid">
+    {items.map((it, i) => (
+      <label class="pick__tile">
+        <input
+          class="pick__input"
+          type="radio"
+          name={name}
+          value={it.value}
+          checked={it.value === checked}
+          aria-labelledby={`${uid}-${i}-n`}
+          aria-describedby={it.note || it.text ? `${uid}-${i}-d` : undefined}
+          {...dataAttrs(it.data)}
+        />
+        <span class="pick__cap">
+          {it.image && (
+            <span class="pick__window">
+              <Image class="pick__img" src={it.image} alt={it.alt ?? ''} height={size * 2} densities={[1]} loading="lazy" decoding="async" />
+            </span>
+          )}
+          <span class="pick__name" id={`${uid}-${i}-n`} translate="no">{it.label}</span>
+          {(it.note || it.text) && (
+            <span class="pick__desc" id={`${uid}-${i}-d`}>
+              {it.note && <span class="pick__note">{it.note}</span>}
+              {it.text && <span class="pick__text">{it.text}</span>}
+            </span>
+          )}
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .pick {
+    --_color: var(--pick-color, #7b9cf0);
+    --_face: var(--pick-face, #1b282b);
+    --_edge: var(--pick-edge, #0b1214);
+    --_ink: var(--pick-ink, #e8eef0);
+    --_soft: var(--pick-soft, #9fb0b3);
+    --_depth: 7px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .pick__legend { font-weight: 700; margin-bottom: 10px; padding: 0; }
+  .pick__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--pick-min, 9.5rem), 1fr)); gap: 14px 12px; padding-bottom: var(--_depth); }
+  .pick__tile { position: relative; display: block; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
+  /* The real radio stays in the page for keyboards and screen readers, but out of sight. */
+  .pick__input { position: absolute; inset: 0; opacity: 0; margin: 0; pointer-events: none; }
+
+  /* The cap: a chunky key standing on its own darker side (the box-shadow), like ArcadeButton's cap. */
+  .pick__cap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 8px 8px 10px;
+    border-radius: 14px;
+    color: var(--_ink);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--_face) 85%, #fff) 0%, var(--_face) 45%);
+    border: 1px solid color-mix(in srgb, var(--_face) 70%, #fff);
+    box-shadow: 0 var(--_depth) 0 var(--_edge), 0 calc(var(--_depth) + 4px) 10px rgba(0, 0, 0, .35);
+    transform: translateY(0);
+    transition: transform .08s ease-out, box-shadow .08s ease-out, border-color .15s;
+  }
+  .pick__tile:hover .pick__cap { border-color: color-mix(in srgb, var(--_color) 60%, transparent); }
+  /* Pressing sinks it; picked, it stays down and glows. */
+  .pick__tile:active .pick__cap,
+  .pick__input:checked + .pick__cap {
+    transform: translateY(calc(var(--_depth) - 2px));
+    box-shadow: 0 2px 0 var(--_edge), 0 0 0 2px var(--_color), 0 0 18px color-mix(in srgb, var(--_color) 55%, transparent);
+    border-color: var(--_color);
+  }
+  .pick__input:checked + .pick__cap { background: linear-gradient(to bottom, color-mix(in srgb, var(--_face) 70%, var(--_color)) 0%, var(--_face) 55%); }
+  .pick__input:focus-visible + .pick__cap { outline: 3px solid var(--_color); outline-offset: 3px; }
+
+  .pick__window {
+    display: grid;
+    place-items: end center;
+    height: var(--_size);
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--pick-window, #f7f1e7);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), inset 0 -10px 18px rgba(0, 0, 0, .08);
+  }
+  .pick__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; transition: transform .15s ease-out; }
+  .pick__input:checked + .pick__cap .pick__img { transform: scale(1.04); }
+  .pick__name { display: block; margin-top: 8px; font-weight: 700; font-size: 1.05em; color: var(--_ink); }
+  .pick__input:checked + .pick__cap .pick__name { color: var(--_color); }
+  .pick__desc { display: block; font-size: .82em; color: var(--_soft); }
+  .pick__note { position: absolute; top: 12px; inset-inline-end: 12px; padding: 2px 8px; border-radius: 999px; font-size: .78em; font-weight: 600; background: rgba(0, 0, 0, .62); color: #fff; }
+  .pick__text { display: -webkit-box; margin-top: 2px; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pick__cap, .pick__img { transition: none; }
+    .pick__tile:active .pick__cap, .pick__input:checked + .pick__cap { transform: none; }
+    .pick__input:checked + .pick__cap .pick__img { transform: none; }
+  }
+  @media (forced-colors: active) {
+    .pick__input:checked + .pick__cap { outline: 3px solid Highlight; }
+  }
+</style>

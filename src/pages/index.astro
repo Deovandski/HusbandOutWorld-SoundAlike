@@ -1,11 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
+import { SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
+import PictureChoice from '../components/reusable/PictureChoice.astro';
+import TerminalScreen from '../components/reusable/TerminalScreen.astro';
 import { VOICES } from '../lib/voices';
+import portraits from '../data/portraits.json';
 import { MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
 
 const HOW_URL = 'https://www.husbandoutworld.com/';
 const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
+// Each character's picture: src/assets/characters/<id>.webp, cut from the author's sheets by tools/portraits.ts,
+// with the author's alt text in src/data/portraits.json.
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/characters/*.webp', { eager: true });
+const pictureOf = (id: string) => pictures[`../assets/characters/${id}.webp`]?.default;
+const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]?.alt;
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
   <div class="hero">
@@ -23,17 +31,15 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
   <section id="try" class="sa">
     <h2>Try it</h2>
 
-    <fieldset class="sa-voices">
-      <legend>Who says it?</legend>
-      {VOICES.map((v, i) => (
-        <label class="sa-voice">
-          <input type="radio" name="voice" value={v.id} checked={i === 0} data-crudeness={Math.min(v.crudeness, maxCrudeness(v))} data-max={maxCrudeness(v)} />
-          <span class="sa-voice-name" translate="no">{v.short}</span>
-          <span class="sa-voice-level">{crudeness[v.crudeness]}</span>
-          <span class="sa-voice-blurb">{v.blurb}</span>
-        </label>
-      ))}
-    </fieldset>
+    <PictureChoice name="voice" legend="Who says it?" class="sa-voices" items={VOICES.map((v) => ({
+      value: v.id,
+      label: v.short,
+      image: pictureOf(v.id),
+      alt: altOf(v.id),
+      note: crudeness[v.crudeness],
+      text: v.blurb,
+      data: { crudeness: Math.min(v.crudeness, maxCrudeness(v)), max: maxCrudeness(v) },
+    }))} />
 
     <div class="sa-crude">
       <label class="sa-label" for="sa-crude">Crudeness: <span id="sa-crude-name">{crudeness[VOICES[0]?.crudeness ?? 0]}</span></label>
@@ -71,6 +77,13 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
       <span id="sa-status" aria-live="polite"></span>
     </div>
 
+    <!-- Everything the page does while it works, as it happens (app.ts writes the lines). Machine output, so it stays in English. -->
+    <div id="sa-log-box" class="sa-log" hidden>
+      <TerminalScreen label="What the AI is doing" title="log" wait class="sa-log-term">
+        <div class="term-dim">Ready.</div>
+      </TerminalScreen>
+    </div>
+
     <div id="sa-result" class="sa-result" hidden aria-live="polite">
       <blockquote id="sa-out"></blockquote>
       <p class="sa-tag" id="sa-tag"></p>
@@ -78,18 +91,14 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
         <summary id="sa-sources-title"></summary>
         <ul id="sa-sources"></ul>
       </details>
+      <details id="sa-brief-box">
+        <summary>What the AI was told about the character</summary>
+        <p class="sa-hint">The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.</p>
+        <pre id="sa-brief" class="sa-brief" translate="no"></pre>
+      </details>
     </div>
 
     <p id="sa-error" class="sa-error" role="alert" hidden></p>
-  </section>
-
-  <section id="privacy">
-    <h2>Privacy</h2>
-    <p class="lede">This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href={`${REPO_URL}/issues`}>GitHub issues</a>.</p>
-    <p class="lede">What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.</p>
-    <p class="lede">The models are downloaded only after you press a button that says so. They come from <a href="https://huggingface.co/">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.</p>
-    <p class="lede">Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.</p>
-    <p class="lede">To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.</p>
   </section>
 
   <!-- Words in %percent signs% are filled in by the script (app.ts): keep them unchanged in every translation. -->
@@ -117,23 +126,18 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <span data-k="sa-gpu-failed">The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)</span>
     <span data-k="sa-tag-ai">AI-written in the style of %name%. Not from the books.</span>
     <span data-k="sa-sources-ai">Real lines it learned the voice from</span>
+    <span data-k="sa-nothing">The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.</span>
   </Fragment>
 </Base>
 
 <style>
   .sa fieldset { border: 0; padding: 0; margin: 0 0 18px; }
   .sa legend, .sa-label { font-weight: 700; margin-bottom: 8px; display: block; }
-  .sa-voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 10px; }
-  .sa-voices legend { grid-column: 1 / -1; }
-  .sa-voice { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: baseline; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); cursor: pointer; transition: border-color .15s; }
-  .sa-voice:hover { border-color: var(--accent); }
-  .sa-voice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .sa-voice-name { font-weight: 700; color: var(--accent-2); }
+  /* The character picker (reusable PictureChoice), in the site's colours. */
+  .sa :global(.sa-voices) { --pick-color: var(--accent); --pick-face: var(--card); --pick-ink: var(--ink); --pick-soft: var(--ink-soft); --pick-edge: color-mix(in srgb, var(--paper) 70%, #000); margin-bottom: 18px; }
   .sa-crude { margin: 0 0 18px; max-width: 24rem; }
   .sa-crude input { width: 100%; accent-color: var(--red); }
   .sa-hint { margin: 2px 0 0; font-size: .85em; color: var(--ink-soft); }
-  .sa-voice-level { font: .78em var(--sans); color: var(--ink-soft); }
-  .sa-voice-blurb { grid-column: 1 / -1; font-size: .85em; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   #sa-input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); resize: vertical; }
   .sa-count { margin: 4px 0 16px; text-align: end; font-size: .85em; color: var(--ink-soft); }
   .sa-advanced { margin-bottom: 18px; }
@@ -149,6 +153,11 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
   .sa-result li { margin: 6px 0; }
   .sa-result li small { color: var(--ink-soft); }
   .sa-error { color: var(--red); font-weight: 600; font-family: var(--sans); }
+  .sa-result details { margin-top: 8px; }
+  .sa-brief { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--rule); font: calc(13px * var(--scale))/1.5 ui-monospace, Consolas, monospace; }
+  .sa-log { margin: 12px 0 16px; }
+  .sa-log :global(.terminal__screen) { min-height: 6em; max-height: 16rem; overflow-y: auto; }
+  .sa-log :global(.sa-log-term) { --term-size: calc(13px * var(--scale)); --term-size-phone: calc(12px * var(--scale)); --term-key: 9ch; --term-key-phone: 9ch; }
 </style>
 
 <script>

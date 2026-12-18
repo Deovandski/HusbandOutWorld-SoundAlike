@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "โมเดลจะถูกดาวน์โหลดหลังจากที่คุณกดปุ่มที่บอกไว้เท่านั้น โมเดลมาจาก <a href=\"https://huggingface.co/\">Hugging Face</a> (ไฟล์โมเดล) และ GitHub (โค้ดที่รันโมเดล AI บนการ์ดจอของคุณ) บริการเหล่านั้นจึงเห็นที่อยู่ IP ของคุณตอนดาวน์โหลด เบราว์เซอร์จะบันทึกโมเดลไว้ในพื้นที่เก็บข้อมูลของเว็บไซต์นี้ คุณจะได้ไม่ต้องดาวน์โหลดซ้ำ การล้างข้อมูลของเว็บไซต์จะลบโมเดลออก"
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "ความเป็นส่วนตัว · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "สิ่งที่ HusbandOutWorld Sound-Alike เก็บและส่ง: ไม่มีคุกกี้ ไม่มีการวิเคราะห์ และข้อความของคุณไม่เคยออกจากเบราว์เซอร์ของคุณ"
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "เว็บไซต์นี้ไม่มีคุกกี้ ไม่มีการวิเคราะห์ และไม่มีโฆษณา เว็บไซต์โฮสต์บน GitHub Pages ดังนั้น <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> จะเห็นที่อยู่ IP ของคุณเมื่อส่งหน้าเว็บให้คุณ มีคำถามส่งได้ที่ <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>"
+ }
+}
