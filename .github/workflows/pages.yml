@@ -16,12 +16,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs: build saves the site as one artifact, deploy publishes it. If a deploy fails on a GitHub hiccup
+# (seen 2026-12-18: "No artifacts named github-pages were found", then on re-run "Multiple artifacts named
+# github-pages"), use "Re-run failed jobs": only deploy runs again, and it finds the one artifact build saved.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -73,5 +73,12 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
