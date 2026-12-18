@@ -3,9 +3,9 @@
   "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
   "t": "只有在你按下写明要下载的按钮之后，才会下载模型。模型来自 <a href=\"https://huggingface.co/\">Hugging Face</a>（模型文件）和 GitHub（在你的显卡上运行 AI 模型的代码），所以下载时这些服务会看到你的 IP 地址。浏览器会把模型保存在本站的存储空间里，这样你就不用下载两次；清除本站数据就会删除它们。"
  },
- "27716e5e5d87": {
-  "en": "After a run, the \"Save the AI's tries\" button downloads a file to your device with your text and everything the AI wrote, so it can be shared for testing. Nothing is saved until you press it, and the site never sends it anywhere. The smoke test on the Stats for nerds page works the same way: its report stays on your device unless you copy it.",
-  "t": "运行结束后，按“保存 AI 的尝试”按钮会把一个文件下载到你的设备上，里面有你的文字和 AI 写的全部内容，方便分享用于测试。在你按下之前什么都不会保存，网站也绝不会把它发送到任何地方。详细统计信息页面上的冒烟测试也是一样：除非你自己复制，报告只留在你的设备上。"
+ "239b22070996": {
+  "en": "After a run, the \"Save the AI's tries\" button downloads a file to your device with your text and everything the AI wrote, so it can be shared for testing. Nothing is saved until you press it, and the site never sends it anywhere. The Smoke test tab works the same way: its \"Download the log\" button saves the results to your device, and the file stays there unless you share it.",
+  "t": "运行结束后，按“保存 AI 的尝试”按钮会把一个文件下载到你的设备上，里面有你的文字和 AI 写的全部内容，方便分享用于测试。在你按下之前什么都不会保存，网站也绝不会把它发送到任何地方。冒烟测试标签页也一样：它的“下载日志”按钮把结果保存到你的设备上，除非你自己分享，文件只留在那里。"
  },
  "5bb41caa0193": {
   "en": "Privacy · HusbandOutWorld Sound-Alike",

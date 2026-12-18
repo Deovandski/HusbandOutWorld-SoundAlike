@@ -14,6 +14,33 @@ Copy one into another repo as is.
 | [FlowChart.astro](FlowChart.astro) | A flowchart in plain HTML and CSS: steps in order (boxes, pills, six-sided choices, drum-shaped stores, dashed warnings) joined by arrows, with branches side by side. Runs down, or across on a wide box. No chart library, so its text is translated, read aloud and flipped for right-to-left like any other page text. From Deovandski/Deovandski (Deovandski#401), unchanged. | Tech Specs (`/tech-specs/`) |
 | [PictureChoice.astro](PictureChoice.astro) | A grid of picture tiles to pick one from: each a chunky 3D button that sinks in when pressed and stays down while it's picked, with a picture (or a few big characters in its place), a name, a corner tag and a short line. A radio group underneath, so keyboards, forms and screen readers work as usual. The 3D push and glow follow ArcadeButton from Deovandski/Deovandski. | The character picker on the home page |
 | [TerminalScreen.astro](TerminalScreen.astro) | An old-school computer terminal (green on black, amber headings, scan lines, blinking cursor) that types its text out one character at a time, fast. Click or any key shows it all; reduced motion shows it all at once. New here (nothing like it in the other repos). | Stats for nerds (`/debug/`, #19), and the live log under the loading bar on the home page |
+| [StatusMatrix.astro](StatusMatrix.astro) | A panel of round status lights, one row per thing and one column per test, like an LED board: off, waiting, running (flashing purple), green, yellow or red, with a legend. Every light is a button that names its row, column and state for screen readers; arrow keys move between them; reduced motion swaps the flashing for a ring. The look follows LedMatrix (the painting board) from Deovandski/Deovandski; a script sets the states. | The Smoke test tab (`/smoke-test/`): characters by test texts |
+
+## StatusMatrix
+
+```astro
+---
+import StatusMatrix from './reusable/StatusMatrix.astro';
+---
+<StatusMatrix label="Test results" rows={[{ id: 'eori', label: 'Eori' }]} cols={[{ id: 'mantra', label: '1', title: 'Mantra' }]} />
+<script>
+  const light = document.querySelector('.status-matrix [data-row="eori"][data-col="mantra"]');
+  light.dataset.state = 'run';   // off | wait | run | pass | warn | fail
+  light.dataset.note = 'lost names'; // read out after the state, and shown on hover
+</script>
+```
+
+| Prop | Default | |
+|---|---|---|
+| `label` | (required) | The table's name for screen readers (shown above the panel with `caption`). |
+| `rows` | (required) | `[{ id, label, translate? }]`. `translate: false` keeps a label as written. |
+| `cols` | (required) | `[{ id, label, title? }]`. `label` is short (a number); `title` is the full name, read out and shown on hover. |
+| `words` | Not run, Waiting, Running now, Nothing flagged, Worth a look, Problem | What each state is called, in the legend and for screen readers. |
+| `legend` | `true` | Show the legend under the panel. |
+| `caption` | `false` | Show `label` above the panel. |
+| `class` | | Extra class on the root. |
+
+Pressing a light fires `status-matrix:pick` on the root with `{ row, col }`. Theme it with `--sm-bg`, `--sm-ink`, `--sm-off`, `--sm-wait`, `--sm-run`, `--sm-pass`, `--sm-warn`, `--sm-fail` and `--sm-size`.
 
 ## NavMenu
 

@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "奥萝拉是一位上了年纪的女人，经历过人生中的许多事，却始终保持乐观。其中一段经历迫使她把桑比王国当成了家。"
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "从 <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> 中选一个角色，输入一句话，就能得到带着他们的语气、措辞和粗俗程度的版本。一切都在你自己的浏览器里运行：你输入的任何内容都不会被发送到任何地方。"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "跳到正文"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "口音所依据的真实台词（AI 看不到它们）"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "复制报告"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "哈利 #1：哈利的正面和背面，赤着脚，穿着带红星的白色短裤。"
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "访问 <span translate=\"no\">#HusbandOutWorld</span>"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "匹配模型在做什么"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "从 <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> 中选一个角色，输入一句话，就能得到带着他们的语气、措辞和粗俗程度的版本。一切都在你自己的浏览器里运行：你输入的任何内容都不会被发送到任何地方。"
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "AI 模型在做什么"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "详细的工作原理请看<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">技术规格</a>页面。"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "第 1 弧的阿露琪娅：一位棕发年轻女子的两套服装，一套黑蓝色女仆裙，一套休闲的蓝色上衣配紫色裙子。"
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "冒烟测试会把几段固定文字依次交给每个角色，并检查每个回答是否有以前运行中发现的问题：丢掉名字、把“是”变成“不”、反过来跟你说话、照搬书里的台词、多余的字母和没写完的句子。如果勾选所有文字，可能要一个小时或更久。"
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "详细的工作原理请看<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">技术规格</a>页面。"
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "作者对其说话方式的笔记、风格规则和粗俗程度，和 AI 模型在读到你的文字之前收到的一模一样。"
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "粗俗程度：<span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">粗鲁</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "粗俗程度：<span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">粗鲁</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "妮娜：一个留着淡紫色头发、身穿蓝袖粉色长袍的小女孩。"
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "它使用的是这个页面其他部分同样的 AI，在这台电脑上运行。如果这个浏览器还没有 AI 模型，按下按钮就会下载（约 1 GB）。"
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "访问 <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

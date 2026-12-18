@@ -1,27 +1,95 @@
 {
  "about": [
-  "The texts the smoke test runs through every character (src/scripts/soundalike/smoke.ts).",
-  "Each one is Deovandski's own text from a test run, one paragraph or title per line, so a run can be compared with the last.",
-  "Add a text here when a run finds a new kind of problem."
+  "The texts the Smoke test tab runs through every character (src/pages/smoke-test.astro, src/scripts/soundalike/smoke.ts): ten new ones, shortest first, then two from earlier test runs.",
+  "Each is Deovandski's own words, copied unchanged: from deovandski.com, from the published books (narration only, since spoken lines are already in the characters' line banks), or from his test runs.",
+  "One paragraph or title per line; an empty line is a paragraph break. Deovandski picked these twelve on Dec 18, 2026.",
+  "A text's id is its column in the smoke test's log, so keep ids when you change the list."
  ],
  "texts": [
   {
-   "id": "short",
-   "name": "One line (the box's example)",
+   "id": "mantra",
+   "name": "Mantra",
+   "from": "deovandski.com, Mentor",
    "lines": [
-    "All right, I will drive you to the market. Get in the cart."
+    "I don't let it happen. I make it happen."
    ]
   },
   {
-   "id": "chatbot",
-   "name": "The 701x chatbot, with a link and a hashtag",
+   "id": "pigs",
+   "name": "Pigs",
+   "from": "deovandski.com, Mentor",
    "lines": [
-    "I am designing a fully featured AI chatbot for https://demo.701x.com/ and all other 701x registries that can create JIRA support tickets and interact on screen to guide users through the system step by step, inspired by Microsoft's #Dynamics Task Guide... But why stop there when I can challenge myself and make use of LLMs for A Husband Out Of This World? From that, a new website was born today!"
+    "Never wrestle with pigs. You both get dirty, and the pig likes it."
+   ]
+  },
+  {
+   "id": "tattoos",
+   "name": "Tattoos",
+   "from": "deovandski.com, Tattoos",
+   "lines": [
+    "None of my tattoos are perfect, and that's part of what makes them special. The imperfections are what make them human."
+   ]
+  },
+  {
+   "id": "lifemaxxing",
+   "name": "Lifemaxxing",
+   "from": "deovandski.com, Death",
+   "lines": [
+    "This is roughly how much time I have left. I'm striving to make the most of every second of it, rest included. Am I a machine? Maybe. But even machines have downtime, so I choose how I recharge and get the most out of that too. Or, as the kids call it nowadays, *Lifemaxxing*!"
+   ]
+  },
+  {
+   "id": "fruit",
+   "name": "Fruit knockout",
+   "from": "Vol. 1, Failed Experiment",
+   "lines": [
+    "The fruit made a loud thud as it exploded on Eori’s soft, spotless cheek like a good punch. Eori’s body slumped to the empty seat beside her, giving Maiara a win by a technical knockout—at least for a few seconds before Eori wobblily sat back up, getting her bearings of where she was."
+   ]
+  },
+  {
+   "id": "maid",
+   "name": "The maid's entrance",
+   "from": "Vol. 1, Failed Experiment",
+   "lines": [
+    "The maid entered the room as if she owned the place, with chin up, and hips swinging. Leaving Harry behind her, she headed towards a circular coffee table that stood between a greenish leathery couch and a few bookcases. Pushing a lone existing half-drunk cup, and a mostly empty jug aside, she slowly placed down her metal jug and a blue fish scale basket."
+   ]
+  },
+  {
+   "id": "gym",
+   "name": "Gym",
+   "from": "deovandski.com, Gym",
+   "lines": [
+    "For years, the gym was a pressure valve. I went for stress relief, so it never satisfied me: it was a tool for relief, not something I enjoyed. Now, for the first time in my life, going to the gym feels as natural as brushing my teeth. I don't go to relieve stress anymore. I go because I actually enjoy it, with music in my ears on the elliptical or under the weights."
+   ]
+  },
+  {
+   "id": "cooking",
+   "name": "Cooking",
+   "from": "deovandski.com, Cooking",
+   "lines": [
+    "Like my mom, I don't follow recipes and I don't write stuff down. Going with the flow is very ADHD of me: adults with ADHD tend to prefer the loose, unstructured side of creativity. I do take pictures though so that I can try to replicate later if it turned out real good! Makes every meal special I'd say! Churrasco warrants a facet of its own! I love food of all shapes and kinds, although I do draw some lines including being unable to eat stinky tofu."
+   ]
+  },
+  {
+   "id": "letter",
+   "name": "The village elder's letter",
+   "from": "Vol. 3, Third Wheel",
+   "lines": [
+    "*This is the village elder writing on their behalf since they can't read. They haven't talked to their daughter for more than a year, ever since she told them she went to work as a maid for your Kingdom. She didn't even stay with us on her way to Sanbi. She never replied to our letters either. We only knew she was alive because a friend merchant did me a favor, but she blew him off. We think that she sees us as beneath her! We know it's not much, but it's honest work! Despite all that happened, please tell her that we all miss her very much, and she has a home to come to if she ever needs it*. *We’re family, and we can help build her a new home if she finds the one.*"
+   ]
+  },
+  {
+   "id": "brew",
+   "name": "Harry's brew",
+   "from": "Vol. 3, Third Wheel",
+   "lines": [
+    "Feeling her purply eyes almost controlling his hands for him, Harry chowed down the last of his meat stick quickly, gulping it down half-eaten, and shoved the brew flask in his mouth. The concoction was bitterly sweet, akin to mixing orange juice with burnt orange peels. It definitely had a bit of nari gel texture to it as well, but none of the usual creepy or weird taste. The alcohol punched through the competing bitterness and sweetness, mellowing out everything on the aftertaste, but you could still feel its warmth going down your throat. It developed a texture akin to that of drinking, or rather eating, egg drop soup. *Wow! This is like the first nari gel that tastes good!* After each chug, it seemed to taste even better!"
    ]
   },
   {
    "id": "belief",
-   "name": "What I believe, with a title and a no",
+   "name": "What I believe",
+   "from": "Deovandski, a test run (Dec 18, 2026)",
    "lines": [
     "What I believe",
     "Am I religious? No. I’ve indulged in seeing people’s faiths across the world and came to the conclusion that there is something out there, and people are just coming up with different lore and names for the same thing: soul energy. That’s what I believe in, and you can see it in detail in the #HusbandOutWorld Lore. There is something about vibrating at certain frequencies and attracting certain kinds of people."
@@ -29,7 +97,8 @@
   },
   {
    "id": "aviation",
-   "name": "Aviation, three paragraphs with names and brackets",
+   "name": "Aviation",
+   "from": "Deovandski, a test run (Dec 18, 2026)",
    "lines": [
     "With my autistic brain, it’s no surprise I love aviation (vehicles are one of the most common autistic special interests, and a plane is a flying pile of systems with firm rules; the research is in this tab’s Links box). I always loved planes and was going to be a pilot. But my parents worked in the industry and worried they were the ones steering me there. I grew up around it, even helping my mom on the SABRE system so we could go home sooner. They did the right thing by pushing me to make my own decision… and I ended up in software development.",
     "",

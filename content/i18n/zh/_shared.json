@@ -23,6 +23,10 @@
   "en": "AI-written in the style of %name%. Not from the books.",
   "t": "由 AI 以%name%的风格写成。并非出自书中。"
  },
+ "04bc2fa5afd0": {
+  "en": "%character% on text %n%: %name%",
+  "t": "%character%，第 %n% 段：%name%"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "上一张照片"
@@ -67,13 +71,17 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "AI 这次没能真正改写。按下按钮再试一次。"
  },
- "3400ada1d109": {
-  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
-  "t": "冒烟测试完成：%cards% 个回答中有 %clean% 个没有发现问题。报告在下方。"
+ "2867c7bf5b68": {
+  "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
+  "t": "完成：绿灯 %pass% 个，黄灯 %warn% 个，红灯 %fail% 个。按一下灯可以看回答，也可以下载日志。"
  },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "按下按钮会把一个能读懂本页语言的匹配模型（约 120 MB）下载到这个浏览器里。"
+ },
+ "378737a72c71": {
+  "en": "The smoke test stopped with an error. The log has what finished before it.",
+  "t": "冒烟测试因错误停止。日志里有在那之前完成的部分。"
  },
  "38593d886c2e": {
   "en": "model sizes",
@@ -91,6 +99,10 @@
   "en": "Type something first.",
   "t": "请先输入一些内容。"
  },
+ "4b8bd11bf81f": {
+  "en": "Text %n% of %total%: %name%. Now writing: %character%.",
+  "t": "第 %n% 段，共 %total% 段：%name%。正在写：%character%。"
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "菜单"
@@ -106,10 +118,6 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "各自的程度"
- },
- "62a4f6c5180b": {
-  "en": "Smoke test: text %n% of %total%, %name%…",
-  "t": "冒烟测试：第 %n% 段，共 %total% 段，%name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -183,9 +191,13 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "没有安装按钮？用 Chrome 打开此页面（⋮ → 在 Chrome 中打开），然后 ⋮ → 安装应用。"
  },
- "a1b5225fc112": {
-  "en": "Wait for the run on the page to finish first.",
-  "t": "请先等页面上的运行结束。"
+ "9e5cc1b13abe": {
+  "en": "Tick at least one text.",
+  "t": "请至少勾选一段文字。"
+ },
+ "a9c16dd084ce": {
+  "en": "No answer",
+  "t": "没有回答"
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -235,6 +247,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "按下按钮会把 AI 模型下载到这个浏览器里。它需要约 %gb% GB 显存。"
  },
+ "c205b2785c36": {
+  "en": "No answer for this light yet.",
+  "t": "这盏灯还没有回答。"
+ },
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "已停止。目前完成的角色在下面。"
@@ -242,6 +258,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "规格表"
+ },
+ "c6b892fc08e1": {
+  "en": "Stopped: %pass% green, %warn% yellow and %fail% red so far. The log has what finished.",
+  "t": "已停止：目前绿灯 %pass% 个，黄灯 %warn% 个，红灯 %fail% 个。日志里有已经完成的部分。"
  },
  "c7f73bb54d92": {
   "en": "Settings",
@@ -311,17 +331,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
   "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/HusbandOutWorld-SoundAlike/privacy/\">隐私</a>。"
  },
+ "f29dbf8432f0": {
+  "en": "The AI is busy. Wait for it to finish, then press the button again.",
+  "t": "AI 正在忙。等它完成后再按一次按钮。"
+ },
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "干净"
  },
- "fb63821a502b": {
-  "en": "Report copied. Paste it anywhere.",
-  "t": "报告已复制，可以粘贴到任何地方。"
- },
  "fc4a695f02a8": {
   "en": "App",
   "t": "应用"
+ },
+ "fc4c9c879e5e": {
+  "en": "Text %n% of %total%: %name%. Getting the AI ready.",
+  "t": "第 %n% 段，共 %total% 段：%name%。正在准备 AI。"
  },
  "fe6687820101": {
   "en": "Next photo",

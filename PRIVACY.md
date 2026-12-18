@@ -27,7 +27,7 @@ Those services see your IP address when you download, as any website does. They 
 
 **Saved on your device.** Your browser keeps the downloaded models in this site's storage (Cache Storage, under names like `webllm/model` and `transformers-cache`), so you don't download them again. They stay on your device and are never sent anywhere; clearing the site's data removes them.
 
-**Saving the AI's tries and the smoke test.** After a run, the "Save the AI's tries" button downloads a file to your device with your text and everything the AI wrote, so it can be shared for testing. Nothing is saved until you press it, and the site never sends it anywhere. The smoke test (Stats for nerds › Smoke test) runs set texts through the AI on your computer the same way; its report and its saved file stay on your device unless you copy or share them yourself.
+**Saving the AI's tries and the smoke test.** After a run, the "Save the AI's tries" button downloads a file to your device with your text and everything the AI wrote, so it can be shared for testing. Nothing is saved until you press it, and the site never sends it anywhere. The Smoke test tab runs set texts through the AI on your computer the same way; its "Download the log" button saves the results and everything the AI wrote to your device, and the file stays there unless you share it yourself.
 
 Questions: open an [issue](https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues).
 

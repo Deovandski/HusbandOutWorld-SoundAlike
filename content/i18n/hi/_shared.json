@@ -23,6 +23,10 @@
   "en": "AI-written in the style of %name%. Not from the books.",
   "t": "%name% की शैली में AI का लिखा। किताबों से नहीं।"
  },
+ "04bc2fa5afd0": {
+  "en": "%character% on text %n%: %name%",
+  "t": "%character%, टेक्स्ट %n%: %name%"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "पिछली फ़ोटो"
@@ -67,13 +71,17 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "इस बार AI सही मायने में दोबारा नहीं लिख पाया। दोबारा कोशिश करने के लिए बटन दबाएँ।"
  },
- "3400ada1d109": {
-  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
-  "t": "स्मोक टेस्ट पूरा: %cards% में से %clean% जवाबों में कुछ भी चिह्नित नहीं हुआ। रिपोर्ट नीचे है।"
+ "2867c7bf5b68": {
+  "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
+  "t": "पूरा हुआ: %pass% हरी, %warn% पीली और %fail% लाल। जवाब देखने के लिए कोई बत्ती दबाएँ, या लॉग डाउनलोड करें।"
  },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "बटन दबाने पर एक मिलान मॉडल, जो इस पेज की भाषा पढ़ता है (लगभग 120 MB), इस ब्राउज़र में डाउनलोड होता है।"
+ },
+ "378737a72c71": {
+  "en": "The smoke test stopped with an error. The log has what finished before it.",
+  "t": "स्मोक टेस्ट एक त्रुटि से रुक गया। लॉग में वह है जो उससे पहले पूरा हुआ।"
  },
  "38593d886c2e": {
   "en": "model sizes",
@@ -91,6 +99,10 @@
   "en": "Type something first.",
   "t": "पहले कुछ लिखें।"
  },
+ "4b8bd11bf81f": {
+  "en": "Text %n% of %total%: %name%. Now writing: %character%.",
+  "t": "टेक्स्ट %n% / %total%: %name%। अभी लिख रहा है: %character%।"
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "मेनू"
@@ -106,10 +118,6 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "हर किसी का अपना"
- },
- "62a4f6c5180b": {
-  "en": "Smoke test: text %n% of %total%, %name%…",
-  "t": "स्मोक टेस्ट: टेक्स्ट %n% / %total%, %name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -183,9 +191,13 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "इंस्टॉल बटन नहीं दिख रहा? यह पेज Chrome में खोलें (⋮ → Chrome में खोलें), फिर ⋮ → ऐप इंस्टॉल करें।"
  },
- "a1b5225fc112": {
-  "en": "Wait for the run on the page to finish first.",
-  "t": "पहले पेज पर चल रहे रन के पूरा होने का इंतज़ार करें।"
+ "9e5cc1b13abe": {
+  "en": "Tick at least one text.",
+  "t": "कम से कम एक टेक्स्ट चुनें।"
+ },
+ "a9c16dd084ce": {
+  "en": "No answer",
+  "t": "कोई जवाब नहीं"
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -235,6 +247,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "बटन दबाने पर AI मॉडल इस ब्राउज़र में डाउनलोड होता है। इसके लिए लगभग %gb% GB ग्राफ़िक्स मेमोरी चाहिए।"
  },
+ "c205b2785c36": {
+  "en": "No answer for this light yet.",
+  "t": "इस बत्ती का अभी कोई जवाब नहीं है।"
+ },
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "रोक दिया गया। अब तक पूरे हुए पात्र नीचे हैं।"
@@ -242,6 +258,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "स्पेक शीट"
+ },
+ "c6b892fc08e1": {
+  "en": "Stopped: %pass% green, %warn% yellow and %fail% red so far. The log has what finished.",
+  "t": "रुक गया: अब तक %pass% हरी, %warn% पीली और %fail% लाल। लॉग में वह है जो पूरा हुआ।"
  },
  "c7f73bb54d92": {
   "en": "Settings",
@@ -311,17 +331,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
   "t": "लेखक की मूल कृतियों से AI की मदद से बनाया गया: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI प्रकटीकरण</a>। <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">निजता</a>।"
  },
+ "f29dbf8432f0": {
+  "en": "The AI is busy. Wait for it to finish, then press the button again.",
+  "t": "AI व्यस्त है। उसके पूरा होने का इंतज़ार करें, फिर बटन दोबारा दबाएँ।"
+ },
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "साफ़"
  },
- "fb63821a502b": {
-  "en": "Report copied. Paste it anywhere.",
-  "t": "रिपोर्ट कॉपी हो गई। कहीं भी पेस्ट करें।"
- },
  "fc4a695f02a8": {
   "en": "App",
   "t": "ऐप"
+ },
+ "fc4c9c879e5e": {
+  "en": "Text %n% of %total%: %name%. Getting the AI ready.",
+  "t": "टेक्स्ट %n% / %total%: %name%। AI तैयार हो रहा है।"
  },
  "fe6687820101": {
   "en": "Next photo",

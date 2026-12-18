@@ -1,0 +1,100 @@
+---
+// Smoke test (/smoke-test/), round eleven: runs twelve set texts (src/data/smoke-texts.json) through every character
+// with the real AI in this browser. A panel of lights shows one row per character and one column per text: purple while
+// a character is writing, then green, yellow or red. The four terminals from "Try it" show the work underneath, and
+// "Download the log" saves everything to this device for the next round of fixes. Code: src/scripts/soundalike/smoke.ts.
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../lib/site';
+import { VOICES } from '../lib/voices';
+import TryIt from '../components/TryIt.astro';
+import TryItStrings from '../components/TryItStrings.astro';
+import ModelSize from '../components/ModelSize.astro';
+import StatusMatrix from '../components/reusable/StatusMatrix.astro';
+import smoke from '../data/smoke-texts.json';
+
+const texts = smoke.texts;
+const rows = VOICES.map((v) => ({ id: v.id, label: v.short }));
+const cols = texts.map((s, i) => ({ id: s.id, label: String(i + 1), title: s.name }));
+---
+<Base title="Smoke test" section={SITE_NAME} description="Runs twelve set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light." noindex>
+  <section class="page st">
+    <h1>Smoke test</h1>
+    <p class="lead">Runs set texts through every character with the AI on your own computer, then checks each answer for the problems earlier test runs found.</p>
+    <p>Each light is one character and one text. It flashes purple while that character is writing, then turns green when nothing was flagged, yellow when an answer is worth a look, and red when a check found a real problem. Press a light to see its answer.</p>
+
+    <fieldset class="st-texts">
+      <legend>Texts to run</legend>
+      <ol>
+        {texts.map((s) => (
+          <li>
+            <label><input type="checkbox" name="st-text" value={s.id} checked /> <span class="st-name">{s.name}</span></label>
+            <details>
+              <summary>From {s.from}</summary>
+              <p class="st-sample" translate="no">{s.lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </fieldset>
+
+    <ModelSize />
+
+    <div class="actions">
+      <button id="st-go" class="btn" type="button">Download if needed and run the smoke test</button>
+      <button id="st-stop" class="btn ghost" type="button" hidden>Stop after this character</button>
+    </div>
+    <p id="st-status" class="st-status" role="status" aria-live="polite"></p>
+
+    <h2>Lights</h2>
+    <StatusMatrix label="Smoke test results: one row per character, one column per text" rows={rows} cols={cols} />
+
+    <div id="st-pick" class="st-pick" hidden>
+      <h3 id="st-pick-title"></h3>
+      <blockquote id="st-pick-answer" translate="no"></blockquote>
+      <pre id="st-pick-facts" translate="no"></pre>
+    </div>
+
+    <p><button id="st-log" class="btn" type="button" hidden>Download the log</button></p>
+    <p class="st-note">The log is a file for the next round of fixes: every answer with its light and why, how it scored, the real line it sounds most like, and every try the AI wrote. It's saved to this device only when you press the button, and the site never sends it anywhere.</p>
+
+    <h2>What it's doing</h2>
+  </section>
+
+  <TryIt smoke />
+
+  <Fragment slot="ui-strings">
+    <TryItStrings />
+    <!-- Words smoke.ts writes. %percent signs% are filled in by the script. -->
+    <span data-k="st-busy">The AI is busy. Wait for it to finish, then press the button again.</span>
+    <span data-k="st-none">Tick at least one text.</span>
+    <span data-k="st-running">Text %n% of %total%: %name%. Now writing: %character%.</span>
+    <span data-k="st-starting">Text %n% of %total%: %name%. Getting the AI ready.</span>
+    <span data-k="st-done">Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.</span>
+    <span data-k="st-stopped">Stopped: %pass% green, %warn% yellow and %fail% red so far. The log has what finished.</span>
+    <span data-k="st-failed">The smoke test stopped with an error. The log has what finished before it.</span>
+    <span data-k="st-no-answer">No answer</span>
+    <span data-k="st-pick-title">%character% on text %n%: %name%</span>
+    <span data-k="st-pick-none">No answer for this light yet.</span>
+  </Fragment>
+</Base>
+
+<style>
+  .st-texts { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px 12px; margin: 0 0 18px; }
+  .st-texts legend { font-weight: 600; padding: 0 6px; }
+  .st-texts ol { margin: 0; padding-inline-start: 1.6em; display: grid; gap: 4px 24px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .st-texts ol { grid-template-columns: 1fr 1fr; } }
+  .st-texts details { margin: 0 0 4px 1.6em; color: var(--ink-soft); font-size: calc(14px * var(--scale)); }
+  .st-texts summary { cursor: pointer; }
+  .st-sample { margin: 6px 0; white-space: normal; }
+  .st-status { min-height: 1.5em; margin: 12px 0 18px; }
+  .st-pick { border: 1px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin: 16px 0; }
+  .st-pick h3 { margin: 0 0 8px; }
+  .st-pick blockquote { margin: 0 0 10px; padding-inline-start: 12px; border-inline-start: 3px solid var(--accent); white-space: pre-wrap; }
+  .st-pick pre { margin: 0; white-space: pre-wrap; font-size: calc(13px * var(--scale)); color: var(--ink-soft); }
+  .st-note { color: var(--ink-soft); font-size: calc(14px * var(--scale)); max-width: 44rem; }
+</style>
+
+<script>
+  import { start } from '../scripts/soundalike/app.ts';
+  start();
+</script>

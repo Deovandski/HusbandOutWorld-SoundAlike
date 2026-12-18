@@ -7,6 +7,10 @@
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "Aurora é uma mulher mais velha que viveu muitas coisas na vida, mas se manteve positiva apesar de tudo. Uma dessas experiências a levou a chamar o Reino de Sanbi de lar."
  },
+ "094b0455a7f1": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Escolha um personagem de <a href=\"https://www.husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>, digite algo e receba de volta no tom, nas palavras e na grosseria dele. Tudo roda no seu próprio navegador: nada do que você digita é enviado para lugar nenhum."
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Pular para o conteúdo"
@@ -51,21 +55,17 @@
   "en": "Real lines the accent comes from (the AI doesn't see them)",
   "t": "Falas reais de onde vem o sotaque (a IA não as vê)"
  },
- "1d836de77b05": {
-  "en": "Copy the report",
-  "t": "Copiar o relatório"
- },
  "227d28203656": {
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry de frente e de costas, descalço, de bermuda branca com estrelas vermelhas."
  },
+ "2491a1301a72": {
+  "en": "Visit <span translate=\"no\">#HusbandOutWorld</span>",
+  "t": "Visitar <span translate=\"no\">#HusbandOutWorld</span>"
+ },
  "254f46822c84": {
   "en": "What the matching model is doing",
   "t": "O que o modelo de comparação está fazendo"
- },
- "257331d4bd0f": {
-  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Escolha um personagem de <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, digite algo e receba de volta no tom, nas palavras e na grosseria dele. Tudo roda no seu próprio navegador: nada do que você digita é enviado para lugar nenhum."
  },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
@@ -118,10 +118,6 @@
  "405c840e63c0": {
   "en": "What the AI model is doing",
   "t": "O que o modelo de IA está fazendo"
- },
- "406d3ba6a406": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
-  "t": "Como funciona, passo a passo, está na página <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Especificações técnicas</a>."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -231,9 +227,9 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia no Arco 1: duas roupas de uma jovem de cabelo castanho, um uniforme de criada preto e azul e uma blusa azul casual com saia roxa."
  },
- "abd15d7a5ea5": {
-  "en": "The smoke test runs a few set texts through every character, one after another, and checks each answer for the problems earlier runs found: lost names, a yes turned into a no, talking back to you, book lines, stray letters and unfinished sentences. With every text ticked it can take an hour or more.",
-  "t": "O teste rápido passa alguns textos fixos por todos os personagens, um depois do outro, e confere cada resposta atrás dos problemas que rodadas anteriores encontraram: nomes perdidos, um sim virando não, respostas para você, falas dos livros, letras soltas e frases inacabadas. Com todos os textos marcados, pode levar uma hora ou mais."
+ "aab5871ffe65": {
+  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "Como funciona, passo a passo, está na página <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Especificações técnicas</a>."
  },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
@@ -243,9 +239,9 @@
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "As anotações do autor sobre o jeito de falar, as regras de estilo e o nível de grosseria, exatamente como o modelo de IA recebeu antes do seu texto."
  },
- "b22f667e73b7": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
-  "t": "Nível de grosseria: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Grosseiro</span>"
+ "b2af968d5e5e": {
+  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
+  "t": "Nível de grosseria: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Grosseiro</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
@@ -278,14 +274,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: uma garotinha de cabelo lavanda num manto rosa com mangas azuis."
- },
- "e52907101f08": {
-  "en": "It uses the same AI as the rest of the page, on this computer. If this browser doesn't have the AI model yet, pressing the button downloads it (about 1 GB).",
-  "t": "Ele usa a mesma IA do resto da página, neste computador. Se este navegador ainda não tem o modelo de IA, apertar o botão faz o download (cerca de 1 GB)."
- },
- "eacf4d7204d1": {
-  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
-  "t": "Visitar <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

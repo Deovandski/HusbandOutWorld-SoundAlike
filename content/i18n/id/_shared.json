@@ -23,6 +23,10 @@
   "en": "AI-written in the style of %name%. Not from the books.",
   "t": "Ditulis AI dengan gaya %name%. Bukan dari buku."
  },
+ "04bc2fa5afd0": {
+  "en": "%character% on text %n%: %name%",
+  "t": "%character% pada teks %n%: %name%"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Foto sebelumnya"
@@ -67,13 +71,17 @@
   "en": "The AI didn't manage a real rewrite this time. Press the button to try again.",
   "t": "Kali ini AI tidak berhasil benar-benar menulis ulang. Tekan tombol untuk mencoba lagi."
  },
- "3400ada1d109": {
-  "en": "Smoke test done: %clean% of %cards% answers have nothing flagged. The report is below.",
-  "t": "Uji cepat selesai: %clean% dari %cards% jawaban tidak punya tanda apa pun. Laporannya ada di bawah."
+ "2867c7bf5b68": {
+  "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
+  "t": "Selesai: %pass% hijau, %warn% kuning, dan %fail% merah. Tekan lampu untuk melihat jawabannya, atau unduh log."
  },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "Menekan tombol ini akan mengunduh model pencocok yang bisa membaca bahasa halaman ini (sekitar 120 MB) ke peramban ini."
+ },
+ "378737a72c71": {
+  "en": "The smoke test stopped with an error. The log has what finished before it.",
+  "t": "Uji cepat berhenti karena galat. Log berisi yang selesai sebelumnya."
  },
  "38593d886c2e": {
   "en": "model sizes",
@@ -91,6 +99,10 @@
   "en": "Type something first.",
   "t": "Ketik sesuatu dulu."
  },
+ "4b8bd11bf81f": {
+  "en": "Text %n% of %total%: %name%. Now writing: %character%.",
+  "t": "Teks %n% dari %total%: %name%. Sedang menulis: %character%."
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
@@ -106,10 +118,6 @@
  "61db2dcfaaf7": {
   "en": "Each their own",
   "t": "Masing-masing"
- },
- "62a4f6c5180b": {
-  "en": "Smoke test: text %n% of %total%, %name%…",
-  "t": "Uji cepat: teks %n% dari %total%, %name%…"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -183,9 +191,13 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tidak ada tombol instal? Buka halaman ini di Chrome (⋮ → Buka di Chrome), lalu ⋮ → Instal aplikasi."
  },
- "a1b5225fc112": {
-  "en": "Wait for the run on the page to finish first.",
-  "t": "Tunggu dulu sampai percobaan di halaman selesai."
+ "9e5cc1b13abe": {
+  "en": "Tick at least one text.",
+  "t": "Centang paling tidak satu teks."
+ },
+ "a9c16dd084ce": {
+  "en": "No answer",
+  "t": "Tidak ada jawaban"
  },
  "aa908a40ba51": {
   "en": "characters",
@@ -235,6 +247,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "Menekan tombol ini akan mengunduh model AI ke peramban ini. Diperlukan sekitar %gb% GB memori grafis."
  },
+ "c205b2785c36": {
+  "en": "No answer for this light yet.",
+  "t": "Lampu ini belum punya jawaban."
+ },
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "Dihentikan. Tokoh yang sudah selesai sejauh ini ada di bawah."
@@ -242,6 +258,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Lembar spesifikasi"
+ },
+ "c6b892fc08e1": {
+  "en": "Stopped: %pass% green, %warn% yellow and %fail% red so far. The log has what finished.",
+  "t": "Berhenti: sejauh ini %pass% hijau, %warn% kuning, dan %fail% merah. Log berisi yang sudah selesai."
  },
  "c7f73bb54d92": {
   "en": "Settings",
@@ -311,17 +331,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
   "t": "Dibuat dengan bantuan AI dari karya asli penulis: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">pengungkapan AI</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privasi</a>."
  },
+ "f29dbf8432f0": {
+  "en": "The AI is busy. Wait for it to finish, then press the button again.",
+  "t": "AI sedang sibuk. Tunggu sampai selesai, lalu tekan tombolnya lagi."
+ },
  "fa893d87e1fa": {
   "en": "Clean",
   "t": "Bersih"
  },
- "fb63821a502b": {
-  "en": "Report copied. Paste it anywhere.",
-  "t": "Laporan disalin. Tempel di mana saja."
- },
  "fc4a695f02a8": {
   "en": "App",
   "t": "Aplikasi"
+ },
+ "fc4c9c879e5e": {
+  "en": "Text %n% of %total%: %name%. Getting the AI ready.",
+  "t": "Teks %n% dari %total%: %name%. Menyiapkan AI."
  },
  "fe6687820101": {
   "en": "Next photo",
