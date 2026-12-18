@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "โมเดล AI ที่ทำงานบนคอมพิวเตอร์ของคุณเองเป็นตัวเขียนใหม่ ต้องใช้เบราว์เซอร์รุ่นใหม่ที่มี WebGPU (Chrome หรือ Edge บนเดสก์ท็อป หรือ Safari 26) และดาวน์โหลดครั้งเดียวประมาณ 1 GB"
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "เลือกตัวละครจาก <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> พิมพ์อะไรสักอย่าง แล้วรับกลับมาในน้ำเสียง ถ้อยคำ และความหยาบแบบของพวกเขา ทุกอย่างทำงานในเบราว์เซอร์ของคุณเอง: สิ่งที่คุณพิมพ์จะไม่ถูกส่งไปที่ไหนเลย"
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "โมเดลที่ใหญ่กว่าเลียนน้ำเสียงได้ดีกว่า แต่ต้องดาวน์โหลดมากกว่าและต้องใช้การ์ดจอที่แรงกว่า ขนาดมาตรฐานเหมาะกับแล็ปท็อปส่วนใหญ่จากไม่กี่ปีที่ผ่านมา"
@@ -46,10 +50,6 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "พูดเลย"
- },
- "3c769675cd0f": {
-  "en": "Pilot",
-  "t": "รุ่นทดลอง"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -103,6 +103,10 @@
   "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
   "t": "อิตาเนมามาจากวัยเด็กที่ยากจน และด้วยความช่วยเหลือของซีนอยผู้เป็นพ่อ เธอได้เป็นเมดที่ปราสาทซันบี"
  },
+ "87ac1d2168a9": {
+  "en": "LLM Experiment",
+  "t": "การทดลอง LLM"
+ },
  "8ce6e86172f4": {
   "en": "What should they say?",
   "t": "ให้พวกเขาพูดว่าอะไรดี?"
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "ฮิโรมิเกิดและเติบโตในแกนดิว แต่หัวใจของเขาโหยหาอยากเห็นทะเลสีครามกว้างใหญ่ที่เห็นในหนังสือภาพตอนเด็ก เมื่อเขาเริ่มออกสำรวจโลก ความอยากท่องเที่ยวก็แรงขึ้นจนคุณแทบไม่เคยเห็นเขาที่เดิมสองครั้ง!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "ซอร์สโค้ดบน GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "เว็บไซต์นี้ไม่มีคุกกี้ ไม่มีการวิเคราะห์ และไม่มีโฆษณา เว็บไซต์โฮสต์บน GitHub Pages ดังนั้น <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> จะเห็นที่อยู่ IP ของคุณเมื่อส่งหน้าเว็บให้คุณ มีคำถามส่งได้ที่ <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>"
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "เอรีเพิ่งได้รับเลือกเป็นคิงเมดคนใหม่ของซันบี สืบต่อจากโคเอมาผู้เป็นแม่ เธอบอกทุกคนว่าจะไม่เพียงเติมเต็มรองเท้าคู่ใหญ่ที่แม่ทิ้งไว้ แต่ยังจะทำให้มันใหญ่ขึ้นอีกเพื่อให้คิงเมดคนต่อไปเติม"
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "เอโอรีเป็นเจ้าหญิงองค์ที่สามของซันบีและเป็นเจ้าหญิงที่เฉียบแหลมที่สุดในบรรดาทั้งหมด"
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "เลือกตัวละครจาก <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> พิมพ์อะไรสักอย่าง แล้วรับกลับมาในน้ำเสียง ถ้อยคำ และความหยาบแบบของพวกเขา ทุกอย่างทำงานในเบราว์เซอร์ของคุณเอง: สิ่งที่คุณพิมพ์จะไม่ถูกส่งไปที่ไหนเลย"
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "ไปที่ <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

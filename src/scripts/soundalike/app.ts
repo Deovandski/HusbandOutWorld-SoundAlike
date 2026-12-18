@@ -5,9 +5,9 @@ import { t } from '../i18n.ts';
 import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
-  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, cosine, embedModelFor, guard, inLanguage, judge,
-  keepToInput, limitDashes, maxCrudeness, maxTokensFor, modelId, pickExamples, sentences, siteLang, slur, stripNames,
-  voiceBar, type Line, type NameGroup, type ModelSize, type Verdict, type Voice,
+  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, copiesInputSentence, cosine, coverage, COVER_SHARE,
+  embedModelFor, flipsSpeaker, guard, inLanguage, isBookLine, joinSentences, judge, keepToInput, limitDashes, maxCrudeness,
+  maxTokensFor, modelId, pickExamples, protect, restore, sentences, siteLang, slur, stopLoops, stripNames, voiceBar, type Line, type NameGroup, type ModelSize, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
 
@@ -142,40 +142,57 @@ export function start(): void {
     // The model sees the lines without story names, so it copies the style and not the story. The reader still sees
     // the lines as written, under the answer.
     const forModel = shown.map((l) => ({ ...l, text: stripNames(l.text, groups) || l.text }));
-    const messages = buildMessages(voice, forModel, text, level, LANG);
+    // Links, hashtags and names in capitals become [L1], [L2] … so the model can't break them; restore() puts them back.
+    const prot = protect(text);
+    const said = prot.text;
+    const messages = buildMessages(voice, forModel, said, level, LANG);
     // The reader's text and each of its sentences, to check every sentence of an answer against.
-    const parts = sentences(text);
+    const parts = sentences(said);
     const partVecs = parts.length > 1 ? await e.embed(parts, EMBED_MODEL) : [];
     const closeness = (v: ArrayLike<number>) => Math.max(cosine(v, q), ...partVecs.map((p) => cosine(v, p)));
-    /** Drops what the model added (story names, made-up sentences, comments on the text) and keeps it to length. */
-    const keep = async (answer: string): Promise<string> => {
-      const said = sentences(answer);
-      const scores = said.length ? (await e.embed(said, EMBED_MODEL)).map(closeness) : [];
-      const kept = keepToInput(answer, text, groups, scores);
-      return voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
+    /**
+     * Drops what the model added (story names, made-up sentences, comments on the text, book lines, sentences handed
+     * back from the reader's text), stops at a loop, and keeps it to length. A character with an accent says the
+     * reader's words in plain English first, so their sentences aren't checked for copies of the reader's.
+     */
+    const keep = async (answer: string): Promise<{ text: string; vecs: ArrayLike<number>[] }> => {
+      const own = sentences(stopLoops(answer)).filter((s) =>
+        !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, said)));
+      const vecs = own.length ? await e.embed(own, EMBED_MODEL) : [];
+      const kept = keepToInput(joinSentences(own), said, groups, vecs.map(closeness));
+      const keptVecs = sentences(kept).map((k) => vecs[own.indexOf(k)]).filter((v) => v !== undefined);
+      const text = voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
+      return { text, vecs: keptVecs };
     };
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
     // read the accent; their lines are compared by letters only, accent or not.
     const centre = voice.dialect ? null : centroid(vecs);
     const passBar = centre ? voiceBar(vecs, centre) : 0;
     // The voice check: meaning first, then voice. Copies of a book line and near copies of the reader's own text never
-    // count. When no try passes, the model gets another round; after that the best usable try is shown with a note.
+    // count. An answer that talks back to the writer instead of speaking as them, or leaves out part of their text,
+    // doesn't pass either. When no try passes, the model gets another round; after that the best usable try is shown
+    // with a note.
     let best: { text: string; verdict: Verdict } | undefined;
     for (let round = 1; round <= ROUNDS; round++) {
       step(round === 1 ? t('sa-writing') : t('sa-retrying'));
-      const raw = await e.generate(messages, 3, maxTokensFor(text));
-      const candidates: string[] = [];
-      for (const r of raw) candidates.push(await keep(applySwaps(cleanOutput(r, voice), voice.swaps)));
+      const raw = await e.generate(messages, 3, maxTokensFor(said));
+      const kept: { text: string; vecs: ArrayLike<number>[] }[] = [];
+      for (const r of raw) kept.push(await keep(applySwaps(cleanOutput(r, voice), voice.swaps)));
+      const flipped = kept.map((k) => !!k.text && flipsSpeaker(k.text, said, LANG));
+      // Answers that keep the speaker go first; one that talks back is used only if every try did.
+      const candidates = kept.map((k, i) => (flipped[i] && flipped.some((f, j) => !f && kept[j].text) ? '' : k.text));
       const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
-      const verdict = judge(candidates, candVecs, q, centre, voice.lines, text, passBar);
+      const verdict = judge(candidates, candVecs, q, centre, voice.lines, said, passBar);
       if (verdict.index < 0) continue;
+      const covered = coverage(partVecs, kept[verdict.index].vecs);
+      if (flipped[verdict.index] || covered < COVER_SHARE) verdict.ok = false;
       if (!best || (verdict.ok && !best.verdict.ok) || (verdict.ok === best.verdict.ok && verdict.meaning > best.verdict.meaning)) {
         best = { text: candidates[verdict.index], verdict };
       }
       if (verdict.ok) break;
     }
     if (!best) { showError(t('sa-no-rewrite')); return; }
-    const chosen = voice.dialect ? slur(best.text, voice.dialect) : best.text;
+    const chosen = restore(voice.dialect ? slur(best.text, voice.dialect) : best.text, prot.kept, !!voice.dialect);
     if (containsBlocked(chosen, blocklist)) { showError(t('sa-blocked')); return; }
     show(chosen, fill(t('sa-tag-ai'), { name: voice.short }), shown);
     if (!best.verdict.ok) showError(t('sa-weak'));

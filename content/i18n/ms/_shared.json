@@ -87,10 +87,6 @@
   "en": "Type something first.",
   "t": "Taip sesuatu dahulu."
  },
- "5442e2b64fa0": {
-  "en": "GitHub",
-  "t": "GitHub"
- },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
@@ -111,10 +107,6 @@
   "en": "Tech Specs",
   "t": "Spesifikasi Teknikal"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "Perihal"
- },
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "Lagi daripada siri ini: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">kempen Vraki West March</a>."
@@ -122,10 +114,6 @@
  "6ff08835f559": {
   "en": "Where the real lines come from",
   "t": "Dari mana ayat sebenar datang"
- },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "Nota"
  },
  "754b1602d353": {
   "en": "The voice check",
@@ -242,6 +230,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "Mahu bahasa lain ditambah?"
+ },
+ "d3e5214e7928": {
+  "en": "#HusbandOutWorld",
+  "t": "#HusbandOutWorld"
  },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",

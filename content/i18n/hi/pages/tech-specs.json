@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "इस नोट के साथ कि वह शायद ठीक न हो"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "वेब पते, हैशटैग और बड़े अक्षरों वाले नाम, जैसे JIRA, AI के आपका लिखा देखने से पहले अलग रख दिए जाते हैं और बाद में वापस लगा दिए जाते हैं, ताकि वे ठीक वैसे ही आएँ जैसे आपने लिखे थे। कोई कोशिश तब भी नाकाम होती है अगर वह आपके लिखे को अपनी बात की तरह कहने के बजाय आपको जवाब देती है (सिर्फ़ अंग्रेज़ी में जाँचा जाता है), या आपके लिखे का कोई हिस्सा छोड़ देती है।"
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "सबसे क़रीबी असली पंक्तियाँ चुनने और हर जवाब जाँचने के लिए वाक्यों को संख्याओं में बदलना पड़ता है, जो तेज़ और छोटा काम है (लगभग 23 MB)। बड़ा मॉडल सिर्फ़ लिखता है। अनुवादित पेज पर यह ऐसा मॉडल है जो साइट की हर भाषा पढ़ता है (लगभग 120 MB), और असली पंक्तियाँ उस भाषा में किताबों के अनुवाद से आती हैं।"
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "क्या यह पात्र जैसा लगता है?"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "कहानी जोड़ने वाले वाक्य हटाएँ, फिर लगभग आपके लिखे की लंबाई पर रुकें"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "क्या यह आपकी तरह बोलता है और हर बात रखता है?"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "कोड <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> पर है। आवाज़ की जाँच <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a> में है, और पंक्तियों का भंडार <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a> में।"
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "दोहराव पर रुकें, कहानी जोड़ने वाले या किताबों से आए वाक्य हटाएँ, फिर लगभग आपकी लंबाई पर रुकें"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "हर कोशिश के साथ क्या होता है"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "जाँच से पहले हर कोशिश को काट-छाँटकर आपके लिखे तक रखा जाता है। कोई वाक्य हट जाता है अगर वह कहानी के ऐसे लोगों या जगहों का नाम लेता है जिनका नाम आपके लिखे में नहीं है, अगर वह आपके लिखे के किसी हिस्से से मेल नहीं खाता, या अगर वह बस इतना कहता है कि आपका लिखा बीच में रुक गया है। कोई वाक्य तब भी हट जाता है अगर वह आपका कोई वाक्य जस का तस लौटा देता है या किताबों की किसी पंक्ति से मेल खाता है, चाहे वह कितना भी छोटा हो, और कोशिश उस पहले वाक्य पर रुक जाती है जो किसी पिछले वाक्य को दोहराता है। फिर कोशिश लगभग आपके लिखे की लंबाई पर रुक जाती है। AI को दिखाई जाने वाली असली पंक्तियों से भी कहानी के नाम हटा दिए जाते हैं, ताकि वह पात्र के बोलने का ढंग अपनाए, न कि किताबों में जो हुआ।"
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "नए लेखन के रूप में चिह्नित, उन पंक्तियों के साथ जो इसे दिखाई गईं"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "जाँच से पहले हर कोशिश को काट-छाँटकर आपके लिखे तक रखा जाता है। कोई वाक्य हट जाता है अगर वह कहानी के ऐसे लोगों या जगहों का नाम लेता है जिनका नाम आपके लिखे में नहीं है, अगर वह आपके लिखे के किसी हिस्से से मेल नहीं खाता, या अगर वह बस इतना कहता है कि आपका लिखा बीच में रुक गया है। फिर कोशिश लगभग आपके लिखे की लंबाई पर रुक जाती है। AI को दिखाई जाने वाली असली पंक्तियों से भी कहानी के नाम हटा दिए जाते हैं, ताकि वह पात्र के बोलने का ढंग अपनाए, न कि किताबों में जो हुआ।"
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "यह सब हटा देता है"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "आपको उलटकर जवाब नहीं, कुछ छूटा नहीं"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

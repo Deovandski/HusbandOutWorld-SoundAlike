@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Um modelo de IA rodando no seu próprio computador faz a reescrita. Ele precisa de um navegador recente com WebGPU (Chrome ou Edge no computador, ou Safari 26) e de um download único de cerca de 1 GB."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Escolha um personagem de <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, digite algo e receba de volta no tom, nas palavras e na grosseria dele. Tudo roda no seu próprio navegador: nada do que você digita é enviado para lugar nenhum."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "Modelos maiores seguem melhor a voz, mas baixam mais dados e precisam de uma placa de vídeo mais forte. O padrão serve para a maioria dos notebooks dos últimos anos."
@@ -46,10 +50,6 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "Falar"
- },
- "3c769675cd0f": {
-  "en": "Pilot",
-  "t": "Piloto"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -103,6 +103,10 @@
   "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
   "t": "Itanema teve uma infância pobre e, com a ajuda do pai, Sinoi, se tornou criada no castelo de Sanbi."
  },
+ "87ac1d2168a9": {
+  "en": "LLM Experiment",
+  "t": "Experimento com LLM"
+ },
  "8ce6e86172f4": {
   "en": "What should they say?",
   "t": "O que o personagem deve dizer?"
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "Hiromi nasceu e cresceu em Gandew, mas seu coração ansiava por ver o vasto mar azul que via nos livros ilustrados da infância. Quando começou a explorar o mundo, sua vontade de viajar ficou tão forte que é raro vê-lo duas vezes no mesmo lugar!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "Código no GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "Este site não tem cookies, análises nem anúncios. Ele é hospedado no GitHub Pages, então o <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> vê o seu endereço IP quando envia a página. Dúvidas vão para as <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">issues do GitHub</a>."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri foi eleita recentemente a nova King-maid de Sanbi, seguindo os passos da mãe, Coema. Ela diz a todos que não só vai calçar os sapatos enormes que a mãe deixou, como também vai deixá-los muito maiores para a próxima King-maid."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori é a terceira princesa de Sanbi e a mais afiada do grupo."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Escolha um personagem de <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, digite algo e receba de volta no tom, nas palavras e na grosseria dele. Tudo roda no seu próprio navegador: nada do que você digita é enviado para lugar nenhum."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "Visitar <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Một mô hình AI chạy trên chính máy tính của bạn sẽ viết lại. Bạn cần một trình duyệt mới có WebGPU (Chrome hoặc Edge trên máy tính, hoặc Safari 26) và tải xuống một lần khoảng 1 GB."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Chọn một nhân vật trong <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, gõ gì đó, và nhận lại theo giọng điệu, cách dùng từ và độ thô tục của họ. Mọi thứ chạy ngay trong trình duyệt của bạn: không gì bạn gõ được gửi đi đâu cả."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "Mô hình lớn hơn bắt chước giọng tốt hơn nhưng phải tải xuống nhiều hơn và cần card đồ họa mạnh hơn. Mô hình tiêu chuẩn hợp với hầu hết laptop vài năm gần đây."
@@ -46,10 +50,6 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "Nói đi"
- },
- "3c769675cd0f": {
-  "en": "Pilot",
-  "t": "Thử nghiệm"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -103,6 +103,10 @@
   "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
   "t": "Itanema có một tuổi thơ nghèo khó, và nhờ sự giúp đỡ của cha, Sinoi, cô trở thành hầu gái ở lâu đài Sanbi."
  },
+ "87ac1d2168a9": {
+  "en": "LLM Experiment",
+  "t": "Thử nghiệm LLM"
+ },
  "8ce6e86172f4": {
   "en": "What should they say?",
   "t": "Họ nên nói gì?"
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "Hiromi sinh ra và lớn lên ở Gandew, nhưng trái tim anh khao khát được thấy biển xanh bao la mà anh từng thấy trong những cuốn sách tranh thời thơ ấu. Khi bắt đầu khám phá thế giới, niềm đam mê xê dịch của anh mạnh đến mức hiếm khi bạn thấy anh ở cùng một nơi hai lần!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "Mã nguồn trên GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "Trang web này không có cookie, không có phân tích và không có quảng cáo. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn. Có câu hỏi xin gửi vào <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri gần đây được bầu làm King-maid mới của Sanbi, nối gót mẹ mình, Coema. Cô nói với mọi người rằng cô không chỉ lấp đầy đôi giày lớn mẹ để lại mà còn làm chúng to hơn nữa cho King-maid tiếp theo."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori là công chúa thứ ba của Sanbi và là công chúa sắc sảo nhất trong số họ."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Chọn một nhân vật trong <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, gõ gì đó, và nhận lại theo giọng điệu, cách dùng từ và độ thô tục của họ. Mọi thứ chạy ngay trong trình duyệt của bạn: không gì bạn gõ được gửi đi đâu cả."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "Ghé thăm <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

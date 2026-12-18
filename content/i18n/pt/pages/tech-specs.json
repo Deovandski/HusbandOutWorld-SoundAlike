@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "com um aviso de que pode não estar certa"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Endereços da web, hashtags e nomes em maiúsculas, como JIRA, são guardados antes de a IA ver o seu texto e devolvidos depois, então saem exatamente como você escreveu. Uma tentativa também falha se responde a você em vez de dizer o seu texto como se fosse dela (checado em inglês), ou se deixa de fora parte do que você escreveu."
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Escolher as falas reais mais próximas e checar cada resposta exige transformar frases em números, o que é rápido e pequeno (cerca de 23 MB). O modelo grande só escreve. Numa página traduzida, é um modelo que lê todos os idiomas que o site oferece (cerca de 120 MB), e as falas reais vêm da tradução dos livros para aquele idioma."
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "Ela soa como o personagem?"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "corta frases que acrescentam história e para mais ou menos no tamanho do seu texto"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "Fala como você e mantém cada ponto?"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "O código está no <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. A checagem de voz está em <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, e o banco de falas em <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "para numa repetição, tira frases que inventam história ou vêm dos livros, depois para mais ou menos no tamanho do seu texto"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "O que acontece com cada tentativa"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Antes da checagem, cada tentativa é aparada para ficar no que você escreveu. Uma frase sai se cita pessoas ou lugares da história que o seu texto não cita, se não corresponde a nenhuma parte do seu texto, ou se só comenta que o seu texto parou no meio. Uma frase também sai se devolve uma das suas ou bate com uma fala dos livros, por mais curta que seja, e a tentativa para na primeira frase que repete uma anterior. Depois, a tentativa para mais ou menos no tamanho do seu texto. As falas reais mostradas à IA também ficam sem os nomes da história, para ela copiar o jeito de falar do personagem, e não o que aconteceu nos livros."
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "marcada como texto novo, com as falas que foram mostradas a ela"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "Antes da checagem, cada tentativa é aparada para ficar no que você escreveu. Uma frase sai se cita pessoas ou lugares da história que o seu texto não cita, se não corresponde a nenhuma parte do seu texto, ou se só comenta que o seu texto parou no meio. Depois, a tentativa para mais ou menos no tamanho do seu texto. As falas reais mostradas à IA também ficam sem os nomes da história, para ela copiar o jeito de falar do personagem, e não o que aconteceu nos livros."
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "remove tudo isso"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "sem responder a você, sem deixar nada de fora"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

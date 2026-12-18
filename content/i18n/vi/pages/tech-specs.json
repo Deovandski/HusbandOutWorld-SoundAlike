@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "kèm ghi chú rằng nó có thể chưa đúng"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Địa chỉ web, hashtag và những tên viết hoa toàn bộ như JIRA được để riêng ra trước khi AI đọc văn bản của bạn rồi đặt lại sau đó, nên chúng hiện ra đúng như bạn viết. Một lần thử cũng không đạt nếu nó trả lời bạn thay vì nói văn bản của bạn như lời của chính nó (chỉ kiểm tra bằng tiếng Anh), hoặc nếu nó bỏ sót một phần những gì bạn viết."
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Chọn các câu thoại thật gần nhất và kiểm tra mỗi câu trả lời cần biến câu thành các con số, việc này nhanh và nhẹ (khoảng 23 MB). Mô hình lớn chỉ viết. Trên trang đã dịch, đó là một mô hình đọc được mọi ngôn ngữ trang có (khoảng 120 MB), và câu thoại thật đến từ bản dịch truyện sang ngôn ngữ đó."
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "Nó có giống giọng nhân vật không?"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "bỏ những câu thêm chuyện vào, rồi dừng ở khoảng độ dài văn bản của bạn"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "Nó có nói như chính bạn và giữ đủ mọi ý không?"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "Mã nguồn có trên <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. Bước kiểm tra giọng nằm trong <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, còn kho câu thoại nằm trong <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>."
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "dừng khi lặp lại, bỏ câu thêm thắt chuyện hoặc lấy từ sách, rồi dừng ở khoảng độ dài văn bản của bạn"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "Điều gì xảy ra với mỗi lần thử"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "Trước bước kiểm tra, mỗi lần thử được cắt gọn cho đúng với những gì bạn viết. Một câu bị bỏ nếu nó nhắc đến người hoặc nơi chốn trong truyện mà văn bản của bạn không nhắc, nếu nó không khớp với phần nào trong văn bản của bạn, hoặc nếu nó chỉ nhận xét rằng văn bản của bạn bị dừng giữa chừng. Một câu cũng bị bỏ nếu nó trả lại nguyên một câu của bạn hoặc trùng với một câu thoại trong sách, dù ngắn đến đâu, và lần thử dừng ở câu đầu tiên lặp lại một câu trước đó. Sau đó, lần thử dừng ở khoảng độ dài văn bản của bạn. Những câu thoại thật đưa cho AI xem cũng được bỏ tên trong truyện, để nó bắt chước cách nhân vật nói chứ không phải những gì đã xảy ra trong sách."
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "được ghi là văn bản mới, kèm các câu thoại AI đã được xem"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "Trước bước kiểm tra, mỗi lần thử được cắt gọn cho đúng với những gì bạn viết. Một câu bị bỏ nếu nó nhắc đến người hoặc nơi chốn trong truyện mà văn bản của bạn không nhắc, nếu nó không khớp với phần nào trong văn bản của bạn, hoặc nếu nó chỉ nhận xét rằng văn bản của bạn bị dừng giữa chừng. Sau đó, lần thử dừng ở khoảng độ dài văn bản của bạn. Những câu thoại thật đưa cho AI xem cũng được bỏ tên trong truyện, để nó bắt chước cách nhân vật nói chứ không phải những gì đã xảy ra trong sách."
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "xóa tất cả những thứ đó"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "không cãi lại bạn, không bỏ sót gì"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

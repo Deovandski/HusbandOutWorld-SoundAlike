@@ -137,7 +137,7 @@ const stats = [
         title="What happens to each try"
         steps={[
           { kind: 'start', title: 'One try from the AI' },
-          { icon: '✂️', title: 'Keep it to your text', text: 'drop sentences that add story, then stop at about your length', code: 'keepToInput()' },
+          { icon: '✂️', title: 'Keep it to your text', text: 'stop at a repeat, drop sentences that add story or come from the books, then stop at about your length', code: 'keepToInput()' },
           {
             kind: 'decision',
             title: 'Does it copy your text or a book line?',
@@ -149,6 +149,15 @@ const stats = [
           {
             kind: 'decision',
             title: 'Does it still mean what you wrote?',
+            branches: [
+              { label: 'No', steps: [{ kind: 'warn', title: 'Fails the check' }] },
+              { label: 'Yes', steps: [{ title: 'Next question' }] },
+            ],
+          },
+          {
+            kind: 'decision',
+            title: 'Does it speak as you and keep every point?',
+            text: 'no talking back to you, nothing left out',
             branches: [
               { label: 'No', steps: [{ kind: 'warn', title: 'Fails the check' }] },
               { label: 'Yes', steps: [{ title: 'Next question' }] },
@@ -188,9 +197,15 @@ const stats = [
       </p>
       <p>
         Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text
-        doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of
-        your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened
+        doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one
+        of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the
+        try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened
         in the books.
+      </p>
+      <p>
+        Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they
+        come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if
+        it leaves out part of what you wrote.
       </p>
       <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model

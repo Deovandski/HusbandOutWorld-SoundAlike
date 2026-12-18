@@ -338,7 +338,9 @@ export function buildMessages(
       ? '- Answer in English.'
       : `- Answer in the same language as the user's text (on this page, most likely ${languageName(lang)}).`,
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
-    '- Keep it about as long as the original, never longer.',
+    '- Keep it about as long as the original, never longer. Say each thing once: never repeat a sentence.',
+    '- Speak as the writer of the text. Keep its point of view: "I" stays "I" and "we" stays "we". Do not answer the text or talk back to whoever wrote it.',
+    '- Keep every token like [L1] exactly as it is, in the right place: each stands for a link, hashtag or product name.',
     '- Use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
     '- The text may stop in the middle of a word or a sentence. Rewrite only what is there, and never say that it is cut off or unfinished.',
     '- Never use slurs or hateful words about real groups of people.',
@@ -430,7 +432,7 @@ export function sentences(text: string): string[] {
 }
 
 /** How a list of sentences is put back together: with spaces, except in Chinese and Japanese. */
-function joinSentences(list: string[]): string {
+export function joinSentences(list: string[]): string {
   return list.reduce((acc, s) => (!acc ? s : /[。！？」』]$/.test(acc) ? acc + s : `${acc} ${s}`), '');
 }
 
@@ -529,4 +531,126 @@ export function limitDashes(text: string, max: number): string {
 /** Most new tokens to let the model write: room for a rewrite as long as the reader's text, and no more. */
 export function maxTokensFor(input: string): number {
   return Math.min(1200, 80 + Math.ceil(input.length * 1.2));
+}
+
+// ---- Round two of checks on each sentence (Deovandski, Dec 18, 2026: "Send them all") --------------------------------
+
+/** Two sentences say the same thing over again: the same letters, or nearly all of the shorter one's pieces shared. */
+function repeats(a: string, b: string): boolean {
+  const la = letters(a), lb = letters(b);
+  if (!la || !lb) return false;
+  if (la === lb) return true;
+  const ga = trigrams(la), gb = trigrams(lb);
+  const small = ga.size <= gb.size ? ga : gb, big = small === ga ? gb : ga;
+  if (small.size < 4) return false;
+  let shared = 0;
+  for (const g of small) if (big.has(g)) shared++;
+  return shared / small.size >= 0.85;
+}
+
+/** The answer up to its first sentence that repeats an earlier one: a model stuck in a loop stops there. */
+export function stopLoops(answer: string): string {
+  const out: string[] = [];
+  for (const s of sentences(answer)) {
+    if (out.some((o) => repeats(o, s))) break;
+    out.push(s);
+  }
+  return joinSentences(out);
+}
+
+/** Is this sentence nearly one of the reader's own, handed back? Checked per sentence, not only for the whole answer. */
+export function copiesInputSentence(sentence: string, input: string, threshold = 0.8): boolean {
+  if (letters(sentence).length < 12) return false;
+  const out = trigrams(letters(sentence));
+  return [input, ...sentences(input)].some((part) => {
+    const inp = trigrams(letters(part));
+    let shared = 0;
+    for (const g of out) if (inp.has(g)) shared++;
+    return shared / out.size >= threshold;
+  });
+}
+
+/**
+ * Is this sentence a line from the books (or one sentence of a line)? Unlike `copiesLine`, short lines count too
+ * ("Open your eyes.", "Fuck off."), since those slipped through. A one-word sound ("Ack.", "Tsk!") is the character's
+ * colour and is kept.
+ */
+export function isBookLine(sentence: string, lines: Pick<Line, 'text'>[], threshold = 0.8): boolean {
+  if (sentence.trim().split(/\s+/).length < 2) return false;
+  const l = letters(sentence);
+  if (l.length < 4) return false;
+  const out = trigrams(l);
+  return lines.some(({ text }) => [text, ...sentences(text)].some((part) => {
+    const p = letters(part);
+    if (p === l) return true;
+    if (p.length < 4 || Math.abs(p.length - l.length) > Math.max(l.length, p.length) / 3) return false;
+    const g = trigrams(p);
+    let shared = 0;
+    for (const t of out) if (g.has(t)) shared++;
+    return shared / Math.max(out.size, g.size) >= threshold;
+  }));
+}
+
+/** Drops sentences that hand back one of the reader's sentences or repeat a book line, and stops at a loop. */
+export function dropCopies(answer: string, input: string, lines: Pick<Line, 'text'>[]): string {
+  return joinSentences(sentences(stopLoops(answer))
+    .filter((s) => !copiesInputSentence(s, input) && !isBookLine(s, lines)));
+}
+
+const FIRST = /\b(i|i'm|i’m|i've|i’ve|i'll|i’ll|i'd|i’d|me|my|mine|myself|we|we're|we’re|we've|we’ve|us|our|ours)\b/gi;
+const SECOND = /\b(you|you're|you’re|you've|you’ve|you'll|you’ll|your|yours|yourself|ya)\b/gi;
+const count = (text: string, re: RegExp) => (text.match(re) ?? []).length;
+
+/**
+ * Did the character talk back to the writer instead of saying the text as their own? True (English only) when the
+ * text speaks as "I" or "we" and the answer says "you" more than it says "I", or has dropped most of its "I".
+ */
+export function flipsSpeaker(answer: string, input: string, lang = 'en'): boolean {
+  if (lang !== 'en') return false;
+  const inFirst = count(input, FIRST), inSecond = count(input, SECOND);
+  if (inFirst === 0) return false;
+  const outFirst = count(answer, FIRST), outSecond = count(answer, SECOND);
+  return outSecond > inSecond + 1 && (outSecond > outFirst || outFirst < Math.ceil(inFirst / 2));
+}
+
+/** How much of the reader's text an answer covers: the share of their sentences that some sentence of it matches. */
+export function coverage(partVecs: ArrayLike<number>[], answerVecs: ArrayLike<number>[], min = COVER_MIN): number {
+  if (!partVecs.length) return 1;
+  if (!answerVecs.length) return 0;
+  const covered = partVecs.filter((p) => Math.max(...answerVecs.map((a) => cosine(a, p))) >= min).length;
+  return covered / partVecs.length;
+}
+
+/** Closeness at which a sentence of the answer counts as carrying one of the reader's sentences. A first guess. */
+export const COVER_MIN = 0.4;
+/** Share of the reader's sentences an answer has to carry to pass. A first guess. */
+export const COVER_SHARE = 0.75;
+
+/**
+ * Links, hashtags and product names in capitals pass through the model untouched: they become [L1], [L2] … for the
+ * model, and `restore` puts them back. Keeps "demo.701x.com" from turning into "demo. 701x. com".
+ */
+export function protect(text: string): { text: string; kept: string[] } {
+  const kept: string[] = [];
+  const re = /(?:https?:\/\/|www\.)[^\s<>"]*[^\s<>".,;:!?)\]]|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|io|dev|app|ai|co|gov|edu|info)(?:\/[^\s<>"]*[^\s<>".,;:!?)\]])?\b|[#@][\p{L}\p{N}_]+|\b\p{Lu}{2,}\p{N}*\b/gu;
+  const out = text.replace(re, (m) => {
+    let i = kept.indexOf(m);
+    if (i < 0) { kept.push(m); i = kept.length - 1; }
+    return `[L${i + 1}]`;
+  });
+  return { text: out, kept };
+}
+
+/**
+ * Puts the protected pieces back; a mangled token ("[ L1 ]") is still found. With `unjoin`, for a character whose
+ * accent joins words with apostrophes, a piece is set apart again ("on’[L1]" becomes "on https://…").
+ */
+export function restore(text: string, kept: string[], unjoin = false): string {
+  let out = text;
+  if (unjoin) {
+    out = out
+      .replace(/([\p{L}\p{N}])[’'](?=\[\s*L\s*\d+\s*\])/gu, '$1 ')
+      .replace(/(\[\s*L\s*\d+\s*\])[’'](?=[\p{L}\p{N}])/gu, '$1 ');
+  }
+  return out.replace(/\[\s*L\s*(\d+)\s*\]/g, (m, n: string) => kept[Number(n) - 1] ?? m);
 }

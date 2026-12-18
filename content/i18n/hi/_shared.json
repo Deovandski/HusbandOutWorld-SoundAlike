@@ -87,10 +87,6 @@
   "en": "Type something first.",
   "t": "पहले कुछ लिखें।"
  },
- "5442e2b64fa0": {
-  "en": "GitHub",
-  "t": "GitHub"
- },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "मेनू"
@@ -111,10 +107,6 @@
   "en": "Tech Specs",
   "t": "तकनीकी विवरण"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "परिचय"
- },
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "सीरीज़ से और भी: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">व्राकी वेस्ट मार्च कैंपेन</a>।"
@@ -122,10 +114,6 @@
  "6ff08835f559": {
   "en": "Where the real lines come from",
   "t": "असली पंक्तियाँ कहाँ से आती हैं"
- },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "नोट्स"
  },
  "754b1602d353": {
   "en": "The voice check",
@@ -242,6 +230,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "कोई भाषा जुड़वाना चाहते हैं?"
+ },
+ "d3e5214e7928": {
+  "en": "#HusbandOutWorld",
+  "t": "#HusbandOutWorld"
  },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",

@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "พร้อมหมายเหตุว่าอาจไม่ค่อยตรง"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "ที่อยู่เว็บ แฮชแท็ก และชื่อที่เป็นตัวพิมพ์ใหญ่ เช่น JIRA จะถูกพักไว้ก่อนที่ AI จะเห็นข้อความของคุณ แล้วใส่กลับคืนทีหลัง จึงออกมาตรงตามที่คุณเขียนทุกตัว แบบที่ตอบคุณแทนที่จะพูดข้อความของคุณเป็นคำพูดของตัวเอง (ตรวจเฉพาะภาษาอังกฤษ) หรือทำส่วนที่คุณเขียนตกหล่นไป ก็ถือว่าไม่ผ่านเช่นกัน"
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "การเลือกบทพูดจริงที่ใกล้ที่สุดและการตรวจแต่ละคำตอบต้องแปลงประโยคเป็นตัวเลข ซึ่งเร็วและเล็ก (ประมาณ 23 MB) โมเดลตัวใหญ่ทำหน้าที่เขียนอย่างเดียว ในหน้าที่แปลแล้ว จะเป็นโมเดลที่อ่านได้ทุกภาษาที่เว็บไซต์มี (ประมาณ 120 MB) และบทพูดจริงมาจากการแปลหนังสือเป็นภาษานั้น"
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "ฟังดูเหมือนตัวละครไหม?"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "ตัดประโยคที่เติมเรื่องเข้ามา แล้วหยุดที่ความยาวพอ ๆ กับข้อความของคุณ"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "พูดในฐานะคุณและเก็บทุกประเด็นไว้ไหม"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "โค้ดอยู่บน <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> การตรวจน้ำเสียงอยู่ใน <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a> และคลังบทพูดอยู่ใน <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>"
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "หยุดเมื่อมีการพูดซ้ำ ตัดประโยคที่เติมเรื่องหรือมาจากหนังสือออก แล้วหยุดที่ความยาวพอ ๆ กับข้อความของคุณ"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "เกิดอะไรขึ้นกับแต่ละแบบ"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "ก่อนการตรวจ แต่ละแบบจะถูกตัดแต่งให้อยู่กับสิ่งที่คุณเขียน ประโยคจะถูกตัดออกถ้าเอ่ยถึงคนหรือสถานที่ในเรื่องที่ข้อความของคุณไม่ได้เอ่ยถึง ถ้าไม่ตรงกับส่วนไหนของข้อความคุณเลย หรือถ้าแค่บอกว่าข้อความของคุณขาดไป ประโยคจะถูกตัดออกด้วยถ้าส่งประโยคของคุณกลับมาเหมือนเดิม หรือตรงกับบทพูดในหนังสือ ไม่ว่าจะสั้นแค่ไหน และแบบนั้นจะหยุดที่ประโยคแรกที่พูดซ้ำประโยคก่อนหน้า จากนั้นแบบนั้นจะหยุดที่ความยาวพอ ๆ กับข้อความของคุณ บทพูดจริงที่ให้ AI ดูก็ถูกตัดชื่อในเรื่องออกด้วย เพื่อให้มันเลียนแบบวิธีพูดของตัวละคร ไม่ใช่เหตุการณ์ในหนังสือ"
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "ติดป้ายว่าเป็นงานเขียนใหม่ พร้อมบทพูดที่ AI ได้เห็น"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "ก่อนการตรวจ แต่ละแบบจะถูกตัดแต่งให้อยู่กับสิ่งที่คุณเขียน ประโยคจะถูกตัดออกถ้าเอ่ยถึงคนหรือสถานที่ในเรื่องที่ข้อความของคุณไม่ได้เอ่ยถึง ถ้าไม่ตรงกับส่วนไหนของข้อความคุณเลย หรือถ้าแค่บอกว่าข้อความของคุณขาดไป จากนั้นแบบนั้นจะหยุดที่ความยาวพอ ๆ กับข้อความของคุณ บทพูดจริงที่ให้ AI ดูก็ถูกตัดชื่อในเรื่องออกด้วย เพื่อให้มันเลียนแบบวิธีพูดของตัวละคร ไม่ใช่เหตุการณ์ในหนังสือ"
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "ลบทั้งหมดนี้"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "ไม่ตอบโต้คุณ ไม่ทำอะไรตกหล่น"
  },
  "e8551600cddd": {
   "en": "Did one pass?",

@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "여러분의 컴퓨터에서 돌아가는 AI 모델이 다시 써요. WebGPU를 지원하는 최신 브라우저(데스크톱 Chrome이나 Edge, 또는 Safari 26)와 약 1GB의 한 번뿐인 다운로드가 필요해요."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>의 캐릭터를 고르고 뭔가를 입력하면, 그 캐릭터의 말투와 단어와 거친 정도로 돌려받을 수 있어요. 모든 것이 여러분의 브라우저에서 실행돼요: 입력한 내용은 어디에도 보내지지 않아요."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "큰 모델일수록 말투를 더 잘 따라 하지만 다운로드가 더 크고 더 강한 그래픽 카드가 필요해요. 표준 모델은 최근 몇 년 사이의 노트북 대부분에 맞아요."
@@ -46,10 +50,6 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "말해 줘"
- },
- "3c769675cd0f": {
-  "en": "Pilot",
-  "t": "시범"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -103,6 +103,10 @@
   "en": "Itanema came from a poor childhood, and with the help of her father, Sinoi, she became a maid at Sanbi's castle.",
   "t": "이타네마는 가난한 어린 시절을 보냈고, 아버지 시노이의 도움으로 산비 성의 메이드가 되었다."
  },
+ "87ac1d2168a9": {
+  "en": "LLM Experiment",
+  "t": "LLM 실험"
+ },
  "8ce6e86172f4": {
   "en": "What should they say?",
   "t": "뭐라고 말하게 할까요?"
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "히로미는 간듀에서 나고 자랐지만, 그의 마음은 어린 시절 그림책에서 본 넓고 푸른 바다를 늘 그리워했다. 세계를 탐험하기 시작하자 방랑벽이 너무 강해져서 같은 곳에서 그를 두 번 보기란 쉽지 않다!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "GitHub 소스"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "이 웹사이트에는 쿠키도, 분석도, 광고도 없습니다. GitHub Pages에서 호스팅하므로 페이지를 보낼 때 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a>가 여러분의 IP 주소를 보게 됩니다. 질문은 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub 이슈</a>로 남겨 주세요."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "에이리는 최근 어머니 코에마의 뒤를 이어 산비의 새 킹 메이드로 뽑혔다. 그녀는 어머니가 남긴 큰 신발을 채울 뿐만 아니라, 다음 킹 메이드가 채워야 할 만큼 훨씬 더 크게 만들겠다고 모두에게 말한다."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "에오리는 산비의 셋째 공주이자 공주들 중 가장 영리하다."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "<a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>의 캐릭터를 고르고 뭔가를 입력하면, 그 캐릭터의 말투와 단어와 거친 정도로 돌려받을 수 있어요. 모든 것이 여러분의 브라우저에서 실행돼요: 입력한 내용은 어디에도 보내지지 않아요."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> 방문하기"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

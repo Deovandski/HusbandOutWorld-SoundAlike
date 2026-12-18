@@ -207,6 +207,10 @@
   "en": "with a note that it may be off",
   "t": "ずれているかもしれないという注意つきで"
  },
+ "8ffa65e4520a": {
+  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "ウェブアドレス、ハッシュタグ、JIRA のような大文字の名前は、AI があなたの文を見る前によけておき、あとで戻すので、あなたが書いたとおりに出てきます。あなたの文を自分の言葉として言わずにあなたに答えている試み（英語のみチェック）や、あなたが書いたことの一部を抜かした試みも不合格です。"
+ },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "いちばん近い本物のセリフを選んだり、それぞれの答えをチェックしたりするには、文を数値に変える必要があります。これは速くて小さく済みます（約 23 MB）。大きいモデルは書くだけです。翻訳されたページでは、サイトが提供するすべての言語を読めるモデル（約 120 MB）を使い、本物のセリフはその言語に翻訳された本から取ります。"
@@ -227,9 +231,9 @@
   "en": "Does it sound like the character?",
   "t": "キャラクターらしく聞こえる？"
  },
- "960c2a5faa3c": {
-  "en": "drop sentences that add story, then stop at about your length",
-  "t": "物語を足した文を消し、だいたい同じ長さで止める"
+ "95f81f6b7646": {
+  "en": "Does it speak as you and keep every point?",
+  "t": "あなたとして話し、要点をすべて残している？"
  },
  "99b339f897e5": {
   "en": "Left out for now",
@@ -279,9 +283,17 @@
   "en": "The code is on <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a>. The voice check is in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>, and the line bank in <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a>.",
   "t": "コードは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike\" data-astro-cid-mlhdqss3=\"\">GitHub</a> にあります。話し方チェックは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/src/scripts/soundalike/voice.ts\" data-astro-cid-mlhdqss3=\"\">voice.ts</a>、セリフのデータは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/tools/linebank.ts\" data-astro-cid-mlhdqss3=\"\">linebank.ts</a> にあります。"
  },
+ "ad4dad38d283": {
+  "en": "stop at a repeat, drop sentences that add story or come from the books, then stop at about your length",
+  "t": "くり返しで止め、物語を足した文や本から来た文を消し、だいたい同じ長さで止める"
+ },
  "add8a2c188c0": {
   "en": "What happens to each try",
   "t": "それぞれの試みに何が起きるか"
+ },
+ "b09b66c19b9f": {
+  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. A sentence also goes if it hands back one of yours or matches a line from the books, however short, and the try stops at the first sentence that repeats an earlier one. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
+  "t": "チェックの前に、それぞれの試みはあなたが書いた内容に合わせて削られます。あなたの文にない物語の人物や場所の名前が出てくる文、あなたの文のどこにも合わない文、あなたの文が途中で終わっていると言うだけの文は消えます。あなたの文をそのまま返す文や、本のセリフと一致する文も、どれだけ短くても消えます。前の文をくり返す最初の文が出たところで、試みは止まります。そのあと、試みはあなたの文とだいたい同じ長さで止まります。AI に見せる本物のセリフからも物語の名前を抜いておくので、AI がまねるのはキャラクターの話し方で、本の中で起きたことではありません。"
  },
  "b1362e4923e0": {
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
@@ -294,10 +306,6 @@
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
   "t": "新しく書いたものと明記し、見せられたセリフも一緒に"
- },
- "be7c9d7f0111": {
-  "en": "Before the check, each try is trimmed to what you wrote. A sentence goes if it names people or places from the story that your text doesn't, if it matches no part of your text, or if it only remarks that your text stops short. Then the try stops at about the length of your text. The real lines the AI is shown have their story names taken out too, so it copies how the character talks, not what happened in the books.",
-  "t": "チェックの前に、それぞれの試みはあなたが書いた内容に合わせて削られます。あなたの文にない物語の人物や場所の名前が出てくる文、あなたの文のどこにも合わない文、あなたの文が途中で終わっていると言うだけの文は消えます。そのあと、試みはあなたの文とだいたい同じ長さで止まります。AI に見せる本物のセリフからも物語の名前を抜いておくので、AI がまねるのはキャラクターの話し方で、本の中で起きたことではありません。"
  },
  "bead53d9de3a": {
   "en": "Three more tries",
@@ -390,6 +398,10 @@
  "e64289fb05bc": {
   "en": "removes all of it",
   "t": "すべて削除される"
+ },
+ "e7fdd73be5a2": {
+  "en": "no talking back to you, nothing left out",
+  "t": "あなたに言い返さない、何も抜かさない"
  },
  "e8551600cddd": {
   "en": "Did one pass?",
