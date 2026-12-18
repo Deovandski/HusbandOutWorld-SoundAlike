@@ -167,6 +167,10 @@
   "en": "characters",
   "t": "nhân vật"
  },
+ "afba3a27f357": {
+  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
+  "t": "Lần này AI không viết được gì. Bấm nút để thử lại; nếu chuyện này cứ lặp lại, một kích thước mô hình nhỏ hơn có thể giúp ích."
+ },
  "b26701674be9": {
   "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
   "t": "Mô hình AI không chạy được trên card đồ họa của máy tính này. Kích thước mô hình nhỏ hơn có thể chạy được. (%error%)"
@@ -247,10 +251,6 @@
   "en": "Finding lines that fit…",
   "t": "Đang tìm câu thoại phù hợp…"
  },
- "e0aa31a2732c": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "Được làm với sự hỗ trợ của AI từ bản gốc của tác giả: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">công bố về AI</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Quyền riêng tư</a>."
- },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Cài đặt ứng dụng"
@@ -262,6 +262,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "Trang sẽ không đặt câu đó vào miệng nhân vật. Hãy thử từ khác."
+ },
+ "f18f99ccf3e0": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
+  "t": "Được làm với sự hỗ trợ của AI từ bản gốc của tác giả: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">công bố về AI</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Quyền riêng tư</a>."
  },
  "fa893d87e1fa": {
   "en": "Clean",

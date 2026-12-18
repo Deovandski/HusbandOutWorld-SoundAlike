@@ -102,7 +102,7 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
     <footer>
       <p>More from the series: {SISTER_SITES.map((s, i) => <>{i > 0 && ' · '}<a href={s.href}>{s.label}</a></>)}.</p>
       <p>Made by <a href="https://github.com/Deovandski">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT license</a>.</p>
-      <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('#privacy')}>Privacy</a>.</p>
+      <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('privacy/')}>Privacy</a>.</p>
       <p translate="no"><a href={url('llms.txt')}>llms.txt</a> · <a href={url('llms-full.txt')}>llms-full.txt</a></p>
     </footer>
   </div>

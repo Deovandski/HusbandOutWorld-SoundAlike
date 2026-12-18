@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "さらに 3 回"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "モデルは <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> から、グラフィックカードでモデルを動かすコードは GitHub から取得するので、ダウンロードの際にはこれらのサービスにあなたの IP アドレスが伝わります。それ以外のことはすべて<a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">プライバシー</a>のページにあります。"
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "後のアークは未出版のメモなので、一切読みません：ネタバレなしです。原作の本のセリフが変わると、リストをもう一度確認するまでビルドが止まるので、変わったセリフが気づかれないままサイトに載ることはありません。"
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "いちばん良いものを表示"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "モデルは <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> から、グラフィックカードでモデルを動かすコードは GitHub から取得するので、ダウンロードの際にはこれらのサービスにあなたの IP アドレスが伝わります。それ以外のことはすべて<a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">プライバシー</a>の欄にあります。"
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

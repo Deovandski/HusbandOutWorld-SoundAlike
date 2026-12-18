@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "언어와 글자 크기 선택은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 여러분의 기기 밖으로 나가지 않습니다."
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "키베: 뾰족한 은발에 긴 파란색과 검은색 줄무늬 코트를 입은 남자."
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "여러분의 말을, 책 속 캐릭터가 말하듯이"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "소라: 검은색과 파란색 메이드 드레스에 검은 부츠를 신은, 짧은 빨간 머리의 젊은 여성."
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "아루키아는 포웨이와 산비 왕국 사이 길에 있는 큰 다리를 중심으로 생긴 마을 출신이다. 더 나은 삶을 찾아, 그녀는 고생 끝에 가장 큰 교차로가 있는 도시로 왔다!"
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "에오리: 노란 띠를 두른 파란 민소매 드레스에 노란 양말을 신은, 긴 보라색 머리의 젊은 여성."
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "여러분의 컴퓨터에서 돌아가는 AI 모델이 다시 써요. WebGPU를 지원하는 최신 브라우저(데스크톱 Chrome이나 Edge, 또는 Safari 26)와 약 1GB의 한 번뿐인 다운로드가 필요해요."
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "마이아라: 긴 짙은 포니테일에 파란 옷 위로 갈색 조끼를 입은 여성."
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "해리 #1: 빨간 별이 그려진 흰 반바지 차림에 맨발인 해리의 앞모습과 뒷모습."
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "해리는 우리 세계 서쪽 어딘가에서 태어난 이방인이다. 평범한 삶을 살다가 심장마비로 쓰러져 죽었다."
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "AI가 캐릭터에 대해 받은 내용"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "입력한 내용은 이 브라우저 안에만 있어요. AI 모델은 여러분의 컴퓨터에서 돌아가므로, 여러분의 글은 어떤 서버에도 보내지지 않아요."
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "연결 없이도 열리도록, 사이트는 방문한 페이지의 사본을 스타일과 스크립트와 함께 브라우저 저장소에 보관해요. 이미지는 절대 저장하지 않아요. 사본은 여러분의 기기에만 있고 어디에도 보내지지 않으며, 사이트 데이터를 지우면 함께 지워져요."
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "이타지바: 파란색과 노란색 비늘 무늬 튜닉에 흰 망토를 걸친 짙은 파란 머리의 남자."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "마이아라는 일란성 쌍둥이 자매인 야카밍과 똑같아 보인다. 무례한 말투까지도. 사실, 그녀는 야카밍보다 훨씬 더 무례하고 뻔뻔한 것 같다."
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "네페르테리: 금색 어깨 장식이 달린 몸에 붙는 짙은 파란 가운을 입은, 긴 짙은 웨이브 머리의 여성."
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "에이리: 파란 두건을 쓰고 파란색과 노란색 프릴 드레스를 입은 금발 젊은 여성."
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "카이아나, 일명 “재치 있는 백색 시전자”—카이아나는 사람들이 자기를 그렇게 알아주길 바란다. 사람들 머릿속에 박히게 하려고 제복에 “QWWC”라고 수까지 놓았다."
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "이 웹사이트에는 쿠키도, 분석도, 광고도 없습니다. GitHub Pages에서 호스팅하므로 페이지를 보낼 때 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a>가 여러분의 IP 주소를 보게 됩니다. 질문은 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub 이슈</a>로 남겨 주세요."
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "카이나: 흰 마녀 모자와 흰 옷을 입은 금발 여성. 커다란 초록 지팡이를 들고 다리에 주머니를 차고 있다."
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "이타지바는 오랫동안 산비를 다스려 온 왕이다. 그는 늘 하던 대로 직설적인 방식으로 백성을 돌보면서 하루하루 사는 걸 즐긴다. 중요한 건 어떻게 했느냐가 아니라 무엇을 했느냐니까—결국 사람들이 기억하는 건 그거니까."
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "시노이: 파이프를 문 회색 머리 노인. 파란 무늬 조끼와 바지를 입고 있다."
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "큼: 강한 그래픽 카드용, 더 큰 다운로드"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "히로미: 털 깃이 달린 초록색과 빨간색 갑옷을 입고 창을 든 근육질 거인 전사. 옆에 방패와 낫창이 있다."
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "니나는 몸집이 가장 작지만, 에너지가 그걸 넘치도록 보상한다—어머니 네페르테리로서는 못마땅한 일이지만."
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "AI가 하고 있는 일"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "모델 크기"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "오로라: 검은색과 파란색 코르셋 드레스에 부츠를 신고 넓은 빨간 모자를 쓴 글래머러스한 여성."
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "아크 1의 아루키아: 갈색 머리 젊은 여성의 두 가지 차림. 검은색과 파란색 메이드 드레스, 그리고 보라색 치마에 캐주얼한 파란 상의."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "작음: 오래되었거나 약한 그래픽 카드용"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "모델은 그렇다고 적힌 버튼을 누른 뒤에만 다운로드돼요. 모델은 <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a>(모델 파일)와 GitHub(그래픽 카드에서 AI 모델을 돌리는 코드)에서 오므로, 다운로드할 때 이 서비스들이 여러분의 IP 주소를 보게 돼요. 두 번 다운로드하지 않도록 브라우저가 모델을 이 사이트의 저장소에 보관하고, 사이트 데이터를 지우면 함께 지워져요."
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "말투에 대한 작가의 메모, 스타일 규칙, 거친 말 수준이에요. AI 모델이 여러분의 글보다 먼저 받은 그대로예요."
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "거친 정도: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">무례함</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "가비로: 머리에 파란 줄이 있는 대머리 노인. 짙은 후드 로브를 입고 지팡이를 짚고 있으며, 물고기 아이콘 메모가 있다."
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "에오리는 산비의 셋째 공주이자 공주들 중 가장 영리하다."
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "니나: 파란 소매의 분홍 로브를 입은 연보라색 머리의 작은 소녀."
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> 방문하기"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "키베는 고아원에서 자랐고, 가비로의 제자가 되면서 무에서 올라설 기회를 얻었다. 다소 무심한 태도 때문에 거칠어 보일 수도 있지만, 일은 해낸다—“엄밀히 말하면 끝냈다”는 식으로."
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "이타네마: 검은색과 파란색 드레스에 긴 부츠를 신은, 긴 검은 머리의 창백한 여성."
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",

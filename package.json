@@ -16,7 +16,8 @@
     "i18n": "node tools/i18n.ts",
     "init": "node tools/init.ts",
     "test": "node --test tests/*.test.ts",
-    "lines": "node tools/linebank.ts"
+    "lines": "node tools/linebank.ts",
+    "portraits": "node tools/portraits.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

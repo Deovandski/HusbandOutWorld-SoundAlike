@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "你在“语言”和“文字大小”中的选择只保存在这个浏览器里，方便网站下次记住。它们不会离开你的设备。"
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "基贝：一个留着竖起的银发、身穿蓝黑条纹长外套的男人。"
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "你的话，用书中角色的口吻说出来"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "索拉：一位留着红色短发、身穿黑蓝色女仆裙和黑色靴子的年轻女子。"
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "阿露琪娅来自福威与桑比王国之间路上一座围绕大桥建起的村子。为了寻求更好的生活，她历尽艰辛来到了拥有最大十字路口的城市！"
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "埃奥丽：一位留着紫色长发的年轻女子，身穿系黄色腰带的蓝色无袖连衣裙，穿着黄色袜子。"
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "改写由运行在你自己电脑上的 AI 模型完成。它需要支持 WebGPU 的新版浏览器（桌面版 Chrome 或 Edge，或 Safari 26），并且需要一次性下载约 1 GB。"
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "迈阿拉：一个扎着深色长马尾的女人，在蓝色服装外面穿着棕色背心。"
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "哈利 #1：哈利的正面和背面，赤着脚，穿着带红星的白色短裤。"
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "哈利是一个出生在我们世界西部某处的陌生人。他一直过着平凡的生活，直到心脏病发作，倒地身亡。"
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "AI 收到的角色说明"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "你输入的内容会留在这个浏览器里。AI 模型在你自己的电脑上运行，所以你的文字永远不会被发送到任何服务器。"
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "为了能在没有网络时打开，本站会把你访问过的页面连同它们的样式和脚本一起保存在浏览器的存储空间里。图片从不保存。这些副本留在你的设备上，永远不会被发送到任何地方；清除本站数据就会删除它们。"
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "伊塔吉巴：一个深蓝色头发的男人，穿着蓝黄色鳞纹束腰外衣，披着白色斗篷。"
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "迈阿拉看起来和她的同卵姐妹娅卡敏一模一样，包括那口粗鲁的说话方式。实际上，她似乎比娅卡敏还要粗鲁放肆得多。"
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "奈菲尔特丽：一位留着深色长卷发的女人，身穿带金色肩饰的修身深蓝色长礼服。"
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "艾莉：一位戴着蓝色兜帽、身穿蓝黄色荷叶边连衣裙的金发年轻女子。"
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "凯阿娜，又名“机智的白色施法者”——这是凯阿娜希望你记住她的称号。她甚至把“QWWC”缝在制服上，好让这个名字刻进人们的脑子里。"
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "本网站没有 Cookie、没有统计分析，也没有广告。网站托管在 GitHub Pages 上，因此 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> 在向你发送页面时会看到你的 IP 地址。有问题请到 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>。"
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "凯娜：一位戴着白色女巫帽、身穿白色服装的金发女子，拿着一根绿色大法杖，腿上挂着小包。"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "伊塔吉巴是桑比在位多年的国王。他喜欢过一天算一天，同时以一贯直截了当的方式关心他的人民，因为重要的是你做了什么，而不是你怎么做的——毕竟，那才是人们最终记住的东西。"
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "西诺伊：一个叼着烟斗的灰发老人，穿着蓝色花纹背心和长裤。"
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "大：适合强劲的显卡，下载量更大"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "弘美：一位身穿带毛皮领子的绿红色盔甲、肌肉发达的巨人战士，手持长矛，身旁放着盾牌和镰枪。"
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "妮娜个头最小，但她的精力绰绰有余地弥补了这一点——这让她的母亲奈菲尔特丽很是头疼。"
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "AI 正在做什么"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "模型大小"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "奥萝拉：一个身材丰满的女人，身穿黑蓝色紧身胸衣裙和靴子，戴着宽边红帽。"
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "第 1 弧的阿露琪娅：一位棕发年轻女子的两套服装，一套黑蓝色女仆裙，一套休闲的蓝色上衣配紫色裙子。"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "小：适合较旧或较弱的显卡"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "只有在你按下写明要下载的按钮之后，才会下载模型。模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a>（模型文件）和 GitHub（在你的显卡上运行 AI 模型的代码），所以下载时这些服务会看到你的 IP 地址。浏览器会把模型保存在本站的存储空间里，这样你就不用下载两次；清除本站数据就会删除它们。"
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "作者对其说话方式的笔记、风格规则和粗俗程度，和 AI 模型在读到你的文字之前收到的一模一样。"
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "粗俗程度：<span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">粗鲁</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "加比罗：一个头上有蓝色条纹的光头老人，身穿深色连帽长袍，拄着拐杖，附有一个鱼形图标的注释。"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "埃奥丽是桑比的三公主，也是几位公主里最聪明的一个。"
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "妮娜：一个留着淡紫色头发、身穿蓝袖粉色长袍的小女孩。"
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "访问 <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "基贝在孤儿院长大，通过成为加比罗的学徒，得到了一个从一无所有中崛起的机会。他有些疏离的举止可能会显得粗鲁，但他会把工作完成——以“技术上算是完成了”的那种方式。"
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "伊塔内玛：一个留着黑色长发的苍白女人，身穿黑蓝色连衣裙和高筒靴。"
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",

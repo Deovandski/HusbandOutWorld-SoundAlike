@@ -167,6 +167,10 @@
   "en": "characters",
   "t": "personaggi"
  },
+ "afba3a27f357": {
+  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
+  "t": "Questa volta l'IA non ha scritto niente. Premi il pulsante per riprovare; se continua a succedere, una dimensione del modello più piccola può aiutare."
+ },
  "b26701674be9": {
   "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
   "t": "Il modello di IA non è riuscito a funzionare sulla scheda grafica di questo computer. Una dimensione del modello più piccola potrebbe funzionare. (%error%)"
@@ -247,10 +251,6 @@
   "en": "Finding lines that fit…",
   "t": "Cerco le battute adatte…"
  },
- "e0aa31a2732c": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "Realizzato con l'aiuto dell'IA a partire dagli originali dell'autore: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">dichiarazione sull'IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>."
- },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Installa app"
@@ -262,6 +262,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "Il sito non mette queste parole in bocca a un personaggio. Prova con parole diverse."
+ },
+ "f18f99ccf3e0": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
+  "t": "Realizzato con l'aiuto dell'IA a partire dagli originali dell'autore: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">dichiarazione sull'IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>."
  },
  "fa893d87e1fa": {
   "en": "Clean",

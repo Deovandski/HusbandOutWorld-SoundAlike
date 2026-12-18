@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Model dimuat turun hanya selepas anda menekan butang yang menyatakannya. Ia datang daripada <a href=\"https://huggingface.co/\">Hugging Face</a> (fail model) dan GitHub (kod yang menjalankan model AI pada kad grafik anda), jadi perkhidmatan tersebut melihat alamat IP anda semasa anda memuat turun. Pelayar menyimpan model dalam storan laman ini supaya anda tidak memuat turunnya dua kali; mengosongkan data laman ini akan membuangnya."
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "Privasi · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "Apa yang HusbandOutWorld Sound-Alike simpan dan hantar: tiada kuki, tiada analitik, dan teks anda tidak pernah meninggalkan pelayar anda."
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "Laman web ini tiada kuki, tiada analitik dan tiada iklan. Ia dihoskan di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP anda apabila menghantar halaman kepada anda. Soalan boleh dihantar ke <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">isu GitHub</a>."
+ }
+}

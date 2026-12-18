@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Tus elecciones de Idioma y Tamaño del texto se guardan solo en este navegador, para que el sitio las recuerde la próxima vez. Nunca salen de tu dispositivo."
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "Kibe: un hombre de pelo plateado de punta con un largo abrigo a rayas azules y negras."
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "Tus palabras, como las diría un personaje de los libros"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "Sora: una joven de pelo corto y rojo con un vestido de criada negro y azul y botas negras."
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "Arukia viene de una aldea construida alrededor de un gran puente en el camino entre Forway &amp; el Reino de Sanbi. Buscando una vida mejor, se abrió paso a duras penas hasta la ciudad con el mayor cruce de caminos de todos."
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "Eori: una joven de pelo largo y morado con un vestido azul sin mangas, una faja amarilla y calcetines amarillos."
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Un modelo de IA que funciona en tu propio ordenador hace la reescritura. Necesita un navegador reciente con WebGPU (Chrome o Edge de escritorio, o Safari 26) y una descarga única de aproximadamente 1 GB."
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "Maiara: una mujer con una larga coleta oscura y un chaleco marrón sobre ropa azul."
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "Harry #1: Harry de frente y de espaldas, descalzo, con pantalones cortos blancos con estrellas rojas."
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "Harry es un desconocido nacido en algún lugar de la parte occidental de nuestro mundo. Llevaba una vida corriente hasta que sufrió un infarto y cayó muerto."
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "Lo que se le dijo a la IA sobre el personaje"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "Lo que escribes se queda en este navegador. Los modelos de IA funcionan en tu propio ordenador, así que tu texto nunca se envía a ningún servidor."
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "Para abrirse sin conexión, el sitio guarda copias de las páginas que visitas, con sus estilos y scripts, en el almacenamiento de tu navegador. Las imágenes nunca se guardan. Las copias se quedan en tu dispositivo y nunca se envían a ningún sitio; borrar los datos del sitio las elimina."
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "Itagiba: un hombre de pelo azul oscuro con una túnica azul y amarilla con patrón de escamas y una capa blanca."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "Maiara parece igual que su hermana gemela idéntica, Yacamim, incluida su forma de hablar maleducada. De hecho, parece mucho más maleducada y descarada que Yacamim."
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "Neferteri: una mujer de pelo largo, oscuro y ondulado con un vestido ajustado azul oscuro y hombreras doradas."
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "Eiri: una joven rubia con capucha azul y un vestido azul y amarillo con volantes."
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "Kaiana, alias «Quick-Witted White Caster», es como Kaiana quiere que la conozcas. Llegó a coserse «QWWC» en el uniforme para que se le quedara grabado a la gente."
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "Este sitio no tiene cookies, ni analíticas, ni anuncios. Está alojado en GitHub Pages, así que <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> ve tu dirección IP cuando te envía la página. Las preguntas, en las <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">incidencias de GitHub</a>."
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "Kaina: una mujer rubia con sombrero de bruja blanco y ropa blanca, con un gran bastón verde y bolsas en las piernas."
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "Itagiba es el rey de Sanbi desde hace mucho. Le gusta vivir el día a día mientras cuida de su gente con su franqueza habitual, porque lo que importa es lo que hiciste, no cómo lo hiciste; al fin y al cabo, eso es lo que la gente recuerda."
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "Sinoi: un anciano de pelo gris con una pipa, con chaleco y pantalones azules estampados."
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "Grande: para tarjetas gráficas potentes, descarga más grande"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "Hiromi: un guerrero gigante y musculoso con armadura verde y roja y cuello de piel, con una lanza, y un escudo y una lanza-guadaña al lado."
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "Nina es la más pequeña de tamaño, pero su energía lo compensa con creces, para disgusto de su madre, Neferteri."
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "Lo que está haciendo la IA"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "Tamaño del modelo"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "Aurora: una mujer con curvas con un vestido corsé negro y azul y botas, con un sombrero rojo de ala ancha."
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "Arukia en el Arco 1: dos conjuntos de una joven de pelo castaño, un vestido de criada negro y azul y un top azul informal con falda morada."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Pequeño: para tarjetas gráficas antiguas o menos potentes"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "Los modelos solo se descargan después de que pulses un botón que lo dice. Vienen de <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (los archivos de los modelos) y de GitHub (el código que ejecuta el modelo de IA en tu tarjeta gráfica), así que esos servicios ven tu dirección IP cuando descargas. El navegador guarda los modelos en el almacenamiento de este sitio para que no los descargues dos veces; borrar los datos del sitio los elimina."
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "Las notas del autor sobre cómo habla, sus reglas de estilo y el nivel de grosería, tal como las recibió el modelo de IA antes de tu texto."
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "Nivel de grosería: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Grosero</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "Gabiro: un anciano calvo con una franja azul en la cabeza, con una túnica oscura con capucha, apoyado en un bastón, con una nota con un icono de pez."
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori es la tercera princesa de Sanbi y la más avispada del grupo."
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "Nina: una niña pequeña de pelo lavanda con una túnica rosa de mangas azules."
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "Visitar <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "Kibe se crio en un orfanato y tuvo la oportunidad de salir de la nada al convertirse en aprendiz de Gabiro. Su comportamiento un tanto distante puede parecer brusco, pero hace el trabajo, del tipo «técnicamente está hecho»."
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "Itanema: una mujer pálida de pelo largo y negro con un vestido negro y azul y botas altas."
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",

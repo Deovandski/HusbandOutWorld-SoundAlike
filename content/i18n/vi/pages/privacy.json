@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Các mô hình chỉ được tải xuống sau khi bạn bấm nút ghi rõ điều đó. Chúng đến từ <a href=\"https://huggingface.co/\">Hugging Face</a> (các tệp mô hình) và GitHub (mã chạy mô hình AI trên card đồ họa của bạn), nên các dịch vụ đó thấy địa chỉ IP của bạn khi bạn tải xuống. Trình duyệt lưu các mô hình trong bộ nhớ của trang này để bạn không phải tải hai lần; xóa dữ liệu của trang sẽ xóa chúng."
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "Quyền riêng tư · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "HusbandOutWorld Sound-Alike lưu và gửi những gì: không cookie, không phân tích, và văn bản của bạn không bao giờ rời khỏi trình duyệt của bạn."
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "Trang web này không có cookie, không có phân tích và không có quảng cáo. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn. Có câu hỏi xin gửi vào <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>."
+ }
+}

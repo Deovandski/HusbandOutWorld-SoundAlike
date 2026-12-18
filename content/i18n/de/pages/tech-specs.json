@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "Drei weitere Versuche"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "Die Modelle kommen von <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> und der Code, der sie auf deiner Grafikkarte ausführt, von GitHub, deshalb sehen diese Dienste beim Download deine IP-Adresse. Alles Weitere steht auf der Seite <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Datenschutz</a>."
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Die späteren Arcs sind unveröffentlichte Notizen, deshalb werden sie nie gelesen: keine Spoiler. Wenn sich ein Satz aus dem Buch im Original ändert, stoppt der Build, bis die Liste erneut geprüft ist, sodass ein geänderter Satz nie unbemerkt auf die Seite kommt."
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "Zeig den besten"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "Die Modelle kommen von <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> und der Code, der sie auf deiner Grafikkarte ausführt, von GitHub, deshalb sehen diese Dienste beim Download deine IP-Adresse. Alles Weitere steht im Abschnitt <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Datenschutz</a>."
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

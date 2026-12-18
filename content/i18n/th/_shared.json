@@ -167,6 +167,10 @@
   "en": "characters",
   "t": "ตัวละคร"
  },
+ "afba3a27f357": {
+  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
+  "t": "รอบนี้ AI ไม่ได้เขียนอะไรออกมาเลย กดปุ่มเพื่อลองอีกครั้ง ถ้ายังเป็นแบบนี้อยู่ ลองเลือกขนาดโมเดลที่เล็กลงอาจช่วยได้"
+ },
  "b26701674be9": {
   "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
   "t": "โมเดล AI รันบนการ์ดจอของคอมพิวเตอร์เครื่องนี้ไม่ได้ โมเดลขนาดเล็กกว่าอาจใช้ได้ (%error%)"
@@ -247,10 +251,6 @@
   "en": "Finding lines that fit…",
   "t": "กำลังหาบทพูดที่เข้ากัน…"
  },
- "e0aa31a2732c": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
-  "t": "สร้างขึ้นด้วยความช่วยเหลือของ AI จากผลงานต้นฉบับของผู้เขียน: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">การเปิดเผยการใช้ AI</a> <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">ความเป็นส่วนตัว</a>"
- },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "ติดตั้งแอป"
@@ -262,6 +262,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "เว็บไซต์นี้จะไม่ให้ตัวละครพูดแบบนั้น ลองใช้คำอื่นดู"
+ },
+ "f18f99ccf3e0": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
+  "t": "สร้างขึ้นด้วยความช่วยเหลือของ AI จากผลงานต้นฉบับของผู้เขียน: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">การเปิดเผยการใช้ AI</a> <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">ความเป็นส่วนตัว</a>"
  },
  "fa893d87e1fa": {
   "en": "Clean",

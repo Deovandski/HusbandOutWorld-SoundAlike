@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "Model hanya diunduh setelah Anda menekan tombol yang menyatakannya. Model berasal dari <a href=\"https://huggingface.co/\">Hugging Face</a> (file model) dan GitHub (kode yang menjalankan model AI di kartu grafis Anda), jadi layanan itu melihat alamat IP Anda saat Anda mengunduh. Peramban menyimpan model di penyimpanan situs ini agar Anda tidak mengunduhnya dua kali; menghapus data situs akan menghapusnya."
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "Privasi · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "Apa yang disimpan dan dikirim HusbandOutWorld Sound-Alike: tanpa cookie, tanpa analitik, dan teks Anda tidak pernah meninggalkan browser Anda."
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "Situs web ini tidak memakai cookie, analitik, maupun iklan. Situs ini di-host di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP Anda saat mengirimkan halamannya. Pertanyaan bisa diajukan di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">isu GitHub</a>."
+ }
+}

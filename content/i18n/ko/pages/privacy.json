@@ -1,0 +1,18 @@
+{
+ "188c836b4dc5": {
+  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
+  "t": "모델은 그렇다고 적힌 버튼을 누른 뒤에만 다운로드돼요. 모델은 <a href=\"https://huggingface.co/\">Hugging Face</a>(모델 파일)와 GitHub(그래픽 카드에서 AI 모델을 돌리는 코드)에서 오므로, 다운로드할 때 이 서비스들이 여러분의 IP 주소를 보게 돼요. 두 번 다운로드하지 않도록 브라우저가 모델을 이 사이트의 저장소에 보관하고, 사이트 데이터를 지우면 함께 지워져요."
+ },
+ "5bb41caa0193": {
+  "en": "Privacy · HusbandOutWorld Sound-Alike",
+  "t": "개인정보 · HusbandOutWorld Sound-Alike"
+ },
+ "7caf0450c6f2": {
+  "en": "What the HusbandOutWorld Sound-Alike keeps and sends: no cookies, no analytics, and your text never leaves your browser.",
+  "t": "HusbandOutWorld Sound-Alike가 저장하고 보내는 것: 쿠키 없음, 분석 없음, 여러분의 글은 브라우저 밖으로 나가지 않아요."
+ },
+ "d9fcc47ab3dc": {
+  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
+  "t": "이 웹사이트에는 쿠키도, 분석도, 광고도 없습니다. GitHub Pages에서 호스팅하므로 페이지를 보낼 때 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a>가 여러분의 IP 주소를 보게 됩니다. 질문은 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub 이슈</a>로 남겨 주세요."
+ }
+}

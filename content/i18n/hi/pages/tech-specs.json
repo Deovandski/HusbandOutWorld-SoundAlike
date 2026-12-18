@@ -311,6 +311,10 @@
   "en": "Three more tries",
   "t": "तीन और कोशिशें"
  },
+ "bf6ff56fa7d6": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "मॉडल <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> से आते हैं, और उन्हें आपके ग्राफ़िक्स कार्ड पर चलाने वाला कोड GitHub से, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। बाक़ी सब <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">निजता</a> पेज पर है।"
+ },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "बाद के आर्क अप्रकाशित नोट्स हैं, इसलिए उन्हें कभी पढ़ा नहीं जाता: कोई स्पॉइलर नहीं। अगर मूल में किताब की कोई पंक्ति बदलती है, तो सूची दोबारा जाँचे जाने तक बिल्ड रुक जाता है, ताकि कोई बदली हुई पंक्ति बिना ध्यान में आए साइट तक न पहुँचे।"
@@ -326,10 +330,6 @@
  "cbc13896e3fd": {
   "en": "Show the best one",
   "t": "सबसे अच्छी दिखाएँ"
- },
- "ce1262b6d16c": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">Privacy</a> section.",
-  "t": "मॉडल <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> से आते हैं, और उन्हें आपके ग्राफ़िक्स कार्ड पर चलाने वाला कोड GitHub से, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। बाक़ी सब <a href=\"/HusbandOutWorld-SoundAlike/#privacy\" data-astro-cid-mlhdqss3=\"\">निजता</a> वाले हिस्से में है।"
  },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",

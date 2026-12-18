@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Lựa chọn Ngôn ngữ và Cỡ chữ của bạn chỉ được lưu trong trình duyệt này, để trang web nhớ cho lần sau. Chúng không bao giờ rời khỏi thiết bị của bạn."
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "Kibe: một người đàn ông tóc bạc dựng mặc áo khoác dài sọc xanh đen."
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "Lời của bạn, theo cách một nhân vật trong truyện sẽ nói"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "Sora: một thiếu nữ tóc đỏ ngắn mặc váy hầu gái đen xanh và đi ủng đen."
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "Arukia đến từ một ngôi làng xây quanh một cây cầu lớn trên con đường giữa Forway &amp; Vương quốc Sanbi. Tìm kiếm một cuộc sống tốt hơn, cô chật vật tìm đường đến thành phố có ngã tư lớn nhất trong tất cả!"
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "Eori: một thiếu nữ tóc tím dài mặc váy xanh không tay với dải thắt lưng vàng và tất vàng."
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Một mô hình AI chạy trên chính máy tính của bạn sẽ viết lại. Bạn cần một trình duyệt mới có WebGPU (Chrome hoặc Edge trên máy tính, hoặc Safari 26) và tải xuống một lần khoảng 1 GB."
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "Maiara: một người phụ nữ buộc tóc đuôi ngựa đen dài, mặc áo gi lê nâu ngoài bộ đồ xanh."
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "Harry #1: Harry nhìn từ trước và sau, đi chân trần, mặc quần đùi trắng in sao đỏ."
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "Harry là một người lạ sinh ra ở đâu đó phía tây thế giới của chúng ta. Anh đang sống một cuộc đời tẻ nhạt thì bị đau tim và lăn ra chết."
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "Những gì AI được cho biết về nhân vật"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "Những gì bạn gõ ở lại trong trình duyệt này. Các mô hình AI chạy trên chính máy tính của bạn, nên văn bản của bạn không bao giờ được gửi đến máy chủ nào."
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "Để mở được khi không có kết nối, trang lưu bản sao của các trang bạn ghé thăm, cùng với kiểu dáng và script của chúng, trong bộ nhớ trình duyệt của bạn. Hình ảnh không bao giờ được lưu. Các bản sao ở lại trên thiết bị của bạn và không bao giờ được gửi đi đâu; xóa dữ liệu của trang sẽ xóa chúng."
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "Itagiba: một người đàn ông tóc xanh đậm mặc áo dài họa tiết vảy xanh vàng và áo choàng trắng."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "Maiara có vẻ giống hệt người chị em sinh đôi cùng trứng, Yacamim, kể cả cách ăn nói thô lỗ. Thật ra cô có vẻ còn thô lỗ và trơ tráo hơn Yacamim nhiều."
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "Neferteri: một người phụ nữ tóc đen dài gợn sóng mặc váy dạ hội xanh đậm ôm sát với miếng đệm vai vàng."
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "Eiri: một thiếu nữ tóc vàng đội mũ trùm xanh và mặc váy xếp nếp xanh vàng."
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "Kaiana hay \"Quick-Witted White Caster\" là cái tên Kaiana muốn bạn biết đến cô. Cô thậm chí còn thêu \"QWWC\" lên đồng phục để nó in sâu vào đầu mọi người."
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "Trang web này không có cookie, không có phân tích và không có quảng cáo. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn. Có câu hỏi xin gửi vào <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>."
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "Kaina: một người phụ nữ tóc vàng đội mũ phù thủy trắng và mặc đồ trắng, cầm một cây trượng xanh lớn và đeo túi đùi."
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "Itagiba là vị vua lâu năm của Sanbi. Ông thích sống từng ngày trong khi chăm lo cho dân chúng theo kiểu thẳng thắn quen thuộc, vì điều quan trọng là bạn đã làm gì, không phải làm thế nào—suy cho cùng, đó là điều mọi người nhớ đến."
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "Sinoi: một ông lão tóc bạc ngậm tẩu, mặc áo gi lê họa tiết xanh và quần."
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "Lớn: cho card đồ họa mạnh, tải xuống nhiều hơn"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "Hiromi: một chiến binh khổng lồ cơ bắp mặc giáp xanh đỏ với cổ áo lông, cầm giáo, cùng khiên và giáo lưỡi hái bên cạnh."
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "Nina nhỏ con nhất, nhưng năng lượng của cô bé bù lại thừa thãi—khiến mẹ cô, Neferteri, không vui."
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "AI đang làm gì"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "Kích thước mô hình"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "Aurora: một người phụ nữ đầy đặn mặc váy corset đen xanh và đi ủng, đội mũ đỏ rộng vành."
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "Arukia trong Arc 1: hai bộ trang phục của một cô gái trẻ tóc nâu, một bộ váy hầu gái đen xanh và một áo xanh thường ngày với váy tím."
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "Nhỏ: cho card đồ họa cũ hoặc yếu"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "Các mô hình chỉ được tải xuống sau khi bạn bấm nút ghi rõ điều đó. Chúng đến từ <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (các tệp mô hình) và GitHub (mã chạy mô hình AI trên card đồ họa của bạn), nên các dịch vụ đó thấy địa chỉ IP của bạn khi bạn tải xuống. Trình duyệt lưu các mô hình trong bộ nhớ của trang này để bạn không phải tải hai lần; xóa dữ liệu của trang sẽ xóa chúng."
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "Ghi chú của tác giả về cách nhân vật nói, các quy tắc văn phong và mức độ thô tục, đúng như mô hình AI nhận được trước văn bản của bạn."
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "Độ thô tục: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Thô lỗ</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "Gabiro: một ông lão hói đầu có một sọc xanh trên đầu, mặc áo choàng trùm đầu sẫm màu, chống gậy, kèm một ghi chú biểu tượng con cá."
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori là công chúa thứ ba của Sanbi và là công chúa sắc sảo nhất trong số họ."
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "Nina: một cô bé tóc màu oải hương mặc áo choàng hồng với tay áo xanh."
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "Ghé thăm <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "Kibe lớn lên ở trại trẻ mồ côi và có cơ hội vươn lên từ hai bàn tay trắng khi trở thành học trò của Gabiro. Thái độ có phần xa cách của anh có thể khiến người ta thấy khó chịu, nhưng anh sẽ hoàn thành công việc—theo kiểu \"về mặt kỹ thuật là xong rồi\"."
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "Itanema: một người phụ nữ da nhợt nhạt với mái tóc đen dài mặc váy đen xanh và đi bốt cao."
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",

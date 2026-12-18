@@ -15,17 +15,37 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद सिर्फ़ इसी ब्राउज़र में सेव होती है, ताकि साइट अगली बार उसे याद रखे। यह कभी आपके डिवाइस से बाहर नहीं जाती।"
  },
+ "0dd8a5de7f90": {
+  "en": "Kibe: a man with spiky silver hair in a long blue-and-black striped coat.",
+  "t": "किबे: नीले-काले धारीदार लंबे कोट में खड़े चाँदी जैसे बालों वाला एक आदमी।"
+ },
  "0e3afed95d84": {
   "en": "Your words, the way a character from the books would say them",
   "t": "आपके शब्द, जैसे किताबों का कोई पात्र उन्हें कहता"
+ },
+ "0f918b9a1ef6": {
+  "en": "Sora: a young woman with short red hair in a black-and-blue maid dress and black boots.",
+  "t": "सोरा: काली-नीली नौकरानी पोशाक और काले जूतों में छोटे लाल बालों वाली एक नौजवान औरत।"
  },
  "14602aa36653": {
   "en": "Arukia came from a village built around a large bridge in the road between Forway &amp; Sanbi Kingdom. Seeking a better life, she struggled her way to the city with the biggest crossroads of them all!",
   "t": "अरुकिया फ़ॉरवे और सनबी राज्य के बीच के रास्ते पर एक बड़े पुल के आसपास बसे गाँव से थी। बेहतर ज़िंदगी की तलाश में, उसने अपने दम पर सबसे बड़े चौराहे वाले शहर तक का रास्ता बनाया!"
  },
+ "15cecd7445f4": {
+  "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
+  "t": "एओरी: पीली बेल्ट और पीले मोज़ों के साथ बिना आस्तीन की नीली पोशाक में लंबे बैंगनी बालों वाली एक नौजवान औरत।"
+ },
  "1744c59edc47": {
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "आपके अपने कंप्यूटर पर चलने वाला एक AI मॉडल इसे दोबारा लिखता है। इसके लिए WebGPU वाला नया ब्राउज़र (डेस्कटॉप Chrome या Edge, या Safari 26) और लगभग 1 GB का एक बार का डाउनलोड चाहिए।"
+ },
+ "185b9c0fd300": {
+  "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
+  "t": "माइआरा: नीली पोशाक पर भूरी बनियान पहने लंबी गहरी चोटी वाली एक औरत।"
+ },
+ "227d28203656": {
+  "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
+  "t": "हैरी #1: हैरी आगे और पीछे से, नंगे पैर, लाल सितारों वाले सफ़ेद शॉर्ट्स में।"
  },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
@@ -43,6 +63,10 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "हैरी एक अजनबी है जो हमारी दुनिया के पश्चिमी हिस्से में कहीं पैदा हुआ। वह एक मामूली ज़िंदगी जी रहा था, जब तक उसे दिल का दौरा नहीं पड़ा और वह वहीं ढेर हो गया।"
  },
+ "2c7988767b24": {
+  "en": "What the AI was told about the character",
+  "t": "AI को किरदार के बारे में क्या बताया गया"
+ },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
   "t": "आप जो लिखते हैं वह इसी ब्राउज़र में रहता है। AI मॉडल आपके अपने कंप्यूटर पर चलते हैं, इसलिए आपका टेक्स्ट कभी किसी सर्वर पर नहीं भेजा जाता।"
@@ -59,33 +83,57 @@
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "बिना कनेक्शन के खुलने के लिए, साइट आपके देखे गए पेजों की कॉपियाँ, उनकी स्टाइल और स्क्रिप्ट के साथ, आपके ब्राउज़र के स्टोरेज में सेव करती है। तस्वीरें कभी सेव नहीं होतीं। ये कॉपियाँ आपके डिवाइस पर ही रहती हैं और कहीं नहीं भेजी जातीं; साइट का डेटा मिटाने से वे हट जाती हैं।"
  },
+ "4e7433e7ccf8": {
+  "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
+  "t": "इटागीबा: नीली-पीली, शल्कों वाले नमूने की अंगरखी और सफ़ेद लबादे में गहरे नीले बालों वाला एक आदमी।"
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "माइआरा अपनी जुड़वाँ बहन याकामिम जैसी ही लगती है, अपनी गंदी ज़ुबान समेत। असल में, वह याकामिम से कहीं ज़्यादा बदज़ुबान और मुँहफट लगती है।"
+ },
+ "527c8f4739ce": {
+  "en": "Neferteri: a woman with long dark wavy hair in a fitted dark-blue gown with gold shoulder pieces.",
+  "t": "नेफ़रटेरी: सुनहरे कंधा-पट्टों वाली चुस्त गहरी नीली पोशाक में लंबे, गहरे, लहराते बालों वाली एक औरत।"
+ },
+ "544e78f6ae0c": {
+  "en": "Eiri: a blonde young woman in a blue hood and a blue-and-yellow ruffled dress.",
+  "t": "एरी: नीली टोपी और नीली-पीली झालरदार पोशाक में एक सुनहरे बालों वाली नौजवान औरत।"
  },
  "5619551c3b35": {
   "en": "Kaiana a.k.a \"Quick-Witted White Caster\" is what Kaiana wants you to know her as. She went as far as sewing \"QWWC\" in her uniform to make it stick into people's brains.",
   "t": "काइआना, उर्फ़ \"Quick-Witted White Caster\", यही वह नाम है जिससे काइआना चाहती है कि तुम उसे जानो। उसने तो लोगों के दिमाग़ में बिठाने के लिए अपनी वर्दी पर \"QWWC\" तक सिलवा लिया।"
  },
- "56e1a38b368b": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\" data-astro-cid-lcdefpme=\"\">GitHub इश्यू</a> में पूछें।"
- },
  "57dabad4d9cc": {
   "en": "HusbandOutWorld Sound-Alike",
   "t": "HusbandOutWorld Sound-Alike"
+ },
+ "582f7a23a42f": {
+  "en": "Kaiana: a blonde woman in a white witch hat and white outfit, carrying a large green staff and leg pouches.",
+  "t": "काइना: सफ़ेद जादूगरनी टोपी और सफ़ेद पोशाक में एक सुनहरे बालों वाली औरत, एक बड़ा हरा डंडा और पैरों पर थैलियाँ लिए।"
  },
  "5d165c18a201": {
   "en": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "t": "इटागीबा लंबे समय से सनबी का राजा है। उसे अपने आम सीधे अंदाज़ में अपने लोगों का ख़याल रखते हुए दिन-ब-दिन जीना पसंद है, क्योंकि मायने यह रखता है कि तुमने क्या किया, यह नहीं कि कैसे किया—आख़िर, लोग अंत में यही याद रखते हैं।"
  },
+ "5f9bd3c88bab": {
+  "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
+  "t": "सिनोई: पाइप के साथ धूसर बालों वाला एक बूढ़ा आदमी, नमूनेदार नीली बनियान और पतलून पहने।"
+ },
  "5fc81372c024": {
   "en": "Large: for strong graphics cards, bigger download",
   "t": "बड़ा: ताक़तवर ग्राफ़िक्स कार्ड के लिए, बड़ा डाउनलोड"
  },
+ "65b7f41b6d44": {
+  "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
+  "t": "हिरोमी: फ़र के कॉलर वाले हरे-लाल कवच में एक विशाल, मांसल योद्धा, भाला पकड़े, पास में एक ढाल और एक हँसिया-भाला।"
+ },
  "671c9af13e0a": {
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "नीना क़द में सबसे छोटी है, पर उसकी ऊर्जा इसकी भरपूर भरपाई करती है—उसकी माँ नेफ़रटेरी के बड़े अफ़सोस के लिए।"
+ },
+ "6da9c7958d4d": {
+  "en": "What the AI is doing",
+  "t": "AI क्या कर रहा है"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -127,17 +175,29 @@
   "en": "Model size",
   "t": "मॉडल का आकार"
  },
+ "a331fe1295e1": {
+  "en": "Aurora: a curvy woman in a black-and-blue corset dress and boots, with a wide red hat.",
+  "t": "अरोरा: काली-नीली कॉर्सेट पोशाक और जूतों में भरे बदन वाली एक औरत, चौड़ी लाल टोपी के साथ।"
+ },
+ "a8bdbf7926eb": {
+  "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
+  "t": "आर्क 1 में अरुकिया: भूरे बालों वाली एक नौजवान औरत की दो पोशाकें, एक काली-नीली नौकरानी पोशाक और बैंगनी स्कर्ट के साथ एक आम नीला टॉप।"
+ },
  "adcaf8a3d5ef": {
   "en": "Small: for older or weaker graphics cards",
   "t": "छोटा: पुराने या कमज़ोर ग्राफ़िक्स कार्ड के लिए"
  },
- "afd1201d3bb2": {
-  "en": "The models are downloaded only after you press a button that says so. They come from <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (the model files) and GitHub (the code that runs the AI model on your graphics card), so those services see your IP address when you download. The browser saves the models in this site's storage so you don't download them twice; clearing the site's data removes them.",
-  "t": "मॉडल सिर्फ़ तब डाउनलोड होते हैं जब आप ऐसा कहने वाला बटन दबाते हैं। वे <a href=\"https://huggingface.co/\" data-astro-cid-lcdefpme=\"\">Hugging Face</a> (मॉडल फ़ाइलें) और GitHub (वह कोड जो AI मॉडल को आपके ग्राफ़िक्स कार्ड पर चलाता है) से आते हैं, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। ब्राउज़र मॉडलों को इस साइट के स्टोरेज में सेव करता है ताकि आपको उन्हें दोबारा डाउनलोड न करना पड़े; साइट का डेटा मिटाने से वे हट जाते हैं।"
+ "ae0fc478dca4": {
+  "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
+  "t": "किरदार के बोलने के ढंग पर लेखक के नोट्स, शैली के नियम और अभद्रता का स्तर, ठीक वैसे ही जैसे AI मॉडल को आपके पाठ से पहले मिले।"
  },
  "b22f667e73b7": {
   "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">Rude</span>",
   "t": "फूहड़पन: <span id=\"sa-crude-name\" data-astro-cid-lcdefpme=\"\">बदतमीज़</span>"
+ },
+ "b9d5c5da69c2": {
+  "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
+  "t": "गबीरो: सिर पर नीली पट्टी वाला एक गंजा बूढ़ा, गहरे रंग के टोपीदार चोगे में, छड़ी के सहारे, मछली के आइकन वाले एक नोट के साथ।"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",
@@ -155,6 +215,10 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "एओरी सनबी की तीसरी राजकुमारी है और सबमें सबसे तेज़ दिमाग़ वाली।"
  },
+ "e35469dd6639": {
+  "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
+  "t": "नीना: नीली आस्तीनों वाली गुलाबी पोशाक में लैवेंडर रंग के बालों वाली एक छोटी लड़की।"
+ },
  "eacf4d7204d1": {
   "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
   "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> देखें"
@@ -166,6 +230,10 @@
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",
   "t": "किबे एक अनाथालय में पला और गबीरो का शागिर्द बनकर शून्य से ऊपर उठने का मौक़ा पाया। उसका थोड़ा अलग-थलग बर्ताव रूखा लग सकता है, पर वह काम कर देगा—\"तकनीकी रूप से हो गया\" वाले अंदाज़ में।"
+ },
+ "eefb5803b16c": {
+  "en": "Itanema: a pale woman with long black hair in a black-and-blue dress and tall boots.",
+  "t": "इटानेमा: काली-नीली पोशाक और ऊँचे जूतों में लंबे काले बालों वाली एक पीली-सी औरत।"
  },
  "f69ca0933cf7": {
   "en": "Sora is a loveable Wozefaries, adored by many for her eagerness to do her best while juggling her maid job and her parents' soap mart at the same time. She puts aside her shyness to get things done for the greater good of the kingdom!",
