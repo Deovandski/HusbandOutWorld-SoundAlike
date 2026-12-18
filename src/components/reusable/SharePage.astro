@@ -1,0 +1,104 @@
+---
+/**
+ * SharePage: a "Share this page" button. It opens the device's share sheet with the page's title and address
+ * (navigator.share), and where there is none (most desktop browsers) it copies the address instead and says so.
+ * Built for the Settings menu's App row (#452): an installed app has no address bar, so this is the way to pass a
+ * page on. The address is the page as it is now, so whatever it remembers in its query or hash (a tab, a photo theme)
+ * goes with it.
+ *
+ *   <SharePage />                      always shown
+ *   <SharePage when="installed" />     only inside the installed app (display-mode: standalone, or iOS's home-screen app)
+ *   <SharePage text={{ share: 'Send this page' }} />
+ *
+ * Props:
+ *   when   "always" (default) or "installed".
+ *   text   replace any of its words: share ("Share this page"), copied, failed (see `T` below). failed has a {url} slot.
+ *   class  extra class.
+ *
+ * Nothing is saved or sent: the share sheet or the clipboard is the browser's own, and only when the button is pressed.
+ * Every word is in the page (a hidden strings block), so the site's translations reach it. A real button; the line
+ * under it is read out when it changes (aria-live).
+ * Theming: --share-accent (#39c5bb, the outline and text), --share-muted (#9aa6b8, the line under it).
+ * Reusable on purpose: no imports, safe to use several times on a page.
+ * From Deovandski/Deovandski (src/components/reusable/, Deovandski#452, done in #453), unchanged apart from this line.
+ * In the template it sits in Settings › App, under Install app (template #27).
+ */
+interface Props {
+  when?: 'always' | 'installed';
+  text?: Partial<Record<keyof typeof T, string>>;
+  class?: string;
+}
+const T = {
+  share: 'Share this page',
+  copied: 'Link copied. Paste it anywhere.',
+  failed: 'Couldn’t share it here. The address is {url}',
+};
+const { when = 'always', text = {}, class: className } = Astro.props;
+const words = { ...T, ...text };
+---
+
+<div class:list={['share-page', className]} data-share-page data-when={when} hidden={when === 'installed'}>
+  <span class="share-page__strings" hidden data-llms-skip>{Object.entries(words).map(([k, v]) => <span data-k={k}>{v}</span>)}</span>
+  <button type="button" class="share-page__btn">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 3 2.9s3-1.3 3-2.9-1.3-2.9-3-2.9Z" /></svg>
+    <span>{words.share}</span>
+  </button>
+  <p class="share-page__note" aria-live="polite"></p>
+</div>
+
+<style>
+  .share-page { display: grid; gap: 0.35rem; justify-items: start; }
+  .share-page[hidden] { display: none; }
+  .share-page__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--share-accent, #39c5bb);
+    background: transparent;
+    color: var(--share-accent, #39c5bb);
+    cursor: pointer;
+  }
+  .share-page__btn:hover { background: color-mix(in srgb, var(--share-accent, #39c5bb) 15%, transparent); }
+  .share-page__btn:focus-visible { outline: 2px solid var(--share-accent, #39c5bb); outline-offset: 3px; }
+  .share-page__note { margin: 0; font-size: 0.9em; color: var(--share-muted, #9aa6b8); overflow-wrap: anywhere; }
+  .share-page__note:empty { display: none; }
+</style>
+
+<script>
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+  document.querySelectorAll<HTMLElement>('[data-share-page]').forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const btn = root.querySelector<HTMLButtonElement>('.share-page__btn')!;
+    const note = root.querySelector<HTMLElement>('.share-page__note')!;
+    const msg = (k: string) => root.querySelector(`.share-page__strings [data-k="${k}"]`)?.textContent ?? '';
+    if (root.dataset.when === 'installed') {
+      root.hidden = !standalone();
+      matchMedia('(display-mode: standalone)').addEventListener?.('change', () => (root.hidden = !standalone()));
+    }
+    btn.addEventListener('click', async () => {
+      note.textContent = '';
+      const url = location.href;
+      const data = { title: document.title, url };
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        try {
+          await navigator.share(data);
+          return;
+        } catch (e) {
+          if ((e as DOMException).name === 'AbortError') return; // closed the share sheet: nothing to say
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        note.textContent = msg('copied');
+      } catch {
+        note.textContent = msg('failed').replace('{url}', url);
+      }
+    });
+  });
+</script>

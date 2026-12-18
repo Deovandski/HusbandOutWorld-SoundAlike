@@ -1,0 +1,161 @@
+/* Starter styles. Every font size is written as calc(Npx * var(--scale)) so Settings › Text size scales it
+   (17px = 1). Keep header chrome (nav, gear) at fixed sizes so it doesn't wrap at large text. */
+:root {
+  --paper: #f4f6f6;
+  --paper-2: #e6ebeb;
+  --rule: #cdd5d6;
+  --ink: #15191b;
+  --ink-soft: #4f5a5e;
+  --night: #07090a; /* THEME_COLOR in src/lib/site.ts: change both */
+  --loader-bg: var(--night); /* the loading screen (PixelLoader) */
+  --accent: #3fd0d8;
+  --accent-2: #c9285a;
+  --focus: #2f7df6;
+  --radius: 18px;
+  --scale: 1;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  /* The photo viewer (src/components/reusable/PhotoViewer.astro) follows the site's colours. */
+  --photo-viewer-accent: var(--accent);
+  --photo-viewer-bg: var(--paper);
+  --photo-viewer-text: var(--ink);
+  --photo-viewer-muted: var(--ink-soft);
+  /* So does the Install app button in Settings (src/components/reusable/InstallApp.astro). */
+  --install-accent: var(--accent);
+  --install-ink: var(--night);
+  --install-muted: var(--ink-soft);
+  /* And the Share this page button under it (src/components/reusable/SharePage.astro), an outline button whose text
+     is the accent: a darker teal on the light background, where --accent is too pale to read (1.7:1). */
+  --share-accent: #0b6d73;
+  --share-muted: var(--ink-soft);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0e1214; --paper-2: #161c1f; --rule: #2a3236; --ink: #e7eded; --ink-soft: #9fabb0; --share-accent: var(--accent); }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: calc(17px * var(--scale)); line-height: 1.6; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+/* hidden above the page until focused; no left/right offsets, so it behaves the same right to left */
+.skip { position: absolute; top: 8px; inset-inline-start: 8px; transform: translateY(-200%); background: var(--ink); color: var(--paper); padding: 6px 12px; border-radius: 6px; z-index: 10; }
+.skip:focus { transform: none; }
+[hidden] { display: none !important; }
+code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+
+/* ---------- Top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; }
+.brand { flex: none; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; font-size: 17px; }
+/* The menu and the gear share everything right of the logo, so the menu knows how much room it has. */
+.top-end { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+/* The header menu (NavMenu, CLAUDE.md "Change the header menu"): a row of pills while they fit, one drop-down button
+   when they don't (it measures itself). Fixed size like the rest of the header chrome. The drop-down's background stays
+   solid so the page can't show through. */
+.site-nav {
+  --nav-accent: var(--accent); --nav-on-accent: var(--night); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
+  --nav-hover: color-mix(in srgb, var(--accent) 16%, transparent); --nav-surface: var(--paper); --nav-line: var(--rule);
+  flex: 1 1 0; min-width: 0; font-size: 15px;
+}
+/* Here the menu sits at the end of the header, next to the gear: the links line up at that end, and so do the button
+   and its drop-down, which opens from the end edge and stays on screen. NavMenu itself starts at the start edge, which
+   suits a menu placed right after the logo (as on deovandski.com). */
+.top .site-nav .navmenu__row { justify-content: flex-end; }
+.top .site-nav .navmenu__drop { text-align: end; }
+.top .site-nav .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; text-align: start; }
+
+/* ---------- Hero (a dark panel; the black layer on top keeps text legible over any background image) ---------- */
+.hero {
+  background-color: var(--night);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)),
+    radial-gradient(circle at center, rgba(160, 230, 232, .32) 1.3px, transparent 1.6px);
+  background-size: auto, 26px 26px;
+  color: #e9f4f4; border-radius: var(--radius); padding: 48px 44px 40px;
+}
+.badge { display: inline-block; background: rgba(201, 40, 90, .16); color: #ffb3c9; border: 1px solid rgba(201, 40, 90, .55); border-radius: 999px; padding: 4px 12px; font-size: calc(14px * var(--scale)); font-weight: 600; }
+.hero h1 { font-size: calc(clamp(36px, 5.4vw, 62px) * var(--scale)); line-height: 1.05; letter-spacing: -0.02em; margin: 18px 0 14px; font-weight: 800; }
+.hero h1 .sub { display: block; font-size: .42em; letter-spacing: 0; font-weight: 600; color: var(--accent); margin-top: 10px; }
+.lead { max-width: 40rem; color: #b9c8c9; font-size: calc(18px * var(--scale)); margin: 0 0 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px 18px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: #f2fbfb; color: #0b1012; font: 700 calc(16px * var(--scale)) var(--sans); padding: 12px 20px; border: 0; border-radius: 10px; text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: #e9f4f4; box-shadow: inset 0 0 0 1.5px rgba(233, 244, 244, .45); }
+.btn.small { padding: 8px 14px; background: var(--ink); color: var(--paper); }
+
+/* ---------- Sections ---------- */
+section { padding: 64px 0 8px; }
+h2 { font-size: calc(32px * var(--scale)); line-height: 1.15; margin: 0 0 18px; font-weight: 800; }
+.lede { max-width: 44rem; color: var(--ink-soft); }
+footer { padding: 72px 0 48px; font-size: calc(14px * var(--scale)); color: var(--ink-soft); }
+footer p { margin: 4px 0; max-width: 52rem; }
+
+/* ---------- Site settings (gear, top right) ---------- */
+.gear { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); cursor: pointer; }
+.gear:hover { border-color: var(--accent); }
+.site-settings { border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); color: var(--ink); width: min(26rem, calc(100vw - 32px)); padding: 22px 24px; font: 16px/1.5 var(--sans); }
+.site-settings::backdrop { background: rgba(5, 8, 9, .65); backdrop-filter: blur(3px); }
+.site-settings .settings-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 8px; }
+.site-settings h2 { font-size: 24px; margin: 0; }
+.site-settings .settings-close { display: grid; place-items: center; width: 36px; height: 36px; margin-inline-end: -8px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.site-settings .settings-close:hover { background: var(--paper-2); }
+.site-settings .settings-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.site-settings .setting { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.site-settings select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); max-width: 60%; }
+.site-settings input[type="range"] { accent-color: var(--accent-2); width: 9rem; }
+.site-settings .setting-link { margin: 0; padding: 6px 0 12px; border-bottom: 1px solid var(--rule); font-size: 14px; text-align: end; }
+.site-settings .setting-app { align-items: flex-start; }
+.site-settings .setting-app .settings-app { display: grid; gap: 12px; justify-items: end; text-align: end; max-width: 78%; }
+.site-settings .setting-app .install-app, .site-settings .setting-app .share-page { justify-items: end; }
+.site-settings .setting-debug { border-bottom: 0; }
+/* The DEBUG button looks like the terminal it opens (src/pages/debug.astro): black, green, monospace. */
+.site-settings .debug-btn { font: 700 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; padding: 9px 16px; border-radius: 8px; background: #000; color: #39ff14; text-decoration: none; text-shadow: 0 0 6px rgba(57, 255, 20, .6); border: 1px solid #1f6f12; }
+.site-settings .debug-btn:hover { box-shadow: 0 0 10px rgba(57, 255, 20, .35); }
+.site-settings .debug-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Translations (tools/i18n.ts) ---------- */
+.i18n-banner { background: var(--paper-2); color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 10px; text-align: center; font-size: calc(13.5px * var(--scale)); line-height: 1.45; padding: 7px 14px; margin: 0 0 18px; }
+.i18n-banner a { color: var(--ink); font-weight: 700; margin-inline-start: 6px; white-space: nowrap; }
+/* system fonts for scripts the default fonts don't cover well (no big font downloads) */
+html[lang^="zh"] { --sans: system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+html[lang="ja"] { --sans: system-ui, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif; }
+html[lang="ko"] { --sans: system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+html[lang="ar"] { --sans: system-ui, "Segoe UI", "Geeza Pro", "Noto Sans Arabic", "Tahoma", sans-serif; }
+html[lang="th"] { --sans: system-ui, "Leelawadee UI", "Thonburi", "Noto Sans Thai", sans-serif; }
+html[lang="hi"] { --sans: system-ui, "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif; }
+html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th"] body, html[lang="hi"] body { line-height: 1.75; }
+/* right to left (Arabic): flexbox and grid mirror by themselves; fix anything placed with left/right here */
+/* html[dir="rtl"] .example { margin-left: 0; margin-right: 1rem; } */
+
+/* ---------- Small screens ---------- */
+@media (max-width: 900px) { .hero { padding: 34px 22px 30px; } }
+/* Phones: a little less space between logo, menu and gear. */
+@media (max-width: 640px) {
+  .top { gap: 10px; }
+  .top-end { gap: 10px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 14px; }
+  .top-end { gap: 12px; }
+  .gear { width: 32px; height: 32px; }
+}
+
+/* ---------- Inner pages (notes, articles) ---------- */
+.page { padding-top: 24px; }
+.page h1 { font-size: calc(40px * var(--scale)); line-height: 1.1; margin: 0 0 18px; }
+.prose { max-width: 44rem; }
+.prose p, .prose li { color: var(--ink); }
+.crumbs { margin: 0 0 8px; font-size: calc(14px * var(--scale)); color: var(--ink-soft); }
+.cards { list-style: none; padding: 0; display: grid; gap: 12px; max-width: 44rem; }
+.cards li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; border: 1px solid var(--rule); border-radius: 12px; padding: 14px 18px; }
+.cards a { display: grid; gap: 2px; text-decoration: none; }
+.cards a span { color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
+.cards time { color: var(--ink-soft); font-size: calc(14px * var(--scale)); white-space: nowrap; }
+
+/* ---------- Stats for nerds (/debug/, src/pages/debug.astro) ----------
+   The whole page turns black; the header and footer switch to the dark colours so they stay readable. */
+.page-terminal { --paper: #000; --paper-2: #0b0f0b; --rule: #1d2a1d; --ink: #d8e6d8; --ink-soft: #8fa58f; color-scheme: dark; background: #000; color: var(--ink); }
+.page-terminal .debug-terminal { margin: 8px 0 32px; --term-size: calc(15px * var(--scale)); --term-size-phone: calc(13px * var(--scale)); }
+.page-terminal .debug-noscript { color: #39ff14; font-family: ui-monospace, Consolas, monospace; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

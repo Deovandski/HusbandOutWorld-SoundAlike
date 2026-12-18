@@ -1,0 +1,5 @@
+{
+ "_about": "What each built page may cost a visitor before they touch anything, in KB gzipped (eager = <img> without loading=\"lazy\"). Checked by tools/perf-budget.ts (npm run perf, and every CI and Website run). The template's pages use about a quarter of this; raise a number only on purpose, in the PR that needs it, saying why (CLAUDE.md › Performance).",
+ "default": { "html": 40, "css": 20, "js": 30, "eager": 3 },
+ "pages": {}
+}

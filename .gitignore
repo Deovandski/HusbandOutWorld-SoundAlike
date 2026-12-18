@@ -1,0 +1,23 @@
+# Website builds (astro build -> dist/, tools/i18n.ts build -> _site/) and tooling
+dist/
+_site/
+.astro/
+node_modules/
+work*.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets and signing keys: never commit these
+.env
+.env.*
+*.pfx
+*.cer
+*.pem
+*.key

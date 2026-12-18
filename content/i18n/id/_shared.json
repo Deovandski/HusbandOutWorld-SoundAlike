@@ -1,0 +1,94 @@
+{
+ "15c61d430df1": {
+  "en": "You’re using the installed app.",
+  "t": "Kamu sedang memakai aplikasi yang terinstal."
+ },
+ "26e57c67a024": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kode di bawah <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">lisensi MIT</a>."
+ },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "Ukuran teks"
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "Menu"
+ },
+ "62bce9422ff2": {
+  "en": "Main",
+  "t": "Utama"
+ },
+ "6b21fb791ac0": {
+  "en": "About",
+  "t": "Tentang"
+ },
+ "70440046a3dc": {
+  "en": "Notes",
+  "t": "Catatan"
+ },
+ "89b86ab0e66f": {
+  "en": "Language",
+  "t": "Bahasa"
+ },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "Memuat"
+ },
+ "9e3f4c60afcd": {
+  "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
+  "t": "Tidak ada tombol instal? Buka halaman ini di Chrome (⋮ → Buka di Chrome), lalu ⋮ → Instal aplikasi."
+ },
+ "a2c46c859bf4": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
+  "t": "Dibuat dengan bantuan AI dari karya asli penulis: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">pengungkapan AI</a>. <a href=\"/REPO-NAME/#privacy\">Privasi</a>."
+ },
+ "b5608ea73b86": {
+  "en": "Stats for nerds",
+  "t": "Statistik untuk nerd"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "Tunggu sebentar<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
+ },
+ "bbfa773e5a63": {
+  "en": "Close",
+  "t": "Tutup"
+ },
+ "bd1cf21678f6": {
+  "en": "Installed! Open it from your home screen or app list.",
+  "t": "Terinstal! Buka dari layar utama atau daftar aplikasi."
+ },
+ "c7f73bb54d92": {
+  "en": "Settings",
+  "t": "Pengaturan"
+ },
+ "ccd62e5d37a0": {
+  "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
+  "t": "Untuk menginstalnya, buka halaman ini di Chrome, Edge, atau Samsung Internet. Di iPhone atau iPad: Bagikan → Tambahkan ke Layar Utama."
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "Privasi"
+ },
+ "d36880a182c5": {
+  "en": "Want a language added?",
+  "t": "Ingin bahasa lain ditambahkan?"
+ },
+ "d5636c56abfd": {
+  "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+  "t": "Di iPhone atau iPad: ketuk Bagikan, lalu Tambahkan ke Layar Utama."
+ },
+ "e5f79aa13bd5": {
+  "en": "Install app",
+  "t": "Instal aplikasi"
+ },
+ "fc4a695f02a8": {
+  "en": "App",
+  "t": "Aplikasi"
+ }
+}

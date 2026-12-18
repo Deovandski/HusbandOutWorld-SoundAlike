@@ -1,0 +1,94 @@
+{
+ "15c61d430df1": {
+  "en": "You’re using the installed app.",
+  "t": "أنت تستخدم التطبيق المثبَّت."
+ },
+ "26e57c67a024": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
+  "t": "من صنع <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. الشيفرة بموجب <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">ترخيص MIT</a>."
+ },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "حجم النص"
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "القائمة"
+ },
+ "62bce9422ff2": {
+  "en": "Main",
+  "t": "القائمة الرئيسية"
+ },
+ "6b21fb791ac0": {
+  "en": "About",
+  "t": "حول"
+ },
+ "70440046a3dc": {
+  "en": "Notes",
+  "t": "ملاحظات"
+ },
+ "89b86ab0e66f": {
+  "en": "Language",
+  "t": "اللغة"
+ },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "جارٍ التحميل"
+ },
+ "9e3f4c60afcd": {
+  "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
+  "t": "لا يوجد زر تثبيت؟ افتح هذه الصفحة في Chrome (⋮ ← فتح في Chrome)، ثم ⋮ ← تثبيت التطبيق."
+ },
+ "a2c46c859bf4": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
+  "t": "صُنع بمساعدة الذكاء الاصطناعي انطلاقًا من أعمال المؤلف الأصلية: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">الإفصاح عن الذكاء الاصطناعي</a>. <a href=\"/REPO-NAME/#privacy\">الخصوصية</a>."
+ },
+ "b5608ea73b86": {
+  "en": "Stats for nerds",
+  "t": "إحصاءات للمهووسين"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "انتظر لحظة من فضلك<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
+ },
+ "bbfa773e5a63": {
+  "en": "Close",
+  "t": "إغلاق"
+ },
+ "bd1cf21678f6": {
+  "en": "Installed! Open it from your home screen or app list.",
+  "t": "تم التثبيت! افتحه من الشاشة الرئيسية أو قائمة التطبيقات."
+ },
+ "c7f73bb54d92": {
+  "en": "Settings",
+  "t": "الإعدادات"
+ },
+ "ccd62e5d37a0": {
+  "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
+  "t": "لتثبيته، افتح هذه الصفحة في Chrome أو Edge أو Samsung Internet. على iPhone أو iPad: مشاركة ← إضافة إلى الشاشة الرئيسية."
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "الخصوصية"
+ },
+ "d36880a182c5": {
+  "en": "Want a language added?",
+  "t": "هل تريد إضافة لغة؟"
+ },
+ "d5636c56abfd": {
+  "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+  "t": "على iPhone أو iPad: اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية."
+ },
+ "e5f79aa13bd5": {
+  "en": "Install app",
+  "t": "تثبيت التطبيق"
+ },
+ "fc4a695f02a8": {
+  "en": "App",
+  "t": "التطبيق"
+ }
+}

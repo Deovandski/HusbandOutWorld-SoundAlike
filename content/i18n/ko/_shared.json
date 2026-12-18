@@ -1,0 +1,94 @@
+{
+ "15c61d430df1": {
+  "en": "You’re using the installed app.",
+  "t": "설치된 앱으로 보고 있어요."
+ },
+ "26e57c67a024": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
+  "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> 제작. © 2026 Deovandski Skibinski Junior. 코드는 <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT 라이선스</a>를 따릅니다."
+ },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "글자 크기"
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "메뉴"
+ },
+ "62bce9422ff2": {
+  "en": "Main",
+  "t": "메인"
+ },
+ "6b21fb791ac0": {
+  "en": "About",
+  "t": "소개"
+ },
+ "70440046a3dc": {
+  "en": "Notes",
+  "t": "노트"
+ },
+ "89b86ab0e66f": {
+  "en": "Language",
+  "t": "언어"
+ },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "불러오는 중"
+ },
+ "9e3f4c60afcd": {
+  "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
+  "t": "설치 버튼이 없나요? 이 페이지를 Chrome에서 열고(⋮ → Chrome에서 열기), ⋮ → 앱 설치."
+ },
+ "a2c46c859bf4": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
+  "t": "작가의 원작을 바탕으로 AI의 도움을 받아 만들었습니다: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI 공개</a>. <a href=\"/REPO-NAME/#privacy\">개인정보</a>."
+ },
+ "b5608ea73b86": {
+  "en": "Stats for nerds",
+  "t": "전문가용 통계"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "잠깐만 기다려 주세요<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
+ },
+ "bbfa773e5a63": {
+  "en": "Close",
+  "t": "닫기"
+ },
+ "bd1cf21678f6": {
+  "en": "Installed! Open it from your home screen or app list.",
+  "t": "설치됐어요! 홈 화면이나 앱 목록에서 열어 주세요."
+ },
+ "c7f73bb54d92": {
+  "en": "Settings",
+  "t": "설정"
+ },
+ "ccd62e5d37a0": {
+  "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
+  "t": "설치하려면 이 페이지를 Chrome, Edge 또는 Samsung Internet에서 여세요. iPhone이나 iPad에서는: 공유 → 홈 화면에 추가."
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "개인정보"
+ },
+ "d36880a182c5": {
+  "en": "Want a language added?",
+  "t": "추가하고 싶은 언어가 있나요?"
+ },
+ "d5636c56abfd": {
+  "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+  "t": "iPhone이나 iPad에서는: 공유를 누른 뒤 홈 화면에 추가."
+ },
+ "e5f79aa13bd5": {
+  "en": "Install app",
+  "t": "앱 설치"
+ },
+ "fc4a695f02a8": {
+  "en": "App",
+  "t": "앱"
+ }
+}

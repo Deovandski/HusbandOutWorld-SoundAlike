@@ -1,0 +1,94 @@
+{
+ "15c61d430df1": {
+  "en": "You’re using the installed app.",
+  "t": "Você está usando o app instalado."
+ },
+ "26e57c67a024": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Feito por <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Código sob a <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">licença MIT</a>."
+ },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "Tamanho do texto"
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "Menu"
+ },
+ "62bce9422ff2": {
+  "en": "Main",
+  "t": "Principal"
+ },
+ "6b21fb791ac0": {
+  "en": "About",
+  "t": "Sobre"
+ },
+ "70440046a3dc": {
+  "en": "Notes",
+  "t": "Notas"
+ },
+ "89b86ab0e66f": {
+  "en": "Language",
+  "t": "Idioma"
+ },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "Carregando"
+ },
+ "9e3f4c60afcd": {
+  "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
+  "t": "Sem botão de instalar? Abra esta página no Chrome (⋮ → Abrir no Chrome), depois ⋮ → Instalar app."
+ },
+ "a2c46c859bf4": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
+  "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/REPO-NAME/#privacy\">Privacidade</a>."
+ },
+ "b5608ea73b86": {
+  "en": "Stats for nerds",
+  "t": "Estatísticas para nerds"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "Só um segundinho<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
+ },
+ "bbfa773e5a63": {
+  "en": "Close",
+  "t": "Fechar"
+ },
+ "bd1cf21678f6": {
+  "en": "Installed! Open it from your home screen or app list.",
+  "t": "Instalado! Abra pela tela inicial ou pela lista de apps."
+ },
+ "c7f73bb54d92": {
+  "en": "Settings",
+  "t": "Configurações"
+ },
+ "ccd62e5d37a0": {
+  "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
+  "t": "Para instalar, abra esta página no Chrome, no Edge ou no Samsung Internet. No iPhone ou iPad: Compartilhar → Adicionar à Tela de Início."
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "Privacidade"
+ },
+ "d36880a182c5": {
+  "en": "Want a language added?",
+  "t": "Quer que um idioma seja adicionado?"
+ },
+ "d5636c56abfd": {
+  "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+  "t": "No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início."
+ },
+ "e5f79aa13bd5": {
+  "en": "Install app",
+  "t": "Instalar app"
+ },
+ "fc4a695f02a8": {
+  "en": "App",
+  "t": "App"
+ }
+}

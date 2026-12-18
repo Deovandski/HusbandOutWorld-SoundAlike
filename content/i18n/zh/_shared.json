@@ -1,0 +1,94 @@
+{
+ "15c61d430df1": {
+  "en": "You’re using the installed app.",
+  "t": "你正在使用已安装的应用。"
+ },
+ "26e57c67a024": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
+  "t": "由 <a href=\"https://github.com/Deovandski\">Deovandski</a> 制作。© 2026 Deovandski Skibinski Junior。代码采用 <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT 许可</a>。"
+ },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "文字大小"
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "菜单"
+ },
+ "62bce9422ff2": {
+  "en": "Main",
+  "t": "主菜单"
+ },
+ "6b21fb791ac0": {
+  "en": "About",
+  "t": "关于"
+ },
+ "70440046a3dc": {
+  "en": "Notes",
+  "t": "笔记"
+ },
+ "89b86ab0e66f": {
+  "en": "Language",
+  "t": "语言"
+ },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "加载中"
+ },
+ "9e3f4c60afcd": {
+  "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
+  "t": "没有安装按钮？用 Chrome 打开此页面（⋮ → 在 Chrome 中打开），然后 ⋮ → 安装应用。"
+ },
+ "a2c46c859bf4": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
+  "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/REPO-NAME/#privacy\">隐私</a>。"
+ },
+ "b5608ea73b86": {
+  "en": "Stats for nerds",
+  "t": "详细统计信息"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "请稍等一下<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
+ },
+ "bbfa773e5a63": {
+  "en": "Close",
+  "t": "关闭"
+ },
+ "bd1cf21678f6": {
+  "en": "Installed! Open it from your home screen or app list.",
+  "t": "已安装！从主屏幕或应用列表中打开它。"
+ },
+ "c7f73bb54d92": {
+  "en": "Settings",
+  "t": "设置"
+ },
+ "ccd62e5d37a0": {
+  "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
+  "t": "要安装，请用 Chrome、Edge 或 Samsung Internet 打开此页面。在 iPhone 或 iPad 上：共享 → 添加到主屏幕。"
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "隐私"
+ },
+ "d36880a182c5": {
+  "en": "Want a language added?",
+  "t": "想添加一种语言？"
+ },
+ "d5636c56abfd": {
+  "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+  "t": "在 iPhone 或 iPad 上：点“共享”，然后“添加到主屏幕”。"
+ },
+ "e5f79aa13bd5": {
+  "en": "Install app",
+  "t": "安装应用"
+ },
+ "fc4a695f02a8": {
+  "en": "App",
+  "t": "应用"
+ }
+}

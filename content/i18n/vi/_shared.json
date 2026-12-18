@@ -1,0 +1,94 @@
+{
+ "15c61d430df1": {
+  "en": "You’re using the installed app.",
+  "t": "Bạn đang dùng ứng dụng đã cài."
+ },
+ "26e57c67a024": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Thực hiện bởi <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Mã nguồn theo <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">giấy phép MIT</a>."
+ },
+ "3cc6e124a8e4": {
+  "en": "Text size",
+  "t": "Cỡ chữ"
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "Menu"
+ },
+ "62bce9422ff2": {
+  "en": "Main",
+  "t": "Chính"
+ },
+ "6b21fb791ac0": {
+  "en": "About",
+  "t": "Giới thiệu"
+ },
+ "70440046a3dc": {
+  "en": "Notes",
+  "t": "Ghi chú"
+ },
+ "89b86ab0e66f": {
+  "en": "Language",
+  "t": "Ngôn ngữ"
+ },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "Đang tải"
+ },
+ "9e3f4c60afcd": {
+  "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
+  "t": "Không thấy nút cài đặt? Mở trang này bằng Chrome (⋮ → Mở trong Chrome), rồi ⋮ → Cài đặt ứng dụng."
+ },
+ "a2c46c859bf4": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
+  "t": "Được làm với sự hỗ trợ của AI từ bản gốc của tác giả: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">công bố về AI</a>. <a href=\"/REPO-NAME/#privacy\">Quyền riêng tư</a>."
+ },
+ "b5608ea73b86": {
+  "en": "Stats for nerds",
+  "t": "Thống kê cho dân kỹ thuật"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "Chờ một chút nhé<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
+ },
+ "bbfa773e5a63": {
+  "en": "Close",
+  "t": "Đóng"
+ },
+ "bd1cf21678f6": {
+  "en": "Installed! Open it from your home screen or app list.",
+  "t": "Đã cài xong! Mở nó từ màn hình chính hoặc danh sách ứng dụng."
+ },
+ "c7f73bb54d92": {
+  "en": "Settings",
+  "t": "Cài đặt"
+ },
+ "ccd62e5d37a0": {
+  "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
+  "t": "Để cài đặt, hãy mở trang này bằng Chrome, Edge hoặc Samsung Internet. Trên iPhone hoặc iPad: Chia sẻ → Thêm vào MH chính."
+ },
+ "cf01481f626d": {
+  "en": "Privacy",
+  "t": "Quyền riêng tư"
+ },
+ "d36880a182c5": {
+  "en": "Want a language added?",
+  "t": "Muốn thêm một ngôn ngữ?"
+ },
+ "d5636c56abfd": {
+  "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+  "t": "Trên iPhone hoặc iPad: chạm Chia sẻ, rồi Thêm vào MH chính."
+ },
+ "e5f79aa13bd5": {
+  "en": "Install app",
+  "t": "Cài đặt ứng dụng"
+ },
+ "fc4a695f02a8": {
+  "en": "App",
+  "t": "Ứng dụng"
+ }
+}

@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Site checks and builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      # Astro keeps every resized picture in node_modules/.astro/assets/; npm ci wipes node_modules, so without this
+      # every run re-encodes every picture (on the Deovandski site: about 5.5 minutes down to 36 seconds). Restored after
+      # npm ci. A new cache is saved per commit, and the prefix brings back the latest, so only new pictures get encoded.
+      - name: Restore resized pictures from the last build
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ github.sha }}
+          restore-keys: astro-${{ runner.os }}-
+      - name: Type check (TypeScript, .astro files, content schemas)
+        run: npm run check
+      - name: Build the site in every language
+        run: npm run build
+      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
+      - name: Performance budget
+        run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
+
+  translations:
+    name: Translations (reports only, never blocks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - name: How much of the site is translated
+        run: |
+          npm ci
+          npx astro build
+          node tools/i18n.ts status | tee -a "$GITHUB_STEP_SUMMARY"
+
+  placeholders:
+    name: Template placeholders (reports only)
+    if: github.repository != 'Deovandski/Deovandski-repo-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for REPO-NAME left over from the template
+        shell: bash
+        run: |
+          left=$(git grep -l 'REPO-NAME' -- ':!README.md' || true)
+          if [ -n "$left" ]; then
+            echo "::warning::REPO-NAME is still in these files; see 'Starting a new repo' in README.md:"
+            echo "$left"
+          fi
+
+  # A repo made from this template may add a Godot game (Sinoi the Fisherman did). Then Godot is installed only by
+  # tools/godot.ts, which installs a download only when its SHA-512 matches the line for it in tools/godot.sha512,
+  # the one place the Godot version is written. A website-only repo skips the download and the import.
+  godot:
+    name: Godot (checked download, only when there's a Godot project)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Is there a Godot project?
+        id: project
+        shell: bash
+        run: |
+          file=$(git ls-files 'project.godot' '*/project.godot' | head -n1)
+          if [ -n "$file" ]; then
+            echo "Godot project: $file"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "dir=$(dirname "$file")" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Godot project in this repo: nothing to download."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: The checksum file is well formed
+        run: node tools/godot.ts --check
+      - name: No workflow downloads Godot any other way
+        shell: bash
+        run: |
+          # [s] keeps this line from finding itself.
+          bad=$(git grep -nE 'godotengine/godot/release[s]|download[s]\.godotengine\.org' -- .github || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Download Godot with 'node tools/godot.ts' (it checks the SHA-512 in tools/godot.sha512), not directly:"
+            echo "$bad"
+            exit 1
+          fi
+      - name: Cache Godot (a new checksum file is a new cache)
+        if: steps.project.outputs.found == 'true'
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ runner.os }}-${{ hashFiles('tools/godot.sha512') }}-v1
+      - name: Download Godot, checked against tools/godot.sha512
+        if: steps.project.outputs.found == 'true' && steps.godot-cache.outputs.cache-hit != 'true'
+        run: node tools/godot.ts
+      - name: The Godot project imports
+        if: steps.project.outputs.found == 'true'
+        env:
+          PROJECT_DIR: ${{ steps.project.outputs.dir }}
+        run: ~/godot/godot --headless --path "$PROJECT_DIR" --import
+
+  secrets:
+    name: No secrets or signing keys
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - shell: bash
+        run: |
+          bad=$(git ls-files | grep -Ei '(^|/)\.env(\.|$)|\.(pfx|cer|pem|key|p12)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::These files must not be committed:"
+            echo "$bad"
+            exit 1
+          fi

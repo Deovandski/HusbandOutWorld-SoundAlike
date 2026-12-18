@@ -1,0 +1,33 @@
+---
+// The Settings menu the gear opens: Language, "Want a language added?", Text size, App (the Install app
+// button, reusable/InstallApp.astro, #17, and inside the installed app a Share this page button,
+// reusable/SharePage.astro, #27) and Stats for nerds (the DEBUG button, which opens /debug/, #19).
+// The × at the top right closes it (a submit button in a method="dialog" form), and so does Esc.
+// The Language list is read from content/i18n/<code>/meta.json, in the order of site.config.json.
+import { REPO_URL, site, url } from '../lib/site';
+import InstallApp from './reusable/InstallApp.astro';
+import SharePage from './reusable/SharePage.astro';
+
+interface LanguageMeta { name: string; html_lang?: string }
+const metas = import.meta.glob<LanguageMeta>('../../content/i18n/*/meta.json', { eager: true, import: 'default' });
+const byCode = new Map(Object.entries(metas).map(([p, m]) => [p.split('/').at(-2)!, m]));
+const languages = site.languages.filter((c) => byCode.has(c)).map((code) => ({ code, ...byCode.get(code)! }));
+---
+<dialog id="site-settings" class="site-settings" aria-labelledby="site-settings-title">
+  <form method="dialog">
+    <div class="settings-head">
+      <h2 id="site-settings-title">Settings</h2>
+      <button class="settings-close" value="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg></button>
+    </div>
+    <label class="setting"><span>Language</span>
+      <select data-setting="lang" translate="no">
+        <option value="en" lang="en">English</option>
+        {languages.map((l) => <option value={l.code} lang={l.html_lang ?? l.code}>{l.name}</option>)}
+      </select>
+    </label>
+    <p class="setting-link"><a href={`${REPO_URL}/issues/new?template=language-request.yml`} rel="noopener">Want a language added?</a></p>
+    <label class="setting"><span>Text size</span><input data-setting="size" type="range" min="13" max="26" step="1" value="17"></label>
+    <div class="setting setting-app"><span>App</span><div class="settings-app"><InstallApp /><SharePage when="installed" /></div></div>
+    <div class="setting setting-debug"><span>Stats for nerds</span><a class="debug-btn" href={url('debug/')} translate="no">DEBUG</a></div>
+  </form>
+</dialog>
