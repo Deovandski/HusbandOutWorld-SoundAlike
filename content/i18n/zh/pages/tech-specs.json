@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "这样网站可以保持静态、免费托管，你输入的内容也能保持私密。代价是一次性下载和一个新版浏览器。"
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "每个模型都在各自的后台线程里运行，所以它思考时页面永远不会卡住。选择“全部”时，较小的模型会在 AI 模型为当前角色写作的同时，准备好下一个角色的台词。AI 模型本身一次只为一个角色写作：再开一份副本需要额外 1 GB 或更多显存。加载进度条下方的日志会把每个后台线程显示在各自的窗格里。"
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "选择："
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "未通过检查"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "每个模型都在各自的后台线程里运行，所以它思考时页面永远不会卡住。"
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "只保留你写的内容"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "每个角色都有一张口吻卡：作者本人关于他们说话方式的笔记，加上一组他们在已出版书中（第 1 弧，第 1 至 3 卷）的真实台词。当你按下“说出来”时，页面会找出与你输入内容最接近的真实台词，把它们交给在你电脑上运行的小型 AI 模型，并让它用那种方式说出你的文字，一次一句，这样你说的每一点都会保留，也没有余地编造故事。只有在书中至少有 5 句真实台词的角色才会提供。"
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "这个浏览器支持 WebGPU 吗？"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "显示最接近的一个"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "规格 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "保留你文字最多的那一个，并附注说明"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "意思和口吻都由第二个小得多的模型来衡量，它会把句子变成数字，让意思相近的句子靠得很近。一次尝试必须和你输入的内容保持接近，也要和角色本人的台词足够接近。照抄是通过比较字母来发现的，所以一次尝试不能靠重复书中的台词或把你的文字原样交回来通过。"
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "并附注说明可能不太准"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "网址、话题标签和全大写的名字（比如 JIRA）会在 AI 看到你的文字之前先放到一边，之后再放回去，所以它们会和你写的一模一样。如果一次尝试是在回应你，而不是把你的文字当成自己的话说出来（只检查英文），或者漏掉了你写的某部分，也算没通过。"
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "挑选最接近的真实台词并检查每个回答，需要把句子变成数字，这一步又快又小（约 23 MB）。大模型只负责写。在翻译页面上，它是一个能读懂本站所有语言的模型（约 120 MB），真实台词则来自该语言的书籍译本。"
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "来自 HusbandOutWorld 仓库，从不编辑"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "每个角色都有一张口吻卡：作者本人关于他们说话方式的笔记，加上一组他们在已出版书中（第 1 弧，第 1 至 3 卷）的真实台词。当你按下“说出来”时，页面会找出与你输入内容最接近的真实台词，把它们交给在你电脑上运行的小型 AI 模型，并让它用那种方式说出你的文字。只有在书中至少有 5 句真实台词的角色才会提供。"
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "与你的文字最接近的 8 句，外加 6 句典型台词"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "显示最好的一个"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "模型，保存在本站的存储空间里"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "规格 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "网址会在 AI 看到你的文字之前先放到一边，之后再放回去，所以它们会和你写的一模一样。像 JIRA 和 #Dynamics 这样的名字仍是 AI 可以使用的普通词语。如果没有一次尝试保住你的某句话，那句话就保留你写的原样，卡片上也会注明。真实台词少于 10 句的角色也会得到口吻分数，但只有意思必须通过，因为这么少的台词说明不了他们听起来是什么样。如果一次尝试是在回应你，而不是把你的文字当成自己的话说出来（只检查英文），或者漏掉了你写的某部分，也算没通过。"
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "选择“全部”，就能依次听到每个角色，各用各自的粗俗程度，每个角色一张卡片。打开 Think-Alike 实验，AI 会先思考，然后角色会回应你说的话，而不是把它说出来。它想了什么就在回答下面。"
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

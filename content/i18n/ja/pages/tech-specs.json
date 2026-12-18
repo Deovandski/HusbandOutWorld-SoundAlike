@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "サイトを静的なまま無料でホストでき、入力した内容も外に出ないからです。代わりに、初回のダウンロードと新しいブラウザが必要です。"
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "それぞれのモデルが専用のバックグラウンドワーカーで動くので、考えている間もページが固まりません。「すべて」では、AI モデルが今のキャラクターのために書いている間に、小さいほうのモデルが次のキャラクターのセリフを用意しておきます。AI モデル自体は一度に 1 人のキャラクターのためにしか書きません：もう 1 つコピーを動かすには、グラフィックメモリがさらに 1 GB 以上必要になるからです。読み込みバーの下のログには、ワーカーごとに別の枠が表示されます。"
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "選択："
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "チェック不合格"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "それぞれのモデルが専用のバックグラウンドワーカーで動くので、考えている間もページが固まりません。"
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "書いた内容だけに絞る"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "キャラクターにはそれぞれ話し方カードがあります。作者自身による話し方のメモと、出版された本（アーク 1、第 1〜3 巻）からの本物のセリフ一式です。「言わせる」を押すと、ページは入力した内容に最も近い本物のセリフを探し、あなたのパソコンで動く小さな AI モデルに見せて、あなたのテキストをその調子で 1 文ずつ言うよう頼みます。だから、あなたが書いた要点はすべて残り、話を作り上げる余地はありません。本の本物のセリフが 5 つ以上あるキャラクターだけが選べます。"
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "このブラウザは WebGPU に対応している？"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "いちばん近いものを表示"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "仕様 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "あなたのテキストをいちばん多く残したもの、注意つきで"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "意味と話し方は、どちらも 2 つめのずっと小さなモデルで測ります。このモデルは文を数値に変え、意味が近い文どうしが近くに並ぶようにします。試みは、あなたが入力した内容に近いままで、しかもキャラクター自身のセリフにも十分近くなければなりません。コピーは文字を比べて見つけるので、本のセリフを繰り返したり、あなたのテキストをそのまま返したりして合格することはできません。"
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "ずれているかもしれないという注意つきで"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "ウェブアドレス、ハッシュタグ、JIRA のような大文字の名前は、AI があなたの文を見る前によけておき、あとで戻すので、あなたが書いたとおりに出てきます。あなたの文を自分の言葉として言わずにあなたに答えている試み（英語のみチェック）や、あなたが書いたことの一部を抜かした試みも不合格です。"
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "いちばん近い本物のセリフを選んだり、それぞれの答えをチェックしたりするには、文を数値に変える必要があります。これは速くて小さく済みます（約 23 MB）。大きいモデルは書くだけです。翻訳されたページでは、サイトが提供するすべての言語を読めるモデル（約 120 MB）を使い、本物のセリフはその言語に翻訳された本から取ります。"
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "HusbandOutWorld のリポジトリから、一切編集せずに"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "キャラクターにはそれぞれ話し方カードがあります。作者自身による話し方のメモと、出版された本（アーク 1、第 1〜3 巻）からの本物のセリフ一式です。「言わせる」を押すと、ページは入力した内容に最も近い本物のセリフを探し、あなたのパソコンで動く小さな AI モデルに見せて、あなたのテキストをその調子で言うよう頼みます。本の本物のセリフが 5 つ以上あるキャラクターだけが選べます。"
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "あなたのテキストに最も近い 8 行と、典型的な 6 行"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "いちばん良いものを表示"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "モデル（このサイトのストレージ内）"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "仕様 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "ウェブアドレスは、AI があなたの文を見る前によけておき、あとで戻すので、あなたが書いたとおりに出てきます。JIRA や #Dynamics のような名前は、AI が使える普通の言葉のままです。あなたの文のどれかを保てた試みがひとつもなければ、その文はあなたが書いたままになり、カードにもそう表示されます。本物のセリフが 10 未満のキャラクターも話し方のスコアをもらいますが、合格が必要なのは意味だけです。セリフがそれだけ少ないと、どんな話し方かはあまりわからないからです。あなたの文を自分の言葉として言わずにあなたに答えている試み（英語のみチェック）や、あなたが書いたことの一部を抜かした試みも不合格です。"
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "「すべて」を選ぶと、すべてのキャラクターを順番に、それぞれ自分の下品さで聞けます。カードはキャラクターごとに 1 枚です。Think-Alike の実験をオンにすると、AI がまず考え、それからキャラクターがあなたの言ったことを言うのではなく、それに答えます。AI が考えたことは答えの下にあります。"
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

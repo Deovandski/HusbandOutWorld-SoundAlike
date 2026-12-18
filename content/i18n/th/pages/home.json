@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "ข้ามไปยังเนื้อหา"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "หยุดหลังตัวละครนี้"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "ตัวเลือกภาษาและขนาดตัวอักษรของคุณจะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำไว้ในครั้งหน้า และจะไม่ออกไปจากอุปกรณ์ของคุณ"
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "แฮร์รี #1: แฮร์รีด้านหน้าและด้านหลัง เท้าเปล่าในกางเกงขาสั้นสีขาวลายดาวแดง"
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "สิ่งที่โมเดลจับคู่กำลังทำ"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "เลือกตัวละครจาก <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> พิมพ์อะไรสักอย่าง แล้วรับกลับมาในน้ำเสียง ถ้อยคำ และความหยาบแบบของพวกเขา ทุกอย่างทำงานในเบราว์เซอร์ของคุณเอง: สิ่งที่คุณพิมพ์จะไม่ถูกส่งไปที่ไหนเลย"
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "แฮร์รีเป็นคนแปลกหน้าที่เกิดที่ไหนสักแห่งทางตะวันตกของโลกเรา เขาใช้ชีวิตธรรมดาๆ จนหัวใจวายแล้วล้มตาย"
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "สิ่งที่หน้าเว็บกำลังทำ"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "สิ่งที่ AI คิดก่อนตอบ"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "สิ่งที่ AI ได้รับเกี่ยวกับตัวละคร"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "บันทึกของโมเดลเองจากการทดลอง Think-Alike ตรงตามที่มันเขียน ไม่ได้มาจากหนังสือ"
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "สิ่งที่การตรวจน้ำเสียงพบ"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI จะคิดก่อน แล้วตัวละครจะตอบข้อความของคุณแทนที่จะพูดข้อความนั้น ช้ากว่า: แต่ละคำตอบใช้เวลานานขึ้น"
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "พูดเลย"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "สิ่งที่โมเดล AI กำลังทำ"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "นีนาตัวเล็กที่สุด แต่พลังของเธอชดเชยได้เกินพอ—จนเนเฟอร์เตรีผู้เป็นแม่ไม่พอใจ"
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "สิ่งที่ AI กำลังทำ"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "ทั้งหมด"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "ซีนอยทำงานจิปาถะขณะใช้ชีวิตเกษียณ แต่บางทีเขาอาจยังผ่อนหนี้อยู่หลังเลี้ยงดูอิตาเนมาลูกสาวให้มีชีวิตที่ดีกว่า เขาไม่ใช่คนพูดมากหรือชอบสังสรรค์กับใคร"
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "ตัวละครทุกตัว ทีละตัว แต่ละตัวในระดับความหยาบของตัวเอง ใช้เวลาไม่กี่นาที"
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "ดาวน์โหลดและไปต่อ"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "กาบีโร: ชายแก่หัวล้านมีแถบสีฟ้าบนหัวในชุดคลุมมีฮู้ดสีเข้ม ยืนพิงไม้เท้า พร้อมหมายเหตุรูปปลา"
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "การทดลอง Think-Alike"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

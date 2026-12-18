@@ -99,9 +99,17 @@
   "en": "What stays on your computer",
   "t": "อะไรอยู่บนคอมพิวเตอร์ของคุณ"
  },
+ "61db2dcfaaf7": {
+  "en": "Each their own",
+  "t": "ตามระดับของแต่ละตัว"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "เมนูหลัก"
+ },
+ "63467d78a966": {
+  "en": "An AI-written reply in the style of %name%. Not from the books.",
+  "t": "คำตอบที่ AI เขียนขึ้นในสไตล์ของ %name% ไม่ได้มาจากหนังสือ"
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -110,6 +118,10 @@
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "ผลงานอื่นในชุดเดียวกัน: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">แคมเปญวรากีเวสต์มาร์ช</a>"
+ },
+ "6fd39c191e63": {
+  "en": "What do you say to them?",
+  "t": "คุณจะพูดอะไรกับพวกเขา?"
  },
  "6ff08835f559": {
   "en": "Where the real lines come from",
@@ -195,6 +207,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "ติดตั้งแล้ว! เปิดได้จากหน้าจอโฮมหรือรายการแอป"
  },
+ "be74b063704f": {
+  "en": "%name%, %n% of %total%: %step%",
+  "t": "%name% ตัวที่ %n% จาก %total%: %step%"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "แชร์จากที่นี่ไม่ได้ ที่อยู่คือ {url}"
@@ -203,6 +219,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "การกดปุ่มจะดาวน์โหลดโมเดล AI ลงในเบราว์เซอร์นี้ ต้องใช้หน่วยความจำการ์ดจอประมาณ %gb% GB"
  },
+ "c3cefc15faf2": {
+  "en": "Stopped. The characters done so far are below.",
+  "t": "หยุดแล้ว ตัวละครที่เสร็จแล้วอยู่ด้านล่าง"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "แผ่นสเปก"
@@ -210,6 +230,10 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "การตั้งค่า"
+ },
+ "c871f6f074bf": {
+  "en": "All %total% characters are done.",
+  "t": "ตัวละครทั้ง %total% ตัวเสร็จแล้ว"
  },
  "ca20ee1baff0": {
   "en": "Crude",
@@ -246,6 +270,14 @@
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "บทพูดจริงที่ใช้เรียนรู้น้ำเสียง"
+ },
+ "de12fd78262c": {
+  "en": "With All, every character speaks at their own level.",
+  "t": "เมื่อเลือกทั้งหมด ตัวละครแต่ละตัวจะพูดในระดับของตัวเอง"
+ },
+ "dfd5bf7b6b05": {
+  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% จาก %total% ประโยคของคุณยังคงเป็นแบบที่คุณเขียน เพราะไม่มีแบบไหนรักษาความหมายไว้ได้ กดปุ่มเพื่อลองใหม่"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

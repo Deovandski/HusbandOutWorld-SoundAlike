@@ -99,9 +99,17 @@
   "en": "What stays on your computer",
   "t": "여러분의 컴퓨터에 남는 것"
  },
+ "61db2dcfaaf7": {
+  "en": "Each their own",
+  "t": "캐릭터마다 자기 수준"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "메인"
+ },
+ "63467d78a966": {
+  "en": "An AI-written reply in the style of %name%. Not from the books.",
+  "t": "%name%의 말투로 AI가 쓴 답이에요. 책에 나오는 내용이 아니에요."
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -110,6 +118,10 @@
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "시리즈의 다른 작품: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">브라키 웨스트 마치 캠페인</a>."
+ },
+ "6fd39c191e63": {
+  "en": "What do you say to them?",
+  "t": "캐릭터에게 뭐라고 할까요?"
  },
  "6ff08835f559": {
   "en": "Where the real lines come from",
@@ -195,6 +207,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "설치됐어요! 홈 화면이나 앱 목록에서 열어 주세요."
  },
+ "be74b063704f": {
+  "en": "%name%, %n% of %total%: %step%",
+  "t": "%name%, %total%명 중 %n%번째: %step%"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "여기서는 공유할 수 없었어요. 주소는 {url}"
@@ -203,6 +219,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "버튼을 누르면 AI 모델이 이 브라우저로 다운로드돼요. 그래픽 메모리가 약 %gb%GB 필요해요."
  },
+ "c3cefc15faf2": {
+  "en": "Stopped. The characters done so far are below.",
+  "t": "멈췄어요. 지금까지 끝난 캐릭터는 아래에 있어요."
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "사양서"
@@ -210,6 +230,10 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "설정"
+ },
+ "c871f6f074bf": {
+  "en": "All %total% characters are done.",
+  "t": "캐릭터 %total%명 모두 끝났어요."
  },
  "ca20ee1baff0": {
   "en": "Crude",
@@ -246,6 +270,14 @@
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "말투를 배운 실제 대사"
+ },
+ "de12fd78262c": {
+  "en": "With All, every character speaks at their own level.",
+  "t": "‘전체’에서는 캐릭터마다 자기 수준으로 말해요."
+ },
+ "dfd5bf7b6b05": {
+  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "어떤 시도도 뜻을 지키지 못해서, 여러분의 문장 %total%개 중 %n%개는 쓴 그대로 두었어요. 버튼을 눌러 다시 해 보세요."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

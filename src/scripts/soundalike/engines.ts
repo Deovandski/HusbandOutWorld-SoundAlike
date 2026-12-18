@@ -69,8 +69,11 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
   loadedModel = model;
 }
 
-/** Asks the loaded model for `n` different rewrites of the chat's last message. */
-export async function generate(messages: ChatMessage[], n = 3, maxTokens = 220): Promise<string[]> {
+/**
+ * Asks the loaded model for `n` different answers to the chat's last message. With `thinking` (the Think-Alike
+ * Experiment) Qwen3.5 writes its thinking between <think> tags before the answer; without it the tags come back empty.
+ */
+export async function generate(messages: ChatMessage[], n = 3, maxTokens = 220, thinking = false): Promise<string[]> {
   if (!engine) throw new Error('model not loaded');
   const reply = await engine.chat.completions.create({
     messages,
@@ -78,7 +81,7 @@ export async function generate(messages: ChatMessage[], n = 3, maxTokens = 220):
     temperature: 0.8,
     top_p: 0.95,
     max_tokens: maxTokens,
-    extra_body: { enable_thinking: false },
+    extra_body: { enable_thinking: thinking },
   });
   return reply.choices.map((c) => c.message.content ?? '');
 }

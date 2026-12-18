@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "Nó giữ cho trang tĩnh và miễn phí lưu trữ, và những gì bạn gõ vẫn riêng tư. Cái giá là một lần tải xuống và một trình duyệt mới."
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "Mỗi mô hình chạy trong worker nền riêng, nên trang không bao giờ bị đơ khi nó đang suy nghĩ. Với Tất cả, mô hình nhỏ hơn chuẩn bị sẵn câu thoại của nhân vật tiếp theo trong khi mô hình AI viết cho nhân vật này. Bản thân mô hình AI chỉ viết cho một nhân vật mỗi lần: một bản sao thứ hai sẽ cần thêm 1 GB bộ nhớ đồ họa trở lên. Nhật ký dưới thanh tải hiển thị mỗi worker trong khung riêng của nó."
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "Lựa chọn:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "Không qua kiểm tra"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "Mỗi mô hình chạy trong worker nền riêng, nên trang không bao giờ bị đơ khi nó đang suy nghĩ."
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "Giữ đúng văn bản của bạn"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Mỗi nhân vật có một thẻ giọng nói: ghi chú riêng của tác giả về cách họ nói chuyện, cùng một tập câu thoại thật của họ trong các tập truyện đã xuất bản (Arc 1, Tập 1 đến 3). Khi bạn bấm Nói đi, trang tìm các câu thoại thật gần nhất với những gì bạn gõ, đưa chúng cho một mô hình AI nhỏ chạy trên máy tính của bạn, và yêu cầu nó nói văn bản của bạn theo cách đó, từng câu một, để mọi ý bạn đưa ra đều được giữ lại và không còn chỗ để bịa ra chuyện. Chỉ những nhân vật có ít nhất 5 câu thoại thật trong truyện mới được đưa ra."
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "Trình duyệt này có WebGPU không?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "Hiển thị lần gần nhất"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "THÔNG SỐ 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "lần giữ được nhiều nhất văn bản của bạn, kèm một ghi chú"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "Cả ý nghĩa lẫn giọng nói đều được đo bằng một mô hình thứ hai, nhỏ hơn nhiều, biến câu thành các con số để những câu có ý nghĩa giống nhau nằm gần nhau. Một lần thử phải giữ gần với những gì bạn gõ, và đủ gần với câu thoại của chính nhân vật. Các bản sao bị phát hiện bằng cách so sánh từng chữ cái, nên một lần thử không thể đạt bằng cách lặp lại một câu trong truyện hay trả lại nguyên văn bản của bạn."
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "kèm ghi chú rằng nó có thể chưa đúng"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "Địa chỉ web, hashtag và những tên viết hoa toàn bộ như JIRA được để riêng ra trước khi AI đọc văn bản của bạn rồi đặt lại sau đó, nên chúng hiện ra đúng như bạn viết. Một lần thử cũng không đạt nếu nó trả lời bạn thay vì nói văn bản của bạn như lời của chính nó (chỉ kiểm tra bằng tiếng Anh), hoặc nếu nó bỏ sót một phần những gì bạn viết."
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Chọn các câu thoại thật gần nhất và kiểm tra mỗi câu trả lời cần biến câu thành các con số, việc này nhanh và nhẹ (khoảng 23 MB). Mô hình lớn chỉ viết. Trên trang đã dịch, đó là một mô hình đọc được mọi ngôn ngữ trang có (khoảng 120 MB), và câu thoại thật đến từ bản dịch truyện sang ngôn ngữ đó."
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "từ kho mã HusbandOutWorld, không bao giờ bị sửa"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Mỗi nhân vật có một thẻ giọng nói: ghi chú riêng của tác giả về cách họ nói chuyện, cùng một tập câu thoại thật của họ trong các tập truyện đã xuất bản (Arc 1, Tập 1 đến 3). Khi bạn bấm Nói đi, trang tìm các câu thoại thật gần nhất với những gì bạn gõ, đưa chúng cho một mô hình AI nhỏ chạy trên máy tính của bạn, và yêu cầu nó nói văn bản của bạn theo cách đó. Chỉ những nhân vật có ít nhất 5 câu thoại thật trong truyện mới được đưa ra."
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 câu gần với văn bản của bạn nhất, cộng 6 câu tiêu biểu"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "Hiển thị lần tốt nhất"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Các mô hình, trong bộ nhớ của trang này"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "THÔNG SỐ 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Địa chỉ web được để riêng ra trước khi AI đọc văn bản của bạn rồi đặt lại sau đó, nên chúng hiện ra đúng như bạn viết. Những tên như JIRA và #Dynamics vẫn là từ bình thường mà AI dùng được. Nếu không lần thử nào giữ được một câu của bạn, câu đó được giữ nguyên như bạn viết và thẻ sẽ ghi rõ điều đó. Nhân vật có ít hơn 10 câu thoại thật cũng được chấm điểm giọng, nhưng chỉ cần ý nghĩa đạt, vì quá ít câu thì không nói được nhiều về giọng của họ. Một lần thử cũng không đạt nếu nó trả lời bạn thay vì nói văn bản của bạn như lời của chính nó (chỉ kiểm tra bằng tiếng Anh), hoặc nếu nó bỏ sót một phần những gì bạn viết."
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "Chọn Tất cả để nghe lần lượt từng nhân vật, mỗi người ở độ thô tục riêng, với một thẻ cho mỗi nhân vật. Bật Thử nghiệm Think-Alike thì AI suy nghĩ trước, rồi nhân vật trả lời điều bạn nói thay vì nói lại nó. Những gì nó đã nghĩ nằm dưới câu trả lời."
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

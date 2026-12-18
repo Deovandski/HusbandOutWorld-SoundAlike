@@ -99,9 +99,17 @@
   "en": "What stays on your computer",
   "t": "あなたのパソコンに残るもの"
  },
+ "61db2dcfaaf7": {
+  "en": "Each their own",
+  "t": "それぞれのレベル"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "メイン"
+ },
+ "63467d78a966": {
+  "en": "An AI-written reply in the style of %name%. Not from the books.",
+  "t": "%name% 風に AI が書いた返事です。本からの引用ではありません。"
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -110,6 +118,10 @@
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "シリーズのほかの作品：<a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">ヴラキ・ウェストマーチ・キャンペーン</a>。"
+ },
+ "6fd39c191e63": {
+  "en": "What do you say to them?",
+  "t": "あなたは何と言う？"
  },
  "6ff08835f559": {
   "en": "Where the real lines come from",
@@ -195,6 +207,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "インストールしました！ ホーム画面かアプリ一覧から開いてください。"
  },
+ "be74b063704f": {
+  "en": "%name%, %n% of %total%: %step%",
+  "t": "%name%、%total% 人中 %n% 人目：%step%"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "ここでは共有できませんでした。アドレスは {url} です"
@@ -203,6 +219,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "ボタンを押すと、AI モデルをこのブラウザにダウンロードします。約 %gb% GB のグラフィックメモリが必要です。"
  },
+ "c3cefc15faf2": {
+  "en": "Stopped. The characters done so far are below.",
+  "t": "止めました。ここまでに終わったキャラクターは下にあります。"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "仕様書"
@@ -210,6 +230,10 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "設定"
+ },
+ "c871f6f074bf": {
+  "en": "All %total% characters are done.",
+  "t": "%total% 人のキャラクターがすべて終わりました。"
  },
  "ca20ee1baff0": {
   "en": "Crude",
@@ -246,6 +270,14 @@
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "話し方を学んだ本物のセリフ"
+ },
+ "de12fd78262c": {
+  "en": "With All, every character speaks at their own level.",
+  "t": "「すべて」では、どのキャラクターも自分のレベルで話します。"
+ },
+ "dfd5bf7b6b05": {
+  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%total% 文のうち %n% 文は、どの試みも意味を保てなかったので、あなたが書いたままにしてあります。ボタンを押してもう一度試してください。"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

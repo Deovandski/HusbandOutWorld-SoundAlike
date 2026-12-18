@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "Vai al contenuto"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "Fermati dopo questo personaggio"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Le tue scelte di Lingua e Dimensione del testo sono salvate solo in questo browser, così il sito le ricorda la prossima volta. Non lasciano mai il tuo dispositivo."
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry di fronte e di spalle, scalzo in pantaloncini bianchi con stelle rosse."
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "Cosa sta facendo il modello di confronto"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "Scegli un personaggio di <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, scrivi qualcosa e lo riavrai con il suo tono, le sue parole e la sua volgarità. Tutto funziona nel tuo browser: niente di ciò che scrivi viene inviato da nessuna parte."
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "Harry è uno sconosciuto nato da qualche parte nella parte occidentale del nostro mondo. Viveva una vita banale finché non ebbe un infarto e cadde morto stecchito."
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "Cosa sta facendo la pagina"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "Cosa ha pensato l’IA prima di rispondere"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "Cosa è stato detto all'IA sul personaggio"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "Gli appunti del modello stesso dall’Esperimento Think-Alike, così come li ha scritti. Non vengono dai libri."
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "Cosa hanno trovato i controlli della voce"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "L’IA prima ci pensa su, poi il personaggio risponde al tuo testo invece di dirlo. Più lento: ogni risposta richiede più tempo."
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "Dillo"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "Cosa sta facendo il modello di IA"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "Nina è la più piccola di statura, ma la sua energia lo compensa ampiamente—con disappunto della madre, Neferteri."
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "Cosa sta facendo l'IA"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "Tutti"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "Sinoi fa lavoretti vari mentre si gode la pensione, ma forse sta ancora pagando i debiti fatti per crescere la figlia, Itanema, e darle una vita migliore. Non è uno che parla molto e nemmeno che frequenta gli altri."
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "Ogni personaggio, uno dopo l’altro, ciascuno con la propria volgarità. Ci vogliono alcuni minuti."
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "Scarica e continua"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "Gabiro: un vecchio calvo con una striscia blu sulla testa in una veste scura con cappuccio, appoggiato a un bastone, con una nota con l'icona di un pesce."
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Esperimento Think-Alike"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

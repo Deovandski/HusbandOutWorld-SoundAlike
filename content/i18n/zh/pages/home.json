@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "跳到正文"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "这个角色完成后停止"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "你在“语言”和“文字大小”中的选择只保存在这个浏览器里，方便网站下次记住。它们不会离开你的设备。"
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "哈利 #1：哈利的正面和背面，赤着脚，穿着带红星的白色短裤。"
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "匹配模型在做什么"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "从 <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> 中选一个角色，输入一句话，就能得到带着他们的语气、措辞和粗俗程度的版本。一切都在你自己的浏览器里运行：你输入的任何内容都不会被发送到任何地方。"
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "哈利是一个出生在我们世界西部某处的陌生人。他一直过着平凡的生活，直到心脏病发作，倒地身亡。"
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "页面在做什么"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "AI 在回答前想了什么"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "AI 收到的角色说明"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "模型在 Think-Alike 实验中自己写下的笔记，原样照录。并非出自书中。"
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "口吻检查发现了什么"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI 先想一想，然后角色会回应你的文字，而不是把它说出来。更慢：每个回答要花更长时间。"
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "说出来"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "AI 模型在做什么"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "妮娜个头最小，但她的精力绰绰有余地弥补了这一点——这让她的母亲奈菲尔特丽很是头疼。"
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "AI 正在做什么"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "全部"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "西诺伊在享受退休生活的同时打着各种零工，不过也许他仍在偿还为了让女儿伊塔内玛过上更好的生活而欠下的债。他不爱多说话，甚至也不怎么和别人来往。"
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "每个角色依次来，各用各自的粗俗程度。需要几分钟。"
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "下载并继续"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "加比罗：一个头上有蓝色条纹的光头老人，身穿深色连帽长袍，拄着拐杖，附有一个鱼形图标的注释。"
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Think-Alike 实验"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

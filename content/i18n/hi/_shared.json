@@ -99,9 +99,17 @@
   "en": "What stays on your computer",
   "t": "आपके कंप्यूटर पर क्या रहता है"
  },
+ "61db2dcfaaf7": {
+  "en": "Each their own",
+  "t": "हर किसी का अपना"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "मुख्य"
+ },
+ "63467d78a966": {
+  "en": "An AI-written reply in the style of %name%. Not from the books.",
+  "t": "%name% की शैली में AI का लिखा जवाब। किताबों से नहीं।"
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -110,6 +118,10 @@
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "सीरीज़ से और भी: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">व्राकी वेस्ट मार्च कैंपेन</a>।"
+ },
+ "6fd39c191e63": {
+  "en": "What do you say to them?",
+  "t": "आप उनसे क्या कहते हैं?"
  },
  "6ff08835f559": {
   "en": "Where the real lines come from",
@@ -195,6 +207,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "इंस्टॉल हो गया! इसे होम स्क्रीन या ऐप सूची से खोलें।"
  },
+ "be74b063704f": {
+  "en": "%name%, %n% of %total%: %step%",
+  "t": "%name%, %total% में से %n%: %step%"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "यहाँ शेयर नहीं हो सका। पता यह है: {url}"
@@ -203,6 +219,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "बटन दबाने पर AI मॉडल इस ब्राउज़र में डाउनलोड होता है। इसके लिए लगभग %gb% GB ग्राफ़िक्स मेमोरी चाहिए।"
  },
+ "c3cefc15faf2": {
+  "en": "Stopped. The characters done so far are below.",
+  "t": "रोक दिया गया। अब तक पूरे हुए पात्र नीचे हैं।"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "स्पेक शीट"
@@ -210,6 +230,10 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "सेटिंग्स"
+ },
+ "c871f6f074bf": {
+  "en": "All %total% characters are done.",
+  "t": "सभी %total% पात्र पूरे हो गए।"
  },
  "ca20ee1baff0": {
   "en": "Crude",
@@ -246,6 +270,14 @@
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "असली पंक्तियाँ, जिनसे इसने आवाज़ सीखी"
+ },
+ "de12fd78262c": {
+  "en": "With All, every character speaks at their own level.",
+  "t": "सभी चुनने पर, हर पात्र अपने स्तर पर बोलता है।"
+ },
+ "dfd5bf7b6b05": {
+  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "आपके %total% वाक्यों में से %n% वैसे ही रखे गए हैं जैसे आपने लिखे थे, क्योंकि किसी भी कोशिश ने उनका मतलब नहीं बचाया। दोबारा कोशिश करने के लिए बटन दबाएँ।"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

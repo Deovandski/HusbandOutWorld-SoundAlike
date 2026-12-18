@@ -99,9 +99,17 @@
   "en": "What stays on your computer",
   "t": "什么会留在你的电脑上"
  },
+ "61db2dcfaaf7": {
+  "en": "Each their own",
+  "t": "各自的程度"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "主菜单"
+ },
+ "63467d78a966": {
+  "en": "An AI-written reply in the style of %name%. Not from the books.",
+  "t": "由 AI 以%name%的风格写的回答。并非出自书中。"
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -110,6 +118,10 @@
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "本系列的更多内容：<a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">弗拉基西境战役</a>。"
+ },
+ "6fd39c191e63": {
+  "en": "What do you say to them?",
+  "t": "你要对他们说什么？"
  },
  "6ff08835f559": {
   "en": "Where the real lines come from",
@@ -195,6 +207,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "已安装！从主屏幕或应用列表中打开它。"
  },
+ "be74b063704f": {
+  "en": "%name%, %n% of %total%: %step%",
+  "t": "%name%，第 %n% 个，共 %total% 个：%step%"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "这里无法分享。地址是 {url}"
@@ -203,6 +219,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "按下按钮会把 AI 模型下载到这个浏览器里。它需要约 %gb% GB 显存。"
  },
+ "c3cefc15faf2": {
+  "en": "Stopped. The characters done so far are below.",
+  "t": "已停止。目前完成的角色在下面。"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "规格表"
@@ -210,6 +230,10 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "设置"
+ },
+ "c871f6f074bf": {
+  "en": "All %total% characters are done.",
+  "t": "全部 %total% 个角色都完成了。"
  },
  "ca20ee1baff0": {
   "en": "Crude",
@@ -246,6 +270,14 @@
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "它学习口吻所用的真实台词"
+ },
+ "de12fd78262c": {
+  "en": "With All, every character speaks at their own level.",
+  "t": "选择“全部”时，每个角色都按各自的程度说话。"
+ },
+ "dfd5bf7b6b05": {
+  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "你的 %total% 句话中有 %n% 句保留了你写的原样，因为没有一次尝试保住它们的意思。按下按钮再试一次。"
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

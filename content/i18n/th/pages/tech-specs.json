@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "ทำให้เว็บไซต์เป็นแบบสแตติกและโฮสต์ได้ฟรี และสิ่งที่คุณพิมพ์ก็เป็นความลับ ราคาที่ต้องจ่ายคือการดาวน์โหลดครั้งเดียวและเบราว์เซอร์รุ่นใหม่"
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "แต่ละโมเดลทำงานในเวิร์กเกอร์เบื้องหลังของตัวเอง หน้าเว็บจึงไม่ค้างระหว่างที่มันคิด เมื่อเลือกทั้งหมด โมเดลตัวเล็กกว่าจะเตรียมบทพูดของตัวละครถัดไปไว้ ระหว่างที่โมเดล AI เขียนให้ตัวละครนี้ ตัวโมเดล AI เองเขียนให้ทีละตัวละคร: สำเนาที่สองจะต้องใช้หน่วยความจำการ์ดจอเพิ่มอีก 1 GB ขึ้นไป บันทึกใต้แถบการโหลดแสดงแต่ละเวิร์กเกอร์ในช่องของตัวเอง"
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "ทางเลือก:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "ไม่ผ่านการตรวจ"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "แต่ละโมเดลทำงานในเวิร์กเกอร์เบื้องหลังของตัวเอง หน้าเว็บจึงไม่ค้างระหว่างที่มันคิด"
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "ยึดตามข้อความของคุณ"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "ตัวละครแต่ละตัวมีการ์ดน้ำเสียง: บันทึกของผู้เขียนเองว่าพวกเขาพูดอย่างไร บวกกับชุดบทพูดจริงจากหนังสือที่ตีพิมพ์แล้ว (ภาค 1 เล่ม 1 ถึง 3) เมื่อคุณกดพูดเลย หน้าเว็บจะหาบทพูดจริงที่ใกล้กับสิ่งที่คุณพิมพ์ที่สุด ส่งให้โมเดล AI ขนาดเล็กที่ทำงานบนคอมพิวเตอร์ของคุณดู แล้วขอให้มันพูดข้อความของคุณในแบบนั้นทีละประโยค เพื่อให้ทุกประเด็นที่คุณพูดยังอยู่ครบ และไม่มีช่องให้แต่งเรื่องขึ้นมา มีให้เลือกเฉพาะตัวละครที่มีบทพูดจริงจากหนังสืออย่างน้อย 5 บท"
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "เบราว์เซอร์นี้มี WebGPU ไหม?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "แสดงแบบที่ใกล้ที่สุด"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "สเปก 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "แบบที่รักษาข้อความของคุณไว้ได้มากที่สุด พร้อมหมายเหตุ"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "ทั้งความหมายและน้ำเสียงวัดด้วยโมเดลตัวที่สองซึ่งเล็กกว่ามาก โมเดลนี้แปลงประโยคเป็นตัวเลข เพื่อให้ประโยคที่มีความหมายคล้ายกันอยู่ใกล้กัน แต่ละแบบต้องใกล้กับสิ่งที่คุณพิมพ์ และใกล้พอกับบทพูดของตัวละครเอง การลอกจับได้ด้วยการเทียบตัวอักษร แบบที่แค่พูดซ้ำบทจากหนังสือหรือคืนข้อความของคุณกลับมาจึงผ่านไม่ได้"
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "พร้อมหมายเหตุว่าอาจไม่ค่อยตรง"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "ที่อยู่เว็บ แฮชแท็ก และชื่อที่เป็นตัวพิมพ์ใหญ่ เช่น JIRA จะถูกพักไว้ก่อนที่ AI จะเห็นข้อความของคุณ แล้วใส่กลับคืนทีหลัง จึงออกมาตรงตามที่คุณเขียนทุกตัว แบบที่ตอบคุณแทนที่จะพูดข้อความของคุณเป็นคำพูดของตัวเอง (ตรวจเฉพาะภาษาอังกฤษ) หรือทำส่วนที่คุณเขียนตกหล่นไป ก็ถือว่าไม่ผ่านเช่นกัน"
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "การเลือกบทพูดจริงที่ใกล้ที่สุดและการตรวจแต่ละคำตอบต้องแปลงประโยคเป็นตัวเลข ซึ่งเร็วและเล็ก (ประมาณ 23 MB) โมเดลตัวใหญ่ทำหน้าที่เขียนอย่างเดียว ในหน้าที่แปลแล้ว จะเป็นโมเดลที่อ่านได้ทุกภาษาที่เว็บไซต์มี (ประมาณ 120 MB) และบทพูดจริงมาจากการแปลหนังสือเป็นภาษานั้น"
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "จากรีโพซิทอรี HusbandOutWorld ไม่เคยถูกแก้ไข"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "ตัวละครแต่ละตัวมีการ์ดน้ำเสียง: บันทึกของผู้เขียนเองว่าพวกเขาพูดอย่างไร บวกกับชุดบทพูดจริงจากหนังสือที่ตีพิมพ์แล้ว (ภาค 1 เล่ม 1 ถึง 3) เมื่อคุณกดพูดเลย หน้าเว็บจะหาบทพูดจริงที่ใกล้กับสิ่งที่คุณพิมพ์ที่สุด ส่งให้โมเดล AI ขนาดเล็กที่ทำงานบนคอมพิวเตอร์ของคุณดู แล้วขอให้มันพูดข้อความของคุณในแบบนั้น มีให้เลือกเฉพาะตัวละครที่มีบทพูดจริงจากหนังสืออย่างน้อย 5 บท"
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 บทที่ใกล้กับข้อความของคุณที่สุด บวกอีก 6 บทที่เป็นแบบฉบับ"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "แสดงแบบที่ดีที่สุด"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "โมเดล ในพื้นที่เก็บข้อมูลของเว็บไซต์นี้"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "สเปก 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "ที่อยู่เว็บจะถูกพักไว้ก่อนที่ AI จะเห็นข้อความของคุณ แล้วใส่กลับคืนทีหลัง จึงออกมาตรงตามที่คุณเขียนทุกตัว ชื่ออย่าง JIRA และ #Dynamics ยังคงเป็นคำธรรมดาที่ AI ใช้ได้ ถ้าไม่มีแบบไหนรักษาประโยคใดประโยคหนึ่งของคุณไว้ได้ ประโยคนั้นจะคงไว้ตามที่คุณเขียน และการ์ดจะบอกไว้ ตัวละครที่มีบทพูดจริงไม่ถึง 10 บทก็ได้คะแนนน้ำเสียงด้วย แต่ต้องผ่านแค่เรื่องความหมาย เพราะบทพูดน้อยขนาดนั้นบอกได้ไม่มากว่าพวกเขาพูดออกมาเป็นอย่างไร แบบที่ตอบคุณแทนที่จะพูดข้อความของคุณเป็นคำพูดของตัวเอง (ตรวจเฉพาะภาษาอังกฤษ) หรือทำส่วนที่คุณเขียนตกหล่นไป ก็ถือว่าไม่ผ่านเช่นกัน"
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "เลือกทั้งหมดเพื่อฟังตัวละครทุกตัวผลัดกันพูด แต่ละตัวในระดับความหยาบของตัวเอง โดยมีการ์ดหนึ่งใบต่อตัวละคร เปิดการทดลอง Think-Alike แล้ว AI จะคิดก่อน จากนั้นตัวละครจะตอบสิ่งที่คุณพูดแทนที่จะพูดมัน สิ่งที่มันคิดอยู่ใต้คำตอบ"
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

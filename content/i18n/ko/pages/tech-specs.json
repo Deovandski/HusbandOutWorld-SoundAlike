@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "사이트를 정적으로, 무료로 호스팅할 수 있게 하고, 입력한 내용은 비공개로 남아요. 대가는 한 번의 다운로드와 최신 브라우저예요."
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "모델마다 자기 백그라운드 워커에서 돌아가니까, 모델이 생각하는 동안에도 페이지가 멈추지 않아요. ‘전체’에서는 AI 모델이 이번 캐릭터의 글을 쓰는 동안 더 작은 모델이 다음 캐릭터의 대사를 미리 준비해요. AI 모델 자체는 한 번에 한 캐릭터만 써요: 두 번째 사본을 돌리려면 그래픽 메모리가 1GB 이상 더 필요하기 때문이에요. 로딩 바 아래의 로그는 워커마다 따로 칸을 나눠 보여 줘요."
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "선택:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "검사 실패"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "모델마다 자기 백그라운드 워커에서 돌아가니까, 모델이 생각하는 동안에도 페이지가 멈추지 않아요."
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "내 글에 맞추기"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "캐릭터마다 말투 카드가 있어요: 그 캐릭터가 어떻게 말하는지에 대한 작가 본인의 메모와, 출간된 책(1부, 1~3권)에서 가져온 실제 대사 모음이에요. ‘말해 줘’를 누르면 페이지는 입력한 글과 가장 가까운 실제 대사를 찾아 여러분의 컴퓨터에서 돌아가는 작은 AI 모델에게 보여 주고, 여러분의 글을 그런 식으로 한 문장씩 말해 달라고 해요. 그래서 여러분이 말한 요점은 하나도 빠지지 않고, 이야기를 지어낼 틈도 없어요. 책에서 가져온 실제 대사가 5개 이상인 캐릭터만 고를 수 있어요."
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "이 브라우저에 WebGPU가 있나요?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "가장 가까운 것 보여 주기"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "사양 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "여러분의 글을 가장 많이 지킨 것, 메모와 함께"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "뜻과 말투는 모두 문장을 숫자로 바꾸는 훨씬 작은 두 번째 모델로 재요. 그러면 뜻이 비슷한 문장끼리 가까이 모여요. 시도는 여러분이 입력한 글과 가까워야 하고, 캐릭터 자신의 대사와도 충분히 가까워야 해요. 베낀 글은 글자를 비교해서 잡아내니까, 책 속 대사를 되풀이하거나 여러분의 글을 그대로 돌려줘서는 통과할 수 없어요."
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "다를 수도 있다는 안내와 함께"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "웹 주소, 해시태그, JIRA처럼 대문자로 된 이름은 AI가 내 글을 보기 전에 따로 빼 두었다가 나중에 다시 넣어요. 그래서 내가 쓴 그대로 나와요. 내 글을 자기 말로 하지 않고 나에게 대답하는 시도(영어만 검사)나, 내가 쓴 내용 일부를 빠뜨린 시도도 통과하지 못해요."
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "가장 가까운 실제 대사를 고르고 답을 하나하나 검사하려면 문장을 숫자로 바꿔야 하는데, 이건 빠르고 작아요(약 23MB). 큰 모델은 쓰기만 해요. 번역된 페이지에서는 사이트가 제공하는 모든 언어를 읽는 모델(약 120MB)을 쓰고, 실제 대사는 그 언어로 옮긴 책 번역에서 가져와요."
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "HusbandOutWorld 저장소에서, 절대 고치지 않음"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "캐릭터마다 말투 카드가 있어요: 그 캐릭터가 어떻게 말하는지에 대한 작가 본인의 메모와, 출간된 책(1부, 1~3권)에서 가져온 실제 대사 모음이에요. ‘말해 줘’를 누르면 페이지는 입력한 글과 가장 가까운 실제 대사를 찾아 여러분의 컴퓨터에서 돌아가는 작은 AI 모델에게 보여 주고, 여러분의 글을 그런 식으로 말해 달라고 해요. 책에서 가져온 실제 대사가 5개 이상인 캐릭터만 고를 수 있어요."
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "여러분의 글과 가장 가까운 대사 8개, 그리고 대표적인 대사 6개"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "가장 좋은 것 보여 주기"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "모델, 이 사이트의 저장소에"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "사양 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "웹 주소는 AI가 여러분의 글을 보기 전에 따로 빼 두었다가 나중에 다시 넣어요. 그래서 쓴 그대로 나와요. JIRA나 #Dynamics 같은 이름은 AI가 쓸 수 있는 평범한 단어로 남아요. 어떤 시도도 여러분의 문장 하나를 지키지 못하면, 그 문장은 쓴 그대로 두고 카드에 그렇다고 적어요. 실제 대사가 10개 미만인 캐릭터도 말투 점수를 받지만, 통과해야 하는 건 뜻뿐이에요. 대사가 그렇게 적으면 어떻게 들리는지 별로 알 수 없기 때문이에요. 여러분의 글을 자기 말로 하지 않고 여러분에게 대답하는 시도(영어만 검사)나, 쓴 내용 일부를 빠뜨린 시도도 통과하지 못해요."
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "‘전체’를 고르면 모든 캐릭터가 차례로, 각자 자기 거친 정도로 말하고, 캐릭터마다 카드가 하나씩 나와요. Think-Alike 실험을 켜면 AI가 먼저 생각하고, 그다음 캐릭터가 여러분의 말을 말하는 대신 그 말에 대답해요. AI가 생각한 내용은 답 아래에 있어요."
  },
  "f9e1534a3fa4": {
   "en": "15 languages",
