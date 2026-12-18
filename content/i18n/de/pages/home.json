@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Ein KI-Modell auf deinem eigenen Computer schreibt den Text um. Dafür brauchst du einen aktuellen Browser mit WebGPU (Chrome oder Edge am Desktop oder Safari 26) und einen einmaligen Download von etwa 1 GB."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Wähl eine Figur aus <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, tipp etwas ein und bekomm es in ihrem Ton, ihrer Wortwahl und ihrer Derbheit zurück. Alles läuft in deinem eigenen Browser: Nichts, was du eintippst, wird irgendwohin geschickt."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "Größere Modelle treffen die Stimme besser, aber der Download ist größer und sie brauchen eine stärkere Grafikkarte. Das Standardmodell passt für die meisten Laptops der letzten paar Jahre."
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "Hiromi wurde in Gandew geboren und wuchs dort auf, aber sein Herz sehnte sich danach, das weite blaue Meer zu sehen, das er in den Bilderbüchern seiner Kindheit gesehen hatte. Als er begann, die Welt zu erkunden, wurde sein Fernweh so stark, dass man ihn selten zweimal am selben Ort sieht!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "Quellcode auf GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "Diese Website hat keine Cookies, keine Analyse und keine Werbung. Sie wird auf GitHub Pages gehostet, deshalb sieht <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> deine IP-Adresse, wenn es dir die Seite schickt. Fragen gerne in den <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub-Issues</a>."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri wurde kürzlich zur neuen King-maid von Sanbi gewählt und tritt damit in die Fußstapfen ihrer Mutter Coema. Sie erzählt allen, dass sie die großen Fußstapfen, die diese hinterlassen hat, nicht nur ausfüllen, sondern sie für die nächste King-maid noch viel größer machen wird."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori ist die dritte Prinzessin von Sanbi und die scharfsinnigste Prinzessin von allen."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Wähl eine Figur aus <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, tipp etwas ein und bekomm es in ihrem Ton, ihrer Wortwahl und ihrer Derbheit zurück. Alles läuft in deinem eigenen Browser: Nichts, was du eintippst, wird irgendwohin geschickt."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "Besuche <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

@@ -87,10 +87,6 @@
   "en": "Type something first.",
   "t": "请先输入一些内容。"
  },
- "5442e2b64fa0": {
-  "en": "GitHub",
-  "t": "GitHub"
- },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "菜单"
@@ -111,10 +107,6 @@
   "en": "Tech Specs",
   "t": "技术规格"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "关于"
- },
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "本系列的更多内容：<a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">弗拉基西境战役</a>。"
@@ -122,10 +114,6 @@
  "6ff08835f559": {
   "en": "Where the real lines come from",
   "t": "真实台词从哪里来"
- },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "笔记"
  },
  "754b1602d353": {
   "en": "The voice check",
@@ -242,6 +230,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "想添加一种语言？"
+ },
+ "d3e5214e7928": {
+  "en": "#HusbandOutWorld",
+  "t": "#HusbandOutWorld"
  },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",

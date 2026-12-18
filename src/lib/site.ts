@@ -39,7 +39,7 @@ export const NAV: { href: string; label: string }[] = [
   { href: url('#try'), label: 'Try it' },
   { href: url('tech-specs/'), label: 'Tech Specs' },
   { href: url('#privacy'), label: 'Privacy' },
-  { href: REPO_URL, label: 'GitHub' },
+  { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld' },
 ];
 
 /** Is this menu link the page you're on? A link to a page matches that page and the pages under it (Notes is current

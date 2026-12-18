@@ -4,7 +4,7 @@ import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
 import { VOICES } from '../lib/voices';
 import { MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
 
-const LORE_URL = 'https://github.com/Deovandski/HusbandOutWorld';
+const HOW_URL = 'https://www.husbandoutworld.com/';
 const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
@@ -13,10 +13,10 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <h1><span translate="no">{SITE_NAME}</span>
       <span class="sub">Your words, the way a character from the books would say them</span>
     </h1>
-    <p class="lead">Pick a character from <a href={LORE_URL} translate="no">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.</p>
+    <p class="lead">Pick a character from <a href={HOW_URL} translate="no">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.</p>
     <div class="actions">
       <a class="btn" href="#try">Try it</a>
-      <a class="btn ghost" href={REPO_URL}>Source on GitHub</a>
+      <a class="btn ghost" href={HOW_URL}>Visit <span translate="no">#HusbandOutWorld</span></a>
     </div>
   </div>
 
@@ -48,15 +48,15 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <p class="lede">An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.</p>
     <p class="lede">How it works, step by step, is on the <a href={url('tech-specs/')}>Tech Specs</a> page.</p>
 
-    <details class="sa-advanced">
-      <summary>Model size</summary>
+    <div class="sa-advanced">
+      <label for="sa-size" class="sa-size-label">Model size</label>
       <p class="lede">Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.</p>
       <select id="sa-size">
         <option value="small">Small: for older or weaker graphics cards</option>
         <option value="standard" selected>Standard: about 1 GB download</option>
         <option value="large">Large: for strong graphics cards, bigger download</option>
       </select>
-    </details>
+    </div>
 
     <div id="sa-consent" class="sa-panel" hidden>
       <p><strong>One-time download.</strong> <span id="sa-consent-text"></span></p>
@@ -137,6 +137,7 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
   #sa-input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); resize: vertical; }
   .sa-count { margin: 4px 0 16px; text-align: end; font-size: .85em; color: var(--ink-soft); }
   .sa-advanced { margin-bottom: 18px; }
+  .sa-size-label { display: block; font-weight: 600; margin-bottom: 4px; }
   .sa-advanced select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); max-width: 100%; }
   .sa-panel { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
   

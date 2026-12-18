@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "आपके अपने कंप्यूटर पर चलने वाला एक AI मॉडल इसे दोबारा लिखता है। इसके लिए WebGPU वाला नया ब्राउज़र (डेस्कटॉप Chrome या Edge, या Safari 26) और लगभग 1 GB का एक बार का डाउनलोड चाहिए।"
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> से कोई पात्र चुनें, कुछ लिखें, और उसे उसी पात्र के लहजे, शब्दों और फूहड़पन में वापस पाएँ। सब कुछ आपके अपने ब्राउज़र में चलता है: आप जो भी लिखते हैं, वह कहीं नहीं भेजा जाता।"
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "बड़े मॉडल आवाज़ को बेहतर पकड़ते हैं, पर ज़्यादा डाउनलोड करते हैं और उन्हें ज़्यादा ताक़तवर ग्राफ़िक्स कार्ड चाहिए। स्टैंडर्ड मॉडल पिछले कुछ सालों के ज़्यादातर लैपटॉप पर ठीक चलता है।"
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "हिरोमी गैंड्यू में पैदा हुआ और पला-बढ़ा, पर उसका दिल उस विशाल नीले समंदर को देखने के सपने देखता था जो उसने बचपन की चित्र-किताबों में देखा था। जब उसने दुनिया घूमना शुरू किया, तो उसकी घुमक्कड़ी की चाह इतनी बढ़ गई कि वह शायद ही कभी एक जगह दो बार दिखता है!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "GitHub पर सोर्स"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub इश्यू</a> में पूछें।"
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "एरी को हाल ही में अपनी माँ कोएमा की जगह सनबी की नई किंग-मेड चुना गया है। वह सबसे कहती है कि वह न सिर्फ़ अपनी माँ के छोड़े बड़े जूतों में पैर डालेगी, बल्कि अगली किंग-मेड के लिए उन्हें और भी बड़ा कर देगी।"
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "एओरी सनबी की तीसरी राजकुमारी है और सबमें सबसे तेज़ दिमाग़ वाली।"
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "<a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> से कोई पात्र चुनें, कुछ लिखें, और उसे उसी पात्र के लहजे, शब्दों और फूहड़पन में वापस पाएँ। सब कुछ आपके अपने ब्राउज़र में चलता है: आप जो भी लिखते हैं, वह कहीं नहीं भेजा जाता।"
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span> देखें"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

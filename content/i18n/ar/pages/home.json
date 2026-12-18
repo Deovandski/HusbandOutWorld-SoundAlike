@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "نموذج ذكاء اصطناعي يعمل على حاسوبك أنت هو من يعيد الصياغة. يحتاج إلى متصفح حديث يدعم WebGPU (Chrome أو Edge على الحاسوب، أو Safari 26) وإلى تنزيل لمرة واحدة بحجم 1 غيغابايت تقريبًا."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "اختر شخصية من <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>، واكتب شيئًا، واستعده بنبرتها وألفاظها وفظاظتها. كل شيء يعمل في متصفحك أنت: لا يُرسَل أي شيء تكتبه إلى أي مكان."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "النماذج الأكبر تتبع الصوت بشكل أفضل، لكن تنزيلها أكبر وتحتاج إلى بطاقة رسوميات أقوى. النموذج القياسي يناسب معظم الحواسيب المحمولة من السنوات القليلة الماضية."
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "وُلد هيرومي ونشأ في غانديو، لكن قلبه كان يتوق إلى البحر الأزرق الواسع الذي رآه في كتب الصور في طفولته. وما إن بدأ يستكشف العالم حتى صار شغفه بالترحال قويًا لدرجة أنك نادرًا ما تراه في المكان نفسه مرتين!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "الشيفرة المصدرية على GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات تحليل ولا إعلانات. الموقع مستضاف على GitHub Pages، لذا يرى <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> عنوان IP الخاص بك عندما يرسل إليك الصفحة. الأسئلة على <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">مشكلات GitHub</a>."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "انتُخبت إيري مؤخرًا خادمةً ملكية جديدة لسانبي، خلفًا لأمها كويما. تقول للجميع إنها لن تملأ الحذاء الكبير الذي تركته أمها فحسب، بل ستجعله أكبر بكثير لتملأه الخادمة الملكية التالية."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "إيوري الأميرة الثالثة لسانبي وأذكى الأميرات."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "اختر شخصية من <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>، واكتب شيئًا، واستعده بنبرتها وألفاظها وفظاظتها. كل شيء يعمل في متصفحك أنت: لا يُرسَل أي شيء تكتبه إلى أي مكان."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "زيارة <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

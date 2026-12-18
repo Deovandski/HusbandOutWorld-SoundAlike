@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "Model AI yang berjalan di komputer Anda sendiri yang menulis ulang. Diperlukan peramban terbaru dengan WebGPU (Chrome atau Edge desktop, atau Safari 26) dan unduhan sekali sekitar 1 GB."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Pilih tokoh dari <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, ketik sesuatu, dan dapatkan kembali dengan nada, pilihan kata, dan kekasaran tokoh itu. Semuanya berjalan di peramban Anda sendiri: tidak ada yang Anda ketik dikirim ke mana pun."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "Model yang lebih besar lebih mampu meniru suara tokoh, tapi unduhannya lebih besar dan perlu kartu grafis yang lebih kuat. Yang standar cocok untuk kebanyakan laptop dari beberapa tahun terakhir."
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "Hiromi lahir dan besar di Gandew, tapi hatinya merindukan laut biru luas yang ia lihat di buku bergambar masa kecilnya. Begitu ia mulai menjelajahi dunia, hasratnya berkelana menjadi begitu kuat sampai kamu jarang melihatnya di tempat yang sama dua kali!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "Kode sumber di GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "Situs web ini tidak memakai cookie, analitik, maupun iklan. Situs ini di-host di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP Anda saat mengirimkan halamannya. Pertanyaan bisa diajukan di <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">isu GitHub</a>."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri baru saja terpilih sebagai King-maid baru Sanbi, menggantikan ibunya, Coema. Ia bilang kepada semua orang bahwa ia tidak hanya akan mengisi sepatu besar yang ditinggalkan ibunya, tapi juga membuatnya lebih besar lagi untuk diisi King-maid berikutnya."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori adalah putri ketiga Sanbi dan yang paling cerdas di antara semuanya."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Pilih tokoh dari <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, ketik sesuatu, dan dapatkan kembali dengan nada, pilihan kata, dan kekasaran tokoh itu. Semuanya berjalan di peramban Anda sendiri: tidak ada yang Anda ketik dikirim ke mana pun."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "Kunjungi <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",

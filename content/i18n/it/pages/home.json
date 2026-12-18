@@ -27,6 +27,10 @@
   "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
   "t": "La riscrittura la fa un modello di IA che gira sul tuo computer. Serve un browser recente con WebGPU (Chrome o Edge per desktop, oppure Safari 26) e un download una tantum di circa 1 GB."
  },
+ "257331d4bd0f": {
+  "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
+  "t": "Scegli un personaggio di <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, scrivi qualcosa e lo riavrai con il suo tono, le sue parole e la sua volgarità. Tutto funziona nel tuo browser: niente di ciò che scrivi viene inviato da nessuna parte."
+ },
  "263024b5c777": {
   "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
   "t": "I modelli più grandi seguono meglio la voce, ma il download è più pesante e serve una scheda grafica più potente. Quello standard va bene per la maggior parte dei portatili degli ultimi anni."
@@ -143,14 +147,6 @@
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "Hiromi è nato e cresciuto a Gandew, ma il suo cuore desiderava vedere il vasto mare blu che aveva visto nei libri illustrati della sua infanzia. Una volta iniziato a esplorare il mondo, la sua voglia di viaggiare è diventata così forte che raramente lo vedi due volte nello stesso posto!"
  },
- "c60f2f817f12": {
-  "en": "Source on GitHub",
-  "t": "Codice su GitHub"
- },
- "d9fcc47ab3dc": {
-  "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">GitHub issues</a>.",
-  "t": "Questo sito non ha cookie, statistiche né pubblicità. È ospitato su GitHub Pages, quindi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> vede il tuo indirizzo IP quando ti invia la pagina. Per domande, le <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/issues\">issue su GitHub</a>."
- },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
   "t": "Eiri è stata da poco eletta nuova King-maid di Sanbi, seguendo le orme della madre, Coema. Dice a tutti che non solo riempirà le grandi scarpe che lei ha lasciato, ma le renderà anche molto più grandi per la prossima King-maid."
@@ -159,9 +155,9 @@
   "en": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "t": "Eori è la terza principessa di Sanbi e la più acuta del gruppo."
  },
- "ed6e6f8b862a": {
-  "en": "Pick a character from <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
-  "t": "Scegli un personaggio di <a href=\"https://github.com/Deovandski/HusbandOutWorld\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, scrivi qualcosa e lo riavrai con il suo tono, le sue parole e la sua volgarità. Tutto funziona nel tuo browser: niente di ciò che scrivi viene inviato da nessuna parte."
+ "eacf4d7204d1": {
+  "en": "Visit <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>",
+  "t": "Visita <span translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</span>"
  },
  "eea31c53b8af": {
   "en": "Standard: about 1 GB download",
