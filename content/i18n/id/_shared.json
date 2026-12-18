@@ -1,11 +1,11 @@
 {
+ "0162a4a0be42": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kode di bawah <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">lisensi MIT</a>."
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Kamu sedang memakai aplikasi yang terinstal."
- },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kode di bawah <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">lisensi MIT</a>."
  },
  "3cc6e124a8e4": {
   "en": "Text size",
@@ -43,10 +43,6 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tidak ada tombol instal? Buka halaman ini di Chrome (⋮ → Buka di Chrome), lalu ⋮ → Instal aplikasi."
  },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
-  "t": "Dibuat dengan bantuan AI dari karya asli penulis: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">pengungkapan AI</a>. <a href=\"/REPO-NAME/#privacy\">Privasi</a>."
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistik untuk nerd"
@@ -82,6 +78,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Di iPhone atau iPad: ketuk Bagikan, lalu Tambahkan ke Layar Utama."
+ },
+ "e0aa31a2732c": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privacy</a>.",
+  "t": "Dibuat dengan bantuan AI dari karya asli penulis: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">pengungkapan AI</a>. <a href=\"/HusbandOutWorld-SoundAlike/#privacy\">Privasi</a>."
  },
  "e5f79aa13bd5": {
   "en": "Install app",

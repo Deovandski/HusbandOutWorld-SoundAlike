@@ -28,7 +28,7 @@
 //   node tools/i18n.ts apply work.json               save the "t" fields of a work file into the store
 //   node tools/i18n.ts prune                         drop translations whose English no longer exists
 //   node tools/i18n.ts rehash                        re-key stored translations from their "en" (after a find/replace
-//                                                    that touched the English, e.g. renaming REPO-NAME)
+//                                                    that touched the English, e.g. renaming HusbandOutWorld-SoundAlike)
 //   node tools/i18n.ts serve [--port 4322]           serve _site/ at the base path, the way GitHub Pages does
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -53,8 +53,8 @@ const CONFIG: SiteConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.conf
 const DIST = path.join(ROOT, 'dist');
 const OUT = path.join(ROOT, '_site');
 const STORE = path.join(ROOT, 'content', 'i18n');
-const BASE = (CONFIG.base || '').replace(/\/$/, '');            // "/REPO-NAME" or ""
-const SITE_URL = CONFIG.site.replace(/\/$/, '') + BASE;           // "https://deovandski.github.io/REPO-NAME"
+const BASE = (CONFIG.base || '').replace(/\/$/, '');            // "/HusbandOutWorld-SoundAlike" or ""
+const SITE_URL = CONFIG.site.replace(/\/$/, '') + BASE;           // "https://deovandski.github.io/HusbandOutWorld-SoundAlike"
 
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'TEMPLATE', 'CODE', 'PRE', 'TEXTAREA']);
 // data-alt and data-date-label: a gallery button's caption in the photo viewer (Deovandski/Deovandski#577).
@@ -424,7 +424,7 @@ const TYPES: Record<string, string> = {
   '.webmanifest': 'application/manifest+json',
 };
 
-/** _site/ at the base path, like GitHub Pages: /REPO-NAME/ja/notes/ -> _site/ja/notes/index.html. */
+/** _site/ at the base path, like GitHub Pages: /HusbandOutWorld-SoundAlike/ja/notes/ -> _site/ja/notes/index.html. */
 function cmdServe(args: Args): void {
   if (!fs.existsSync(OUT)) die('No _site/ yet: run `npm run build` first.');
   const port = Number(args.port) || 4322;

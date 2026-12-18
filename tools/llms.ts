@@ -28,7 +28,7 @@ const CONFIG: SiteConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.conf
 const OUT = path.join(ROOT, '_site');
 const STORE = path.join(ROOT, 'content', 'i18n');
 const BASE = (CONFIG.base || '').replace(/\/$/, '');
-const SITE_URL = CONFIG.site.replace(/\/$/, '') + BASE;   // "https://deovandski.github.io/REPO-NAME"
+const SITE_URL = CONFIG.site.replace(/\/$/, '') + BASE;   // "https://deovandski.github.io/HusbandOutWorld-SoundAlike"
 const FULL_WARN_BYTES = 200 * 1024;                       // past this, many readers cut llms-full.txt off
 
 if (!fs.existsSync(OUT)) {

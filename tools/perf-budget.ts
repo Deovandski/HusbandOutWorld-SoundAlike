@@ -28,7 +28,7 @@ const budget: Budget = JSON.parse(fs.readFileSync(path.join(ROOT, 'perf-budget.j
 const md = process.argv.includes('--markdown');
 const gz = (buf: Buffer): number => gzipSync(buf, { level: 6 }).length;
 const kb = (n: number): string => `${(n / 1024).toFixed(0)} KB`;
-/** "/REPO-NAME/_astro/x.css?v=1" -> dist/_astro/x.css */
+/** "/HusbandOutWorld-SoundAlike/_astro/x.css?v=1" -> dist/_astro/x.css */
 const file = (href: string): string => {
   let p = decodeURI(href.split(/[?#]/)[0]);
   if (BASE && p.startsWith(BASE + '/')) p = p.slice(BASE.length);

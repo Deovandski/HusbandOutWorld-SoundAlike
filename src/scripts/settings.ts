@@ -15,7 +15,7 @@ function save(patch: Saved): void {
   try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...patch })); } catch { /* private mode: lasts for this page only */ }
 }
 
-/** The same page in another language: /REPO-NAME/ja/notes/ <-> /REPO-NAME/notes/. */
+/** The same page in another language: /HusbandOutWorld-SoundAlike/ja/notes/ <-> /HusbandOutWorld-SoundAlike/notes/. */
 function langHref(code: string): string {
   let path = location.pathname.slice(BASE.length);
   if (LANG && path.startsWith(`/${LANG}/`)) path = path.slice(LANG.length + 1);

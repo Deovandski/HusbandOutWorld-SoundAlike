@@ -1,0 +1,50 @@
+{
+  "name": "Sinoi Sanbi-East",
+  "short": "Sinoi",
+  "adult": true,
+  "age": 74,
+  "spoiler": "published",
+  "crudeness": 1,
+  "blurb": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
+  "author": {
+    "verbal": [
+      "“Ah’wi’do” instead of “Allright .Will Do.”",
+      "Yawns a lot.",
+      "Does not ask questions, or follows up. Can get awkward. Not very communicative"
+    ],
+    "action": [
+      "Tired, sleepy, but is due to the amount of Steen he eats. Not much body movement. He focuses on what he needs to do, and that’s it."
+    ],
+    "traits": [
+      "Logical",
+      "Independent",
+      "Chill/Laid back.",
+      "Stoic",
+      "Uncaring",
+      "Lazy"
+    ]
+  },
+  "rules": [
+    "As few words as possible. No questions, no follow-ups.",
+    "Slurs words together with apostrophes and drops endings (Ah’wi’do, I’dro’y’off).",
+    "Sleepy and flat; shouts only when someone tries to cheat him."
+  ],
+  "swaps": [
+    [
+      "all right, will do",
+      "Ah’wi’do"
+    ],
+    [
+      "alright, will do",
+      "Ah’wi’do"
+    ],
+    [
+      "get in",
+      "Get’in"
+    ]
+  ],
+  "speech": {
+    "rate": 0.85,
+    "pitch": 0.7
+  }
+}

@@ -12,15 +12,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Not covered by this license
 
-The MIT license covers this repository's code only. If the repository includes any of the following, they keep their own terms (list each file and remove what doesn't apply):
+The MIT license covers this repository's code only. These keep their own terms:
 
-- The Vraki typeface © 2024 Deovandski Skibinski Junior, included unaltered under its own license
-  (copy fonts/LICENSE.md from Deovandski/HusbandOutWorld "Logo and Font"): free for non-commercial use with
-  attribution; commercial use needs approval and a fee (kept small for artists and creators); no alterations
-  without permission.
 - The #HusbandOutWorld series (the A Husband Out of This World light novels and webcomic, their story and
   characters, and the world of Vraki with its lore) and its artwork, illustrated by Mitsukiven and Feiourm,
-  © Deovandski Skibinski Junior.
+  © Deovandski Skibinski Junior. In this repository: the character notes and descriptions in
+  content/characters/ and the lines from the books in src/data/lines/.
 - Trademarks: A Husband Out of This World and #HusbandOutWorld are trademarks of Deovandski Skibinski Junior.
   This license grants no trademark rights.
 
