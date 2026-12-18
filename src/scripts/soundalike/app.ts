@@ -8,7 +8,7 @@ import {
   ALL, applySwaps, better, buildMessages, centroid, cleanOutput, closestInMeaning, containsBlocked, copiesInputSentence,
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
-  missingLinks, splitLong, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, joinShort, flipsYesNo,
+  missingLinks, splitLongParts, joinShortParts, stitchParts, around, askAgainAfterEcho, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
   dropBookScraps, madeUp, endWhole, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
@@ -286,12 +286,14 @@ export function start(): void {
     // Round eight: the text is split at its line breaks first, so the answer keeps the reader's paragraphs, and a title
     // ("What I believe") is kept as written on its own line. A very short part ("No.") is written with its neighbour.
     const layout: Block[] = reply ? [{ text: said, gap: '', heading: false }] : blocks(said);
+    // Round nine: each part also keeps how the reader wrote it, so a part kept as written reads as their sentence.
     const parts: string[] = [];
+    const partRaw: Part[] = [];
     const partBlock: number[] = [];
     layout.forEach((b, bi) => {
       if (b.heading) return;
-      const list = reply ? [b.text] : joinShort(sentences(b.text).flatMap((s) => splitLong(s)));
-      for (const p of list) { parts.push(p); partBlock.push(bi); }
+      const list: Part[] = reply ? [{ text: b.text, raw: b.text, end: true }] : joinShortParts(sentences(b.text).flatMap((s) => splitLongParts(s)));
+      for (const p of list) { parts.push(p.text); partRaw.push(p); partBlock.push(bi); }
     });
     const titles = layout.filter((b) => b.heading).length;
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
@@ -313,18 +315,22 @@ export function start(): void {
      * accent says the reader's words in plain English first, so their sentences aren't checked for copies of the
      * reader's. A reply isn't held to the reader's sentences, since it answers them instead of saying them.
      */
-    const keep = async (answer: string, piece: string, pieceVec: ArrayLike<number>): Promise<string> => {
+    const keep = async (answer: string, piece: string, pieceVec: ArrayLike<number>, near: string[] = []): Promise<string> => {
       // Hashtags and emoji the reader didn't write go; in a rewrite, so do remarks about the message, made-up "and
       // then…" chains and a "he" or "she" the reader never mentioned, and dashes that break a word apart.
       // In a rewrite, a leading dash and a verb with nobody doing it ("is dead!") go first, then words the model split
       // apart are joined back into their sentence.
       // Round seven: a greeting or question the reader didn't write goes, a clause that shares no word with the reader's
       // text is cut, and shouts tacked on after the reader's last point go (one plain sound may stay).
-      const tidied = stopLoops(dropExtras(answer, piece));
+      // Round nine: stray letters go first ("A B R E" becomes "SABRE", "[+]" goes).
+      const tidied = stopLoops(reply ? dropExtras(answer, piece) : cleanLetters(dropExtras(answer, piece), piece));
       const own = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, LANG), piece), piece, LANG))
         .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(cutClaims(cutMadeUp(s, piece, LANG), piece, LANG), piece, voice.dialect ? [] : voice.lines)), LANG)))
         .filter((s) => s && !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, piece))
-          && (reply || (!talksAboutText(s, piece, LANG) && !talksToReader(s, piece, LANG))));
+          && (reply || (!talksAboutText(s, piece, LANG) && !talksToReader(s, piece, LANG)))
+          // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and
+          // a sentence handed back from the parts around this one was the model rewriting its neighbours.
+          && (reply || (!madeUpShort(s, piece, voice.dialect ? [] : voice.lines, LANG) && !near.some((n) => copiesInputSentence(s, n)))));
       if (!reply && own.length) {
         const trimmed = sentences(dropTailShouts(joinSentences(own), piece, voice.lines));
         own.splice(0, own.length, ...trimmed);
@@ -352,8 +358,12 @@ export function start(): void {
      */
     const attempt = async (
       piece: string, pieceVec: ArrayLike<number>, label: string, place: string, lines = forModel, rounds = ROUNDS,
+      near: { before?: string; after?: string } = {},
     ): Promise<Try | undefined> => {
-      const messages = buildMessages(voice, lines, piece, level, LANG, mode);
+      const messages = buildMessages(voice, lines, piece, level, LANG, mode, near);
+      const nearby = [near.before, near.after].filter((n): n is string => !!n);
+      // Round nine: when a round's tries only hand the reader's words back, the next round asks again with one of them.
+      let asking = messages;
       const tokens = reply ? maxTokensForReply(piece) : maxTokensFor(piece);
       const meaningMin = reply ? REPLY_MEANING_MIN : MEANING_MIN;
       let best: Try | undefined;
@@ -361,7 +371,7 @@ export function start(): void {
         step(`${round === 1 ? t('sa-writing') : t('sa-retrying')}${place}`);
         say(`${label}round ${round} of ${rounds}: asking for 3 tries, up to ${tokens} tokens each${reply ? ', thinking first' : ''}`, '', 'ai');
         const t0 = performance.now();
-        const raw = await e.generate(messages, 3, tokens, reply);
+        const raw = await e.generate(asking, 3, tokens, reply);
         say(`${label}round ${round}: 3 tries in ${((performance.now() - t0) / 1000).toFixed(1)}s`, '', 'ai');
         const split = raw.map(splitThinking);
         split.forEach((r, i) => {
@@ -369,7 +379,9 @@ export function start(): void {
           say(`${label}try ${i + 1}: ${r.answer ? `${r.answer.length} chars: ${short(r.answer.replace(/\s+/g, ' '))}` : reply && r.thought ? '(ran out of room while thinking)' : '(empty)'}`, r.answer ? '' : 'term-warn', 'ai');
         });
         const kept: string[] = [];
-        for (const r of split) kept.push(await keep(applySwaps(cleanOutput(r.answer, voice), voice.swaps), piece, pieceVec));
+        for (const r of split) kept.push(await keep(applySwaps(cleanOutput(r.answer, voice), voice.swaps), piece, pieceVec, nearby));
+        // A character with an accent is meant to say the reader's words plainly, so only the others are asked again.
+        const echo = reply || voice.dialect ? undefined : split.map((r) => cleanOutput(r.answer, voice)).find((a) => a && echoesInput(a, piece));
         // A rewrite that talks back to the writer is never used, and neither is one that is only outcries for a sentence
         // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
         const flipped = kept.map((k) => !reply && !!k && flipsSpeaker(k, piece, LANG));
@@ -387,7 +399,11 @@ export function start(): void {
         // A character with an accent is meant to say the reader's sentence in plain words (the accent comes after), so
         // a plain copy of it isn't thrown out for them.
         const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, voice.dialect ? '' : piece, passBar, meaningMin);
-        if (verdict.index < 0) { say(`${label}round ${round}: no usable try`, 'term-amber', 'checks'); continue; }
+        if (echo && round < rounds) asking = askAgainAfterEcho(messages, echo, voice);
+        if (verdict.index < 0) {
+          say(`${label}round ${round}: no usable try${echo && round < rounds ? '; a try handed your words back, so the next round asks for the character\'s own words' : ''}`, 'term-amber', 'checks');
+          continue;
+        }
         const ok = verdict.ok && !flipped[verdict.index];
         // When none passes, the try closest in meaning (the one that carries the most of the text) is kept.
         const closest = closestInMeaning(candidates, candVecs, pieceVec);
@@ -400,6 +416,7 @@ export function start(): void {
         const scored: Try = { ok, covered: candidates[index] ? 1 : 0, meaning, text: candidates[index], thought: split[index].thought };
         if (better(scored, best)) best = scored;
         if (ok) break;
+        if (echo && round < rounds) say(`${label}a try handed your words back, so the next round asks for the character's own words`, 'term-dim', 'checks');
       }
       // A best try that lost the sentence's point (far from it in meaning) is not used: the sentence is kept as written.
       if (best && !best.ok && !reply && best.meaning < LOST_MIN) {
@@ -417,7 +434,7 @@ export function start(): void {
     /** Writes every part with the given lines shown to the model, then scores the whole answer. */
     const writeParts = async (lines: Line[], rounds: number, tag: string): Promise<Pass> => {
       // What each of the reader's lines became; a title stays as written.
-      const outs: string[][] = layout.map(() => []);
+      const outs: Written[][] = layout.map(() => []);
       let thought = '';
       let weak = false;
       let asWritten = 0;
@@ -425,15 +442,16 @@ export function start(): void {
         const many = parts.length > 1;
         const label = `${tag}${many ? `part ${i + 1} of ${parts.length}: ` : ''}`;
         if (many) say(`${label}${short(parts[i])}`, 'term-dim', 'ai');
-        const best = await attempt(parts[i], partVecs[i], label, many ? ` ${i + 1}/${parts.length}` : '', lines, rounds);
+        // Round nine: the model sees the parts just before and after this one, so it rewrites instead of replying.
+        const best = await attempt(parts[i], partVecs[i], label, many ? ` ${i + 1}/${parts.length}` : '', lines, rounds, reply || !many ? {} : around(parts, i));
         if (best?.text) {
-          outs[partBlock[i]].push(best.text);
+          outs[partBlock[i]].push({ ...partRaw[i], text: best.text, asWritten: false });
           thought = best.thought;
           if (!best.ok) weak = true;
         } else if (!reply) {
           // No try kept this part: it stays as the reader wrote it (with the character's word swaps), so no point is
           // lost, and the card says so.
-          outs[partBlock[i]].push(applySwaps(parts[i], voice.swaps));
+          outs[partBlock[i]].push({ text: applySwaps(parts[i], voice.swaps), raw: applySwaps(partRaw[i].raw, voice.swaps), end: partRaw[i].end, asWritten: true });
           // For a character with an accent, plain words are the point: the accent is still added to this part, so the
           // card doesn't call it kept as written.
           if (!voice.dialect) asWritten++;
@@ -441,7 +459,7 @@ export function start(): void {
         }
       }
       // Written a part at a time, each piece may open with the same catchphrase: it is said once.
-      const written = layout.map((b, bi) => (b.heading ? '' : joinSentences(outs[bi])));
+      const written = layout.map((b, bi) => (b.heading ? '' : joinSentences(stitchParts(outs[bi]))));
       const once = onceEachBlocks(written, said);
       const texts = layout.map((b, bi) => (b.heading ? b.text : once[bi]));
       // The answer as the reader will see it (in plain words for a character with an accent), with their line breaks.

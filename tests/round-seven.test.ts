@@ -21,7 +21,7 @@ test('1. a long list sentence is written a few items at a time', () => {
 });
 
 test('2. a try that drops more than one of the reader\'s names is thrown out', () => {
-  assert.ok(keyNames(NEWS).includes('lutnick'));
+  assert.ok(keyNames(NEWS).includes('howard lutnick'), 'round nine: a name of two words is one name');
   assert.ok(keyNames(NEWS).includes('maga'));
   assert.ok(!keyNames('I think so. Jimmy said it.').includes('i'));
   const piece = 'Howard Lutnick getting grilled by the Senate Banking Committee about Nvidia.';

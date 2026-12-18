@@ -42,7 +42,8 @@ test('slur says plain words the way Sinoi’s real lines do', () => {
 test('slur keeps sentences apart, keeps the author’s fixed phrases, and gives the same text every time', () => {
   const d = sinoi.dialect!;
   const plain = applySwaps('All right, will do. Get in the wagon.', sinoi.swaps);
-  assert.equal(slur(plain, d), 'Ah’wi’do Get’in’th’wagon.');
+  // Round nine: "Ah’wi’do" is a sentence of its own, as in his real line "Ah’wi’do!".
+  assert.equal(slur(plain, d), 'Ah’wi’do. Get’in’th’wagon.');
   assert.equal(slur(READER, d), slur(READER, d));
   assert.equal(slur(READER, d).split('. ').length, READER.split('. ').length);
 });

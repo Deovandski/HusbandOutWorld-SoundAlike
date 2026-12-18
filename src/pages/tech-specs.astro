@@ -244,6 +244,14 @@ const stats = [
         yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.
       </p>
       <p>
+        When your text is written a part at a time, the AI also sees the sentences just before and after each part, so it rewrites the part
+        instead of answering it. If every try only hands your words back, the next round tells the AI so and asks for the character's own
+        words. A long sentence is never split inside brackets or into bits shorter than six words, and a bit kept as you wrote it gets its
+        comma back. In English, every one of your names has to stay, and a name of two words, like "Mentour Pilot", counts only in full.
+        "No surprise" and "no wonder" don't count as a no. A short sentence with none of your words goes unless it's only a sound, and stray
+        letters ("A B R E") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.
+      </p>
+      <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
         can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the
         translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies

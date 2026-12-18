@@ -56,6 +56,11 @@ export interface Dialect {
    * together ("Icon’is’th Forway city emblem"), not every one. Leave out to join any two words.
    */
   joinShort?: number;
+  /**
+   * Round nine: words the character says as a sentence of their own (Sinoi's "Ah’wi’do"). When the model runs one into
+   * the next words ("Ah’wi’do So I have one"), it gets its own full stop.
+   */
+  alone?: string[];
 }
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
@@ -210,11 +215,13 @@ export function slur(text: string, d: Dialect): string {
   const say = (w: string): string => {
     if (/[’']/.test(w.slice(1, -1))) return w; // already in the accent, or a contraction like can't
     const lower = w.toLowerCase();
+    // Round nine: "I" is always a capital, also when the model wrote "i".
+    if (lower === 'i') return 'I';
     let out = map.get(lower);
     if (out === undefined) {
       out = w;
       if (d.dropIng && lower.length > 4 && lower.endsWith('ing')) out = out.slice(0, -1);
-    }
+    } else return out; // a word the accent changes is an everyday word: small, unless it starts a sentence (below)
     // Keep a capital where the plain word had one (the start of a sentence, a name).
     if (w[0] !== w[0].toLowerCase() && out) out = out[0].toUpperCase() + out.slice(1);
     return out;
@@ -226,6 +233,7 @@ export function slur(text: string, d: Dialect): string {
     return w ? say(w).replace(/[^\p{L}\p{N}]/gu, '').length : 99;
   };
   const max = d.maxRun ?? Infinity;
+  const alone = new Set((d.alone ?? []).map((a) => a.toLowerCase().replace(/'/g, '’')));
   const tokens = text.trim().split(/(\s+)/);
   let run = 0; // words in the run so far
   let sentenceStart = true;
@@ -246,6 +254,22 @@ export function slur(text: string, d: Dialect): string {
     const m = tok.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}’']*[\p{L}\p{N}])?(.*)$/u);
     if (!m || !m[2]) { out.push(tok); continue; }
     let word = say(m[2]);
+    if (alone.has(m[2].toLowerCase().replace(/'/g, '’'))) {
+      // A word said on its own ends the sentence before it, and its own.
+      const last = out.length - 1 - [...out].reverse().findIndex((o) => !/^\s*$/.test(o) && o !== d.join);
+      if (last < out.length && last >= 0 && !/[.!?…]["”’)]*$/.test(out[last])) {
+        out[last] = out[last].replace(/[,;:]?$/, '.');
+        // The joins since the start of this word's run are spaces again: the sentence ended.
+        if (out.length - 1 > last) out.splice(last + 1, out.length - 1 - last, ' ');
+        else out.push(' ');
+        sentenceStart = true;
+      }
+      if (!/[.!?…]/.test(m[3])) {
+        const rest = m[3].replace(/^[,;:]/, '');
+        tokens[i] = `${m[1]}${m[2]}.${rest}`;
+        m[3] = `.${rest}`;
+      }
+    }
     // Each sentence starts with a capital, as in the books, even when the model wrote it in lower case.
     if (sentenceStart && word) word = word[0].toUpperCase() + word.slice(1);
     sentenceStart = false;
@@ -325,6 +349,7 @@ export function guard(input: string, blocked: string[]): GuardResult {
  */
 export function buildMessages(
   voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness, lang = 'en', mode: Mode = 'rewrite',
+  around: Around = {},
 ): ChatMessage[] {
   const level = Math.max(0, Math.min(maxCrudeness(voice), Math.round(crudeness)));
   const parts = [
@@ -388,12 +413,16 @@ export function buildMessages(
     '- Never use slurs or hateful words about real groups of people.',
     '- Never make sexual claims or jokes about real people named in the text.',
   );
+  // Round nine: the text is one part of a longer one, so the model sees its neighbours and rewrites instead of replying.
+  if (around.before || around.after) {
+    parts.push('- The user also shows the sentences just before and after the text. They are only there so you know what the text is about: rewrite only the text marked "Rewrite only this", and never answer it, reply to it or rewrite the sentences around it.');
+  }
   if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
   const msgs: ChatMessage[] = [{ role: 'system', content: parts.join('\n') }];
   for (const [before, after] of voice.gold ?? []) {
     msgs.push({ role: 'user', content: asTask(before) }, { role: 'assistant', content: after });
   }
-  msgs.push({ role: 'user', content: asTask(input) });
+  msgs.push({ role: 'user', content: asTask(input, around) });
   return msgs;
 }
 
@@ -438,8 +467,44 @@ export const EMBED_MODELS = {
 export const embedModelFor = (lang: string): string => (lang === 'en' ? EMBED_MODELS.en : EMBED_MODELS.multi);
 
 /** The user turn: says plainly that the text is something to rewrite, so the model doesn't answer or reply to it. */
-export function asTask(text: string): string {
-  return `Rewrite this text:\n\n${text}`;
+export function asTask(text: string, around: Around = {}): string {
+  if (!around.before && !around.after) return `Rewrite this text:\n\n${text}`;
+  return [
+    around.before ? `Just before it (do not rewrite): ${around.before}` : '',
+    around.after ? `Just after it (do not rewrite): ${around.after}` : '',
+    `Rewrite only this:\n\n${text}`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** The reader's sentences around the part being written (round nine), shown to the model so it knows what the part is about. */
+export interface Around { before?: string; after?: string }
+
+/** How long a neighbour may be when shown to the model, in characters; a longer one is cut at a word. A first guess. */
+export const AROUND_MAX = 200;
+
+/** The neighbours of part `i`, each cut to `AROUND_MAX` characters (the end of the one before, the start of the one after). */
+export function around(parts: string[], i: number, max = AROUND_MAX): Around {
+  const cut = (t: string, fromEnd: boolean): string => {
+    if (t.length <= max) return t;
+    if (fromEnd) { const s = t.slice(t.length - max); return `…${s.slice(s.indexOf(' ') + 1)}`; }
+    const s = t.slice(0, max); return `${s.slice(0, s.lastIndexOf(' '))}…`;
+  };
+  return {
+    ...(i > 0 ? { before: cut(parts[i - 1], true) } : {}),
+    ...(i < parts.length - 1 ? { after: cut(parts[i + 1], false) } : {}),
+  };
+}
+
+/**
+ * Round nine: when the tries of a round only hand the reader's text back, the next round shows the model one of them
+ * and asks again for the character's own words (a plain copy is never used, so the part would stay as written).
+ */
+export function askAgainAfterEcho(messages: ChatMessage[], echoed: string, voice: Pick<Voice, 'short'>): ChatMessage[] {
+  return [
+    ...messages,
+    { role: 'assistant', content: echoed },
+    { role: 'user', content: `That hands the text back almost word for word. Say the same thing the way ${voice.short} would, in ${voice.short}'s own words, and keep every point.` },
+  ];
 }
 
 /** The reader's text as the model gets it in the Think-Alike Experiment: something said to the character. */
@@ -1098,52 +1163,145 @@ export const LIST_PART = 100;
  * number ("1,000") or a token like [L1] are not split.
  */
 export function splitLong(sentence: string, long = LONG_SENTENCE, part = LIST_PART): string[] {
+  return splitLongParts(sentence, long, part).map((p) => p.text);
+}
+
+/** One part of the reader's text: as the model gets it, as the reader wrote it, and whether it ends their sentence. */
+export interface Part { text: string; raw: string; end: boolean }
+
+/** Round nine: no part split from a long sentence is shorter than this, in words ("With my autistic brain," joins the next). */
+export const MIN_PIECE = 6;
+
+/**
+ * `splitLong`, keeping each part as the reader wrote it too (`raw`, with its comma and small first letter), so a part
+ * kept as written reads as their sentence again. Round nine: never splits inside brackets, and a part under
+ * `MIN_PIECE` words joins its neighbour (the next one when it comes first).
+ */
+export function splitLongParts(sentence: string, long = LONG_SENTENCE, part = LIST_PART): Part[] {
   const s = sentence.trim();
-  if (s.length <= long) return [s];
-  const items = s.split(/(?<=[,;，；、])\s*(?!\d)/u).filter(Boolean);
-  if (items.length < 2) return [s];
-  const out: string[] = [];
+  if (s.length <= long) return [{ text: s, raw: s, end: true }];
+  const items: string[] = [];
+  let depth = 0;
+  let from = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if ('([{（【「'.includes(c)) depth++;
+    else if (')]}）】」'.includes(c)) depth = Math.max(0, depth - 1);
+    else if (!depth && /[,;，；、]/u.test(c) && !/\d/.test(s[i + 1] ?? '')) { items.push(s.slice(from, i + 1)); from = i + 1; }
+  }
+  items.push(s.slice(from));
+  const list = items.map((t) => t.trim()).filter(Boolean);
+  if (list.length < 2) return [{ text: s, raw: s, end: true }];
+  const glue = (a: string, b: string) => `${a}${/[，；、]$/u.test(a) ? '' : ' '}${b}`;
+  let out: string[] = [];
   let cur = '';
-  for (const item of items) {
-    const next = cur ? `${cur}${/[，；、]$/u.test(cur) ? '' : ' '}${item}` : item;
+  for (const item of list) {
+    const next = cur ? glue(cur, item) : item;
     if (cur && next.length > part) { out.push(cur); cur = item; } else cur = next;
   }
   if (cur) out.push(cur);
-  return out.map((p, i) => {
-    const t = p.trim();
-    if (i === out.length - 1) return t;
-    const bare = t.replace(/[\s,;，；、]+$/u, '');
-    return /[。！？]/u.test(s) ? `${bare}。` : `${bare}.`;
+  const words = (t: string) => (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(t)
+    ? MIN_PIECE : t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length);
+  for (let i = 0; i < out.length && out.length > 1;) {
+    if (words(out[i]) >= MIN_PIECE) { i++; continue; }
+    if (i === 0) out.splice(0, 2, glue(out[0], out[1]));
+    else { out.splice(i - 1, 2, glue(out[i - 1], out[i])); i--; }
+  }
+  out = out.map((t) => t.trim());
+  return out.map((raw, i) => {
+    if (i === out.length - 1) return { text: raw, raw, end: true };
+    const bare = raw.replace(/[\s,;，；、]+$/u, '');
+    return { text: /[。！？]/u.test(s) ? `${bare}。` : `${bare}.`, raw, end: false };
+  });
+}
+
+/**
+ * `joinShort` for parts that keep how the reader wrote them: a very short part joins its neighbour, and the two keep
+ * their own words side by side.
+ */
+export function joinShortParts(list: Part[]): Part[] {
+  const out: Part[] = [];
+  const join = (a: Part, b: Part): Part => ({ text: joinSentences([a.text, b.text]), raw: joinSentences([a.raw, b.raw]), end: b.end });
+  for (const p of list) {
+    if (out.length && isShortPart(p.text)) out[out.length - 1] = join(out[out.length - 1], p);
+    else out.push(p);
+  }
+  if (out.length > 1 && isShortPart(out[0].text)) out.splice(0, 2, join(out[0], out[1]));
+  return out;
+}
+
+/** What became of one part: the text to show, and whether it was kept as the reader wrote it. */
+export interface Written extends Part { asWritten: boolean }
+
+/**
+ * Round nine: puts the parts of one paragraph back together. Parts kept as the reader wrote them get back their own
+ * comma and small first letter when the parts on both sides were kept too, so "With my autistic brain. it’s no
+ * surprise" reads as "With my autistic brain, it’s no surprise" again. Next to a rewritten part they start with a
+ * capital and end with a full stop.
+ */
+export function stitchParts(list: Written[]): string[] {
+  return list.map((w, i) => {
+    if (!w.asWritten) return w.text;
+    const prev = list[i - 1];
+    const next = list[i + 1];
+    let t = w.raw;
+    if (!(prev && !prev.end && prev.asWritten)) t = t.charAt(0).toUpperCase() + t.slice(1);
+    if (!w.end && !(next && next.asWritten)) t = `${t.replace(/[\s,;，；、]+$/u, '')}${/。$/u.test(w.text) ? '。' : '.'}`;
+    return t;
   });
 }
 
 /**
  * The names in a text (English only): words with a capital letter that don't start a sentence, and words in capitals
- * ("MAGA"), minus "I". Returned lower-cased, once each.
+ * ("MAGA", "SABRE"), minus "I". Round nine: capitalised words side by side are one name ("Mentour Pilot", "Senate
+ * Banking Committee"), which only counts as kept in full. Returned lower-cased, once each.
  */
 export function keyNames(text: string): string[] {
   const found = new Set<string>();
   for (const s of sentences(text)) {
-    const words = s.match(/[\p{L}][\p{L}\p{N}'’-]*/gu) ?? [];
-    words.forEach((w, i) => {
-      const bare = w.replace(/['’]s$/u, '');
-      if (/^I(?:['’].*)?$/u.test(w)) return;
-      const caps = bare.length >= 2 && bare === bare.toUpperCase() && /\p{Lu}/u.test(bare);
-      if ((i > 0 && /^\p{Lu}/u.test(bare)) || caps) found.add(bare.toLowerCase());
-    });
+    let group: { word: string; caps: boolean }[] = [];
+    let first = false; // the group starts the sentence
+    let lastEnd = -1;
+    let i = 0;
+    const flush = () => {
+      // A capital at the start of a sentence is only a name when a name follows it ("Howard Lutnick" stays whole);
+      // that first word is then left out ("The Senate" is "senate"). A word in capitals is a name anywhere.
+      const g = first && !group[0]?.caps ? group.slice(1) : group;
+      if (g.length) found.add(g.map((x) => x.word).join(' ').toLowerCase());
+      group = [];
+    };
+    for (const m of s.matchAll(/[\p{L}][\p{L}\p{N}'’-]*/gu)) {
+      const w = m[0];
+      const word = w.replace(/['’]s$/u, '');
+      const caps = word.length >= 2 && word === word.toUpperCase() && /\p{Lu}/u.test(word);
+      const name = !/^I(?:['’].*)?$/u.test(w) && (/^\p{Lu}/u.test(word) || caps);
+      const touching = lastEnd >= 0 && /^\s+$/u.test(s.slice(lastEnd, m.index));
+      // A name ends at a gap that isn't a space, at a word that isn't a name, and after a possessive ("Pilot’s").
+      if (!name || !touching || group.length && group[group.length - 1].word !== s.slice(lastEnd - group[group.length - 1].word.length, lastEnd)) flush();
+      if (name) {
+        if (!group.length) first = i === 0;
+        group.push({ word, caps });
+      }
+      lastEnd = m.index! + w.length;
+      i++;
+    }
+    flush();
   }
   return [...found];
 }
 
-/** How many of the reader's names a try left out (English only). */
+/** How many of the reader's names a try left out (English only); a name of several words counts only in full. */
 export function lostNames(answer: string, piece: string, lang = 'en'): number {
   if (lang !== 'en') return 0;
   const said = answer.toLowerCase();
-  return keyNames(piece).filter((n) => !new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(said)).length;
+  return keyNames(piece).filter((n) => {
+    const words = n.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return !new RegExp(`(?<![\\p{L}])${words.join('\\s+')}`, 'u').test(said);
+  }).length;
 }
 
-/** A try that drops more than one of the reader's names (Lutnick, McConnell…) has lost points. */
-export const dropsNames = (answer: string, piece: string, lang = 'en'): boolean => lostNames(answer, piece, lang) > 1;
+/** Round nine: a try that drops any of the reader's names (SABRE, Mentour Pilot) has lost a point. */
+export const dropsNames = (answer: string, piece: string, lang = 'en'): boolean => lostNames(answer, piece, lang) > 0;
 
 /** The model refusing or saying the text isn't true, instead of rewriting it (Nina: "I am not permitted to invent"). */
 const REFUSAL = /\b(?:not (?:permitted|allowed|able) to|(?:i|we) (?:can(?:no|['’])t|cannot|am unable to|['’]m unable to|won['’]t) (?:help|do|write|rewrite|invent|make up|fabricate|provide|create|comply)|fabricat(?:e|ed|ing)|as an ai|language model|i['’]m sorry,? but|i apologi[sz]e)\b/i;
@@ -1322,16 +1480,23 @@ export function joinShort(parts: string[]): string[] {
 const NEGATION = /\b(?:no|not|never|nothing|nobody|none|nowhere|neither|nor|nah|nope|cannot)\b|n['’]t\b/gi;
 
 /**
+ * Round nine: sayings with a "no" in them that say yes ("it's no surprise I love aviation", "no wonder", "no doubt").
+ * They are left out before the no's are counted, so "no surprise" isn't a no to keep or to lose.
+ */
+const NO_IDIOM = /\b(?:no|small|little) (?:surprise|wonder|doubt)\b|\bnot surprisingly\b|\bno matter\b|\bno problem\b|\bnot only\b|\bnever mind\b|\bnothing but\b/gi;
+export const withoutIdioms = (text: string): string => text.replace(NO_IDIOM, '');
+
+/**
  * A try that turns the reader's yes or no around (English only): it drops their "no" or "not", adds one they didn't
  * write ("you can see it" became "you ain't seen that"), or turns their question into a statement ("Am I religious?
  * No." became "Indeed, I am religious. No."). An added "No!" alone, two words or fewer, is an outcry and doesn't count.
  */
 export function flipsYesNo(answer: string, piece: string, lang = 'en'): boolean {
   if (lang !== 'en' || !answer) return false;
-  const negIn = count(piece, NEGATION);
-  if (negIn > 0 && count(answer, NEGATION) === 0) return true;
+  const negIn = count(withoutIdioms(piece), NEGATION);
+  if (negIn > 0 && count(withoutIdioms(answer), NEGATION) === 0) return true;
   if (negIn === 0) {
-    const said = sentences(answer).filter((s) => s.split(/\s+/).length > 2).join(' ');
+    const said = sentences(withoutIdioms(answer)).filter((s) => s.split(/\s+/).length > 2).join(' ');
     if (count(said, NEGATION) > 0) return true;
   }
   return /[?？]/u.test(piece) && !/[?？]/u.test(answer);
@@ -1368,7 +1533,8 @@ export const CLAIM_MIN = 0.5;
  */
 export function madeUp(sentence: string, piece: string, closeness: number, lang = 'en'): boolean {
   if (lang !== 'en' || sentence.split(/\s+/).length < 4) return false;
-  return shareOf(sentence, piece) < CLAIM_SHARE && closeness < CLAIM_MIN;
+  // Round nine: exactly a third counts too (Eori's "The helicopter is still in the air." for "I still love aviation").
+  return shareOf(sentence, piece) <= CLAIM_SHARE + 1e-9 && closeness < CLAIM_MIN;
 }
 
 /**
@@ -1415,4 +1581,95 @@ export function endWhole(sentence: string, lang = 'en'): string {
   const m = out.match(DANGLING_IS);
   if (m && !ENDS_WITH_IS.test(m[1])) out = out.slice(0, m.index! + m[1].length) + m[2];
   return out.split(/\s+/).filter(Boolean).length >= 2 ? out : sentence;
+}
+
+// ---- Round nine (Deovandski, Dec 18, 2026: "Send all eight") ---------------------------------------------------------
+
+/** Words a character may say on their own with nothing of the reader's in them: swearing, yes and no, a call. */
+const OUTCRY_WORDS = new Set(['fuck', 'fucking', 'fucked', 'shit', 'damn', 'dammit', 'damm', 'dang', 'dangit', 'hell', 'crap',
+  'bastard', 'bitch', 'god', 'geez', 'jeez', 'sheesh', 'shesh', 'ugh', 'wow', 'whoa', 'yeah', 'yea', 'yes', 'yep', 'yup',
+  'nah', 'nope', 'okay', 'ok', 'alright', 'right', 'sure', 'well', 'hey', 'huh', 'man', 'dude', 'great', 'holy', 'what',
+  'oh', 'ah', 'aw', 'ow', 'oww', 'meh', 'tsk', 'aiight', 'brotha', 'indeed', 'so', 'now', 'come', 'on', 'it', 'is', 'that',
+  'this', 'the', 'a', 'my', 'me', 'i', 'you', 'all', 'just', 'look', 'see', 'wait', 'fine', 'off', 'up']);
+
+/**
+ * Is this short sentence only a sound or an outcry ("Tsk!", "Fuck!", "Aiight!", "Oh yeah.")? Every word is a sound,
+ * a swear word or yes or no, or a word the character says in three of their real lines or more ("Brotha").
+ */
+export function onlySound(sentence: string, lines: Pick<Line, 'text'>[] = []): boolean {
+  const words = sentence.toLowerCase().match(/[\p{L}][\p{L}'’]*/gu) ?? [];
+  if (!words.length) return true;
+  const said = (w: string) => {
+    let n = 0;
+    const re = new RegExp(`(?<![\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'iu');
+    for (const l of lines) if (re.test(l.text) && ++n >= 3) return true;
+    return false;
+  };
+  return words.every((w) => SOUND.test(w.replace(/['’]/g, '')) || OUTCRY_WORDS.has(w.replace(/['’].*$/u, '')) || said(w));
+}
+
+/** The words of a text that carry meaning, as written (three letters or more, not "the", "about"…). */
+function ownWords(text: string): string[] {
+  return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length >= 3 && !STOP.has(w) && !STOP3.has(w));
+}
+
+/** Two words are the same word when they start the same ("love" and "loved", "plane" and "planes"). */
+const sameWord = (a: string, b: string): boolean => {
+  const n = Math.min(4, a.length, b.length);
+  return a.slice(0, n) === b.slice(0, n) && Math.abs(a.length - b.length) <= 3;
+};
+
+/** A short bit shares no word with the reader's text: none of its words carry meaning there. */
+export function sharesNoWord(bit: string, piece: string): boolean {
+  const own = ownWords(piece);
+  const words = ownWords(bit);
+  return words.length > 0 && !words.some((w) => own.some((o) => sameWord(w, o)));
+}
+
+/**
+ * Round nine: a short sentence (three words or fewer) that shares no word with the reader's text and isn't only a
+ * sound was made up (Eori's "I was forced. AFK.", Nina's "THAT'S BOMBING!"). English only. Longer ones go by `madeUp`.
+ */
+export function madeUpShort(sentence: string, piece: string, lines: Pick<Line, 'text'>[] = [], lang = 'en'): boolean {
+  if (lang !== 'en') return false;
+  const words = sentence.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+  if (words.length > 3 || !words.length) return false;
+  return sharesNoWord(sentence, piece) && !onlySound(sentence, lines);
+}
+
+/**
+ * Round nine: stray letters. A word spelled out one letter at a time ("A B R E system", "W-h-h-ave") becomes the
+ * reader's word it spells, or goes; a stutter on one of the reader's names goes ("M-Mentour" is "Mentour"), while a
+ * stutter on any other word is the character's voice and stays ("I-I", "Y-yea"); and brackets with no letters in
+ * them ("[+]") go. Latin letters only.
+ */
+export function cleanLetters(text: string, piece: string): string {
+  const readerWords = piece.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const asReader = (letters: string): string | undefined => {
+    const l = letters.toLowerCase();
+    if (l.length < 3) return undefined;
+    return readerWords.find((w) => w.toLowerCase() === l) ?? readerWords.find((w) => w.length <= l.length + 1 && w.toLowerCase().endsWith(l));
+  };
+  const names = new Set(keyNames(piece).flatMap((n) => n.split(' ')));
+  let out = text
+    // Brackets with nothing but signs in them.
+    .replace(/\s*[[(][^\p{L}\p{N}\])]*[\])]/gu, '')
+    // Three or more single letters with spaces between them: "A B R E". "I" and "a" alone are words, so the run has
+    // to have three letters or more that aren't both of those.
+    .replace(/(?<![\p{L}\p{N}])(?:\p{Lu} ){2,}\p{Lu}(?![\p{L}\p{N}])/gu, (m) => {
+      const joined = m.replace(/ /g, '');
+      if (/^[AI]+$/u.test(joined)) return m;
+      return asReader(joined) ?? '';
+    })
+    // Letters joined by hyphens: a stutter repeats the start of the word ("W-W-We", "Y-yea"); anything else is spelled out.
+    .replace(/(?<![\p{L}\p{N}])(\p{L})(?:-\p{L}){1,}(?:\p{L}*)(?![\p{L}\p{N}])/gu, (m) => {
+      const segs = m.split('-');
+      const last = segs[segs.length - 1];
+      const head = segs.slice(0, -1);
+      const stutter = head.every((h) => last.toLowerCase().startsWith(h.toLowerCase()));
+      if (stutter) return names.has(last.toLowerCase().replace(/['’]s$/u, '')) ? last : m;
+      return asReader(segs.join('')) ?? '';
+    });
+  out = out.replace(/\s{2,}/g, ' ').replace(/\s+([.!?,;:…])/g, '$1').replace(/^[\s,;:]+/u, '').trim();
+  return out;
 }
