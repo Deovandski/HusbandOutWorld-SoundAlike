@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "Situs tetap statis dan gratis di-host, dan apa yang Anda ketik tetap privat. Harganya adalah satu kali unduhan dan peramban yang cukup baru."
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "Setiap model berjalan di worker latar belakangnya sendiri, jadi halaman tidak pernah macet saat model berpikir. Dengan Semua, model yang lebih kecil menyiapkan kalimat-kalimat tokoh berikutnya sementara model AI menulis untuk tokoh ini. Model AI sendiri menulis untuk satu tokoh dalam satu waktu: salinan kedua akan butuh 1 GB atau lebih memori grafis tambahan. Log di bawah bilah pemuatan menampilkan setiap worker di panelnya sendiri."
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "Pilihan:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "Gagal pemeriksaan"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "Setiap model berjalan di worker latar belakangnya sendiri, jadi halaman tidak pernah macet saat model berpikir."
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "Tetap pada teks Anda"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Setiap tokoh punya kartu suara: catatan penulis sendiri tentang cara mereka bicara, ditambah sekumpulan kalimat asli mereka dari buku-buku yang terbit (Arc 1, Jilid 1 sampai 3). Saat Anda menekan Ucapkan, halaman ini mencari kalimat asli yang paling dekat dengan apa yang Anda ketik, menunjukkannya kepada model AI kecil yang berjalan di komputer Anda, dan memintanya mengucapkan teks Anda dengan cara itu, satu kalimat demi satu kalimat, sehingga setiap hal yang Anda sampaikan tetap ada dan tidak ada ruang untuk mengarang cerita. Hanya tokoh dengan sedikitnya 5 kalimat asli dari buku yang ditawarkan."
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "Apakah peramban ini punya WebGPU?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "Tampilkan yang paling dekat"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "SPEK 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "yang paling banyak mempertahankan teks Anda, dengan catatan"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "Arti dan suara sama-sama diukur oleh model kedua yang jauh lebih kecil, yang mengubah kalimat menjadi angka, sehingga kalimat dengan arti yang mirip letaknya berdekatan. Sebuah percobaan harus tetap dekat dengan apa yang Anda ketik, dan cukup dekat dengan kalimat tokoh itu sendiri. Salinan ketahuan dengan membandingkan huruf, jadi sebuah percobaan tidak bisa lolos dengan mengulang kalimat dari buku atau mengembalikan teks Anda begitu saja."
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "dengan catatan bahwa hasilnya mungkin kurang pas"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "Alamat web, tagar, dan nama dalam huruf kapital, seperti JIRA, disisihkan sebelum AI melihat teks Anda lalu dikembalikan sesudahnya, sehingga keluar persis seperti yang Anda tulis. Sebuah percobaan juga gagal jika menjawab Anda alih-alih mengucapkan teks Anda sebagai kata-katanya sendiri (diperiksa dalam bahasa Inggris), atau jika ada bagian dari tulisan Anda yang tertinggal."
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Memilih kalimat asli yang paling dekat dan memeriksa setiap jawaban memerlukan kalimat yang diubah menjadi angka, dan itu cepat serta kecil (sekitar 23 MB). Model besar hanya menulis. Di halaman terjemahan, ini adalah model yang bisa membaca setiap bahasa yang ditawarkan situs ini (sekitar 120 MB), dan kalimat aslinya berasal dari terjemahan buku-buku itu ke bahasa tersebut."
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "dari repositori HusbandOutWorld, tidak pernah diubah"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Setiap tokoh punya kartu suara: catatan penulis sendiri tentang cara mereka bicara, ditambah sekumpulan kalimat asli mereka dari buku-buku yang terbit (Arc 1, Jilid 1 sampai 3). Saat Anda menekan Ucapkan, halaman ini mencari kalimat asli yang paling dekat dengan apa yang Anda ketik, menunjukkannya kepada model AI kecil yang berjalan di komputer Anda, dan memintanya mengucapkan teks Anda dengan cara itu. Hanya tokoh dengan sedikitnya 5 kalimat asli dari buku yang ditawarkan."
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 kalimat yang paling dekat dengan teks Anda, ditambah 6 yang khas"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "Tampilkan yang terbaik"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Model, di penyimpanan situs ini"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "SPEK 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Alamat web disisihkan sebelum AI melihat teks Anda lalu dikembalikan sesudahnya, sehingga keluar persis seperti yang Anda tulis. Nama seperti JIRA dan #Dynamics tetap menjadi kata biasa yang bisa dipakai AI. Jika tidak ada percobaan yang mempertahankan salah satu kalimat Anda, kalimat itu dibiarkan seperti yang Anda tulis dan kartunya memberi tahu hal itu. Tokoh dengan kurang dari 10 kalimat asli juga mendapat skor suara, tetapi hanya arti yang harus lolos, karena kalimat sesedikit itu tidak banyak menunjukkan cara mereka bicara. Sebuah percobaan juga gagal jika menjawab Anda alih-alih mengucapkan teks Anda sebagai kata-katanya sendiri (diperiksa dalam bahasa Inggris), atau jika ada bagian dari tulisan Anda yang tertinggal."
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "Pilih Semua untuk mendengar setiap tokoh secara bergiliran, masing-masing dengan kekasarannya sendiri, dengan satu kartu per tokoh. Nyalakan Eksperimen Think-Alike, maka AI berpikir dulu, lalu tokoh menjawab apa yang Anda katakan alih-alih mengucapkannya. Apa yang dipikirkannya ada di bawah jawaban."
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

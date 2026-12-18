@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "Langkau ke kandungan"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "Berhenti selepas watak ini"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Pilihan Bahasa dan Saiz teks anda disimpan dalam pelayar ini sahaja, supaya laman ini mengingatinya lain kali. Ia tidak pernah keluar dari peranti anda."
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry dari depan dan belakang, berkaki ayam dalam seluar pendek putih berbintang merah."
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "Apa yang sedang model pemadanan lakukan"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "Pilih watak daripada <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, taip sesuatu, dan dapatkannya semula dengan nada, pilihan kata dan tahap kasar mereka. Semuanya berjalan dalam pelayar anda sendiri: apa yang anda taip tidak dihantar ke mana-mana."
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "Harry ialah orang asing yang lahir di suatu tempat di bahagian barat dunia kita. Dia menjalani hidup biasa sehingga diserang sakit jantung dan mati serta-merta."
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "Apa yang sedang halaman lakukan"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "Apa yang AI fikirkan sebelum menjawab"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "Apa yang diberitahu kepada AI tentang watak ini"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "Nota model itu sendiri daripada Eksperimen Think-Alike, seperti yang ditulisnya. Bukan daripada buku."
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "Apa yang ditemui oleh semakan suara"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI memikirkannya dahulu, kemudian watak itu menjawab teks anda dan bukannya menyebutnya. Lebih perlahan: setiap jawapan mengambil masa lebih lama."
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "Sebutkan"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "Apa yang sedang model AI lakukan"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "Nina paling kecil saiznya, tetapi tenaganya lebih daripada menebusnya—menyebabkan ibunya, Neferteri, tidak senang."
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "Apa yang sedang AI lakukan"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "Semua"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "Sinoi melakukan pelbagai kerja sambil menikmati persaraannya, tetapi mungkin dia masih membayar hutangnya selepas membesarkan anak perempuannya, Itanema, supaya mendapat kehidupan yang lebih baik. Dia bukan jenis yang banyak bercakap atau bergaul dengan orang lain."
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "Setiap watak, satu demi satu, masing-masing pada tahap kasarnya sendiri. Mengambil masa beberapa minit."
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "Muat turun dan teruskan"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "Gabiro: seorang lelaki tua botak dengan jalur biru di kepala dalam jubah bertudung gelap, bersandar pada tongkat, dengan nota ikon ikan."
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Eksperimen Think-Alike"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

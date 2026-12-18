@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "इससे साइट स्टैटिक और होस्ट करने में मुफ़्त रहती है, और आप जो लिखते हैं वह निजी रहता है। इसकी क़ीमत है एक बार का डाउनलोड और एक नया ब्राउज़र।"
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "हर मॉडल अपने अलग बैकग्राउंड वर्कर में चलता है, इसलिए सोचते समय पेज कभी अटकता नहीं। सभी चुनने पर, छोटा मॉडल अगले पात्र की पंक्तियाँ तैयार करता है, जबकि AI मॉडल इस पात्र के लिए लिखता है। AI मॉडल ख़ुद एक बार में एक ही पात्र के लिए लिखता है: दूसरी कॉपी के लिए 1 GB या उससे ज़्यादा ग्राफ़िक्स मेमोरी और चाहिए होगी। लोडिंग बार के नीचे का लॉग हर वर्कर को उसके अपने पैन में दिखाता है।"
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "चुनाव:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "जाँच में फ़ेल"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "हर मॉडल अपने अलग बैकग्राउंड वर्कर में चलता है, इसलिए सोचते समय पेज कभी अटकता नहीं।"
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "अपने लिखे तक ही रहें"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "हर पात्र का एक आवाज़ कार्ड है: वे कैसे बात करते हैं, इस पर लेखक के अपने नोट्स, और प्रकाशित किताबों (आर्क 1, खंड 1 से 3) से उनकी असली पंक्तियों का एक सेट। जब आप \"कहें\" दबाते हैं, तो पेज आपके लिखे के सबसे क़रीब असली पंक्तियाँ ढूँढता है, उन्हें आपके कंप्यूटर पर चल रहे एक छोटे AI मॉडल को दिखाता है, और उससे आपका टेक्स्ट उसी तरह कहने को कहता है, एक बार में एक वाक्य, ताकि आपकी कही हर बात बनी रहे और कहानी गढ़ने की कोई गुंजाइश न रहे। सिर्फ़ वही पात्र दिए जाते हैं जिनकी किताबों से कम से कम 5 असली पंक्तियाँ हैं।"
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "क्या इस ब्राउज़र में WebGPU है?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "सबसे क़रीबी दिखाएँ"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "स्पेक 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "वह जो आपके टेक्स्ट का सबसे ज़्यादा हिस्सा रखती है, एक नोट के साथ"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "मतलब और आवाज़, दोनों को एक दूसरा, कहीं छोटा मॉडल मापता है जो वाक्यों को संख्याओं में बदलता है, ताकि मिलते-जुलते मतलब वाले वाक्य पास-पास आएँ। किसी कोशिश को आपके लिखे के क़रीब रहना होता है, और पात्र की अपनी पंक्तियों के भी काफ़ी क़रीब। नक़लें अक्षरों की तुलना से पकड़ी जाती हैं, इसलिए कोई कोशिश किताबों की कोई पंक्ति दोहराकर या आपका टेक्स्ट वैसे का वैसा लौटाकर पास नहीं हो सकती।"
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "इस नोट के साथ कि वह शायद ठीक न हो"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "वेब पते, हैशटैग और बड़े अक्षरों वाले नाम, जैसे JIRA, AI के आपका लिखा देखने से पहले अलग रख दिए जाते हैं और बाद में वापस लगा दिए जाते हैं, ताकि वे ठीक वैसे ही आएँ जैसे आपने लिखे थे। कोई कोशिश तब भी नाकाम होती है अगर वह आपके लिखे को अपनी बात की तरह कहने के बजाय आपको जवाब देती है (सिर्फ़ अंग्रेज़ी में जाँचा जाता है), या आपके लिखे का कोई हिस्सा छोड़ देती है।"
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "सबसे क़रीबी असली पंक्तियाँ चुनने और हर जवाब जाँचने के लिए वाक्यों को संख्याओं में बदलना पड़ता है, जो तेज़ और छोटा काम है (लगभग 23 MB)। बड़ा मॉडल सिर्फ़ लिखता है। अनुवादित पेज पर यह ऐसा मॉडल है जो साइट की हर भाषा पढ़ता है (लगभग 120 MB), और असली पंक्तियाँ उस भाषा में किताबों के अनुवाद से आती हैं।"
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "HusbandOutWorld रिपॉज़िटरी से, कभी बदली नहीं जाती"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "हर पात्र का एक आवाज़ कार्ड है: वे कैसे बात करते हैं, इस पर लेखक के अपने नोट्स, और प्रकाशित किताबों (आर्क 1, खंड 1 से 3) से उनकी असली पंक्तियों का एक सेट। जब आप \"कहें\" दबाते हैं, तो पेज आपके लिखे के सबसे क़रीब असली पंक्तियाँ ढूँढता है, उन्हें आपके कंप्यूटर पर चल रहे एक छोटे AI मॉडल को दिखाता है, और उससे आपका टेक्स्ट उसी तरह कहने को कहता है। सिर्फ़ वही पात्र दिए जाते हैं जिनकी किताबों से कम से कम 5 असली पंक्तियाँ हैं।"
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "आपके टेक्स्ट के सबसे क़रीब 8 पंक्तियाँ, और 6 आम पंक्तियाँ"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "सबसे अच्छी दिखाएँ"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "मॉडल, इस साइट के स्टोरेज में"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "स्पेक 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "वेब पते AI के आपका लिखा देखने से पहले अलग रख दिए जाते हैं और बाद में वापस लगा दिए जाते हैं, ताकि वे ठीक वैसे ही आएँ जैसे आपने लिखे थे। JIRA और #Dynamics जैसे नाम सादे शब्द बने रहते हैं जिन्हें AI इस्तेमाल कर सकता है। अगर कोई भी कोशिश आपका कोई वाक्य नहीं बचाती, तो वह वाक्य वैसा ही रहता है जैसा आपने लिखा था और कार्ड यह बताता है। जिस पात्र की 10 से कम असली पंक्तियाँ हैं, उसे भी आवाज़ का स्कोर मिलता है, लेकिन सिर्फ़ मतलब का पास होना ज़रूरी है, क्योंकि इतनी कम पंक्तियाँ यह ज़्यादा नहीं बता सकतीं कि वह पात्र कैसे बोलता है। कोई कोशिश तब भी नाकाम होती है अगर वह आपके लिखे को अपनी बात की तरह कहने के बजाय आपको जवाब देती है (अंग्रेज़ी में जाँचा जाता है), या आपके लिखे का कोई हिस्सा छोड़ देती है।"
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "हर पात्र को बारी-बारी से सुनने के लिए सभी चुनें, हर कोई अपने फूहड़पन के स्तर पर, हर पात्र का एक कार्ड। Think-Alike प्रयोग चालू करें, तो AI पहले सोचता है, फिर पात्र आपकी कही बात कहने के बजाय उसका जवाब देता है। उसने क्या सोचा, वह जवाब के नीचे है।"
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "सामग्री पर जाएँ"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "इस पात्र के बाद रुकें"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद सिर्फ़ इसी ब्राउज़र में सेव होती है, ताकि साइट अगली बार उसे याद रखे। यह कभी आपके डिवाइस से बाहर नहीं जाती।"
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "हैरी #1: हैरी आगे और पीछे से, नंगे पैर, लाल सितारों वाले सफ़ेद शॉर्ट्स में।"
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "मिलान मॉडल क्या कर रहा है"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> से कोई पात्र चुनें, कुछ लिखें, और उसे उसी पात्र के लहजे, शब्दों और फूहड़पन में वापस पाएँ। सब कुछ आपके अपने ब्राउज़र में चलता है: आप जो भी लिखते हैं, वह कहीं नहीं भेजा जाता।"
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "हैरी एक अजनबी है जो हमारी दुनिया के पश्चिमी हिस्से में कहीं पैदा हुआ। वह एक मामूली ज़िंदगी जी रहा था, जब तक उसे दिल का दौरा नहीं पड़ा और वह वहीं ढेर हो गया।"
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "पेज क्या कर रहा है"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "जवाब देने से पहले AI ने क्या सोचा"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "AI को किरदार के बारे में क्या बताया गया"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "Think-Alike प्रयोग से मॉडल के अपने नोट्स, जैसे उसने लिखे। किताबों से नहीं।"
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "आवाज़ की जाँचों में क्या मिला"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI पहले सोचता है, फिर पात्र आपका टेक्स्ट कहने के बजाय उसका जवाब देता है। धीमा: हर जवाब में ज़्यादा समय लगता है।"
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "कहें"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "AI मॉडल क्या कर रहा है"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "नीना क़द में सबसे छोटी है, पर उसकी ऊर्जा इसकी भरपूर भरपाई करती है—उसकी माँ नेफ़रटेरी के बड़े अफ़सोस के लिए।"
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "AI क्या कर रहा है"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "सभी"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "सिनोई अपने रिटायरमेंट का मज़ा लेते हुए छोटे-मोटे काम करता है, पर हो सकता है वह अब भी अपनी बेटी इटानेमा को पालने और उसे बेहतर ज़िंदगी देने के लिए लिए गए क़र्ज़ चुका रहा हो। वह ज़्यादा बोलने वाला, या दूसरों के साथ उठने-बैठने वाला भी आदमी नहीं है।"
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "हर पात्र, एक के बाद एक, हर कोई अपने फूहड़पन के स्तर पर। इसमें कुछ मिनट लगते हैं।"
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "डाउनलोड करें और आगे बढ़ें"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "गबीरो: सिर पर नीली पट्टी वाला एक गंजा बूढ़ा, गहरे रंग के टोपीदार चोगे में, छड़ी के सहारे, मछली के आइकन वाले एक नोट के साथ।"
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Think-Alike प्रयोग"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

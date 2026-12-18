@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "Chuyển đến nội dung"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "Dừng sau nhân vật này"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Lựa chọn Ngôn ngữ và Cỡ chữ của bạn chỉ được lưu trong trình duyệt này, để trang web nhớ cho lần sau. Chúng không bao giờ rời khỏi thiết bị của bạn."
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "Harry #1: Harry nhìn từ trước và sau, đi chân trần, mặc quần đùi trắng in sao đỏ."
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "Mô hình so khớp đang làm gì"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "Chọn một nhân vật trong <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, gõ gì đó, và nhận lại theo giọng điệu, cách dùng từ và độ thô tục của họ. Mọi thứ chạy ngay trong trình duyệt của bạn: không gì bạn gõ được gửi đi đâu cả."
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "Harry là một người lạ sinh ra ở đâu đó phía tây thế giới của chúng ta. Anh đang sống một cuộc đời tẻ nhạt thì bị đau tim và lăn ra chết."
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "Trang đang làm gì"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "AI đã nghĩ gì trước khi trả lời"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "Những gì AI được cho biết về nhân vật"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "Ghi chú riêng của mô hình từ Thử nghiệm Think-Alike, đúng như nó đã viết. Không có trong truyện."
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "Những gì các bước kiểm tra giọng phát hiện"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI suy nghĩ trước, rồi nhân vật trả lời văn bản của bạn thay vì nói lại nó. Chậm hơn: mỗi câu trả lời mất nhiều thời gian hơn."
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "Nói đi"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "Mô hình AI đang làm gì"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "Nina nhỏ con nhất, nhưng năng lượng của cô bé bù lại thừa thãi—khiến mẹ cô, Neferteri, không vui."
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "AI đang làm gì"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "Tất cả"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "Sinoi làm đủ thứ việc lặt vặt khi tận hưởng tuổi hưu, nhưng có lẽ ông vẫn đang trả nợ sau khi nuôi con gái, Itanema, để cô có một cuộc sống tốt hơn. Ông không phải người nói nhiều hay thậm chí hay giao du với người khác."
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "Mọi nhân vật, lần lượt từng người, mỗi người ở độ thô tục riêng. Mất vài phút."
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "Tải xuống và tiếp tục"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "Gabiro: một ông lão hói đầu có một sọc xanh trên đầu, mặc áo choàng trùm đầu sẫm màu, chống gậy, kèm một ghi chú biểu tượng con cá."
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Thử nghiệm Think-Alike"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

@@ -70,14 +70,15 @@ test('coverage counts the reader’s sentences an answer carries', () => {
   assert.equal(coverage([a], []), 0);
 });
 
-test('links, hashtags and names in capitals pass through untouched', () => {
+test('links pass through untouched (names like JIRA stay plain words since the Dec 18 voice fixes)', () => {
   const p = protect(DEO);
-  assert.deepEqual(p.kept, ['AI', 'https://demo.701x.com/', 'JIRA', '#Dynamics']);
+  assert.deepEqual(p.kept, ['https://demo.701x.com/']);
   assert.ok(!p.text.includes('demo.701x'));
+  assert.ok(p.text.includes('JIRA') && p.text.includes('#Dynamics'));
   assert.equal(restore(p.text, p.kept), DEO);
-  assert.equal(restore('Go to [ L2 ] and file a [L3] ticket.', p.kept), 'Go to https://demo.701x.com/ and file a JIRA ticket.');
+  assert.equal(restore('Go to [ L1 ] and file a JIRA ticket.', p.kept), 'Go to https://demo.701x.com/ and file a JIRA ticket.');
   assert.equal(protect('See demo.701x.com now').kept[0], 'demo.701x.com');
-  assert.equal(protect('Tag @Deovandski and visit www.husbandoutworld.com.').kept.join(' '), '@Deovandski www.husbandoutworld.com');
+  assert.equal(protect('Tag @Deovandski and visit www.husbandoutworld.com.').kept.join(' '), 'www.husbandoutworld.com');
 });
 
 test('an accent never glues a link to the words around it', () => {

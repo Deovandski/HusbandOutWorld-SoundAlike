@@ -99,9 +99,17 @@
   "en": "What stays on your computer",
   "t": "Cosa resta sul tuo computer"
  },
+ "61db2dcfaaf7": {
+  "en": "Each their own",
+  "t": "Ognuno la sua"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "Principale"
+ },
+ "63467d78a966": {
+  "en": "An AI-written reply in the style of %name%. Not from the books.",
+  "t": "Una risposta scritta dall’IA nello stile di %name%. Non viene dai libri."
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -110,6 +118,10 @@
  "6e80931a6890": {
   "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
   "t": "Altro dalla serie: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">campagna Vraki West March</a>."
+ },
+ "6fd39c191e63": {
+  "en": "What do you say to them?",
+  "t": "Cosa gli dici?"
  },
  "6ff08835f559": {
   "en": "Where the real lines come from",
@@ -195,6 +207,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Installata! Aprila dalla schermata Home o dall’elenco delle app."
  },
+ "be74b063704f": {
+  "en": "%name%, %n% of %total%: %step%",
+  "t": "%name%, %n% di %total%: %step%"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "Non è stato possibile condividerla qui. L’indirizzo è {url}"
@@ -203,6 +219,10 @@
   "en": "Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.",
   "t": "Premendo il pulsante scarichi il modello di IA in questo browser. Servono circa %gb% GB di memoria grafica."
  },
+ "c3cefc15faf2": {
+  "en": "Stopped. The characters done so far are below.",
+  "t": "Interrotto. Qui sotto trovi i personaggi completati finora."
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Scheda tecnica"
@@ -210,6 +230,10 @@
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "Impostazioni"
+ },
+ "c871f6f074bf": {
+  "en": "All %total% characters are done.",
+  "t": "Tutti i %total% personaggi sono completati."
  },
  "ca20ee1baff0": {
   "en": "Crude",
@@ -246,6 +270,14 @@
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
   "t": "Battute vere da cui ha imparato la voce"
+ },
+ "de12fd78262c": {
+  "en": "With All, every character speaks at their own level.",
+  "t": "Con Tutti, ogni personaggio parla al proprio livello."
+ },
+ "dfd5bf7b6b05": {
+  "en": "%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
+  "t": "%n% delle tue %total% frasi restano come le hai scritte, perché nessun tentativo ne ha mantenuto il significato. Premi il pulsante per riprovare."
  },
  "e04869e4915e": {
   "en": "Finding lines that fit…",

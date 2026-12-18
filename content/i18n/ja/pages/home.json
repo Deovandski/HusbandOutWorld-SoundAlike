@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "本文へスキップ"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "このキャラクターが終わったら止める"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "「言語」と「文字サイズ」の選択はこのブラウザにだけ保存され、次回も覚えておけるようにしています。あなたの端末の外に出ることはありません。"
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "ハリー #1：赤い星柄の白い短パンをはいた裸足のハリーの前と後ろ。"
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "照合用モデルがしていること"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a> からキャラクターを選んで何か入力すると、そのキャラクターの口調、言葉づかい、下品さで返ってきます。すべてあなたのブラウザの中で動くので、入力した内容はどこにも送られません。"
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "ハリーは、私たちの世界の西のどこかで生まれた異邦人だ。心臓発作でぽっくり死ぬまで、平凡な人生を送っていた。"
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "ページがしていること"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "答える前に AI が考えたこと"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "AI がキャラクターについて受け取った内容"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "Think-Alike の実験でモデル自身が書いたメモを、そのまま載せています。本からの引用ではありません。"
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "話し方チェックでわかったこと"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI がまずじっくり考え、それからキャラクターがあなたのテキストを言うのではなく、それに答えます。遅くなります：答えごとに時間がかかります。"
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "言わせる"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "AI モデルがしていること"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "ニナは体はいちばん小さいが、そのエネルギーはそれを補って余りある——母親のネフェルテリにはうんざりされているが。"
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "AI がしていること"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "すべて"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "シノイは引退生活を楽しみながら雑多な仕事をしているが、娘のイタネマにいい暮らしをさせるために育てたときの借金を、まだ返しているのかもしれない。あまりしゃべるタイプでも、人とつるむタイプでもない。"
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "すべてのキャラクターが順番に、それぞれ自分の下品さで話します。数分かかります。"
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "ダウンロードして続ける"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "ガビロ：頭に青い筋のある禿げた老人。黒いフード付きのローブを着て杖をつき、魚のアイコンのメモが添えられている。"
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Think-Alike の実験"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

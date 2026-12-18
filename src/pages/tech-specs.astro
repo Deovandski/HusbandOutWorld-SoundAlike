@@ -118,7 +118,12 @@ const stats = [
       <p>
         Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1,
         Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on
-        your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.
+        your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make
+        up a story. Only characters with at least 5 real lines from the books are offered.
+      </p>
+      <p>
+        Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment
+        and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.
       </p>
       <p>
         The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was
@@ -185,7 +190,7 @@ const stats = [
             title: 'Did one pass?',
             branches: [
               { label: 'Yes', steps: [{ kind: 'end', title: 'Show it' }] },
-              { label: 'No', steps: [{ kind: 'warn', title: 'Show the best one', text: 'with a note that it may be off' }] },
+              { label: 'No', steps: [{ kind: 'warn', title: 'Show the closest one', text: 'the one that keeps the most of your text, with a note' }] },
             ],
           },
         ]}
@@ -203,8 +208,10 @@ const stats = [
         in the books.
       </p>
       <p>
-        Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they
-        come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if
+        Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like
+        JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the
+        card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines
+        can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if
         it leaves out part of what you wrote.
       </p>
       <p>
@@ -294,7 +301,11 @@ const stats = [
           come from that language's translation of the books.
         </dd>
         <dt>Why two workers?</dt>
-        <dd>Each model runs in its own background worker, so the page never freezes while it thinks.</dd>
+        <dd>
+          Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next
+          character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy
+          would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.
+        </dd>
       </dl>
       <p>
         The code is on <a href={REPO_URL}>GitHub</a>. The voice check is in <a href={file('src/scripts/soundalike/voice.ts')}>voice.ts</a>,

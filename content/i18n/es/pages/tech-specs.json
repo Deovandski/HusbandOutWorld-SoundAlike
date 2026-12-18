@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "Mantiene el sitio estático y gratis de alojar, y lo que escribes sigue siendo privado. El precio es una descarga única y un navegador reciente."
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "Cada modelo funciona en su propio worker en segundo plano, así que la página nunca se congela mientras piensa. Con Todos, el modelo más pequeño prepara las frases del siguiente personaje mientras el modelo de IA escribe para este. El propio modelo de IA escribe para un personaje cada vez: una segunda copia necesitaría otro GB o más de memoria gráfica. El registro bajo la barra de carga muestra cada worker en su propio panel."
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "Elección:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "No pasa la comprobación"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "Cada modelo funciona en su propio worker en segundo plano, así que la página nunca se congela mientras piensa."
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "Ceñirse a tu texto"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Cada personaje tiene una ficha de voz: las notas del propio autor sobre cómo habla, más un conjunto de sus frases reales de los libros publicados (Arco 1, volúmenes 1 a 3). Cuando pulsas Decirlo, la página busca las frases reales más cercanas a lo que escribiste, se las muestra a un pequeño modelo de IA que funciona en tu ordenador y le pide que diga tu texto de esa manera, frase a frase, para que se mantenga cada cosa que dijiste y no quede sitio para inventarse una historia. Solo se ofrecen personajes con al menos 5 frases reales de los libros."
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "¿Tiene este navegador WebGPU?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "Muestra el más cercano"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "SPEC 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "el que mantiene más de tu texto, con una nota"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "Tanto el significado como la voz los mide un segundo modelo, mucho más pequeño, que convierte frases en números, de modo que las frases con un significado parecido quedan cerca unas de otras. Un intento tiene que quedarse cerca de lo que escribiste y lo bastante cerca de las propias frases del personaje. Las copias se detectan comparando letras, así que un intento no puede pasar repitiendo una frase de los libros ni devolviéndote tu texto."
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "con una nota de que puede no ser del todo acertado"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "Las direcciones web, los hashtags y los nombres en mayúsculas, como JIRA, se apartan antes de que la IA vea tu texto y se devuelven después, así que salen tal como los escribiste. Un intento también falla si te contesta en vez de decir tu texto como propio (comprobado en inglés), o si deja fuera parte de lo que escribiste."
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Elegir las frases reales más cercanas y comprobar cada respuesta requiere convertir frases en números, algo rápido y ligero (unos 23 MB). El modelo grande solo escribe. En una página traducida es un modelo que lee todos los idiomas que ofrece el sitio (unos 120 MB), y las frases reales salen de la traducción de los libros a ese idioma."
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "del repositorio HusbandOutWorld, nunca editados"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Cada personaje tiene una ficha de voz: las notas del propio autor sobre cómo habla, más un conjunto de sus frases reales de los libros publicados (Arco 1, volúmenes 1 a 3). Cuando pulsas Decirlo, la página busca las frases reales más cercanas a lo que escribiste, se las muestra a un pequeño modelo de IA que funciona en tu ordenador y le pide que diga tu texto de esa manera. Solo se ofrecen personajes con al menos 5 frases reales de los libros."
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "las 8 frases más cercanas a tu texto, más 6 típicas"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "Muestra el mejor"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Los modelos, en el almacenamiento de este sitio"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "SPEC 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Las direcciones web se apartan antes de que la IA vea tu texto y se devuelven después, así que salen tal como las escribiste. Nombres como JIRA y #Dynamics se quedan como palabras normales que la IA puede usar. Si ningún intento mantiene una de tus frases, esa frase se queda tal como la escribiste y la ficha lo dice. Un personaje con menos de 10 frases reales también recibe una puntuación de voz, pero solo tiene que pasar el sentido, porque tan pocas frases no dicen mucho de cómo suena. Un intento también falla si te contesta en vez de decir tu texto como propio (comprobado en inglés), o si deja fuera parte de lo que escribiste."
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "Elige Todos para oír a cada personaje por turnos, cada uno con su propia grosería, con una ficha por personaje. Activa el Experimento Think-Alike y la IA piensa primero; luego el personaje responde a lo que dijiste en vez de decirlo. Lo que pensó está debajo de la respuesta."
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

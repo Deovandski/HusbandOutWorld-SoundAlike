@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "So bleibt die Seite statisch und kostenlos zu hosten, und was du eintippst, bleibt privat. Der Preis ist ein einmaliger Download und ein aktueller Browser."
  },
+ "07ede64ee6e8": {
+  "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
+  "t": "Jedes Modell läuft in seinem eigenen Hintergrund-Worker, deshalb friert die Seite nie ein, während es nachdenkt. Bei „Alle“ bereitet das kleinere Modell schon die Sätze der nächsten Figur vor, während das KI-Modell für diese schreibt. Das KI-Modell selbst schreibt immer nur für eine Figur: Eine zweite Kopie würde noch einmal 1 GB oder mehr Grafikspeicher brauchen. Das Log unter dem Ladebalken zeigt jeden Worker in seinem eigenen Bereich."
+ },
  "094090718404": {
   "en": "Choice: ",
   "t": "Entscheidung:"
@@ -34,10 +38,6 @@
  "17bd5c98bbca": {
   "en": "Fails the check",
   "t": "Fällt durch die Prüfung"
- },
- "183bdca3eb41": {
-  "en": "Each model runs in its own background worker, so the page never freezes while it thinks.",
-  "t": "Jedes Modell läuft in seinem eigenen Hintergrund-Worker, deshalb friert die Seite nie ein, während es nachdenkt."
  },
  "184438383b1a": {
   "en": "On the site",
@@ -95,6 +95,10 @@
   "en": "Keep it to your text",
   "t": "Bei deinem Text bleiben"
  },
+ "3adeae5bcd4d": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Jede Figur hat eine Stimmkarte: die eigenen Notizen des Autors dazu, wie sie redet, plus eine Reihe ihrer echten Sätze aus den veröffentlichten Büchern (Arc 1, Bände 1 bis 3). Wenn du auf „Sag es“ drückst, sucht die Seite die echten Sätze, die deinem Text am nächsten sind, zeigt sie einem kleinen KI-Modell auf deinem Computer und bittet es, deinen Text so zu sagen, Satz für Satz, damit jeder deiner Punkte erhalten bleibt und kein Platz bleibt, eine Geschichte zu erfinden. Angeboten werden nur Figuren mit mindestens 5 echten Sätzen aus den Büchern."
+ },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
   "t": "GitHub Pages"
@@ -106,6 +110,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "Hat dieser Browser WebGPU?"
+ },
+ "43955e81951b": {
+  "en": "Show the closest one",
+  "t": "Zeig den ähnlichsten"
  },
  "47d601468a11": {
   "en": "Ask first, then download once",
@@ -138,6 +146,10 @@
  "59cf4244073e": {
   "en": "SPEC 02",
   "t": "SPEZ 02"
+ },
+ "5e1e24b92bd2": {
+  "en": "the one that keeps the most of your text, with a note",
+  "t": "den, der am meisten von deinem Text behält, mit einem Hinweis"
  },
  "62c8e12d27ff": {
   "en": "about 1 GB for the standard model",
@@ -203,14 +215,6 @@
   "en": "Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.",
   "t": "Sowohl die Bedeutung als auch die Stimme misst ein zweites, viel kleineres Modell, das Sätze in Zahlen verwandelt, sodass Sätze mit ähnlicher Bedeutung nah beieinander landen. Ein Versuch muss nah an dem bleiben, was du eingetippt hast, und nah genug an den eigenen Sätzen der Figur. Kopien werden durch den Vergleich der Buchstaben erkannt, also kann ein Versuch nicht bestehen, indem er einen Satz aus den Büchern wiederholt oder dir deinen Text zurückgibt."
  },
- "8f9ed54cce33": {
-  "en": "with a note that it may be off",
-  "t": "mit dem Hinweis, dass er danebenliegen kann"
- },
- "8ffa65e4520a": {
-  "en": "Web addresses, hashtags and names in capitals, like JIRA, are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
-  "t": "Webadressen, Hashtags und Namen in Großbuchstaben wie JIRA werden beiseitegelegt, bevor die KI deinen Text sieht, und danach wieder eingesetzt, damit sie genau so herauskommen, wie du sie geschrieben hast. Ein Versuch fällt auch durch, wenn er dir antwortet, statt deinen Text als seinen eigenen zu sagen (nur auf Englisch geprüft), oder wenn er einen Teil von dem weglässt, was du geschrieben hast."
- },
  "90373a1ab7c5": {
   "en": "Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The big model only writes. On a translated page it's a model that reads every language the site offers (about 120 MB), and the real lines come from that language's translation of the books.",
   "t": "Die ähnlichsten echten Sätze auszuwählen und jede Antwort zu prüfen, braucht Sätze, die in Zahlen verwandelt werden, und das geht schnell und ist klein (etwa 23 MB). Das große Modell schreibt nur. Auf einer übersetzten Seite ist es ein Modell, das jede Sprache der Seite liest (etwa 120 MB), und die echten Sätze kommen aus der Übersetzung der Bücher in diese Sprache."
@@ -218,10 +222,6 @@
  "906534e0bea5": {
   "en": "from the HusbandOutWorld repository, never edited",
   "t": "aus dem HusbandOutWorld-Repository, nie bearbeitet"
- },
- "937ebe8b5a2c": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Jede Figur hat eine Stimmkarte: die eigenen Notizen des Autors dazu, wie sie redet, plus eine Reihe ihrer echten Sätze aus den veröffentlichten Büchern (Arc 1, Bände 1 bis 3). Wenn du auf „Sag es“ drückst, sucht die Seite die echten Sätze, die deinem Text am nächsten sind, zeigt sie einem kleinen KI-Modell auf deinem Computer und bittet es, deinen Text so zu sagen. Angeboten werden nur Figuren mit mindestens 5 echten Sätzen aus den Büchern."
  },
  "93c34e47af3b": {
   "en": "Why Qwen3.5?",
@@ -327,10 +327,6 @@
   "en": "8 lines nearest your text, plus 6 typical ones",
   "t": "8 Sätze, die deinem Text am nächsten sind, plus 6 typische"
  },
- "cbc13896e3fd": {
-  "en": "Show the best one",
-  "t": "Zeig den besten"
- },
  "d1c45cb03642": {
   "en": "The models, in this site's storage",
   "t": "Die Modelle, im Speicher dieser Website"
@@ -354,6 +350,10 @@
  "d9449fd5d081": {
   "en": "SPEC 04",
   "t": "SPEZ 04"
+ },
+ "d9e00494e6ad": {
+  "en": "Web addresses are set aside before the AI sees your text and put back afterwards, so they come out exactly as you wrote them. Names like JIRA and #Dynamics stay plain words the AI can use. If no try keeps one of your sentences, that sentence stays as you wrote it and the card says so. A character with fewer than 10 real lines gets a voice score too, but only the meaning has to pass, since so few lines can't say much about how they sound. A try also fails if it answers you instead of saying your text as its own (checked in English), or if it leaves out part of what you wrote.",
+  "t": "Webadressen werden beiseitegelegt, bevor die KI deinen Text sieht, und danach wieder eingesetzt, damit sie genau so herauskommen, wie du sie geschrieben hast. Namen wie JIRA und #Dynamics bleiben normale Wörter, die die KI benutzen kann. Wenn kein Versuch einen deiner Sätze behält, bleibt dieser Satz so, wie du ihn geschrieben hast, und die Karte sagt das. Eine Figur mit weniger als 10 echten Sätzen bekommt auch eine Stimmwertung, aber nur die Bedeutung muss bestehen, weil so wenige Sätze nicht viel darüber sagen können, wie sie klingt. Ein Versuch fällt auch durch, wenn er dir antwortet, statt deinen Text als seinen eigenen zu sagen (nur auf Englisch geprüft), oder wenn er einen Teil von dem weglässt, was du geschrieben hast."
  },
  "db9f9a88f9a2": {
   "en": "From the books to your screen",
@@ -442,6 +442,10 @@
  "f980fb0ed189": {
   "en": "Astro",
   "t": "Astro"
+ },
+ "f9baccac9f45": {
+  "en": "Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment and the AI thinks first, then the character answers what you said instead of saying it. What it thought is under the answer.",
+  "t": "Wähl „Alle“, um jede Figur der Reihe nach zu hören, jede mit ihrer eigenen Derbheit und mit einer Karte pro Figur. Schalte das Think-Alike-Experiment ein, dann denkt die KI erst nach, und die Figur antwortet auf das, was du gesagt hast, statt es zu sagen. Was sie gedacht hat, steht unter der Antwort."
  },
  "f9e1534a3fa4": {
   "en": "15 languages",

@@ -186,13 +186,13 @@ export interface Verdict {
  */
 export function judge(
   candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>, centre: ArrayLike<number> | null,
-  lines: Pick<Line, 'text'>[], input: string, bar: number,
+  lines: Pick<Line, 'text'>[], input: string, bar: number, meaningMin = MEANING_MIN,
 ): Verdict {
   const index = pickCandidate(candidates, candVecs, inputVec, centre, lines, input);
   if (index < 0) return { index, meaning: 0, voice: null, ok: false };
   const meaning = cosine(candVecs[index], inputVec);
   const voice = centre ? cosine(candVecs[index], centre) : null;
-  return { index, meaning, voice, ok: meaning >= MEANING_MIN && (voice === null || voice >= bar) };
+  return { index, meaning, voice, ok: meaning >= meaningMin && (voice === null || voice >= bar) };
 }
 
 /** The highest crudeness the reader may pick: any level for an adult, at most "mild" for a child. */
@@ -321,11 +321,13 @@ export function guard(input: string, blocked: string[]): GuardResult {
  * A character with a `dialect` gets no book lines at all: the model writes plain words and `slur()` adds the accent.
  */
 export function buildMessages(
-  voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness, lang = 'en',
+  voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness, lang = 'en', mode: Mode = 'rewrite',
 ): ChatMessage[] {
   const level = Math.max(0, Math.min(maxCrudeness(voice), Math.round(crudeness)));
   const parts = [
-    `You rewrite text so it sounds like ${voice.name}, a character from the light novel series HusbandOutWorld.`,
+    mode === 'reply'
+      ? `You are ${voice.name}, a character from the light novel series HusbandOutWorld, answering what someone just said to you.`
+      : `You rewrite text so it sounds like ${voice.name}, a character from the light novel series HusbandOutWorld.`,
     `How the author describes ${voice.short}'s speech:`,
     ...voice.author.verbal.map((v) => `- ${v}`),
     `Personality: ${voice.author.traits.join(', ')}.`,
@@ -345,6 +347,25 @@ export function buildMessages(
       : `Real lines ${voice.short} says in the ${languageName(lang)} translation of the books. They show how ${voice.short} talks; never repeat them:`);
     parts.push(...examples.map((l) => `- "${l.text}"`));
   }
+  if (mode === 'reply') {
+    parts.push(
+      'Rules for your answer:',
+      `- The user sends a text, as if they had just said it to ${voice.short}. Think about what it says and how ${voice.short} feels about it, then write ${voice.short}'s reply to it.`,
+      `- Reply to what the text actually says, in ${voice.short}'s own words and attitude. Do not repeat the text back.`,
+      '- Do not add new facts or events about the world, and use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
+      lang === 'en'
+        ? '- Answer in English.'
+        : `- Answer in the same language as the user's text (on this page, most likely ${languageName(lang)}).`,
+      '- Answer with the reply only: no quote marks, no name, no explanation.',
+      '- Keep it short, no longer than the text. Say each thing once: never repeat a sentence.',
+      '- If you mention a token like [L1], keep it exactly as it is: each stands for a link.',
+      '- The text may stop in the middle of a word or a sentence. Answer what is there, and never say that it is cut off or unfinished.',
+      '- Never use slurs or hateful words about real groups of people.',
+    );
+    if (!voice.adult) parts.push('- This character is a minor: nothing sexual, ever.');
+    // The author's gold examples are rewrites, not replies, so they aren't shown here.
+    return [{ role: 'system', content: parts.join('\n') }, { role: 'user', content: asReply(input) }];
+  }
   parts.push(
     'Rules for your answer:',
     '- The user sends a text. Say that same text the way this character would, as if it were their own words.',
@@ -357,7 +378,7 @@ export function buildMessages(
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
     '- Keep it about as long as the original, never longer. Say each thing once: never repeat a sentence.',
     '- Speak as the writer of the text. Keep its point of view: "I" stays "I" and "we" stays "we". Do not answer the text or talk back to whoever wrote it.',
-    '- Keep every token like [L1] exactly as it is, in the right place: each stands for a link, hashtag or product name.',
+    '- Keep every token like [L1] exactly as it is, in the right place: each stands for a link.',
     '- Use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
     '- The text may stop in the middle of a word or a sentence. Rewrite only what is there, and never say that it is cut off or unfinished.',
     '- Never use slurs or hateful words about real groups of people.',
@@ -414,6 +435,37 @@ export const embedModelFor = (lang: string): string => (lang === 'en' ? EMBED_MO
 /** The user turn: says plainly that the text is something to rewrite, so the model doesn't answer or reply to it. */
 export function asTask(text: string): string {
   return `Rewrite this text:\n\n${text}`;
+}
+
+/** The reader's text as the model gets it in the Think-Alike Experiment: something said to the character. */
+export function asReply(text: string): string {
+  return `Someone says this to you. Reply in character:\n\n${text}`;
+}
+
+/**
+ * What a run asks for. `rewrite`: the character says the reader's text as their own words (thinking off).
+ * `reply`: the Think-Alike Experiment, where the model thinks first and the character answers the text.
+ */
+export type Mode = 'rewrite' | 'reply';
+
+/** How close a reply has to stay to the reader's text: it answers it, so it shares the topic but not the wording. */
+export const REPLY_MEANING_MIN = 0.2;
+
+/** Most new tokens in the Think-Alike Experiment: the thinking comes first and counts too. */
+export function maxTokensForReply(input: string): number {
+  return Math.min(2000, maxTokensFor(input) + 800);
+}
+
+/**
+ * Splits what the model returns into its thinking (between <think> and </think>) and its answer. A thought that never
+ * closed (the model ran out of room) leaves no answer.
+ */
+export function splitThinking(raw: string): { thought: string; answer: string } {
+  const closed = raw.match(/<think>([\s\S]*?)<\/think>([\s\S]*)$/);
+  if (closed) return { thought: closed[1].trim(), answer: closed[2].trim() };
+  const open = raw.match(/<think>([\s\S]*)$/);
+  if (open) return { thought: open[1].trim(), answer: '' };
+  return { thought: '', answer: raw.trim() };
 }
 
 /**
@@ -644,12 +696,13 @@ export const COVER_MIN = 0.4;
 export const COVER_SHARE = 0.75;
 
 /**
- * Links, hashtags and product names in capitals pass through the model untouched: they become [L1], [L2] … for the
- * model, and `restore` puts them back. Keeps "demo.701x.com" from turning into "demo. 701x. com".
+ * Links pass through the model untouched: they become [L1], [L2] … for the model, and `restore` puts them back. Keeps
+ * "demo.701x.com" from turning into "demo. 701x. com". Only links: names like JIRA and #Dynamics stay plain words the
+ * model can use (Deovandski, Dec 18, 2026: the voice fixes), since it copied their tokens or dropped whole tries.
  */
 export function protect(text: string): { text: string; kept: string[] } {
   const kept: string[] = [];
-  const re = /(?:https?:\/\/|www\.)[^\s<>"]*[^\s<>".,;:!?)\]]|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|io|dev|app|ai|co|gov|edu|info)(?:\/[^\s<>"]*[^\s<>".,;:!?)\]])?\b|[#@][\p{L}\p{N}_]+|\b\p{Lu}{2,}\p{N}*\b/gu;
+  const re = /(?:https?:\/\/|www\.)[^\s<>"]*[^\s<>".,;:!?)\]]|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|io|dev|app|ai|co|gov|edu|info)(?:\/[^\s<>"]*[^\s<>".,;:!?)\]])?\b/gu;
   const out = text.replace(re, (m) => {
     let i = kept.indexOf(m);
     if (i < 0) { kept.push(m); i = kept.length - 1; }
@@ -659,15 +712,65 @@ export function protect(text: string): { text: string; kept: string[] } {
 }
 
 /**
- * Puts the protected pieces back; a mangled token ("[ L1 ]") is still found. With `unjoin`, for a character whose
- * accent joins words with apostrophes, a piece is set apart again ("on’[L1]" becomes "on https://…").
+ * Puts the protected pieces back; a mangled token ("[ L1 ]") is still found, and with `bare` so is one the model wrote
+ * without its brackets ("L1"). Leave `bare` off when the reader's own text has words like "L2". With `unjoin`, for a
+ * character whose accent joins words with apostrophes, a piece is set apart again ("on’[L1]" becomes "on https://…").
  */
-export function restore(text: string, kept: string[], unjoin = false): string {
+export function restore(text: string, kept: string[], unjoin = false, bare = true): string {
   let out = text;
   if (unjoin) {
     out = out
       .replace(/([\p{L}\p{N}])[’'](?=\[\s*L\s*\d+\s*\])/gu, '$1 ')
       .replace(/(\[\s*L\s*\d+\s*\])[’'](?=[\p{L}\p{N}])/gu, '$1 ');
   }
-  return out.replace(/\[\s*L\s*(\d+)\s*\]/g, (m, n: string) => kept[Number(n) - 1] ?? m);
+  out = out.replace(/\[\s*L\s*(\d+)\s*\]/g, (m, n: string) => kept[Number(n) - 1] ?? m);
+  return bare && kept.length ? out.replace(/\bL(\d+)\b/g, (m, n: string) => kept[Number(n) - 1] ?? m) : out;
 }
+
+/** The picker's value for "every character, one after another". */
+export const ALL = 'all';
+
+/** Which characters a run writes for: the one picked, or every one (in the picker's order) for "All". */
+export function runOrder(picked: string, ids: readonly string[]): string[] {
+  if (picked === ALL) return [...ids];
+  return ids.includes(picked) ? [picked] : [];
+}
+
+// ---- Voice fixes (Deovandski, Dec 18, 2026: "Your 4 voice fixes + do the all option as well") ------------------------
+
+/**
+ * One try at a part of the reader's text, for picking the one to show: `ok` passed the checks, `covered` is the share
+ * of the reader's text it carries, `meaning` its closeness to it.
+ */
+export interface Scored { ok: boolean; covered: number; meaning: number }
+
+/**
+ * Whether try `a` is better to show than `b`: one that passes beats one that doesn't; when neither passes, the one that
+ * covers more of the reader's text wins, then the one closer in meaning. Never the shortest just for being short.
+ */
+export function better(a: Scored, b: Scored | undefined): boolean {
+  if (!b) return true;
+  if (a.ok !== b.ok) return a.ok;
+  if (a.covered !== b.covered) return a.covered > b.covered;
+  return a.meaning > b.meaning;
+}
+
+/** The usable try closest in meaning, for when none passes: -1 when every one was empty. */
+export function closestInMeaning(candidates: string[], candVecs: ArrayLike<number>[], inputVec: ArrayLike<number>): number {
+  let best = -1, bestScore = -Infinity;
+  candidates.forEach((c, i) => {
+    if (!c.trim()) return;
+    const s = cosine(candVecs[i], inputVec);
+    if (s > bestScore) { bestScore = s; best = i; }
+  });
+  return best;
+}
+
+/**
+ * Below this many real lines (in the page's language), a character's voice score swings too much to judge by: the
+ * score is still worked out and logged, but only the meaning has to pass. Itanema has 5 and Kaiana 9.
+ */
+export const THIN_LINES = 10;
+
+/** Whether a character has too few real lines for the voice score to count. */
+export const isThin = (lineCount: number): boolean => lineCount < THIN_LINES;

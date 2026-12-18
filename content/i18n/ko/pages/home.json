@@ -11,6 +11,10 @@
   "en": "Skip to content",
   "t": "본문으로 건너뛰기"
  },
+ "0a78239575ec": {
+  "en": "Stop after this character",
+  "t": "이 캐릭터 다음에 멈추기"
+ },
  "0c8df973e24e": {
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "언어와 글자 크기 선택은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 여러분의 기기 밖으로 나가지 않습니다."
@@ -47,6 +51,10 @@
   "en": "Harry #1: Harry from the front and back, barefoot in white shorts with red stars.",
   "t": "해리 #1: 빨간 별이 그려진 흰 반바지 차림에 맨발인 해리의 앞모습과 뒷모습."
  },
+ "254f46822c84": {
+  "en": "What the matching model is doing",
+  "t": "매칭 모델이 하고 있는 일"
+ },
  "257331d4bd0f": {
   "en": "Pick a character from <a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>, type something, and get it back in their tone, wording and crudeness. Everything runs in your own browser: nothing you type is sent anywhere.",
   "t": "<a href=\"https://www.husbandoutworld.com/\" translate=\"no\" data-astro-cid-lcdefpme=\"\">#HusbandOutWorld</a>의 캐릭터를 고르고 뭔가를 입력하면, 그 캐릭터의 말투와 단어와 거친 정도로 돌려받을 수 있어요. 모든 것이 여러분의 브라우저에서 실행돼요: 입력한 내용은 어디에도 보내지지 않아요."
@@ -63,9 +71,29 @@
   "en": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "t": "해리는 우리 세계 서쪽 어딘가에서 태어난 이방인이다. 평범한 삶을 살다가 심장마비로 쓰러져 죽었다."
  },
+ "293dd18fbd4f": {
+  "en": "What the page is doing",
+  "t": "페이지가 하고 있는 일"
+ },
+ "2b575961c488": {
+  "en": "What the AI thought before answering",
+  "t": "AI가 대답하기 전에 생각한 것"
+ },
  "2c7988767b24": {
   "en": "What the AI was told about the character",
   "t": "AI가 캐릭터에 대해 받은 내용"
+ },
+ "2d365d856585": {
+  "en": "The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.",
+  "t": "Think-Alike 실험에서 모델이 직접 쓴 메모예요. 쓴 그대로예요. 책에 나오는 내용이 아니에요."
+ },
+ "2e2575d8db50": {
+  "en": "What the voice checks found",
+  "t": "말투 검사에서 찾은 것"
+ },
+ "37cfbc288224": {
+  "en": "The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.",
+  "t": "AI가 먼저 곰곰이 생각한 다음, 캐릭터가 여러분의 글을 말하는 대신 그 글에 대답해요. 더 느려요: 답마다 시간이 더 걸려요."
  },
  "3867e52a1732": {
   "en": "What you type stays in this browser. The AI models run on your own computer, so your text is never sent to any server.",
@@ -74,6 +102,10 @@
  "3997732fc29f": {
   "en": "Say it",
   "t": "말해 줘"
+ },
+ "405c840e63c0": {
+  "en": "What the AI model is doing",
+  "t": "AI 모델이 하고 있는 일"
  },
  "406d3ba6a406": {
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-lcdefpme=\"\">Tech Specs</a> page.",
@@ -131,9 +163,9 @@
   "en": "Nina is the smallest in size, but her energy more than compensates for it—to the disdain of her mother, Neferteri.",
   "t": "니나는 몸집이 가장 작지만, 에너지가 그걸 넘치도록 보상한다—어머니 네페르테리로서는 못마땅한 일이지만."
  },
- "6da9c7958d4d": {
-  "en": "What the AI is doing",
-  "t": "AI가 하고 있는 일"
+ "6a72085653e4": {
+  "en": "All",
+  "t": "전체"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -167,6 +199,10 @@
   "en": "Sinoi works miscellaneous jobs as he enjoys his retirement, but perhaps he is still paying off his debts after raising his daughter, Itanema, to have a better life. He is not one to talk much or even hang out with others.",
   "t": "시노이는 은퇴 생활을 즐기며 이런저런 일을 하지만, 어쩌면 딸 이타네마를 더 나은 삶으로 키우느라 진 빚을 아직 갚고 있는지도 모른다. 그는 말이 많지도 않고, 다른 사람들과 어울리지도 않는다."
  },
+ "985b8e2759f8": {
+  "en": "Every character, one after another, each at their own crudeness. Takes a few minutes.",
+  "t": "모든 캐릭터가 차례로, 각자 자기 거친 정도로 말해요. 몇 분 걸려요."
+ },
  "9dc41099c5bd": {
   "en": "Download and continue",
   "t": "다운로드하고 계속하기"
@@ -198,6 +234,10 @@
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",
   "t": "가비로: 머리에 파란 줄이 있는 대머리 노인. 짙은 후드 로브를 입고 지팡이를 짚고 있으며, 물고기 아이콘 메모가 있다."
+ },
+ "ba2abefdc6a9": {
+  "en": "Think-Alike Experiment",
+  "t": "Think-Alike 실험"
  },
  "bce88162f7b5": {
   "en": "It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.",

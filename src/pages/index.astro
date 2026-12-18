@@ -5,7 +5,7 @@ import PictureChoice from '../components/reusable/PictureChoice.astro';
 import TerminalScreen from '../components/reusable/TerminalScreen.astro';
 import { VOICES } from '../lib/voices';
 import portraits from '../data/portraits.json';
-import { MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
+import { ALL, MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
 
 const HOW_URL = 'https://www.husbandoutworld.com/';
 const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
@@ -14,6 +14,20 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
 const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/characters/*.webp', { eager: true });
 const pictureOf = (id: string) => pictures[`../assets/characters/${id}.webp`]?.default;
 const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]?.alt;
+type Tile = { value: string; label: string; image?: ImageMetadata; alt?: string; icon?: string; translate?: boolean; note?: string; text?: string; data?: Record<string, string | number> };
+const items: Tile[] = [
+  ...VOICES.map((v) => ({
+    value: v.id,
+    label: v.short,
+    image: pictureOf(v.id),
+    alt: altOf(v.id),
+    note: crudeness[v.crudeness],
+    text: v.blurb,
+    data: { crudeness: Math.min(v.crudeness, maxCrudeness(v)), max: maxCrudeness(v) },
+  })),
+  // Every character, one after another, each at their own crudeness: one answer card each, with their name.
+  { value: ALL, label: 'All', translate: true, icon: String(VOICES.length), text: 'Every character, one after another, each at their own crudeness. Takes a few minutes.' },
+];
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
   <div class="hero">
@@ -31,23 +45,20 @@ const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]
   <section id="try" class="sa">
     <h2>Try it</h2>
 
-    <PictureChoice name="voice" legend="Who says it?" class="sa-voices" items={VOICES.map((v) => ({
-      value: v.id,
-      label: v.short,
-      image: pictureOf(v.id),
-      alt: altOf(v.id),
-      note: crudeness[v.crudeness],
-      text: v.blurb,
-      data: { crudeness: Math.min(v.crudeness, maxCrudeness(v)), max: maxCrudeness(v) },
-    }))} />
+    <PictureChoice name="voice" legend="Who says it?" class="sa-voices" items={items} />
 
     <div class="sa-crude">
       <label class="sa-label" for="sa-crude">Crudeness: <span id="sa-crude-name">{crudeness[VOICES[0]?.crudeness ?? 0]}</span></label>
       <input id="sa-crude" type="range" min="0" max="3" step="1" value={VOICES[0]?.crudeness ?? 0} />
-      <p class="sa-hint">Starts at the character's own level. Children can't go past Mild.</p>
+      <p class="sa-hint" id="sa-crude-hint">Starts at the character's own level. Children can't go past Mild.</p>
     </div>
 
-    <label class="sa-label" for="sa-input">What should they say?</label>
+    <div class="sa-think">
+      <label class="sa-switch"><input id="sa-think" type="checkbox" /> <span><strong>Think-Alike Experiment</strong></span></label>
+      <p class="sa-hint">The AI thinks it through first, then the character answers your text instead of saying it. Slower: each answer takes longer.</p>
+    </div>
+
+    <label class="sa-label" for="sa-input" id="sa-input-label">What should they say?</label>
     <textarea id="sa-input" maxlength={MAX_INPUT} rows="3" placeholder="All right, I will drive you to the market. Get in the cart."></textarea>
     <p class="sa-count"><span id="sa-count">0</span> / {MAX_INPUT}</p>
 
@@ -70,33 +81,63 @@ const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]
       <button class="btn small" id="sa-download" type="button">Download and continue</button>
     </div>
 
-    <p><button class="btn" id="sa-go" type="button">Say it</button></p>
+    <p class="sa-buttons"><button class="btn" id="sa-go" type="button">Say it</button>
+      <button class="btn ghost small" id="sa-stop" type="button" hidden>Stop after this character</button></p>
 
     <div id="sa-progress" class="sa-progress" hidden>
       <progress id="sa-bar" max="1"></progress>
       <span id="sa-status" aria-live="polite"></span>
     </div>
 
-    <!-- Everything the page does while it works, as it happens (app.ts writes the lines). Machine output, so it stays in English. -->
+    <!-- Everything the page does while it works, as it happens (app.ts writes the lines), split four ways by job. The AI
+         model and the matching model each run in their own background thread (a web worker); the page and the voice
+         checks run on the page itself. Machine output, so it stays in English. -->
     <div id="sa-log-box" class="sa-log" hidden>
-      <TerminalScreen label="What the AI is doing" title="log" wait class="sa-log-term">
-        <div class="term-dim">Ready.</div>
-      </TerminalScreen>
+      <div data-pane="page">
+        <TerminalScreen label="What the page is doing" title="page" wait class="sa-log-term">
+          <div class="term-dim">Ready.</div>
+        </TerminalScreen>
+      </div>
+      <div data-pane="ai">
+        <TerminalScreen label="What the AI model is doing" title="ai model · worker thread" wait class="sa-log-term">
+          <div class="term-dim">Waiting.</div>
+        </TerminalScreen>
+      </div>
+      <div data-pane="match">
+        <TerminalScreen label="What the matching model is doing" title="matching model · worker thread" wait class="sa-log-term">
+          <div class="term-dim">Waiting.</div>
+        </TerminalScreen>
+      </div>
+      <div data-pane="checks">
+        <TerminalScreen label="What the voice checks found" title="voice checks" wait class="sa-log-term">
+          <div class="term-dim">Waiting.</div>
+        </TerminalScreen>
+      </div>
     </div>
 
-    <div id="sa-result" class="sa-result" hidden aria-live="polite">
-      <blockquote id="sa-out"></blockquote>
-      <p class="sa-tag" id="sa-tag"></p>
-      <details>
-        <summary id="sa-sources-title"></summary>
-        <ul id="sa-sources"></ul>
+    <!-- One card per answer (app.ts copies this one, which stays hidden): one for a character, sixteen for All. -->
+    <article id="sa-card" class="sa-card" hidden>
+      <h3 class="sa-card-name" translate="no"></h3>
+      <blockquote class="sa-out"></blockquote>
+      <p class="sa-tag"></p>
+      <p class="sa-note" role="status" hidden></p>
+      <details class="sa-think-box" hidden>
+        <summary>What the AI thought before answering</summary>
+        <p class="sa-hint">The model's own notes from the Think-Alike Experiment, as it wrote them. Not from the books.</p>
+        <pre class="sa-brief sa-thought" translate="no"></pre>
       </details>
-      <details id="sa-brief-box">
+      <details class="sa-sources-box">
+        <summary>Real lines it learned the voice from</summary>
+        <ul class="sa-sources"></ul>
+      </details>
+      <details class="sa-brief-box">
         <summary>What the AI was told about the character</summary>
         <p class="sa-hint">The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.</p>
-        <pre id="sa-brief" class="sa-brief" translate="no"></pre>
+        <pre class="sa-brief" translate="no"></pre>
       </details>
-    </div>
+    </article>
+    <div id="sa-results" class="sa-results" aria-live="polite"></div>
+    <p id="sa-done" class="sa-hint" role="status" hidden></p>
 
     <p id="sa-error" class="sa-error" role="alert" hidden></p>
   </section>
@@ -122,10 +163,19 @@ const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]
     <span data-k="sa-crude-3">Crude</span>
     <span data-k="sa-retrying">The first tries didn't sound right, so the AI is trying again…</span>
     <span data-k="sa-weak">This one may not sound much like the character. Press the button to try again.</span>
+    <span data-k="sa-as-written">%n% of your %total% sentences are kept as you wrote them, because no try kept their meaning. Press the button to try again.</span>
     <span data-k="sa-no-rewrite">The AI didn't manage a real rewrite this time. Press the button to try again.</span>
     <span data-k="sa-gpu-failed">The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)</span>
     <span data-k="sa-tag-ai">AI-written in the style of %name%. Not from the books.</span>
-    <span data-k="sa-sources-ai">Real lines it learned the voice from</span>
+    <span data-k="sa-tag-reply">An AI-written reply in the style of %name%. Not from the books.</span>
+    <span data-k="sa-input-say">What should they say?</span>
+    <span data-k="sa-input-reply">What do you say to them?</span>
+    <span data-k="sa-crude-own">Each their own</span>
+    <span data-k="sa-crude-all">With All, every character speaks at their own level.</span>
+    <span data-k="sa-crude-hint">Starts at the character's own level. Children can't go past Mild.</span>
+    <span data-k="sa-all-step">%name%, %n% of %total%: %step%</span>
+    <span data-k="sa-stopped">Stopped. The characters done so far are below.</span>
+    <span data-k="sa-all-done">All %total% characters are done.</span>
     <span data-k="sa-nothing">The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.</span>
   </Fragment>
 </Base>
@@ -148,15 +198,28 @@ const altOf = (id: string) => (portraits as Record<string, { alt: string }>)[id]
   .sa-progress { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .sa-progress progress { flex: 1 1 12rem; }
   .sa-progress span { font-size: .9em; color: var(--ink-soft); }
-  .sa-result blockquote { margin: 16px 0 6px; padding: 14px 18px; border-inline-start: 3px solid var(--violet); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.15em; font-style: italic; }
+  .sa-think { margin: 0 0 18px; }
+  .sa-switch { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+  .sa-switch input { width: 1.15em; height: 1.15em; accent-color: var(--accent); }
+  .sa-buttons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .sa-results { display: grid; gap: 14px; margin-top: 12px; }
+  .sa-card { padding: 4px 0 8px; border-bottom: 1px solid var(--rule); }
+  .sa-card:last-child { border-bottom: 0; }
+  .sa-card-name { margin: 8px 0 0; font-size: 1.1em; }
+  .sa-note { color: var(--red); font-weight: 600; font-family: var(--sans); margin: 0 0 8px; }
+  .sa-card blockquote { margin: 16px 0 6px; padding: 14px 18px; border-inline-start: 3px solid var(--violet); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.15em; font-style: italic; }
   .sa-tag { font-size: .85em; color: var(--ink-soft); margin: 0 0 10px; }
-  .sa-result li { margin: 6px 0; }
-  .sa-result li small { color: var(--ink-soft); }
+  .sa-card li { margin: 6px 0; }
+  .sa-card li small { color: var(--ink-soft); }
   .sa-error { color: var(--red); font-weight: 600; font-family: var(--sans); }
-  .sa-result details { margin-top: 8px; }
+  .sa-card details { margin-top: 8px; }
   .sa-brief { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; padding: 12px 14px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--rule); font: calc(13px * var(--scale))/1.5 ui-monospace, Consolas, monospace; }
-  .sa-log { margin: 12px 0 16px; }
-  .sa-log :global(.terminal__screen) { min-height: 6em; max-height: 16rem; overflow-y: auto; }
+  /* The log: four panes, two by two on a wide screen, one under another on a phone. */
+  .sa-log { margin: 12px 0 16px; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .sa-log { grid-template-columns: 1fr 1fr; } }
+  .sa-log[hidden] { display: none; }
+  .sa-log :global(.terminal) { min-width: 0; }
+  .sa-log :global(.terminal__screen) { min-height: 6em; height: 14rem; max-height: 14rem; overflow-y: auto; }
   .sa-log :global(.sa-log-term) { --term-size: calc(13px * var(--scale)); --term-size-phone: calc(12px * var(--scale)); --term-key: 9ch; --term-key-phone: 9ch; }
 </style>
 

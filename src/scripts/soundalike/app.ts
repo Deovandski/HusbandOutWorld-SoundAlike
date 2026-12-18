@@ -5,9 +5,11 @@ import { t } from '../i18n.ts';
 import { url } from '../../lib/site';
 import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
-  applySwaps, buildMessages, centroid, cleanOutput, containsBlocked, copiesInputSentence, cosine, coverage, COVER_SHARE,
-  embedModelFor, flipsSpeaker, guard, inLanguage, isBookLine, joinSentences, judge, keepToInput, limitDashes, maxCrudeness,
-  maxTokensFor, modelId, pickExamples, protect, restore, sentences, siteLang, slur, stopLoops, stripNames, tidy, voiceBar, type Line, type NameGroup, type ModelSize, type Verdict, type Voice,
+  ALL, applySwaps, better, buildMessages, centroid, cleanOutput, closestInMeaning, containsBlocked, copiesInputSentence,
+  cosine, embedModelFor, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
+  maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
+  runOrder, sentences, siteLang, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
+  type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
 
@@ -66,31 +68,38 @@ async function embedSaved(): Promise<boolean> {
 export function start(): void {
   const input = $<HTMLTextAreaElement>('sa-input');
   const go = $<HTMLButtonElement>('sa-go');
+  const stop = $<HTMLButtonElement>('sa-stop');
   const consent = $('sa-consent');
   const progress = $('sa-progress');
   const bar = $<HTMLProgressElement>('sa-bar');
   const status = $('sa-status');
-  const result = $('sa-result');
-  const out = $('sa-out');
-  const tag = $('sa-tag');
-  const sources = $('sa-sources');
-  const sourcesTitle = $('sa-sources-title');
+  const results = $('sa-results');
+  const proto = $('sa-card');
+  const done = $('sa-done');
   const error = $('sa-error');
   const crude = $<HTMLInputElement>('sa-crude');
   const crudeName = $('sa-crude-name');
-  const brief = $('sa-brief');
+  const crudeHint = $('sa-crude-hint');
+  const think = $<HTMLInputElement>('sa-think');
+  const inputLabel = $('sa-input-label');
   const logBox = $('sa-log-box');
-  const logScreen = logBox.querySelector<HTMLElement>('.terminal__screen')!;
+  const ids = [...document.querySelectorAll<HTMLInputElement>('input[name="voice"]')].map((el) => el.value).filter((v) => v !== ALL);
   let busy = false;
+  let stopAsked = false;
 
-  // ---- The log under the loading bar -------------------------------------------------------------------------------
-  // Every step, download, try and check, written as it happens. Machine output in English (like /debug/), so it isn't
-  // translated. A line that only reports download progress is updated in place instead of adding a line per percent.
+  // ---- The log: four panes ------------------------------------------------------------------------------------------
+  // The page's steps; the AI model (its own worker thread); the matching model (its own worker thread); and what the
+  // voice checks found. Machine output in English (like /debug/), so it isn't translated. A line that only reports
+  // download progress is updated in place instead of adding a line per percent.
+  type Pane = 'page' | 'ai' | 'match' | 'checks';
+  const panes = new Map<Pane, { screen: HTMLElement; live: HTMLElement | null; key: string }>();
+  logBox.querySelectorAll<HTMLElement>('[data-pane]').forEach((el) => {
+    panes.set(el.dataset.pane as Pane, { screen: el.querySelector<HTMLElement>('.terminal__screen')!, live: null, key: '' });
+  });
   const started = { at: 0 };
-  let live: HTMLElement | null = null;
-  let liveKey = '';
   const clock = () => `${((performance.now() - started.at) / 1000).toFixed(1).padStart(5)}s`;
-  const line = (text: string, cls = '') => {
+  const line = (pane: Pane, text: string, cls = '') => {
+    const p = panes.get(pane)!;
     const row = document.createElement('div');
     row.className = 'term-row';
     const k = document.createElement('span');
@@ -100,29 +109,32 @@ export function start(): void {
     v.className = `term-v ${cls}`.trim();
     v.textContent = text;
     row.append(k, v);
-    logScreen.insertBefore(row, logScreen.querySelector('.terminal__cursor'));
-    logScreen.scrollTop = logScreen.scrollHeight;
+    p.screen.insertBefore(row, p.screen.querySelector('.terminal__cursor'));
+    p.screen.scrollTop = p.screen.scrollHeight;
     return row;
   };
-  const log = (text: string, cls = '') => { live = null; liveKey = ''; line(text, cls); };
-  /** A progress line: the same key updates the last line instead of adding one. */
-  const logProgress = (key: string, text: string) => {
-    if (live && liveKey === key) {
-      live.querySelector('.term-k')!.textContent = clock();
-      live.querySelector('.term-v')!.textContent = text;
+  const log = (text: string, cls = '', pane: Pane = 'page') => { const p = panes.get(pane)!; p.live = null; p.key = ''; line(pane, text, cls); };
+  /** A progress line: the same key updates the pane's last line instead of adding one. */
+  const logProgress = (key: string, text: string, pane: Pane = 'page') => {
+    const p = panes.get(pane)!;
+    if (p.live && p.key === key) {
+      p.live.querySelector('.term-k')!.textContent = clock();
+      p.live.querySelector('.term-v')!.textContent = text;
       return;
     }
-    live = line(text, 'term-dim');
-    liveKey = key;
+    p.live = line(pane, text, 'term-dim');
+    p.key = key;
   };
   const clearLog = () => {
-    logScreen.querySelectorAll(':scope > :not(.terminal__cursor)').forEach((el) => el.remove());
+    for (const p of panes.values()) {
+      p.screen.querySelectorAll(':scope > :not(.terminal__cursor)').forEach((el) => el.remove());
+      p.live = null;
+      p.key = '';
+    }
     started.at = performance.now();
-    live = null;
-    liveKey = '';
     logBox.hidden = false;
   };
-  /** While the AI works, what the page's own code writes to the browser console goes into the log too. */
+  /** While the AI works, what the page's own code writes to the browser console goes into the page pane too. */
   const mirrorConsole = () => {
     const kept = { log: console.log, info: console.info, warn: console.warn, error: console.error };
     const text = (args: unknown[]) => args.map((a) => (a instanceof Error ? a.message : typeof a === 'string' ? a : (() => { try { return JSON.stringify(a); } catch { return String(a); } })())).join(' ').slice(0, 400);
@@ -134,48 +146,76 @@ export function start(): void {
   };
   const short = (s: string, n = 110) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
   const pct = (f: number) => `${Math.round(f * 100)}%`;
+  /** Lines for one character: with All, each line starts with whose it is. */
+  type Say = (text: string, cls?: string, pane?: Pane) => void;
+  const sayFor = (who: string): Say => (text, cls = '', pane = 'page') => log(who ? `[${who}] ${text}` : text, cls, pane);
 
   input.addEventListener('input', () => { $('sa-count').textContent = String(input.value.length); });
 
-  // The crudeness slider starts at the character's own level, and a child can't go past "mild".
-  const showCrude = () => { crudeName.textContent = t(`sa-crude-${crude.value}`); crude.setAttribute('aria-valuetext', crudeName.textContent ?? ''); };
+  // ---- Picker, crudeness and the Think-Alike switch -----------------------------------------------------------------
+  // The crudeness slider starts at the character's own level, and a child can't go past "mild". With All, everyone
+  // speaks at their own level, so the slider rests.
+  const selected = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
+  const showCrude = () => {
+    crudeName.textContent = selected('voice') === ALL ? t('sa-crude-own') : t(`sa-crude-${crude.value}`);
+    crude.setAttribute('aria-valuetext', crudeName.textContent ?? '');
+  };
   const resetCrude = () => {
     const el = document.querySelector<HTMLInputElement>('input[name="voice"]:checked');
     if (!el) return;
+    const all = el.value === ALL;
+    crude.disabled = all;
+    crudeHint.textContent = all ? t('sa-crude-all') : t('sa-crude-hint');
     crude.max = el.dataset.max ?? '3';
     crude.value = el.dataset.crudeness ?? '0';
     showCrude();
   };
   crude.addEventListener('input', showCrude);
   resetCrude();
-  document.querySelectorAll<HTMLInputElement>('input[name="voice"]').forEach((el) =>
-    el.addEventListener('change', () => { consent.hidden = true; resetCrude(); }));
+  const showMode = () => { inputLabel.textContent = think.checked ? t('sa-input-reply') : t('sa-input-say'); };
+  think.addEventListener('change', showMode);
+  showMode();
 
-  const selected = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
   const showError = (msg: string) => { error.textContent = msg; error.hidden = false; if (!logBox.hidden) log(`shown to you: ${msg}`, 'term-warn'); };
-  /** Takes the last answer off the page, so an old answer never stays up under a new error. */
-  const clearResult = () => {
-    result.hidden = true;
-    out.textContent = '';
-    tag.textContent = '';
-    sources.replaceChildren();
-    brief.textContent = '';
+  /** Takes every answer off the page, so an old answer never stays up under a new error or after another pick. */
+  const clearResults = () => {
+    results.replaceChildren();
+    done.hidden = true;
     error.hidden = true;
   };
+  // A new pick clears the last answers (Eori's card must never show Eiri's words), unless a run is still going.
+  document.querySelectorAll<HTMLInputElement>('input[name="voice"]').forEach((el) =>
+    el.addEventListener('change', () => { consent.hidden = true; resetCrude(); if (!busy) clearResults(); }));
+
+  // ---- Progress -----------------------------------------------------------------------------------------------------
+  /** With All: whose turn it is, shown before each step. */
+  let turn: { name: string; n: number; total: number } | null = null;
   const step = (label: string, fraction?: number, detail?: string) => {
     progress.hidden = false;
-    status.textContent = label;
+    status.textContent = turn ? fill(t('sa-all-step'), { name: turn.name, n: String(turn.n), total: String(turn.total), step: label }) : label;
     if (fraction === undefined) bar.removeAttribute('value'); else bar.value = fraction;
-    if (fraction === undefined && !detail) log(label, 'term-h');
+    const who = turn ? `[${turn.name}] ` : '';
+    if (fraction === undefined && !detail) log(`${who}${label}`, 'term-h');
     else logProgress(label, detail ?? `${label} ${pct(fraction ?? 0)}`);
   };
 
-  function show(text: string, label: string, list: Line[]) {
-    out.textContent = text;
-    tag.textContent = label;
-    sourcesTitle.textContent = t('sa-sources-ai');
-    sourcesTitle.parentElement!.hidden = !list.length;
-    sources.replaceChildren(...list.map((l) => {
+  // ---- Answer cards -------------------------------------------------------------------------------------------------
+  interface Answer { text?: string; tag?: string; lines?: Line[]; brief?: string; thought?: string; note?: string }
+  /** One answer card, copied from the hidden one on the page, with the character's name on it. */
+  function addCard(voice: SiteVoice, a: Answer): void {
+    const card = proto.cloneNode(true) as HTMLElement;
+    card.removeAttribute('id');
+    card.hidden = false;
+    const q = <T extends HTMLElement>(sel: string) => card.querySelector<T>(sel)!;
+    q('.sa-card-name').textContent = voice.short;
+    q('.sa-out').textContent = a.text ?? '';
+    q('.sa-out').hidden = !a.text;
+    q('.sa-tag').textContent = a.tag ?? '';
+    q('.sa-tag').hidden = !a.tag;
+    q('.sa-note').textContent = a.note ?? '';
+    q('.sa-note').hidden = !a.note;
+    const lines = a.lines ?? [];
+    q('.sa-sources').replaceChildren(...lines.map((l) => {
       const li = document.createElement('li');
       const small = document.createElement('small');
       li.textContent = `“${l.text}” `;
@@ -183,116 +223,190 @@ export function start(): void {
       li.append(small);
       return li;
     }));
-    result.hidden = false;
+    q('.sa-sources-box').hidden = !lines.length;
+    q('.sa-brief').textContent = a.brief ?? '';
+    q('.sa-brief-box').hidden = !a.brief;
+    q('.sa-thought').textContent = a.thought ?? '';
+    q('.sa-think-box').hidden = !a.thought;
+    results.append(card);
   }
 
-  /** Vectors for the character's real lines, worked out once per visit in the browser. */
-  async function vecsFor(e: Engines, voice: SiteVoice): Promise<number[][]> {
+  // ---- The work for one character -----------------------------------------------------------------------------------
+  /** Vectors for the character's real lines, worked out once per visit in the browser (matching model's thread). */
+  async function vecsFor(e: Engines, voice: SiteVoice, say: Say): Promise<number[][]> {
     let v = lineVecs.get(voice.id);
     if (!v) {
-      step(t('sa-matching'));
-      log(`matching model: ${EMBED_MODEL}; reading ${voice.lines.length} real lines of ${voice.short}`);
+      say(`reading ${voice.lines.length} real lines with ${EMBED_MODEL}`, '', 'match');
       v = await e.embed(voice.lines.map((l) => l.text), EMBED_MODEL, (f) => step(t('sa-loading-embed'), f, `matching model download ${pct(f)}`));
       lineVecs.set(voice.id, v);
-      log(`${v.length} lines turned into vectors`);
+      say(`${v.length} lines turned into vectors`, '', 'match');
     }
     return v;
   }
 
-  async function rewrite(e: Engines, voice: SiteVoice, text: string, model: string) {
-    const vecs = await vecsFor(e, voice);
-    const [q] = await e.embed([text], EMBED_MODEL);
+  interface Prepared { voice: SiteVoice; vecs: number[][]; examples: Line[] }
+  /**
+   * Everything before the AI model: the character's lines, their vectors and the closest examples. With All this runs
+   * for the next character in the matching model's thread while the AI model writes for this one.
+   */
+  async function prepare(e: Engines, id: string, q: number[], say: Say): Promise<Prepared> {
+    const voice = await getVoice(id);
+    say(`${voice.short}: ${voice.lines.length} real lines${LANG !== 'en' ? ` (in ${LANG} where translated)` : ''}`);
+    const vecs = await vecsFor(e, voice, say);
     const examples = pickExamples(q, voice.lines, vecs);
-    log(`picked ${examples.length} real lines closest to your text`);
-    log(`AI model: ${model}`);
-    await e.loadModel(model, (f, text) => step(t('sa-loading-model'), f, text || `AI model ${pct(f)}`));
-    log('AI model ready');
+    say(`picked ${examples.length} real lines closest to your text`, '', 'match');
+    return { voice, vecs, examples };
+  }
+
+  /** Writes one character's answer: the AI model's tries, the checks, and the card. */
+  async function write(e: Engines, prep: Prepared, text: string, q: number[], level: number, mode: Mode, say: Say): Promise<void> {
+    const { voice, vecs, examples } = prep;
+    const reply = mode === 'reply';
     const shown = voice.dialect ? [] : examples;
-    const level = Math.min(Number(crude.value), maxCrudeness(voice));
     const groups = await getNames();
     // The model sees the lines without story names, so it copies the style and not the story. The reader still sees
     // the lines as written, under the answer.
     const forModel = shown.map((l) => ({ ...l, text: stripNames(l.text, groups) || l.text }));
-    // Links, hashtags and names in capitals become [L1], [L2] … so the model can't break them; restore() puts them back.
+    // Links become [L1], [L2] … so the model can't break them; restore() puts them back. Names like JIRA stay words.
     const prot = protect(text);
     const said = prot.text;
-    const messages = buildMessages(voice, forModel, said, level, LANG);
-    brief.textContent = messages[0].content;
-    log(`crudeness ${level}; language ${LANG}; ${prot.kept.length} link(s), hashtag(s) or name(s) kept safe: ${prot.kept.join(', ') || 'none'}`);
-    log(`instructions for the AI: ${messages[0].content.length} characters (shown under the answer)`);
-    // The reader's text and each of its sentences, to check every sentence of an answer against.
-    const parts = sentences(said);
-    const partVecs = parts.length > 1 ? await e.embed(parts, EMBED_MODEL) : [];
-    const closeness = (v: ArrayLike<number>) => Math.max(cosine(v, q), ...partVecs.map((p) => cosine(v, p)));
-    /**
-     * Drops what the model added (story names, made-up sentences, comments on the text, book lines, sentences handed
-     * back from the reader's text), stops at a loop, and keeps it to length. A character with an accent says the
-     * reader's words in plain English first, so their sentences aren't checked for copies of the reader's.
-     */
-    const keep = async (answer: string): Promise<{ text: string; vecs: ArrayLike<number>[] }> => {
-      const own = sentences(stopLoops(answer)).filter((s) =>
-        !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, said)));
-      const vecs = own.length ? await e.embed(own, EMBED_MODEL) : [];
-      const kept = keepToInput(joinSentences(own), said, groups, vecs.map(closeness));
-      const keptVecs = sentences(kept).map((k) => vecs[own.indexOf(k)]).filter((v) => v !== undefined);
-      const text = voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
-      return { text, vecs: keptVecs };
-    };
+    // A bare "L1" from the model is put back too, unless the reader wrote words like that themselves.
+    const bare = !/\bL\d+\b/.test(text);
+    const briefText = buildMessages(voice, forModel, said, level, LANG, mode)[0].content;
+    // A rewrite goes one sentence at a time, so every point is kept and there's no room to make up a story. A reply
+    // answers the whole text at once.
+    const parts = reply ? [said] : sentences(said);
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
-    // read the accent; their lines are compared by letters only, accent or not.
+    // read the accent; their lines are compared by letters only, accent or not. A character with few real lines is
+    // scored for voice, but only the meaning has to pass (their score swings too much to judge by).
     const centre = voice.dialect ? null : centroid(vecs);
-    const passBar = centre ? voiceBar(vecs, centre) : 0;
-    // The voice check: meaning first, then voice. Copies of a book line and near copies of the reader's own text never
-    // count. An answer that talks back to the writer instead of speaking as them, or leaves out part of their text,
-    // doesn't pass either. When no try passes, the model gets another round; after that the best usable try is shown
-    // with a note.
-    let best: { text: string; verdict: Verdict } | undefined;
-    for (let round = 1; round <= ROUNDS; round++) {
-      step(round === 1 ? t('sa-writing') : t('sa-retrying'));
-      log(`round ${round} of ${ROUNDS}: asking for 3 tries, up to ${maxTokensFor(said)} tokens each`);
-      const raw = await e.generate(messages, 3, maxTokensFor(said));
-      raw.forEach((r, i) => log(`try ${i + 1}: ${r.trim() ? `${r.trim().length} chars: ${short(r.trim().replace(/\s+/g, ' '))}` : '(empty)'}`, r.trim() ? '' : 'term-warn'));
-      const kept: { text: string; vecs: ArrayLike<number>[] }[] = [];
-      for (const r of raw) kept.push(await keep(applySwaps(cleanOutput(r, voice), voice.swaps)));
-      const flipped = kept.map((k) => !!k.text && flipsSpeaker(k.text, said, LANG));
-      // Answers that keep the speaker go first; one that talks back is used only if every try did.
-      const candidates = kept.map((k, i) => (flipped[i] && flipped.some((f, j) => !f && kept[j].text) ? '' : k.text));
-      const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
-      kept.forEach((k, i) => log(`try ${i + 1} after the checks: ${k.text ? short(k.text) : '(nothing left)'}${flipped[i] ? ' [talks back to you]' : ''}`, 'term-dim'));
-      const verdict = judge(candidates, candVecs, q, centre, voice.lines, said, passBar);
-      if (verdict.index < 0) { log(`round ${round}: no usable try`, 'term-amber'); continue; }
-      const covered = coverage(partVecs, kept[verdict.index].vecs);
-      if (flipped[verdict.index] || covered < COVER_SHARE) verdict.ok = false;
-      log(`round ${round}: best is try ${verdict.index + 1}; meaning ${verdict.meaning.toFixed(2)}, voice ${verdict.voice === null ? 'n/a' : `${verdict.voice.toFixed(2)} (needs ${passBar.toFixed(2)})`}, covers ${pct(covered)} of your text (needs ${pct(COVER_SHARE)}): ${verdict.ok ? 'passes' : 'does not pass'}`, verdict.ok ? 'term-hi' : 'term-amber');
-      if (!best || (verdict.ok && !best.verdict.ok) || (verdict.ok === best.verdict.ok && verdict.meaning > best.verdict.meaning)) {
-        best = { text: candidates[verdict.index], verdict };
+    const thin = isThin(vecs.length);
+    const fullBar = centre ? voiceBar(vecs, centre) : 0;
+    const passBar = centre && !thin ? fullBar : -Infinity;
+    say(`${reply ? 'Think-Alike: thinking on, the character replies to your whole text' : `rewrite: thinking off, one sentence at a time (${parts.length})`}; crudeness ${level}; language ${LANG}; ${prot.kept.length} link(s) kept safe: ${prot.kept.join(', ') || 'none'}`);
+    if (centre && thin) say(`${voice.short} has ${vecs.length} real lines, fewer than ${THIN_LINES}: the voice score is shown, but only the meaning has to pass`, 'term-amber', 'checks');
+    say(`instructions for the AI: ${briefText.length} characters (shown under the answer)`);
+    /**
+     * Drops what the model added to one piece (story names, made-up sentences, comments on the text, book lines,
+     * sentences handed back from the reader's text), stops at a loop, and keeps it to length. A character with an
+     * accent says the reader's words in plain English first, so their sentences aren't checked for copies of the
+     * reader's. A reply isn't held to the reader's sentences, since it answers them instead of saying them.
+     */
+    const keep = async (answer: string, piece: string, pieceVec: ArrayLike<number>): Promise<string> => {
+      const own = sentences(stopLoops(answer)).filter((s) =>
+        !isBookLine(s, voice.lines) && (voice.dialect !== undefined || !copiesInputSentence(s, piece)));
+      const ownVecs = own.length && !reply ? await e.embed(own, EMBED_MODEL) : [];
+      const kept = keepToInput(joinSentences(own), piece, groups, reply ? undefined : ownVecs.map((v) => cosine(v, pieceVec)));
+      return voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
+    };
+    type Try = Scored & { text: string; thought: string };
+    /**
+     * The voice check for one piece: meaning first, then voice. Copies of a book line and near copies of the reader's
+     * own text never count, and a rewrite that talks back to the writer instead of speaking as them doesn't pass (a
+     * reply is meant to talk back). When no try passes, the model gets another round; after that the try closest in
+     * meaning is kept, never the shortest.
+     */
+    const attempt = async (piece: string, pieceVec: ArrayLike<number>, label: string, place: string): Promise<Try | undefined> => {
+      const messages = buildMessages(voice, forModel, piece, level, LANG, mode);
+      const tokens = reply ? maxTokensForReply(piece) : maxTokensFor(piece);
+      const meaningMin = reply ? REPLY_MEANING_MIN : MEANING_MIN;
+      let best: Try | undefined;
+      for (let round = 1; round <= ROUNDS; round++) {
+        step(`${round === 1 ? t('sa-writing') : t('sa-retrying')}${place}`);
+        say(`${label}round ${round} of ${ROUNDS}: asking for 3 tries, up to ${tokens} tokens each${reply ? ', thinking first' : ''}`, '', 'ai');
+        const t0 = performance.now();
+        const raw = await e.generate(messages, 3, tokens, reply);
+        say(`${label}round ${round}: 3 tries in ${((performance.now() - t0) / 1000).toFixed(1)}s`, '', 'ai');
+        const split = raw.map(splitThinking);
+        split.forEach((r, i) => {
+          if (reply) say(`try ${i + 1} thought: ${r.thought ? `${r.thought.length} chars: ${short(r.thought.replace(/\s+/g, ' '))}` : '(none)'}`, 'term-dim', 'ai');
+          say(`${label}try ${i + 1}: ${r.answer ? `${r.answer.length} chars: ${short(r.answer.replace(/\s+/g, ' '))}` : reply && r.thought ? '(ran out of room while thinking)' : '(empty)'}`, r.answer ? '' : 'term-warn', 'ai');
+        });
+        const kept: string[] = [];
+        for (const r of split) kept.push(await keep(applySwaps(cleanOutput(r.answer, voice), voice.swaps), piece, pieceVec));
+        const flipped = kept.map((k) => !reply && !!k && flipsSpeaker(k, piece, LANG));
+        // Answers that keep the speaker go first; one that talks back is used only if every try did.
+        const candidates = kept.map((k, i) => (flipped[i] && flipped.some((f, j) => !f && kept[j]) ? '' : k));
+        const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
+        kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${flipped[i] ? ' [talks back to you]' : ''}`, 'term-dim', 'checks'));
+        const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, piece, passBar, meaningMin);
+        if (verdict.index < 0) { say(`${label}round ${round}: no usable try`, 'term-amber', 'checks'); continue; }
+        const ok = verdict.ok && !flipped[verdict.index];
+        // When none passes, the try closest in meaning (the one that carries the most of the text) is kept.
+        const closest = closestInMeaning(candidates, candVecs, pieceVec);
+        const index = ok || closest < 0 ? verdict.index : closest;
+        const meaning = cosine(candVecs[index], pieceVec);
+        const voiceScore = centre ? cosine(candVecs[index], centre) : null;
+        const needs = !centre ? 'n/a' : thin ? 'not required' : `needs ${fullBar.toFixed(2)}`;
+        say(`${label}round ${round}: best is try ${index + 1}; meaning ${meaning.toFixed(2)} (needs ${meaningMin.toFixed(2)}), voice ${voiceScore === null ? 'n/a' : `${voiceScore.toFixed(2)} (${needs})`}: ${ok ? 'passes' : 'does not pass'}`, ok ? 'term-hi' : 'term-amber', 'checks');
+        const scored: Try = { ok, covered: candidates[index] ? 1 : 0, meaning, text: candidates[index], thought: split[index].thought };
+        if (better(scored, best)) best = scored;
+        if (ok) break;
       }
-      if (verdict.ok) break;
+      return best;
+    };
+
+    const base = { brief: briefText, lines: shown };
+    let answer = '';
+    let thought = '';
+    let weak = false;
+    let asWritten = 0;
+    const partVecs = parts.length > 1 ? await e.embed(parts, EMBED_MODEL) : [q];
+    for (let i = 0; i < parts.length; i++) {
+      const many = parts.length > 1;
+      const label = many ? `sentence ${i + 1} of ${parts.length}: ` : '';
+      if (many) say(`${label}${short(parts[i])}`, 'term-dim', 'ai');
+      const best = await attempt(parts[i], partVecs[i], label, many ? ` ${i + 1}/${parts.length}` : '');
+      if (best?.text) {
+        answer = joinSentences([answer, best.text].filter(Boolean));
+        thought = best.thought;
+        if (!best.ok) weak = true;
+      } else if (!reply) {
+        // No try kept this sentence: it stays as the reader wrote it (with the character's word swaps), so no point
+        // is lost, and the card says so.
+        answer = joinSentences([answer, applySwaps(parts[i], voice.swaps)].filter(Boolean));
+        asWritten++;
+        say(`${label}no usable try, so your sentence is kept as you wrote it`, 'term-warn', 'checks');
+      }
     }
-    if (!best) { log('no try was usable'); showError(t('sa-no-rewrite')); return; }
-    const chosen = tidy(restore(voice.dialect ? slur(best.text, voice.dialect) : best.text, prot.kept, !!voice.dialect), text);
-    // Nothing left that reads as words: no answer on the page, only the error.
-    if (!chosen) { clearResult(); showError(t('sa-nothing')); return; }
-    if (containsBlocked(chosen, blocklist)) { log('the answer has a blocked word'); showError(t('sa-blocked')); return; }
-    log(`done: ${chosen.length} characters`, 'term-hi');
-    show(chosen, fill(t('sa-tag-ai'), { name: voice.short }), shown);
-    if (!best.verdict.ok) showError(t('sa-weak'));
+    if (!answer || asWritten === parts.length) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, note: t('sa-no-rewrite') }); return; }
+    if (centre && parts.length > 1) {
+      const [whole] = await e.embed([answer], EMBED_MODEL);
+      say(`whole answer: meaning ${cosine(whole, q).toFixed(2)}, voice ${cosine(whole, centre).toFixed(2)}${thin ? '' : ` (the character's lines usually reach ${fullBar.toFixed(2)})`}`, '', 'checks');
+    }
+    const chosen = tidy(restore(voice.dialect ? slur(answer, voice.dialect) : answer, prot.kept, !!voice.dialect, bare), text);
+    // Nothing left that reads as words: no answer on the card, only the note.
+    if (!chosen) { say('nothing left that reads as words', 'term-warn'); addCard(voice, { ...base, thought, note: t('sa-nothing') }); return; }
+    if (containsBlocked(chosen, blocklist)) { say('the answer has a blocked word', 'term-warn'); addCard(voice, { ...base, note: t('sa-blocked') }); return; }
+    say(`done: ${chosen.length} characters`, 'term-hi');
+    addCard(voice, {
+      ...base,
+      text: chosen,
+      thought,
+      tag: fill(t(reply ? 'sa-tag-reply' : 'sa-tag-ai'), { name: voice.short }),
+      note: asWritten ? fill(t('sa-as-written'), { n: String(asWritten), total: String(parts.length) }) : weak ? t('sa-weak') : undefined,
+    });
   }
 
+  // ---- A run: one character, or All ---------------------------------------------------------------------------------
   async function run(fromConsent = false) {
     if (busy) return;
-    clearResult();
+    clearResults();
     const checked = guard(input.value, blocklist);
     if (!checked.ok) { showError(t(`sa-${checked.reason}`)); return; }
+    const order = runOrder(selected('voice'), ids);
+    if (!order.length) return;
+    const all = order.length > 1;
+    const mode: Mode = think.checked ? 'reply' : 'rewrite';
     busy = true;
+    stopAsked = false;
     go.disabled = true;
+    turn = null;
     clearLog();
     const unmirror = mirrorConsole();
-    log(`page language ${LANG}; your text: ${checked.text.length} characters`);
+    log(`page language ${LANG}; your text: ${checked.text.length} characters; ${all ? `All: ${order.length} characters, one after another` : order[0]}; ${mode === 'reply' ? 'Think-Alike Experiment on' : 'Think-Alike Experiment off'}`);
     try {
       step(t('sa-loading-voice'));
-      const voice = await getVoice(selected('voice'));
-      log(`${voice.short}: ${voice.lines.length} real lines${LANG !== 'en' ? ` (in ${LANG} where translated)` : ''}`);
       // No WebGPU, no AI: the page says so and downloads nothing.
       const gpu = await gpuInfo();
       log(`WebGPU: ${gpu.ok ? `yes${gpu.shaderF16 ? ', with 16-bit numbers' : ''}` : 'no'}`);
@@ -313,28 +427,72 @@ export function start(): void {
       }
       if (fromConsent) { agreed.embed = true; agreed.model = true; }
       consent.hidden = true;
-      try {
-        await rewrite(e, voice, checked.text, model);
-      } catch (err) {
-        // A graphics card can say yes to WebGPU and still fail to run the model (too little memory, driver bugs).
-        log(`error: ${String((err as Error).stack ?? err).slice(0, 600)}`, 'term-warn');
-        clearResult();
-        showError(fill(t('sa-gpu-failed'), { error: String((err as Error).message ?? err) }));
+      // The reader's text as a vector, once for every character.
+      step(t('sa-matching'));
+      log(`matching model: ${EMBED_MODEL}`, '', 'match');
+      const [q] = await e.embed([checked.text], EMBED_MODEL, (f) => step(t('sa-loading-embed'), f, `matching model download ${pct(f)}`));
+      log('your text turned into a vector', '', 'match');
+      // The AI model, loaded once in its own thread.
+      log(`AI model: ${model}`, '', 'ai');
+      await e.loadModel(model, (f, txt) => { step(t('sa-loading-model'), f, txt || `AI model ${pct(f)}`); logProgress('load', `loading ${pct(f)}`, 'ai'); });
+      log('AI model ready', 'term-hi', 'ai');
+      if (all) { stop.hidden = false; stop.disabled = false; }
+      // With All, the next character's lines are read and matched (matching model's thread) while the AI model writes
+      // for this one (its own thread). The AI model itself runs one character at a time: a second copy would need
+      // another 1 GB or more of graphics memory.
+      const prepFor = (i: number) => {
+        const p = prepare(e, order[i], q, sayFor(all ? order[i] : ''));
+        p.catch(() => {}); // handled when it's awaited
+        return p;
+      };
+      let next: Promise<Prepared> | undefined = prepFor(0);
+      let finished = 0;
+      for (let i = 0; i < order.length; i++) {
+        if (stopAsked) { log('stopped by you', 'term-amber'); done.textContent = t('sa-stopped'); done.hidden = false; break; }
+        const current: Promise<Prepared> = next!;
+        next = i + 1 < order.length ? prepFor(i + 1) : undefined;
+        let prep: Prepared;
+        try {
+          prep = await current;
+        } catch (err) {
+          log(`[${order[i]}] error: ${String((err as Error).message ?? err)}`, 'term-warn');
+          if (!all) throw err;
+          continue;
+        }
+        const say = sayFor(all ? prep.voice.short : '');
+        turn = all ? { name: prep.voice.short, n: i + 1, total: order.length } : null;
+        const level = all
+          ? Math.min(prep.voice.crudeness, maxCrudeness(prep.voice))
+          : Math.min(Number(crude.value), maxCrudeness(prep.voice));
+        try {
+          await write(e, prep, checked.text, q, level, mode, say);
+          finished++;
+        } catch (err) {
+          // A graphics card can say yes to WebGPU and still fail to run the model (too little memory, driver bugs).
+          // It would fail the same way for the next character, so the run stops here.
+          say(`error: ${String((err as Error).stack ?? err).slice(0, 600)}`, 'term-warn');
+          showError(fill(t('sa-gpu-failed'), { error: String((err as Error).message ?? err) }));
+          break;
+        }
       }
+      if (all && finished === order.length) { done.textContent = fill(t('sa-all-done'), { total: String(order.length) }); done.hidden = false; }
+      log(`finished: ${finished} of ${order.length}`, 'term-hi');
     } catch (err) {
       log(`error: ${String((err as Error).stack ?? err).slice(0, 600)}`, 'term-warn');
-      clearResult();
       showError(fill(t('sa-failed'), { error: String((err as Error).message ?? err) }));
     } finally {
       unmirror();
       busy = false;
+      turn = null;
       go.disabled = false;
+      stop.hidden = true;
       progress.hidden = true;
     }
   }
 
   go.addEventListener('click', () => run());
   $('sa-download').addEventListener('click', () => run(true));
+  stop.addEventListener('click', () => { stopAsked = true; stop.disabled = true; log('stop asked: finishing this character first', 'term-amber'); });
 
   // Say it up front when this browser can't run the AI, instead of after the reader has typed something.
   void gpuInfo().then((gpu) => {

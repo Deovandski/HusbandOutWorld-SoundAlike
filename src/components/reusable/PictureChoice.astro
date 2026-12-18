@@ -17,9 +17,11 @@
  * Props:
  *   name     the radio group's name (required); read the pick with input[name="…"]:checked
  *   legend   the group's heading (required)
- *   items    [{ value, label, image?, alt?, note?, text?, data? }] (required)
+ *   items    [{ value, label, image?, alt?, icon?, translate?, note?, text?, data? }] (required)
  *            value: what the form gets; label: the big name (kept as is: translate="no", it's a name)
  *            image: an imported picture (resized here, lazy-loaded); alt: its alt text (needed with image)
+ *            icon: a few big characters shown in the picture's place when there is no image (decoration only)
+ *            translate: true when the label is a word to translate ("All"), not a name
  *            note: a small tag in the corner; text: a short line under the name (three lines at most)
  *            data: extra data-* attributes on that tile's input, e.g. { crudeness: '2' } → data-crudeness="2"
  *   checked  the value picked at first (default: the first item)
@@ -39,6 +41,8 @@ interface Item {
   label: string;
   image?: ImageMetadata;
   alt?: string;
+  icon?: string;
+  translate?: boolean;
   note?: string;
   text?: string;
   data?: Record<string, string | number>;
@@ -78,7 +82,8 @@ const dataAttrs = (d: Item['data'] = {}) => Object.fromEntries(Object.entries(d)
               <Image class="pick__img" src={it.image} alt={it.alt ?? ''} height={size * 2} densities={[1]} loading="lazy" decoding="async" />
             </span>
           )}
-          <span class="pick__name" id={`${uid}-${i}-n`} translate="no">{it.label}</span>
+          {!it.image && it.icon && <span class="pick__window pick__icon" aria-hidden="true" translate="no">{it.icon}</span>}
+          <span class="pick__name" id={`${uid}-${i}-n`} translate={it.translate ? undefined : 'no'}>{it.label}</span>
           {(it.note || it.text) && (
             <span class="pick__desc" id={`${uid}-${i}-d`}>
               {it.note && <span class="pick__note">{it.note}</span>}
@@ -146,6 +151,7 @@ const dataAttrs = (d: Item['data'] = {}) => Object.fromEntries(Object.entries(d)
     background: var(--pick-window, #f7f1e7);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), inset 0 -10px 18px rgba(0, 0, 0, .08);
   }
+  .pick__icon { place-items: center; font-size: calc(var(--_size) * .38); font-weight: 800; line-height: 1; color: var(--_color); background: color-mix(in srgb, var(--_face) 80%, var(--_color)); }
   .pick__img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; transition: transform .15s ease-out; }
   .pick__input:checked + .pick__cap .pick__img { transform: scale(1.04); }
   .pick__name { display: block; margin-top: 8px; font-weight: 700; font-size: 1.05em; color: var(--_ink); }
