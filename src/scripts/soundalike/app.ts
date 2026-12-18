@@ -224,9 +224,11 @@ export function start(): void {
       return li;
     }));
     q('.sa-sources-box').hidden = !lines.length;
-    q('.sa-brief').textContent = a.brief ?? '';
+    // Both the brief and the thought use the .sa-brief look, and the thought comes first on the card, so each is
+    // looked up inside its own box.
+    q('.sa-brief-box .sa-brief').textContent = a.brief ?? '';
     q('.sa-brief-box').hidden = !a.brief;
-    q('.sa-thought').textContent = a.thought ?? '';
+    q('.sa-think-box .sa-thought').textContent = a.thought ?? '';
     q('.sa-think-box').hidden = !a.thought;
     results.append(card);
   }
