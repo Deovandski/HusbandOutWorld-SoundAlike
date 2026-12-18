@@ -1,0 +1,391 @@
+---
+// Tech Specs (/tech-specs/): how the site works, with flowcharts, laid out like the Tech Specs page on deovandski.com
+// (Deovandski/Deovandski, src/pages/tech-specs.astro). It took over the home page's "How it works" section.
+// Each section opens with a FlowChart (reusable, HTML and CSS, so its text is translated like any other page text).
+// Nothing here is typed in twice: the characters and their lines come from VOICES (src/lib/voices.ts), the model sizes
+// from MODELS and the rounds from the voice check's own constants, the languages from site.config.json.
+import Base from '../layouts/Base.astro';
+import FlowChart from '../components/reusable/FlowChart.astro';
+import { VOICES } from '../lib/voices';
+import { MODELS, MAX_INPUT } from '../scripts/soundalike/voice';
+import { site, url, REPO_URL } from '../lib/site';
+
+const lineCount = VOICES.reduce((n, v) => n + v.lines.length, 0);
+const languages = site.languages.length + 1; // plus English
+const file = (p: string) => `${REPO_URL}/blob/main/${p}`;
+
+const toc = [
+  ['big-picture', 'The big picture'],
+  ['say-it', 'What happens when you press Say it'],
+  ['voice-check', 'The voice check'],
+  ['lines', 'Where the real lines come from'],
+  ['your-computer', 'What stays on your computer'],
+  ['stack', 'Stack, and why'],
+];
+
+const stats = [
+  { n: VOICES.length, label: 'characters' },
+  { n: lineCount, label: 'real lines from the books' },
+  { n: Object.keys(MODELS).length, label: 'model sizes' },
+  { n: languages, label: 'languages' },
+  { n: 0, label: 'servers that see your text' },
+];
+---
+
+<Base title="Tech Specs" description="How the HusbandOutWorld Sound-Alike works: the AI model in your browser, the voice check, where the real lines come from and what stays on your computer, with flowcharts.">
+  <div class="specs">
+    <header class="specs__head">
+      <p class="specs__kicker">Under the hood</p>
+      <h1>Tech Specs</h1>
+      <p class="specs__lede">
+        How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown
+        away before you see it.
+      </p>
+      <p>Want the live numbers for this exact build? That's <a href={url('debug/')}>Stats for nerds</a>.</p>
+      <ul class="specs__stats">
+        {
+          stats.map((s) => (
+            <li>
+              <b translate="no">{s.n}</b>
+              <span>{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <nav class="specs__toc" aria-labelledby="specs-toc-h">
+        <h2 id="specs-toc-h">Specs sheet</h2>
+        <ol>
+          {
+            toc.map(([id, label]) => (
+              <li>
+                <a href={`#${id}`}>{label}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </header>
+
+    <section class="spec" id="big-picture" aria-labelledby="big-picture-h">
+      <p class="spec__n" aria-hidden="true">SPEC 01</p>
+      <h2 id="big-picture-h">The big picture</h2>
+      <FlowChart
+        title="From the books to your screen"
+        across
+        steps={[
+          { kind: 'start', icon: '📖', title: 'The published books', text: 'Arc 1, Volumes 1 to 3' },
+          { icon: '🗂️', title: 'Voice cards and real lines', text: 'checked by a person, one file per character' },
+          { icon: '⚙️', title: 'GitHub Actions', text: 'builds the site on every merge' },
+          { kind: 'store', icon: '📦', title: 'GitHub Pages', text: 'plain files, nothing else' },
+          { kind: 'end', icon: '🖥️', title: 'Your browser', text: 'runs the AI model itself' },
+        ]}
+      />
+      <p>
+        It's a <strong>static site</strong>: no server, no database, no account and no cookies. Every page is a plain file made ahead of time. The
+        part that needs thinking, the rewrite, happens on your own computer, so there is no server to pay for and nothing you type is sent anywhere.
+      </p>
+    </section>
+
+    <section class="spec" id="say-it" aria-labelledby="say-it-h">
+      <p class="spec__n" aria-hidden="true">SPEC 02</p>
+      <h2 id="say-it-h">What happens when you press Say it</h2>
+      <FlowChart
+        title="One press of Say it"
+        steps={[
+          { kind: 'start', icon: '⌨️', title: 'You type and pick a character', text: `up to ${MAX_INPUT} characters` },
+          {
+            kind: 'decision',
+            title: 'Does this browser have WebGPU?',
+            branches: [
+              { label: 'Yes', steps: [{ title: 'Carry on' }] },
+              { label: 'No', steps: [{ kind: 'warn', title: 'The page says so', text: 'Say it stays off and nothing downloads' }] },
+            ],
+          },
+          {
+            kind: 'decision',
+            title: 'Are the models already saved?',
+            branches: [
+              { label: 'Yes', steps: [{ title: 'Load them from this browser' }] },
+              { label: 'No', steps: [{ title: 'Ask first, then download once', text: 'about 1 GB for the standard model' }] },
+            ],
+          },
+          { icon: '🔎', title: 'Find the closest real lines', text: "8 lines nearest your text, plus 6 typical ones", code: 'pickExamples()' },
+          { icon: '🧠', title: 'The AI writes three tries', text: "guided by the voice card, the lines and the crudeness you chose", code: 'generate()' },
+          { icon: '✅', title: 'The voice check', text: 'see SPEC 03', code: 'judge()' },
+          { kind: 'end', icon: '💬', title: 'You see the best try', text: 'labelled as new writing, with the lines it was shown' },
+        ]}
+      />
+      <p>
+        Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1,
+        Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on
+        your computer, and asks it to say your text that way. Only characters with at least 5 real lines from the books are offered.
+      </p>
+      <p>
+        The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was
+        shown, with the volume and chapter they come from.
+      </p>
+      <p>
+        The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the
+        slider says.
+      </p>
+    </section>
+
+    <section class="spec" id="voice-check" aria-labelledby="voice-check-h">
+      <p class="spec__n" aria-hidden="true">SPEC 03</p>
+      <h2 id="voice-check-h">The voice check</h2>
+      <FlowChart
+        title="What happens to each try"
+        steps={[
+          { kind: 'start', title: 'One try from the AI' },
+          {
+            kind: 'decision',
+            title: 'Does it copy your text or a book line?',
+            branches: [
+              { label: 'Yes', steps: [{ kind: 'warn', title: 'Thrown away' }] },
+              { label: 'No', steps: [{ title: 'Next question' }] },
+            ],
+          },
+          {
+            kind: 'decision',
+            title: 'Does it still mean what you wrote?',
+            branches: [
+              { label: 'No', steps: [{ kind: 'warn', title: 'Fails the check' }] },
+              { label: 'Yes', steps: [{ title: 'Next question' }] },
+            ],
+          },
+          {
+            kind: 'decision',
+            title: 'Does it sound like the character?',
+            text: 'compared with their real lines',
+            branches: [
+              { label: 'No', steps: [{ kind: 'warn', title: 'Fails the check' }] },
+              { label: 'Yes', steps: [{ kind: 'end', title: 'Passes' }] },
+            ],
+          },
+        ]}
+      />
+      <FlowChart
+        title="When no try passes"
+        across
+        steps={[
+          { kind: 'start', title: 'Three tries, none passed' },
+          { icon: '🔁', title: 'Three more tries', text: 'one more round' },
+          {
+            kind: 'decision',
+            title: 'Did one pass?',
+            branches: [
+              { label: 'Yes', steps: [{ kind: 'end', title: 'Show it' }] },
+              { label: 'No', steps: [{ kind: 'warn', title: 'Show the best one', text: 'with a note that it may be off' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        Both the meaning and the voice are measured by a second, much smaller model that turns sentences into numbers, so that sentences with
+        similar meaning land close together. A try has to stay close to what you typed, and close enough to the character's own lines. Copies are
+        caught by comparing letters, so a try can't pass by repeating a line from the books or handing your text back.
+      </p>
+      <p>
+        A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
+        can't read it.
+      </p>
+    </section>
+
+    <section class="spec" id="lines" aria-labelledby="lines-h">
+      <p class="spec__n" aria-hidden="true">SPEC 04</p>
+      <h2 id="lines-h">Where the real lines come from</h2>
+      <FlowChart
+        title="How a line gets onto the site"
+        steps={[
+          { kind: 'start', icon: '📖', title: 'Arc 1, Volumes 1 to 3', text: 'from the HusbandOutWorld repository, never edited' },
+          { icon: '✂️', title: 'Every quoted piece is taken out', text: 'thoughts and narration are left out', code: 'tools/linebank.ts' },
+          { icon: '🏷️', title: 'The script guesses who said it', text: 'only a guess, for review' },
+          { icon: '👀', title: 'A person checks each line', text: 'only the real ones are listed', code: 'content/lines/<id>.json' },
+          {
+            kind: 'decision',
+            title: 'At least 5 real lines?',
+            branches: [
+              { label: 'Yes', steps: [{ kind: 'store', title: 'On the site', code: 'src/data/lines/<id>.json' }] },
+              { label: 'No', steps: [{ kind: 'warn', title: 'Left out for now' }] },
+            ],
+          },
+        ]}
+      />
+      <p>
+        The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until
+        the list is checked again, so a changed line never reaches the site unnoticed.
+      </p>
+      <p>
+        On the site now: {VOICES.map((v) => `${v.short} (${v.lines.length})`).join(', ')}.
+      </p>
+    </section>
+
+    <section class="spec" id="your-computer" aria-labelledby="your-computer-h">
+      <p class="spec__n" aria-hidden="true">SPEC 05</p>
+      <h2 id="your-computer-h">What stays on your computer</h2>
+      <FlowChart
+        title="What goes where"
+        steps={[
+          { kind: 'start', icon: '⌨️', title: 'What you type', text: 'never leaves this browser' },
+          { kind: 'store', icon: '🧠', title: "The models, in this site's storage", text: 'downloaded once, after you agree' },
+          { kind: 'store', icon: '⚙️', title: 'Language and Text size', text: 'saved in this browser only' },
+          { kind: 'store', icon: '📴', title: 'Copies of pages you visited', text: 'so the site opens offline; never images' },
+          { kind: 'end', icon: '🧹', title: "Clearing the site's data", text: 'removes all of it' },
+        ]}
+      />
+      <p>
+        The models come from <a href="https://huggingface.co/">Hugging Face</a>, and the code that runs them on your graphics card from GitHub,
+        so those services see your IP address when you download. Everything else is on the <a href={url('#privacy')}>Privacy</a> section.
+      </p>
+    </section>
+
+    <section class="spec" id="stack" aria-labelledby="stack-h">
+      <p class="spec__n" aria-hidden="true">SPEC 06</p>
+      <h2 id="stack-h">Stack, and why</h2>
+      <FlowChart
+        title="What's under the hood"
+        across
+        steps={[
+          { icon: '🚀', title: 'Astro', text: 'builds plain pages', code: 'astro' },
+          { icon: '🧠', title: 'WebLLM', text: 'runs Qwen3.5 on your graphics card', code: '@mlc-ai/web-llm' },
+          { icon: '🔢', title: 'Transformers.js', text: 'runs the small matching model', code: 'all-MiniLM-L6-v2' },
+          { icon: '🌐', title: `${languages} languages`, text: 'translated after the build', code: 'tools/i18n.ts' },
+        ]}
+      />
+      <dl class="specs__why">
+        <dt>Why a model in the browser?</dt>
+        <dd>It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.</dd>
+        <dt>Why Qwen3.5?</dt>
+        <dd>
+          WebLLM ships it ready to run, in three sizes: {Object.values(MODELS).join(', ')}. The standard one suits most laptops from the last
+          few years.
+        </dd>
+        <dt>Why a second, smaller model?</dt>
+        <dd>
+          Picking the closest real lines and checking each answer needs sentences turned into numbers, which is quick and small (about 23 MB). The
+          big model only writes.
+        </dd>
+        <dt>Why two workers?</dt>
+        <dd>Each model runs in its own background worker, so the page never freezes while it thinks.</dd>
+      </dl>
+      <p>
+        The code is on <a href={REPO_URL}>GitHub</a>. The voice check is in <a href={file('src/scripts/soundalike/voice.ts')}>voice.ts</a>,
+        and the line bank in <a href={file('tools/linebank.ts')}>linebank.ts</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* Laid out like deovandski.com's Tech Specs, on this site's colours (site.css). */
+  .specs {
+    --spec-paper: var(--card, #1b282b);
+    --spec-grid: color-mix(in srgb, var(--ink, #efe7dc) 6%, transparent);
+    --fc-line: var(--tan, #e0a463);
+    --fc-node: color-mix(in srgb, var(--paper, #101719) 85%, transparent);
+    --fc-ink: var(--ink, #efe7dc);
+    --fc-muted: var(--ink-soft, #b3bdb7);
+    --fc-accent: var(--blue, #6a8fce);
+    --fc-decision: color-mix(in srgb, var(--violet, #a76fbf) 22%, transparent);
+    --fc-warn: var(--red, #c4505a);
+    padding-bottom: 2rem;
+  }
+  .specs__head h1 {
+    margin: 0 0 0.4rem;
+  }
+  .specs__kicker,
+  .spec__n {
+    margin: 0;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: calc(13px * var(--scale, 1));
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tan, #e0a463);
+  }
+  /* Letter spacing pulls Arabic letters apart (they join) and breaks the line over Hindi and Thai words. */
+  :global(html:is([lang|='ar'], [lang|='hi'], [lang|='th'])) .specs__kicker {
+    letter-spacing: normal;
+  }
+  .specs__lede {
+    font-size: calc(19px * var(--scale, 1));
+  }
+  .specs__head p {
+    max-width: 48rem;
+  }
+  .specs__stats {
+    list-style: none;
+    margin: 1.4rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .specs__stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--rule, #2c3c40);
+    border-top: 3px solid transparent;
+    border-image: var(--emblem) 1;
+    border-image-width: 3px 0 0 0;
+    border-radius: 6px;
+    background: var(--spec-paper);
+  }
+  .specs__stats b {
+    font-family: var(--serif);
+    font-size: calc(30px * var(--scale, 1));
+    line-height: 1;
+  }
+  .specs__stats span {
+    font-size: calc(14px * var(--scale, 1));
+    color: var(--ink-soft, #b3bdb7);
+  }
+  .specs__toc {
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--rule, #2c3c40);
+    border-radius: 6px;
+  }
+  .specs__toc h2 {
+    margin: 0 0 0.4rem;
+    font-size: calc(17px * var(--scale, 1));
+  }
+  .specs__toc ol {
+    margin: 0;
+    padding-inline-start: 1.4rem;
+    columns: 2 16rem;
+    column-gap: 2rem;
+  }
+  .specs__toc li {
+    margin: 0.15rem 0;
+  }
+
+  /* Each spec sits on squared paper. */
+  .spec {
+    margin-top: 2.2rem;
+    padding: 1.3rem clamp(0.9rem, 3vw, 1.8rem) 0.6rem;
+    border: 1px solid var(--rule, #2c3c40);
+    border-radius: var(--radius, 14px);
+    background-color: var(--spec-paper);
+    background-image: linear-gradient(var(--spec-grid) 1px, transparent 1px), linear-gradient(90deg, var(--spec-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    scroll-margin-top: 5rem;
+  }
+  .spec h2 {
+    margin: 0.1rem 0 0.6rem;
+  }
+  .spec p {
+    max-width: 52rem;
+  }
+  .specs__why {
+    margin: 1rem 0;
+  }
+  .specs__why dt {
+    font-weight: 700;
+    margin-top: 0.8rem;
+  }
+  .specs__why dd {
+    margin: 0.2rem 0 0;
+    max-width: 52rem;
+  }
+</style>

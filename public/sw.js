@@ -21,13 +21,13 @@
 // Change VERSION to throw away everything saved and start over (do it whenever this file's rules change).
 // v2: pages and unhashed files are fetched with no-cache; only hashed _astro/ files are saved first.
 // (Saving each shared file once, #23, changed no rule, so it stays v2.)
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `site${SCOPE.pathname}`;         // "site/HusbandOutWorld-SoundAlike/": one name per site on a shared origin
 const CACHE = `${PREFIX}${VERSION}`;
 const HOME = SCOPE.href;
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png', 'icon.svg'].map((p) => new URL(p, SCOPE).href);
+  'icons/apple-touch-icon.png', 'icons/emblem-128.png', 'favicon.png'].map((p) => new URL(p, SCOPE).href);
 const WAIT_MS = 4000;
 const HASHED = new URL('_astro/', SCOPE).href;  // Astro's build files: a new name whenever their content changes
 

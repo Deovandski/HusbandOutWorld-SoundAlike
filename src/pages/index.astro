@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { REPO_URL, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
 import { VOICES } from '../lib/voices';
 import { MAX_INPUT, maxCrudeness } from '../scripts/soundalike/voice.ts';
 
@@ -46,6 +46,7 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     <p class="sa-count"><span id="sa-count">0</span> / {MAX_INPUT}</p>
 
     <p class="lede">An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.</p>
+    <p class="lede">How it works, step by step, is on the <a href={url('tech-specs/')}>Tech Specs</a> page.</p>
 
     <details class="sa-advanced">
       <summary>Model size</summary>
@@ -80,12 +81,6 @@ const crudeness = ['Clean', 'Mild', 'Rude', 'Crude'];
     </div>
 
     <p id="sa-error" class="sa-error" role="alert" hidden></p>
-  </section>
-
-  <section id="about">
-    <h2>How it works</h2>
-    <p class="lede">Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way. It writes three tries, then a voice check throws away any try that copies your text or a book line, loses your meaning, or sounds like nobody in particular. If none passes, the AI gets three more tries, and if those miss too the page shows the best one with a note. Only characters with at least 5 real lines from the books are offered.</p>
-    <p class="lede">The AI's line is new writing, not something from the books, and the page labels it that way. Under it you can open the real lines it was shown, with the volume and chapter they come from.</p>
   </section>
 
   <section id="privacy">
