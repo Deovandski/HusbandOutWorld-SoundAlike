@@ -8,7 +8,7 @@ import {
   ALL, applySwaps, better, buildMessages, centroid, cleanOutput, closestInMeaning, containsBlocked, copiesInputSentence,
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
-  missingLinks, splitLongParts, joinShortParts, stitchParts, around, askAgainAfterEcho, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
+  missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
   dropBookScraps, madeUp, endWhole, isNarration, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
@@ -382,6 +382,9 @@ export function start(): void {
       const nearby = [near.before, near.after].filter((n): n is string => !!n);
       // Round nine: when a round's tries only hand the reader's words back, the next round asks again with one of them.
       let asking = messages;
+      let temperature: number = TEMPERATURE.first;
+      // Round thirteen: the reader's names in this part, with the whole text's (a part can start with "Harry").
+      const names = namesFor(piece, said);
       const tokens = reply ? maxTokensForReply(piece) : maxTokensFor(piece);
       const meaningMin = reply ? REPLY_MEANING_MIN : MEANING_MIN;
       let best: Try | undefined;
@@ -390,7 +393,7 @@ export function start(): void {
         step(`${round === 1 ? t('sa-writing') : t('sa-retrying')}${place}`);
         say(`${label}round ${round} of ${rounds}: asking for 3 tries, up to ${tokens} tokens each${reply ? ', thinking first' : ''}`, '', 'ai');
         const t0 = performance.now();
-        const raw = await e.generate(asking, 3, tokens, reply, Math.max(5000, left()));
+        const raw = await e.generate(asking, 3, tokens, reply, Math.max(5000, left()), temperature);
         say(`${label}round ${round}: 3 tries in ${((performance.now() - t0) / 1000).toFixed(1)}s`, '', 'ai');
         const split = raw.map(splitThinking);
         split.forEach((r, i) => {
@@ -405,7 +408,7 @@ export function start(): void {
         // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
         // A rewrite that talks back to the writer, is only outcries, refuses, drops one of the reader's names or turns
         // their yes or no around is never used (rejectTry). One that lost the reader's link gets it back where it sat.
-        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story));
+        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story, names));
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
         const candidates = kept.map((k, i) => (why[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
@@ -422,7 +425,8 @@ export function start(): void {
         // A character with an accent is meant to say the reader's sentence in plain words (the accent comes after), so
         // a plain copy of it isn't thrown out for them.
         const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, voice.dialect ? '' : piece, passBar, meaningMin);
-        if (echo && round < rounds) asking = askAgainAfterEcho(messages, echo, voice);
+        // Round thirteen: the next round doesn't show the copy (the model repeated it); it asks for other words.
+        if (echo && round < rounds) { asking = askInOtherWords(messages, piece, voice); temperature = TEMPERATURE.otherWords; }
         if (verdict.index < 0) {
           say(`${label}round ${round}: no usable try${echo && round < rounds ? '; a try handed your words back, so the next round asks for the character\'s own words' : ''}`, 'term-amber', 'checks');
           continue;

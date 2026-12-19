@@ -323,6 +323,10 @@
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "Sur une page traduite, les mêmes répliques viennent de la propre traduction des livres de HusbandOutWorld dans cette langue. Chaque réplique est retrouvée dans le paragraphe traduit grâce à sa place parmi les citations. Quand le paragraphe n’a pas le même nombre de citations, la réplique est laissée de côté pour cette langue plutôt que devinée. Si un personnage se retrouve avec moins de 5 répliques traduites, ce sont les anglaises qui sont utilisées."
  },
+ "b693d24b66a7": {
+  "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
+  "t": "Le tour qui suit une copie ne montre pas la copie à l'IA, car un petit modèle a tendance à répéter ce qu'on lui montre. Il redemande avec les mots les plus longs de la partie en liste, à dire autrement, et l'IA choisit ses mots un peu plus librement. Un nom compte même quand une partie commence par lui, comme « Harry » dans une longue phrase coupée après une virgule."
+ },
  "b7981ca447ce": {
   "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
   "t": "WebLLM le fournit prêt à l’emploi, en trois tailles : Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Le modèle standard convient à la plupart des ordinateurs portables de ces dernières années."

@@ -41,10 +41,10 @@ for (const f of files) {
         const voice = voiceOf(part.character);
         if (!voice) continue; // a character no longer on the site
         for (const raw of part.tries) {
-          const out = replayTry(raw, part, voice, run.lang, run.mode === 'reply', run.mode !== 'reply' && isNarration(run.input, run.lang));
+          const out = replayTry(raw, part, voice, run.lang, run.mode === 'reply', run.mode !== 'reply' && isNarration(run.input, run.lang), run.input);
           if (out.why || !out.kept) continue;
           kept++;
-          const problems = run.mode === 'reply' ? [] : hardProblems(out.kept, part, voice, run.lang);
+          const problems = run.mode === 'reply' ? [] : hardProblems(out.kept, part, voice, run.lang, run.input);
           const never = (run.never?.[part.character] ?? []).filter((n) => out.kept.includes(n));
           if (problems.length || never.length) {
             bad.push(`${part.character}: ${[...problems.map((p) => p.kind + (p.detail ? ` (${p.detail})` : '')), ...never.map((n) => `has "${n}"`)].join(', ')}\n  piece: ${part.piece}\n  kept:  ${out.kept}`);
