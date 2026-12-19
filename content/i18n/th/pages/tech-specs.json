@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "โมเดลขนาดใหญ่เขียนทีละทั้งย่อหน้า โดยเห็นย่อหน้ารอบ ๆ ด้วย และจะแบ่งย่อหน้าเป็นชิ้นเล็กลงก็ต่อเมื่อไม่มีครั้งไหนที่รักษาย่อหน้านั้นไว้ได้ โมเดลเห็นบทพูดจริงได้สูงสุด 40 บท แต่ละบทมีฉากในหนังสือที่บทนั้นมาจากติดมาด้วยเล็กน้อย และบันทึกของผู้เขียนว่าตัวละครทำตัวอย่างไร วลีที่เป็นคำของตัวละครเองจะไม่ถูกตัดอีกต่อไปเพราะใช้คำของคุณน้อย และชื่อต้องคงไว้เฉพาะเมื่อเป็นชื่อจากเรื่อง เขียนเป็นตัวพิมพ์ใหญ่ หรือมีสองคำ บทสรุปที่ทิ้งคำว่า \"ไม่\" ไว้ควรลองดู ส่วนการกลับความหมายยังถือเป็นปัญหา และ AI ยังถูกบอกให้คงกาลเวลาของข้อความคุณไว้"
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "คำถามถัดไป"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "ยึดตามข้อความของคุณ"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "ตัวละครแต่ละตัวมีการ์ดน้ำเสียง: บันทึกของผู้เขียนเองว่าพวกเขาพูดอย่างไร บวกกับชุดบทพูดจริงจากหนังสือที่ตีพิมพ์แล้ว (ภาค 1 เล่ม 1 ถึง 3) เมื่อคุณกดพูดเลย หน้าเว็บจะหาบทพูดจริงที่ใกล้กับสิ่งที่คุณพิมพ์ที่สุด ส่งให้โมเดล AI ขนาดเล็กที่ทำงานบนคอมพิวเตอร์ของคุณดู แล้วขอให้มันพูดข้อความของคุณในแบบนั้นทีละประโยค เพื่อให้ทุกประเด็นที่คุณพูดยังอยู่ครบ และไม่มีช่องให้แต่งเรื่องขึ้นมา มีให้เลือกเฉพาะตัวละครที่มีบทพูดจริงจากหนังสืออย่างน้อย 5 บท"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "บทพูดของซีนอยยังมาจากเกม Sinoi the Fisherman ด้วย: สิ่งที่เขาพึมพำขณะตกปลาและระหว่างเดินทาง Deovandski ตรวจทานแล้วและยอมรับให้เป็นแคนอนของเรื่อง บทพูดเหล่านี้ระบุว่ามาจากเกม และในหน้าที่แปลแล้วจะมาจากฉบับแปลของเกมเอง"
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "ตัวละครแต่ละตัวมีการ์ดน้ำเสียง: บันทึกของผู้เขียนเองว่าพวกเขาพูดอย่างไร บวกกับชุดบทพูดจริงจากหนังสือที่ตีพิมพ์แล้ว (ภาค 1 เล่ม 1 ถึง 3) เมื่อคุณกดพูดเลย หน้าเว็บจะหาบทพูดจริงที่ใกล้กับสิ่งที่คุณพิมพ์ที่สุด ส่งให้โมเดล AI ที่ทำงานบนคอมพิวเตอร์ของคุณดู แล้วขอให้มันพูดข้อความของคุณในแบบนั้นทีละย่อหน้า มีให้เลือกเฉพาะตัวละครที่มีบทพูดจริงจากหนังสืออย่างน้อย 5 บท"
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "กดพูดเลยหนึ่งครั้ง"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "ทำไมต้องมีเวิร์กเกอร์สองตัว?"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "สูงสุด 40 บท: ครึ่งหนึ่งใกล้กับข้อความของคุณที่สุด อีกครึ่งเป็นแบบที่พบบ่อย"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "ลอกข้อความของคุณหรือบทจากหนังสือหรือเปล่า?"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "8 บทที่ใกล้กับข้อความของคุณที่สุด บวกอีก 6 บทที่เป็นแบบฉบับ"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

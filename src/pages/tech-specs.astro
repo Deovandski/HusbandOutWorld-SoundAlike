@@ -109,7 +109,7 @@ const stats = [
               { label: 'No', steps: [{ title: 'Ask first, then download once', text: 'a few GB for the Large model' }] },
             ],
           },
-          { icon: '🔎', title: 'Find the closest real lines', text: "8 lines nearest your text, plus 6 typical ones", code: 'pickExamples()' },
+          { icon: '🔎', title: 'Find the closest real lines', text: "up to 40: half nearest your text, half typical", code: 'pickExamples()' },
           { icon: '🧠', title: 'The AI writes three tries', text: "guided by the voice card, the lines and the crudeness you chose", code: 'generate()' },
           { icon: '✅', title: 'The voice check', text: 'see SPEC 03', code: 'judge()' },
           { kind: 'end', icon: '💬', title: 'You see the best try', text: 'labelled as new writing, with the lines it was shown' },
@@ -117,9 +117,9 @@ const stats = [
       />
       <p>
         Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1,
-        Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on
-        your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make
-        up a story. Only characters with at least 5 real lines from the books are offered.
+        Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your
+        computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are
+        offered.
       </p>
       <p>
         Pick All to hear every character in turn, each at their own crudeness, with one card per character. Turn on the Think-Alike Experiment
@@ -260,6 +260,13 @@ const stats = [
         a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may
         also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every
         point, since his accent is what makes it his.
+      </p>
+      <p>
+        The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces
+        only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes
+        on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay
+        when it's from the story, in capitals or two words long. A summary that leaves out a "no" is worth a look; turning one around is still
+        a problem. The AI is also told to keep your tense.
       </p>
       <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model

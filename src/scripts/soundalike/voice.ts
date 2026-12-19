@@ -2,7 +2,11 @@
 // The page (app.ts) and the two workers do the loading; everything that decides what to say lives here.
 
 /** One real line from the books, as src/pages/voices/[id].json.ts serves it. */
-export interface Line { h: string; text: string; src: string; note: string }
+export interface Line {
+  h: string; text: string; src: string; note: string;
+  /** Round fifteen: the narration around the line in the book, the author's words (English lines only, from linebank). */
+  scene?: string;
+}
 
 /** What the site knows about a character's voice (content/characters/<id>.json plus the line bank). */
 export interface Voice {
@@ -365,6 +369,8 @@ export function buildMessages(
     `How the author describes ${voice.short}'s speech:`,
     ...voice.author.verbal.map((v) => `- ${v}`),
     `Personality: ${voice.author.traits.join(', ')}.`,
+    // Round fifteen: the author's notes on how the character acts, word for word.
+    ...(voice.author.action.length ? [`How the author describes ${voice.short}'s actions:`, ...voice.author.action.map((a) => `- ${a}`)] : []),
     'Style rules:',
     ...voice.rules.map((r) => `- ${r}`),
     `- ${CRUDENESS[level]}`,
@@ -379,7 +385,10 @@ export function buildMessages(
     parts.push(lang === 'en'
       ? `Real lines ${voice.short} says in the books. They show how ${voice.short} talks; never repeat them:`
       : `Real lines ${voice.short} says in the ${languageName(lang)} translation of the books. They show how ${voice.short} talks; never repeat them:`);
-    parts.push(...examples.map((l) => `- "${l.text}"`));
+    // Round fifteen: an English line comes with a bit of the scene it is from, so the model sees when and how it is said.
+    const scenes = lang === 'en' && examples.some((l) => l.scene);
+    if (scenes) parts.push('After each line, in brackets, is a bit of the scene it comes from in the books.');
+    parts.push(...examples.map((l) => `- "${l.text}"${scenes && l.scene ? ` (${l.scene})` : ''}`));
   }
   if (mode === 'reply') {
     parts.push(
@@ -420,6 +429,8 @@ export function buildMessages(
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
     '- Never make it longer than the original. Say each thing once: never repeat a sentence.',
     '- Speak as the writer of the text. Keep its point of view: "I" stays "I" and "we" stays "we". Do not answer the text or talk back to whoever wrote it.',
+    // Round fifteen: Neferteri told past events with "shall" ("she shall immediately shove the brew flask").
+    '- Keep the tense of the text: what already happened stays in the past, and never turn it into "shall" or "will".',
     '- Keep every token like [L1] exactly as it is, in the right place: each stands for a link.',
     '- Use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
     '- The text may stop in the middle of a word or a sentence. Rewrite only what is there, and never say that it is cut off or unfinished.',
@@ -469,7 +480,8 @@ export const MIN_TRANSLATED = 5;
  */
 export function inLanguage<V extends Voice>(voice: V, translated: { h: string; text: string }[]): V {
   const byHash = new Map(translated.map((l) => [l.h, l.text]));
-  const lines = voice.lines.filter((l) => byHash.has(l.h)).map((l) => ({ ...l, text: byHash.get(l.h)! }));
+  // The scene notes are English, so a translated line goes without one.
+  const lines = voice.lines.filter((l) => byHash.has(l.h)).map((l) => ({ ...l, text: byHash.get(l.h)!, scene: undefined }));
   if (lines.length < MIN_TRANSLATED) return voice;
   const out: V = { ...voice, lines, swaps: [] };
   delete out.dialect;
@@ -1269,7 +1281,9 @@ export function stitchParts(list: Written[]): string[] {
  */
 export function keyNames(text: string): string[] {
   const found = new Set<string>();
-  for (const s of sentences(text)) {
+  // Round fifteen: a line break ends a sentence too, so a title ("What I believe") doesn't make the next line's first
+  // word ("Am") look like a name.
+  for (const s of text.split(/\n+/).flatMap((line) => sentences(line))) {
     let group: { word: string; caps: boolean }[] = [];
     let first = false; // the group starts the sentence
     let lastEnd = -1;
@@ -1697,20 +1711,24 @@ export function cleanLetters(text: string, piece: string): string {
  */
 export function cleanTry(
   answer: string, piece: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en', reply = false, near: string[] = [],
+  loose = false,
 ): string[] {
   const book = voice.dialect ? [] : voice.lines;
   // Round twelve: a part with no line break comes back on one line ("Do\nnot\nwrestle"), and a stutter said four
   // times or more is said twice ("a—a—a a—lifemaxxing").
   const flat = reply ? answer : calmStutter(oneLine(answer, piece));
   const tidied = stopLoops(reply ? dropExtras(flat, piece) : cleanLetters(dropExtras(flat, piece), piece));
+  // Round fifteen: with `loose` (the Large models), a clause that shares few of the reader's words isn't cut: a bigger
+  // model sums up and comments in the character's words, and cutting those clauses cut real points.
+  const claims = (s: string) => (loose ? s : cutClaims(s, piece, lang));
   const mapped = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, lang), piece), piece, lang))
-    .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(cutClaims(cutMadeUp(s, piece, lang), piece, lang), piece, book)), lang)));
+    .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(claims(cutMadeUp(s, piece, lang)), piece, book)), lang)));
   const fits = (s: string, copyOk = false) => !!s && !isBookLine(s, voice.lines)
     && (copyOk || voice.dialect !== undefined || !copiesInputSentence(s, piece))
     && (reply || (!talksAboutText(s, piece, lang) && !talksToReader(s, piece, lang)))
     // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and a
     // sentence handed back from the parts around this one was the model rewriting its neighbours.
-    && (reply || (!madeUpShort(s, piece, book, lang) && !near.some((n) => copiesInputSentence(s, n))));
+    && (reply || (!madeUpShort(s, piece, book, lang) && (loose || !near.some((n) => copiesInputSentence(s, n)))));
   let own = mapped.filter((s) => fits(s));
   // Round twelve: when the checks would leave only sounds ("FUCK!"), the try's sentence that says the reader's sentence
   // comes back too, so the yes-or-no check reads the whole thought ("FUCK! I don't let it happen!").
@@ -1736,7 +1754,8 @@ export function rejectTry(
   if (story && tellsAsI(kept, lang)) return 'tells your story as I';
   if (onlyOutcries(kept, piece)) return 'only outcries';
   if (dropsNames(kept, piece, lang, names)) return `dropped ${lostNames(kept, piece, lang, names)} of your names`;
-  if (flipsYesNo(kept, piece, lang)) return 'turns your yes or no around';
+  // Round fifteen: a summary may leave a "no" out; turning it around is still thrown out.
+  if (yesNoChange(kept, piece, lang) === 'flip') return 'turns your yes or no around';
   return '';
 }
 
@@ -1782,7 +1801,10 @@ export function checkCard(
   if (voice.dialect) return out;
   const lost = lostNames(said, input, lang, names);
   if (lost) add('lost names', `${lost} of ${names.length}`);
-  if (flipsYesNo(said, input, lang)) add('yes or no', 'turns your yes or no around');
+  // Round fifteen: turning a yes or no around is red; a summary that leaves one out is only worth a look.
+  const yn = yesNoChange(said, input, lang);
+  if (yn === 'flip') add('yes or no', 'turns your yes or no around');
+  if (yn === 'omit') add('left out a no', 'a sentence with a no, or a question, is not in the answer');
   if (flipsSpeaker(said, input, lang)) add('talks back', 'speaks to you instead of as you');
   const reader = sentences(said).filter((s) => talksToReader(s, input, lang));
   if (reader.length) add('talks back', reader[0]);
@@ -1918,9 +1940,10 @@ export function timeBudget(parts: number): number {
  * has with a capital. A part that starts with a name ("Harry chowed down…", cut from "…for him, Harry chowed down…")
  * reads like any sentence with a capital first word, so on its own the name is missed and a try that drops it passes.
  */
-export function namesFor(piece: string, text: string): string[] {
-  const out = keyNames(piece);
-  for (const n of keyNames(text)) {
+export function namesFor(piece: string, text: string, groups?: NameGroup[]): string[] {
+  // Round fifteen: with the story names, only names that count (namesThatCount) have to be kept.
+  const out = namesThatCount(piece, groups);
+  for (const n of namesThatCount(text, groups)) {
     if (out.includes(n)) continue;
     const words = n.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     const re = new RegExp(`(?<![\\p{L}\\p{N}])${words.join('\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
@@ -1959,3 +1982,71 @@ export function askInOtherWords(messages: ChatMessage[], piece: string, voice: P
 
 /** How free the model is to pick its words: a little freer in the round that asks for other words. */
 export const TEMPERATURE = { first: 0.8, otherWords: 1.0 } as const;
+
+// ---- Round fifteen (Deovandski, Dec 19, 2026: "All six") -----------------------------------------------------------
+
+/**
+ * Was the reader's yes or no turned around, or only left out? 'flip': the answer keeps the words a "no" was about but
+ * drops the no ("They are perfect" for "None of my tattoos are perfect"), or adds a no the reader never wrote. 'omit':
+ * the answer leaves out the sentence with the no, or the reader's question, as a summary may ("I make it happen!" for
+ * "I don't let it happen. I make it happen."). '' when neither (English only).
+ */
+export function yesNoChange(answer: string, piece: string, lang = 'en'): 'flip' | 'omit' | '' {
+  if (lang !== 'en' || !answer) return '';
+  const negIn = count(withoutIdioms(piece), NEGATION);
+  if (negIn > 0 && dropsNegation(answer, piece)) return 'flip';
+  if (negIn > 0 && count(withoutIdioms(answer), NEGATION) === 0) return 'omit';
+  if (negIn === 0) {
+    const said = sentences(withoutIdioms(answer)).filter((s) => s.split(/\s+/).length > 2).join(' ');
+    if (count(said, NEGATION) > 0) return 'flip';
+  }
+  return /[?？]/u.test(piece) && !/[?？]/u.test(answer) ? 'omit' : '';
+}
+
+/**
+ * The reader's names that a try has to keep: names of two words or more ("Mentour Pilot"), words in capitals ("SABRE",
+ * "ADHD"), and story names from names.json ("Harry", "Forway"). A single word with a capital that is none of these
+ * ("this tab's Links box") may go in a summary. Without `groups`, every name keyNames finds counts.
+ */
+export function namesThatCount(text: string, groups?: NameGroup[]): string[] {
+  const all = keyNames(text);
+  if (!groups) return all;
+  const story = new Set(groups.flat().map((s) => s.toLowerCase()));
+  return all.filter((n) => n.includes(' ') || story.has(n) || new RegExp(`(?<![\\p{L}])${n.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(text));
+}
+
+/** How many real lines the Large models are shown: up to this many, half near the reader's topic and half typical. */
+export const LINES_MAX = 40;
+/** And at most this many characters of lines and scene notes, so the instructions stay well inside the model's room. */
+export const LINES_CHARS = 4000;
+
+/** The room WebLLM gives the Qwen3.5 models: instructions, the reader's text and the answer together, in tokens. */
+export const CONTEXT_TOKENS = 4096;
+
+/**
+ * Tokens left for the answer after the chat's messages, counting a token as 3 characters (English runs nearer 4, so
+ * this errs on the safe side), less a margin. At least 128, so a short answer always has room.
+ */
+export function roomLeft(messages: ChatMessage[], context = CONTEXT_TOKENS): number {
+  const chars = messages.reduce((n, m) => n + m.content.length + 8, 0);
+  return Math.max(128, context - Math.ceil(chars / 3) - 64);
+}
+
+/** The first lines of a list that fit in `chars` characters (each line's text and scene note), at least one. */
+export function fitLines<L extends Pick<Line, 'text' | 'scene'>>(list: L[], chars = LINES_CHARS, max = LINES_MAX): L[] {
+  const out: L[] = [];
+  let used = 0;
+  for (const l of list) {
+    const size = l.text.length + (l.scene ? l.scene.length + 3 : 0) + 5;
+    if (out.length && (used + size > chars || out.length >= max)) break;
+    out.push(l);
+    used += size;
+  }
+  return out;
+}
+
+/** How much of the paragraphs around one the model sees, each side, in characters (round nine's AROUND_MAX for pieces). */
+export const AROUND_PARAGRAPH = 700;
+
+/** How long an answer may run against the reader's text when the Large models may sum up and comment. */
+export const LOOSE_RATIO = 1.5;

@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "大模型一次写一整段，并能看到它前后的段落；只有当没有一次尝试保留下这一段时，才会把它拆成更小的片段来写。它们最多能看到 40 句真实台词，每句都附带一点书中出处的场景，还有作者关于这个角色怎么行动的笔记。用角色自己的话说出的分句，不会再因为和你的词重合太少而被删掉；名字只有在来自故事、全部大写或由两个词组成时才必须保留。一个省掉了“不”的概括值得看一眼；把“不”说反仍然算问题。AI 还会被要求保持你的时态。"
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "下一个问题"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "只保留你写的内容"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "每个角色都有一张口吻卡：作者本人关于他们说话方式的笔记，加上一组他们在已出版书中（第 1 弧，第 1 至 3 卷）的真实台词。当你按下“说出来”时，页面会找出与你输入内容最接近的真实台词，把它们交给在你电脑上运行的小型 AI 模型，并让它用那种方式说出你的文字，一次一句，这样你说的每一点都会保留，也没有余地编造故事。只有在书中至少有 5 句真实台词的角色才会提供。"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "西诺伊的台词也来自游戏《渔夫西诺伊》：他钓鱼时和赶路时嘟囔的话。Deovandski 审阅过这些台词，并认可它们为正史。它们标注了出自游戏，在翻译页面上则来自游戏自己的译本。"
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "每个角色都有一张口吻卡：作者本人关于他们说话方式的笔记，加上一组他们在已出版书中（第 1 弧，第 1 至 3 卷）的真实台词。当你按下“说出来”时，页面会找出与你输入内容最接近的真实台词，把它们交给在你电脑上运行的 AI 模型，并让它用那种方式说出你的文字，一次一段。只有在书中至少有 5 句真实台词的角色才会提供。"
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "按一次“说出来”"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "为什么用两个后台线程？"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "最多 40 句：一半最接近你的文字，一半最典型"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "它是否照抄了你的文字或书中的台词？"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "与你的文字最接近的 8 句，外加 6 句典型台词"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

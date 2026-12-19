@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "Các mô hình Lớn viết cả một đoạn mỗi lần, có nhìn thấy các đoạn xung quanh, và một đoạn chỉ được viết thành những mẩu nhỏ hơn khi không lần thử nào giữ được nó. Chúng thấy tới 40 câu thoại thật, mỗi câu kèm một chút cảnh trong truyện mà nó xuất hiện, cùng ghi chú của tác giả về cách nhân vật hành động. Một vế câu bằng lời của chính nhân vật không còn bị cắt chỉ vì có ít từ của bạn, và một cái tên chỉ cần được giữ khi nó thuộc câu chuyện, viết hoa toàn bộ hoặc gồm hai từ. Một bản tóm tắt bỏ mất chữ \"không\" thì nên xem lại; còn đảo ngược nó vẫn là lỗi. AI cũng được dặn giữ nguyên thì của văn bản bạn."
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "Câu hỏi tiếp theo"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "Giữ đúng văn bản của bạn"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Mỗi nhân vật có một thẻ giọng nói: ghi chú riêng của tác giả về cách họ nói chuyện, cùng một tập câu thoại thật của họ trong các tập truyện đã xuất bản (Arc 1, Tập 1 đến 3). Khi bạn bấm Nói đi, trang tìm các câu thoại thật gần nhất với những gì bạn gõ, đưa chúng cho một mô hình AI nhỏ chạy trên máy tính của bạn, và yêu cầu nó nói văn bản của bạn theo cách đó, từng câu một, để mọi ý bạn đưa ra đều được giữ lại và không còn chỗ để bịa ra chuyện. Chỉ những nhân vật có ít nhất 5 câu thoại thật trong truyện mới được đưa ra."
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "Câu thoại của Sinoi cũng đến từ trò chơi Sinoi the Fisherman: những gì Sinoi lẩm bẩm khi câu cá và trên đường đi. Deovandski đã xem lại và công nhận chúng là chính thức (canon). Chúng được ghi nguồn là trò chơi, và trên trang đã dịch, chúng đến từ bản dịch của chính trò chơi."
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Mỗi nhân vật có một thẻ giọng nói: ghi chú riêng của tác giả về cách họ nói chuyện, cùng một tập câu thoại thật của họ trong các tập truyện đã xuất bản (Arc 1, Tập 1 đến 3). Khi bạn bấm Nói đi, trang tìm các câu thoại thật gần nhất với những gì bạn gõ, đưa chúng cho một mô hình AI chạy trên máy tính của bạn, và yêu cầu nó nói văn bản của bạn theo cách đó, từng đoạn một. Chỉ những nhân vật có ít nhất 5 câu thoại thật trong truyện mới được đưa ra."
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "Một lần bấm Nói đi"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Sao lại có hai worker?"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "tối đa 40: một nửa gần văn bản của bạn nhất, một nửa tiêu biểu"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Nó có chép văn bản của bạn hay một câu trong truyện không?"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "8 câu gần với văn bản của bạn nhất, cộng 6 câu tiêu biểu"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

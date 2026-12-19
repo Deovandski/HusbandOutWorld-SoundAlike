@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "Model Besar menulis satu paragraf utuh sekaligus, sambil melihat paragraf di sekitarnya, dan sebuah paragraf baru ditulis per bagian yang lebih kecil jika tidak ada percobaan yang mempertahankannya. Model ini melihat hingga 40 kalimat asli, masing-masing dengan sedikit adegan di buku tempat kalimat itu berasal, serta catatan penulis tentang cara tokoh itu bertindak. Klausa dengan kata-kata tokoh sendiri tidak lagi dipotong karena hanya sedikit memakai kata-kata Anda, dan sebuah nama hanya harus tetap ada jika berasal dari cerita, ditulis dengan huruf kapital, atau terdiri dari dua kata. Ringkasan yang menghilangkan \"tidak\" patut dilihat; membaliknya tetap merupakan masalah. AI juga diminta mempertahankan kala teks Anda."
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "Pertanyaan berikutnya"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "Tetap pada teks Anda"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Setiap tokoh punya kartu suara: catatan penulis sendiri tentang cara mereka bicara, ditambah sekumpulan kalimat asli mereka dari buku-buku yang terbit (Arc 1, Jilid 1 sampai 3). Saat Anda menekan Ucapkan, halaman ini mencari kalimat asli yang paling dekat dengan apa yang Anda ketik, menunjukkannya kepada model AI kecil yang berjalan di komputer Anda, dan memintanya mengucapkan teks Anda dengan cara itu, satu kalimat demi satu kalimat, sehingga setiap hal yang Anda sampaikan tetap ada dan tidak ada ruang untuk mengarang cerita. Hanya tokoh dengan sedikitnya 5 kalimat asli dari buku yang ditawarkan."
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "Kalimat Sinoi juga berasal dari gim Sinoi the Fisherman: apa yang ia gumamkan saat memancing dan di perjalanan. Deovandski sudah memeriksanya dan menerimanya sebagai kanon. Kalimat-kalimat itu ditandai dengan gim sebagai sumbernya, dan di halaman terjemahan kalimat itu berasal dari terjemahan gim itu sendiri."
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Setiap tokoh punya kartu suara: catatan penulis sendiri tentang cara mereka bicara, ditambah sekumpulan kalimat asli mereka dari buku-buku yang terbit (Arc 1, Jilid 1 sampai 3). Saat Anda menekan Ucapkan, halaman ini mencari kalimat asli yang paling dekat dengan apa yang Anda ketik, menunjukkannya kepada model AI yang berjalan di komputer Anda, dan memintanya mengucapkan teks Anda dengan cara itu, satu paragraf demi satu paragraf. Hanya tokoh dengan sedikitnya 5 kalimat asli dari buku yang ditawarkan."
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "Sekali tekan Ucapkan"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Kenapa dua worker?"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "hingga 40: separuh paling dekat dengan teks Anda, separuh yang khas"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Apakah ia menyalin teks Anda atau kalimat dari buku?"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "8 kalimat yang paling dekat dengan teks Anda, ditambah 6 yang khas"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

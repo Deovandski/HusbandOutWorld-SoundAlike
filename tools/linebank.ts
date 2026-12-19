@@ -137,7 +137,28 @@ export function allQuotes(lore: string): Quote[] {
     quotesInVolume(fs.readFileSync(path.join(lore, NOVEL_DIR, file), 'utf8'), vol, names));
 }
 
-export interface BankLine { h: string; text: string; src: string; note: string }
+/** `scene` (round fifteen): the narration of the line's paragraph in the book, its quotes taken out (sceneOf). */
+export interface BankLine { h: string; text: string; src: string; note: string; scene: string }
+
+/** Longest scene note, in characters; a longer one is cut at a sentence end, or at a word with "…". */
+export const SCENE_MAX = 160;
+
+/**
+ * The author's narration around a line, for the model (round fifteen, Deovandski: "Maybe feed more source material?"):
+ * the paragraph the line is in, with every quote taken out and thought marks dropped. "" when the paragraph is only
+ * speech. Copied from the published book (Arc 1), never written by hand.
+ */
+export function sceneOf(paragraph: string, max = SCENE_MAX): string {
+  let s = paragraph.replace(/“[^”]*(”|$)/g, ' ').replace(/\*/g, '');
+  s = s.replace(/\s+([,.!?;:…])/g, '$1').replace(/([,;:—–-])(?:\s*[,;:—–-])+/g, '$1').replace(/\s{2,}/g, ' ').trim();
+  s = s.replace(/^[\s,;:.—–-]+/u, '').replace(/[\s,;:—–-]+$/u, '').trim();
+  if (!/\p{L}/u.test(s) || s.split(/\s+/).length < 2) return '';
+  if (s.length <= max) return /[.!?…]$/u.test(s) ? s : `${s}.`;
+  const cut = s.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (end > 40) return cut.slice(0, end + 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/u, '')}…`;
+}
 
 /** A line Sinoi says in the Sinoi the Fisherman game: what he mumbles, as written there. */
 export interface GameLine { h: string; text: string; src: string }
@@ -192,8 +213,8 @@ export function bankFor(id: string, reviewed: Record<string, string>, quotes: Qu
   return Object.entries(reviewed)
     .map(([h, note]) => {
       const q = byHash.get(h);
-      if (!q) { const g = fromGame.get(h)!; return { h, text: g.text, src: g.src, note }; }
-      return { h, text: q.text, src: `Vol ${q.vol} · ${q.chapter}${q.part ? ` · ${q.part}` : ''}`, note };
+      if (!q) { const g = fromGame.get(h)!; return { h, text: g.text, src: g.src, note, scene: '' }; }
+      return { h, text: q.text, src: `Vol ${q.vol} · ${q.chapter}${q.part ? ` · ${q.part}` : ''}`, note, scene: sceneOf(q.paragraph) };
     })
     .sort((a, b) => a.h.localeCompare(b.h));
 }

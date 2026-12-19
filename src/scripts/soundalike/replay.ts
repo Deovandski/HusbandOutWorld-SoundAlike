@@ -39,6 +39,8 @@ export interface Made {
   text: string;
   note: string;
   parts?: { leftOut: number; total: number };
+  /** Round fifteen: the reader's names an answer has to keep (story names, capitals, two-word names). */
+  names?: string[];
   /** Round eleven, for the smoke test's log: how the answer was made and scored. */
   detail?: {
     level?: number;
@@ -98,7 +100,7 @@ export function replayTry(
   raw: string, part: Recorded, voice: Voice, lang = 'en', reply = false, story = false, text = part.piece,
 ): { kept: string; why: string } {
   const near = [part.before, part.after].filter((n): n is string => !!n);
-  const own = cleanTry(applySwaps(cleanOutput(raw, voice), voice.swaps), part.piece, voice, lang, reply, near);
+  const own = cleanTry(applySwaps(cleanOutput(raw, voice), voice.swaps), part.piece, voice, lang, reply, near, true);
   let kept = joinSentences(own);
   if (voice.tics?.maxDashes !== undefined) kept = limitDashes(kept, voice.tics.maxDashes);
   return { kept, why: rejectTry(kept, raw, part.piece, lang, reply, story, namesFor(part.piece, text)) };
@@ -123,7 +125,7 @@ export type Light = 'pass' | 'warn' | 'fail';
  */
 export function lightOf(made: Made, input: string, lang = 'en'): { light: Light; problems: Problem[] } {
   if (!made.text) return { light: 'fail', problems: [{ kind: 'no answer', detail: made.note }] };
-  const problems = checkCard(made.text, input, made.voice, lang, made.parts ?? {});
+  const problems = checkCard(made.text, input, made.voice, lang, made.parts ?? {}, made.names);
   if (made.note && !problems.some((p) => p.kind === 'left out')) problems.push({ kind: 'note on the card', detail: made.note });
   const light: Light = problems.some((p) => HARD.has(p.kind)) ? 'fail' : problems.length ? 'warn' : 'pass';
   return { light, problems };
