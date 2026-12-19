@@ -3,6 +3,10 @@
   "en": "Starts at the character's own level. Children can't go past Mild.",
   "t": "캐릭터 본래의 수준에서 시작해요. 아이들은 ‘순함’을 넘을 수 없어요."
  },
+ "05128f46d8c8": {
+  "en": "Extra large",
+  "t": "엑스트라 라지"
+ },
  "087fef29493b": {
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "오로라는 인생에서 많은 일을 겪었지만 그 모든 걸 긍정적으로 버텨 낸 나이 든 여성이다. 그 경험 중 하나 때문에 그녀는 대신 산비 왕국을 집으로 삼게 되었다."
@@ -43,10 +47,6 @@
   "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
   "t": "에오리: 노란 띠를 두른 파란 민소매 드레스에 노란 양말을 신은, 긴 보라색 머리의 젊은 여성."
  },
- "1744c59edc47": {
-  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
-  "t": "여러분의 컴퓨터에서 돌아가는 AI 모델이 다시 써요. WebGPU를 지원하는 최신 브라우저(데스크톱 Chrome이나 Edge, 또는 Safari 26)와 약 1GB의 한 번뿐인 다운로드가 필요해요."
- },
  "185b9c0fd300": {
   "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
   "t": "마이아라: 긴 짙은 포니테일에 파란 옷 위로 갈색 조끼를 입은 여성."
@@ -67,10 +67,6 @@
   "en": "What the matching model is doing",
   "t": "매칭 모델이 하고 있는 일"
  },
- "263024b5c777": {
-  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
-  "t": "큰 모델일수록 말투를 더 잘 따라 하지만 다운로드가 더 크고 더 강한 그래픽 카드가 필요해요. 표준 모델은 최근 몇 년 사이의 노트북 대부분에 맞아요."
- },
  "27c43321374a": {
   "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
   "t": "가비로는 늘 영혼 에너지와 그 내부 작용에 대한 감이 있었지만, 남다른 능력을 가진 삶은 결국 그의 사회성에 영향을 미쳤다. 그는 누구보다도 연구 논문을 쏟아 내는 악명 높은 과학자가 되었지만, 이제는 아무도 술 한잔 하며 그 복잡한 세부 사항을 논의하려고 그와 마주 앉지 않는다."
@@ -82,6 +78,10 @@
  "293dd18fbd4f": {
   "en": "What the page is doing",
   "t": "페이지가 하고 있는 일"
+ },
+ "2a1fea0e3177": {
+  "en": "Qwen3.5-4B. It needs about 3.8 GB of graphics memory, so it suits a desktop or laptop with a recent graphics card.",
+  "t": "Qwen3.5-4B. 그래픽 메모리가 약 3.8 GB 필요해서, 최근 그래픽카드가 있는 데스크톱이나 노트북에 맞아요."
  },
  "2b575961c488": {
   "en": "What the AI thought before answering",
@@ -127,6 +127,10 @@
   "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
   "t": "이타지바: 파란색과 노란색 비늘 무늬 튜닉에 흰 망토를 걸친 짙은 파란 머리의 남자."
  },
+ "517f2d8c3775": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of a few GB.",
+  "t": "AI 모델이 당신의 컴퓨터에서 직접 다시 써요. WebGPU가 있는 최신 브라우저(데스크톱 Chrome이나 Edge, 또는 Safari 26)와 몇 GB짜리 한 번의 다운로드가 필요해요."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "마이아라는 일란성 쌍둥이 자매인 야카밍과 똑같아 보인다. 무례한 말투까지도. 사실, 그녀는 야카밍보다 훨씬 더 무례하고 뻔뻔한 것 같다."
@@ -163,10 +167,6 @@
   "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
   "t": "시노이: 파이프를 문 회색 머리 노인. 파란 무늬 조끼와 바지를 입고 있다."
  },
- "5fc81372c024": {
-  "en": "Large: for strong graphics cards, bigger download",
-  "t": "큼: 강한 그래픽 카드용, 더 큰 다운로드"
- },
  "65b7f41b6d44": {
   "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
   "t": "히로미: 털 깃이 달린 초록색과 빨간색 갑옷을 입고 창을 든 근육질 거인 전사. 옆에 방패와 낫창이 있다."
@@ -178,6 +178,14 @@
  "6a72085653e4": {
   "en": "All",
   "t": "전체"
+ },
+ "6eebf77b1ef3": {
+  "en": "Qwen3.5-9B. It follows the voice more closely, but needs about 6.3 GB of graphics memory and takes longer to download and to write. For strong graphics cards only.",
+  "t": "Qwen3.5-9B. 말투를 더 잘 따라 하지만, 그래픽 메모리가 약 6.3 GB 필요하고 다운로드도, 쓰는 것도 더 오래 걸려요. 강한 그래픽카드 전용이에요."
+ },
+ "738fd1d2452f": {
+  "en": "Large",
+  "t": "라지"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -231,10 +239,6 @@
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
   "t": "어떻게 작동하는지 단계별 설명은 <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">기술 사양</a> 페이지에 있어요."
  },
- "adcaf8a3d5ef": {
-  "en": "Small: for older or weaker graphics cards",
-  "t": "작음: 오래되었거나 약한 그래픽 카드용"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "말투에 대한 작가의 메모, 스타일 규칙, 거친 말 수준이에요. AI 모델이 여러분의 글보다 먼저 받은 그대로예요."
@@ -274,10 +278,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "니나: 파란 소매의 분홍 로브를 입은 연보라색 머리의 작은 소녀."
- },
- "eea31c53b8af": {
-  "en": "Standard: about 1 GB download",
-  "t": "표준: 약 1GB 다운로드"
  },
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",

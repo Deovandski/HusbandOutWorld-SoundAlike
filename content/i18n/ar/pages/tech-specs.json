@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "يُبقي الموقع ثابتًا ومجانيّ الاستضافة، ويبقى ما تكتبه خاصًا. والثمن تنزيل لمرة واحدة ومتصفح حديث."
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "بضعة GB للنموذج الكبير"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "يعمل كل نموذج في عامل خلفي خاص به، فلا تتجمد الصفحة أبدًا وهو يفكر. مع «الكل»، يجهّز النموذج الأصغر جمل الشخصية التالية بينما يكتب نموذج الذكاء الاصطناعي لهذه الشخصية. أما نموذج الذكاء الاصطناعي نفسه فيكتب لشخصية واحدة في كل مرة: فنسخة ثانية تحتاج إلى 1 غيغابايت آخر أو أكثر من ذاكرة الرسوميات. يعرض السجل تحت شريط التحميل كل عامل في لوحته الخاصة."
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "المواصفة 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "في الإنجليزية، تُحذف الجملة التي تخاطبك، بكلمة \"you\" أو \"your\"، إذا كانت جملتك لا تخاطب أحدًا، لكن \"you know\" وما يشبهها تبقى. المحاولة التي ليست إلا صيحات، لجملة فيها أفكار، لا تُستخدم، وإذا كانت أفضل محاولة باقية بعيدة عن معنى جملتك، تبقى جملتك كما كتبتها، فلا تضيع أي فكرة. الكلمات التي قسّمها الذكاء الاصطناعي إلى جمل (\"From. That. a. new.\") تُوصل من جديد، والجملة التي تطول أكثر من اللازم تُقطع قرب طول جملتك، وتُحذف الجملة الأخيرة غير المكتملة، والشَّرطة الزائدة في البداية، والفعل الذي لا فاعل له (\"is dead!\")."
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "في الإنجليزية، تُحذف الجملة التي تخاطبك، بكلمة \"you\" أو \"your\"، إذا كانت جملتك لا تخاطب أحدًا، لكن \"you know\" وما يشبهها تبقى. المحاولة التي ليست إلا صيحات، لجملة فيها أفكار، لا تُستخدم. الكلمات التي قسّمها الذكاء الاصطناعي إلى جمل (\"From. That. a. new.\") تُوصل من جديد، والجملة التي تطول أكثر من اللازم تُقطع قرب طول جملتك، وتُحذف الجملة الأخيرة غير المكتملة، والشَّرطة الزائدة في البداية، والفعل الذي لا فاعل له (\"is dead!\")."
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "المحاولة التي تحافظ على أكبر قدر من نصك، مع ملاحظة"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "نحو 1 غيغابايت للنموذج القياسي"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "ثلاث محاولات، لم تنجح أي منها"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "لا يُعرض إلا النموذج الكبير ونموذج أكبر منه، «كبير جدًا»، لأن النماذج الأصغر كثيرًا ما كانت تعيد إليك كلماتك. وعندما لا تقول أي محاولة جزءًا بكلمات الشخصية، يُترك ذلك الجزء بدل أن يظهر كما كتبته، وتذكر البطاقة كم جزءًا تُرك. ويجوز للذكاء الاصطناعي أيضًا أن يلخّص جملة إذا كانت الشخصية تتكلم هكذا، ما دام يحفظ الفكرة وكل اسم. ويظل سينوي يقول كل فكرة، لأن لهجته هي ما يجعل الكلام كلامه."
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "نسخ من الصفحات التي زرتها"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "الجولة التي تلي النسخ لا تُري الذكاء الاصطناعي النسخة، لأن النموذج الصغير يميل إلى تكرار ما يُعرض عليه. بل تطلب من جديد مع قائمة بأطول كلمات الجزء ليقولها بطريقة أخرى، ويختار الذكاء الاصطناعي كلماته بحرية أكبر قليلًا. ويُحسب الاسم حتى عندما يبدأ به جزء، مثل «هاري» في جملة طويلة قُطعت بعد فاصلة."
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "يوفّره WebLLM جاهزًا للتشغيل، بثلاثة أحجام: Qwen3.5-0.8B وQwen3.5-2B وQwen3.5-4B. النموذج القياسي يناسب معظم الحواسيب المحمولة من السنوات القليلة الماضية."
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "مقارنةً بجملها الحقيقية"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "يقدّمه WebLLM جاهزًا للتشغيل. تعرض الصفحة حجمين، Qwen3.5-4B وQwen3.5-9B: الكبير يناسب حاسوبًا مكتبيًا أو محمولًا فيه بطاقة رسوميات حديثة، والكبير جدًا يتبع صوت الشخصية عن قرب أكثر على بطاقة قوية."
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> द्वारा बनाया गया। © 2026 Deovandski Skibinski Junior। कोड <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT लाइसेंस</a> के तहत।"
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "यह ब्राउज़र यहाँ AI नहीं चला सकता।"
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "भाषाएँ"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "पूरा हुआ: %pass% हरी, %warn% पीली और %fail% लाल। जवाब देखने के लिए कोई बत्ती दबाएँ, या लॉग डाउनलोड करें।"
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "ब्राउज़र के मुताबिक़ इस डिवाइस में लगभग %ram% GB मेमोरी है, जिसे इसका ग्राफ़िक्स कार्ड भी बाँट सकता है।"
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "बटन दबाने पर एक मिलान मॉडल, जो इस पेज की भाषा पढ़ता है (लगभग 120 MB), इस ब्राउज़र में डाउनलोड होता है।"
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "मॉडल आकार"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "फ़ोन और टैबलेट में शायद ही इतनी ग्राफ़िक्स मेमोरी होती है, इसलिए पेज रुक सकता है या फिर से लोड हो सकता है।"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "टेक्स्ट का आकार"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "साइट आपके लिखे को किसी पात्र की आवाज़ में कैसे बदलती है: क्या कहाँ चलता है, पंक्तियाँ कहाँ से आती हैं, और कोई ख़राब जवाब आपके देखने से पहले कैसे फेंक दिया जाता है।"
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "इसका ग्राफ़िक्स कार्ड बड़े मॉडलों की ज़रूरत से छोटे टुकड़ों में मेमोरी देता है।"
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "कम से कम एक टेक्स्ट चुनें।"
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "AI मॉडल इस कंप्यूटर के ग्राफ़िक्स कार्ड पर नहीं चल सका। अगर बहुत बड़ा चुना था, तो बड़ा चल सकता है। (%error%)"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "कोई जवाब नहीं"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "पात्र"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "आपके टेक्स्ट के %total% हिस्सों में से %n% वैसे ही रखे गए हैं जैसे आपने लिखे थे, क्योंकि किसी भी कोशिश ने उनका मतलब नहीं बचाया। दोबारा कोशिश करने के लिए बटन दबाएँ।"
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "इस बार AI ने कुछ नहीं लिखा। फिर से कोशिश करने के लिए बटन दबाएँ; अगर ऐसा बार-बार हो, तो छोटा मॉडल साइज़ मदद कर सकता है।"
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "AI मॉडल इस कंप्यूटर के ग्राफ़िक्स कार्ड पर नहीं चल सका। छोटा मॉडल आकार शायद चल जाए। (%error%)"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "तकनीकी आँकड़े"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "बड़ा करें"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "इसमें WebGPU नहीं है, जो डेस्कटॉप पर नए Chrome और Edge, और Safari 26 में होता है।"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "रोक दिया गया। अब तक पूरे हुए पात्र नीचे हैं।"
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "हो सकता है यह डिवाइस इस मॉडल को न चला पाए। इसे लगभग %gb% GB ग्राफ़िक्स मेमोरी चाहिए, और:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "कोई भाषा जुड़वाना चाहते हैं?"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "इसका ग्राफ़िक्स कार्ड सॉफ़्टवेयर से चलता है, जो इतने बड़े मॉडल के लिए बहुत धीमा है।"
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "इस बार AI ने कुछ नहीं लिखा। फिर से कोशिश करने के लिए बटन दबाएँ।"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone या iPad पर: शेयर करें दबाएँ, फिर होम स्क्रीन में जोड़ें।"
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "जैसा आपने लिखा था वैसा ही रखा है: इस बार AI इसे %name% के अंदाज़ में दोबारा नहीं लिख पाया।"
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "साइट यह बात किसी पात्र के मुँह में नहीं डालेगी। कोई और शब्द आज़माएँ।"
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "आपके पाठ के %total% हिस्सों में से %n% हिस्से छोड़ दिए गए, क्योंकि किसी कोशिश ने उन्हें %name% के शब्दों में नहीं कहा। फिर से कोशिश करने के लिए बटन दबाएँ।"
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

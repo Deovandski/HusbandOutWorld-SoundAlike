@@ -404,14 +404,21 @@ export function buildMessages(
   parts.push(
     'Rules for your answer:',
     '- The user sends a text. Say that same text the way this character would, as if it were their own words.',
-    '- Keep every main point of the text, including who did it and when. Do not add new facts, events or people.',
+    // Round fourteen (Deovandski, Dec 19, 2026): a character may sum the text up, if that's how they talk. A character
+    // with an accent still says every point in plain words, since the accent is what makes it theirs.
+    ...(voice.dialect
+      ? ['- Keep every main point of the text, including who did it and when. Do not add new facts, events or people.']
+      : [
+        '- Keep the main point of the text and every name in it. Do not add new facts, events or people.',
+        `- If ${voice.short} would say it in fewer words, sum it up the way ${voice.short} would. Never hand the text back as it was.`,
+      ]),
     '- Change the wording into the character\'s own words. Do not hand back the original sentences with a word added.',
     '- Statements stay statements. Do not turn them into questions, and do not add questions, replies or comments.',
     lang === 'en'
       ? '- Answer in English.'
       : `- Answer in the same language as the user's text (on this page, most likely ${languageName(lang)}).`,
     '- Answer with the rewritten line only: no quote marks, no name, no explanation.',
-    '- Keep it about as long as the original, never longer. Say each thing once: never repeat a sentence.',
+    '- Never make it longer than the original. Say each thing once: never repeat a sentence.',
     '- Speak as the writer of the text. Keep its point of view: "I" stays "I" and "we" stays "we". Do not answer the text or talk back to whoever wrote it.',
     '- Keep every token like [L1] exactly as it is, in the right place: each stands for a link.',
     '- Use only the people, places and things named in the text. Do not bring in anyone or anything else from the books.',
@@ -563,14 +570,8 @@ export function pickExamples(inputVec: ArrayLike<number>, lines: Line[], vecs: A
   return chosen;
 }
 
-/** The model sizes the page offers, smallest first. All are Qwen3.5 builds that WebLLM ships ready to run. */
-export const MODELS = { small: 'Qwen3.5-0.8B', standard: 'Qwen3.5-2B', large: 'Qwen3.5-4B' } as const;
-export type ModelSize = keyof typeof MODELS;
-
-/** WebLLM's id for a size: 16-bit maths where the graphics card supports it (smaller and faster), 32-bit otherwise. */
-export function modelId(size: ModelSize, shaderF16: boolean): string {
-  return `${MODELS[size]}-${shaderF16 ? 'q4f16_1' : 'q4f32_1'}-MLC`;
-}
+// The model sizes live in models.ts (small, so the page's hardware check can read them without this file).
+export { MODELS, DEFAULT_SIZE, modelId, graphicsGb, type ModelSize } from './models.ts';
 
 // ---- Keeping the answer to the reader's text -------------------------------------------------------------------------
 
@@ -1079,7 +1080,7 @@ const OPENER = /^([\p{L}'’]+(?:\s+[\p{L}'’]+)?),\s+(?=\S)/u;
 
 // ---- Round six (Deovandski, Dec 18, 2026: "Send all seven") ----------------------------------------------------------
 
-/** Below this closeness to the reader's sentence, the best try has lost its point and the sentence is kept as written. */
+/** Below this closeness to the reader's sentence, the best try has lost its point and the sentence is left out. */
 export const LOST_MIN = 0.3;
 
 /**
@@ -1762,7 +1763,7 @@ function strayBits(answer: string, input: string): string[] {
  */
 export function checkCard(
   answer: string, input: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en',
-  parts: { asWritten?: number; total?: number } = {}, names: string[] = keyNames(input),
+  parts: { leftOut?: number; total?: number } = {}, names: string[] = keyNames(input),
 ): Problem[] {
   const out: Problem[] = [];
   const add = (kind: string, detail: string) => out.push({ kind, detail });
@@ -1772,8 +1773,8 @@ export function checkCard(
   if (bits.length) add('stray bits', bits.join(' '));
   const said = answer.trim();
   if (!/[.!?…。！？"”’)\]]$/u.test(said)) add('unfinished', `ends with "${said.slice(-20)}"`);
-  if (parts.total && parts.asWritten && parts.asWritten * 2 > parts.total) {
-    add('kept as written', `${parts.asWritten} of ${parts.total} parts`);
+  if (parts.total && parts.leftOut && parts.leftOut * 2 > parts.total) {
+    add('left out', `${parts.leftOut} of ${parts.total} parts`);
   }
   const ratio = said.length / Math.max(1, input.trim().length);
   if (ratio > 2.5) add('too long', `${Math.round(ratio * 10) / 10} times your text`);

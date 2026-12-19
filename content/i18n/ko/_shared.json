@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> 제작. © 2026 Deovandski Skibinski Junior. 코드는 <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT 라이선스</a>를 따릅니다."
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "이 브라우저에서는 여기서 AI를 돌릴 수 없어요."
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "언어"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "완료: 초록 %pass%개, 노랑 %warn%개, 빨강 %fail%개. 불빛을 누르면 답을 볼 수 있고, 로그도 내려받을 수 있습니다."
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "브라우저에 따르면 이 기기의 메모리는 약 %ram% GB이고, 그래픽카드가 이를 함께 쓸 수도 있어요."
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "버튼을 누르면 이 페이지의 언어를 읽는 매칭 모델(약 120MB)이 이 브라우저로 다운로드돼요."
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "모델 크기"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "휴대폰과 태블릿에는 그만큼의 그래픽 메모리가 드물어서, 페이지가 멈추거나 다시 불러올 수 있어요."
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "글자 크기"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "사이트가 여러분이 입력한 글을 캐릭터의 목소리로 바꾸는 방법: 무엇이 어디서 실행되는지, 대사는 어디서 오는지, 나쁜 답이 여러분 눈에 띄기 전에 어떻게 버려지는지."
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "그래픽카드가 큰 모델이 쓰는 것보다 작은 덩어리로 메모리를 내줘요."
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "글을 하나 이상 골라 주세요."
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "이 컴퓨터의 그래픽카드에서 AI 모델을 돌리지 못했어요. 엑스트라 라지를 골랐다면 라지는 될 수도 있어요. (%error%)"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "답 없음"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "캐릭터"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "어떤 시도도 뜻을 지키지 못해서, 여러분의 글 %total%부분 중 %n%부분은 쓴 그대로 두었어요. 버튼을 눌러 다시 해 보세요."
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "이번에는 AI가 아무것도 쓰지 못했어요. 버튼을 다시 눌러 보세요. 계속 그러면 더 작은 모델 크기가 도움이 될 수 있어요."
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "AI 모델이 이 컴퓨터의 그래픽 카드에서 돌아가지 못했어요. 더 작은 모델 크기는 될 수도 있어요. (%error%)"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "전문가용 통계"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "크게 보기"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "WebGPU가 없어요. 최신 데스크톱 Chrome과 Edge, Safari 26에는 있어요."
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "멈췄어요. 지금까지 끝난 캐릭터는 아래에 있어요."
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "이 기기에서는 이 모델이 돌아가지 않을 수도 있어요. 그래픽 메모리가 약 %gb% GB 필요한데:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "추가하고 싶은 언어가 있나요?"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "그래픽카드가 소프트웨어로 돌아가서, 이 크기의 모델에는 너무 느려요."
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "이번에는 AI가 아무것도 쓰지 않았어요. 다시 하려면 버튼을 누르세요."
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone이나 iPad에서는: 공유를 누른 뒤 홈 화면에 추가."
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "쓴 그대로 두었어요: 이번에는 AI가 %name%의 말투로 다시 쓰지 못했어요."
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "이 사이트는 그 말을 캐릭터의 입에 담지 않아요. 다른 말로 해 보세요."
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "글의 %total% 부분 중 %n% 부분은 뺐어요. %name%의 말로 말한 시도가 없었기 때문이에요. 다시 하려면 버튼을 누르세요."
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

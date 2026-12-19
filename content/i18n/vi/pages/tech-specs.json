@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "Nó giữ cho trang tĩnh và miễn phí lưu trữ, và những gì bạn gõ vẫn riêng tư. Cái giá là một lần tải xuống và một trình duyệt mới."
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "vài GB cho mô hình Lớn"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "Mỗi mô hình chạy trong worker nền riêng, nên trang không bao giờ bị đơ khi nó đang suy nghĩ. Với Tất cả, mô hình nhỏ hơn chuẩn bị sẵn câu thoại của nhân vật tiếp theo trong khi mô hình AI viết cho nhân vật này. Bản thân mô hình AI chỉ viết cho một nhân vật mỗi lần: một bản sao thứ hai sẽ cần thêm 1 GB bộ nhớ đồ họa trở lên. Nhật ký dưới thanh tải hiển thị mỗi worker trong khung riêng của nó."
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "THÔNG SỐ 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "Trong tiếng Anh, một câu nói với bạn, có \"you\" hoặc \"your\", sẽ bị bỏ khi câu của bạn không nói với ai cả, nhưng \"you know\" và những cụm tương tự vẫn được giữ. Một lần thử chỉ toàn câu cảm thán, cho một câu có nội dung, sẽ không được dùng, và khi lần thử tốt nhất còn lại cách xa ý nghĩa câu của bạn, câu của bạn được giữ nguyên như bạn viết, để không mất ý nào. Những từ mà AI tách thành câu (\"From. That. a. new.\") được nối lại, một câu kéo dài lê thê bị cắt ở gần độ dài câu của bạn, còn câu cuối chưa xong, dấu gạch ngang lạc ở đầu và động từ không có ai làm chủ (\"is dead!\") sẽ bị bỏ."
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "Trong tiếng Anh, một câu nói với bạn, có \"you\" hoặc \"your\", sẽ bị bỏ khi câu của bạn không nói với ai cả, nhưng \"you know\" và những cụm tương tự vẫn được giữ. Một lần thử chỉ toàn câu cảm thán, cho một câu có nội dung, sẽ không được dùng. Những từ mà AI tách thành câu (\"From. That. a. new.\") được nối lại, một câu kéo dài lê thê bị cắt ở gần độ dài câu của bạn, còn câu cuối chưa xong, dấu gạch ngang lạc ở đầu và động từ không có ai làm chủ (\"is dead!\") sẽ bị bỏ."
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "lần giữ được nhiều nhất văn bản của bạn, kèm một ghi chú"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "khoảng 1 GB cho mô hình tiêu chuẩn"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "Ba lần thử, không lần nào đạt"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "Chỉ có mô hình Lớn và một mô hình lớn hơn, Rất lớn, vì các mô hình nhỏ hơn hay trả lại nguyên lời của bạn. Khi không lần thử nào nói một phần bằng lời của nhân vật, phần đó sẽ bị bỏ thay vì hiện ra như bạn đã viết, và thẻ sẽ ghi có bao nhiêu phần như vậy. AI cũng có thể tóm gọn một câu nếu nhân vật vốn nói như thế, miễn là giữ ý chính và mọi cái tên. Sinoi vẫn nói đủ mọi ý, vì chính giọng địa phương mới làm lời nói thành của anh ấy."
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "Bản sao các trang bạn đã ghé"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "Vòng sau một lần chép lại không cho AI thấy bản chép, vì mô hình nhỏ hay lặp lại những gì nó được cho xem. Nó hỏi lại, kèm danh sách những từ dài nhất của phần đó để nói theo cách khác, và AI chọn từ thoải mái hơn một chút. Một cái tên vẫn được tính ngay cả khi một phần bắt đầu bằng nó, như \"Harry\" trong một câu dài bị cắt sau dấu phẩy."
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM cung cấp sẵn để chạy, với ba kích thước: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Mô hình tiêu chuẩn hợp với hầu hết laptop vài năm gần đây."
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "so với câu thoại thật của họ"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM cung cấp sẵn để chạy. Trang này có hai cỡ, Qwen3.5-4B và Qwen3.5-9B: Lớn hợp với máy tính để bàn hoặc laptop có card đồ họa đời mới, còn Rất lớn bám giọng nhân vật sát hơn trên card mạnh."
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

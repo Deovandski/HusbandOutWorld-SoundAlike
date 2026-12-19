@@ -2,6 +2,13 @@
 // The words app.ts shows for "Try it" (TryIt.astro). Put it in Base's ui-strings slot: <TryItStrings slot="ui-strings" />.
 ---
 <!-- Words in %percent signs% are filled in by the script (app.ts): keep them unchanged in every translation. -->
+<span data-k="sa-hw-title">This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:</span>
+<span data-k="sa-hw-title-none">This browser can't run the AI here.</span>
+<span data-k="sa-hw-no-gpu">It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.</span>
+<span data-k="sa-hw-software-gpu">Its graphics card is run in software, which is far too slow for a model this size.</span>
+<span data-k="sa-hw-phone">Phones and tablets seldom have that much graphics memory, so the page may stop or reload.</span>
+<span data-k="sa-hw-memory">The browser says this device has about %ram% GB of memory, which its graphics card may share.</span>
+<span data-k="sa-hw-small-blocks">Its graphics card hands out memory in smaller blocks than big models use.</span>
 <span data-k="sa-no-gpu">This browser can't run the AI rewrite. It needs WebGPU, found in recent desktop Chrome and Edge, and Safari 26. Nothing was downloaded.</span>
 <span data-k="sa-consent-model">Pressing the button downloads the AI model into this browser. It needs about %gb% GB of graphics memory.</span>
 <span data-k="sa-consent-embed">Pressing the button downloads a small matching model (about 23 MB) into this browser.</span>
@@ -21,11 +28,10 @@
 <span data-k="sa-crude-3">Crude</span>
 <span data-k="sa-retrying">The first tries didn't sound right, so the AI is trying again…</span>
 <span data-k="sa-weak">This one may not sound much like the character. Press the button to try again.</span>
-<span data-k="sa-as-written">%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.</span>
+<span data-k="sa-left-out">%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.</span>
 <span data-k="sa-no-rewrite">The AI didn't manage a real rewrite this time. Press the button to try again.</span>
-<span data-k="sa-gpu-failed">The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)</span>
+<span data-k="sa-gpu-failed">The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)</span>
 <span data-k="sa-tag-ai">AI-written in the style of %name%. Not from the books.</span>
-<span data-k="sa-tag-kept">Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.</span>
 <span data-k="sa-tag-reply">An AI-written reply in the style of %name%. Not from the books.</span>
 <span data-k="sa-input-say">What should they say?</span>
 <span data-k="sa-input-reply">What do you say to them?</span>
@@ -35,4 +41,4 @@
 <span data-k="sa-all-step">%name%, %n% of %total%: %step%</span>
 <span data-k="sa-stopped">Stopped. The characters done so far are below.</span>
 <span data-k="sa-all-done">All %total% characters are done.</span>
-<span data-k="sa-nothing">The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.</span>
+<span data-k="sa-nothing">The AI didn't write anything this time. Press the button to try again.</span>

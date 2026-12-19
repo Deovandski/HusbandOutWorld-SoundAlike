@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "Ça garde le site statique et gratuit à héberger, et ce que tu écris reste privé. Le prix à payer, c’est un téléchargement unique et un navigateur récent."
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "quelques Go pour le modèle Grand"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "Chaque modèle tourne dans son propre worker en arrière-plan, pour que la page ne se fige jamais pendant qu’il réfléchit. Avec Tous, le plus petit modèle prépare les répliques du personnage suivant pendant que le modèle d’IA écrit pour celui-ci. Le modèle d’IA lui-même n’écrit que pour un personnage à la fois : une seconde copie demanderait encore 1 Go ou plus de mémoire graphique. Le journal sous la barre de chargement montre chaque worker dans son propre panneau."
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "SPEC 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "En anglais, une phrase qui s’adresse à toi, avec un « you » ou un « your », est retirée quand la tienne ne s’adresse à personne, mais « you know » et les tournures du même genre restent. Un essai fait seulement d’exclamations, pour une phrase qui a du contenu, n’est pas utilisé, et quand le meilleur essai restant est loin du sens de ta phrase, ta phrase est gardée telle que tu l’as écrite, pour qu’aucun point ne se perde. Les mots que l’IA a coupés en phrases (« From. That. a. new. ») sont recollés, une phrase qui s’éternise est coupée vers la longueur de la tienne, et une dernière phrase inachevée, un tiret égaré au début et un verbe sans personne pour faire l’action (« is dead! ») sont retirés."
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "En anglais, une phrase qui s’adresse à toi, avec un « you » ou un « your », est retirée quand la tienne ne s’adresse à personne, mais « you know » et les tournures du même genre restent. Un essai fait seulement d’exclamations, pour une phrase qui a du contenu, n’est pas utilisé. Les mots que l’IA a coupés en phrases (« From. That. a. new. ») sont recollés, une phrase qui s’éternise est coupée vers la longueur de la tienne, et une dernière phrase inachevée, un tiret égaré au début et un verbe sans personne pour faire l’action (« is dead! ») sont retirés."
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "celui qui garde le plus de ton texte, avec une note"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "environ 1 Go pour le modèle standard"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "Trois essais, aucun réussi"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "Seuls le modèle Grand et un plus grand, Très grand, sont proposés, car les plus petits te renvoyaient souvent tes propres mots. Quand aucun essai ne dit une partie avec les mots du personnage, cette partie est laissée de côté au lieu d’être montrée telle que tu l’as écrite, et la carte dit combien il y en a. L’IA peut aussi résumer une phrase quand c’est ainsi que parle le personnage, tant qu’elle garde l’idée et chaque nom. Sinoi dit toujours chaque idée, puisque c’est son accent qui la rend sienne."
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "Copies des pages que tu as visitées"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "Le tour qui suit une copie ne montre pas la copie à l'IA, car un petit modèle a tendance à répéter ce qu'on lui montre. Il redemande avec les mots les plus longs de la partie en liste, à dire autrement, et l'IA choisit ses mots un peu plus librement. Un nom compte même quand une partie commence par lui, comme « Harry » dans une longue phrase coupée après une virgule."
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM le fournit prêt à l’emploi, en trois tailles : Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Le modèle standard convient à la plupart des ordinateurs portables de ces dernières années."
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "comparé à ses vraies répliques"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM le fournit prêt à tourner. La page propose deux tailles, Qwen3.5-4B et Qwen3.5-9B : Grand convient à un ordinateur fixe ou portable avec une carte graphique récente, et Très grand suit la voix de plus près sur une carte puissante."
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

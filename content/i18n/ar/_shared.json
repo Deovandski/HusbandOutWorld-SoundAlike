@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "من صنع <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. الشيفرة بموجب <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">ترخيص MIT</a>."
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "لا يستطيع هذا المتصفح تشغيل الذكاء الاصطناعي هنا."
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "لغات"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "انتهى: %pass% أخضر، و%warn% أصفر، و%fail% أحمر. اضغط على ضوء لترى إجابته، أو نزّل السجل."
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "يقول المتصفح إن في هذا الجهاز نحو %ram% GB من الذاكرة، وقد تتشاركها معه بطاقة الرسوميات."
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "الضغط على الزر ينزّل نموذج مطابقة يقرأ لغة هذه الصفحة (نحو 120 ميغابايت) إلى هذا المتصفح."
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "أحجام للنموذج"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "نادرًا ما يكون في الهواتف والأجهزة اللوحية هذا القدر من ذاكرة الرسوميات، لذا قد تتوقف الصفحة أو يُعاد تحميلها."
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "حجم النص"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "كيف يحوّل الموقع ما تكتبه إلى صوت شخصية: ما الذي يعمل وأين، ومن أين تأتي الجمل، وكيف تُرمى الإجابة السيئة قبل أن تراها."
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "بطاقة الرسوميات فيه تعطي الذاكرة في كتل أصغر مما تستخدمه النماذج الكبيرة."
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "اختر نصًا واحدًا على الأقل."
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "لم يستطع نموذج الذكاء الاصطناعي العمل على بطاقة الرسوميات في هذا الحاسوب. إن كان «كبير جدًا» هو المختار، فقد يعمل «كبير». (%error%)"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "لا إجابة"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "شخصيات"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% من أجزاء نصك الـ %total% أُبقيت كما كتبتها، لأن أي محاولة لم تحافظ على معناها. اضغط الزر لتحاول مرة أخرى."
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "لم يكتب الذكاء الاصطناعي شيئًا هذه المرة. اضغط الزر لتحاول مرة أخرى؛ وإن تكرر ذلك، فقد يساعد حجم نموذج أصغر."
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "لم يستطع نموذج الذكاء الاصطناعي العمل على بطاقة الرسوميات في هذا الحاسوب. قد ينجح حجم نموذج أصغر. (%error%)"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "إحصاءات للمهووسين"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "تكبير"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "ليس فيه WebGPU، الموجود في Chrome وEdge الحديثين على الحاسوب وفي Safari 26."
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "توقّف. الشخصيات التي انتهت حتى الآن في الأسفل."
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "قد لا يستطيع هذا الجهاز تشغيل هذا النموذج. يحتاج إلى نحو %gb% GB من ذاكرة الرسوميات، و:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "هل تريد إضافة لغة؟"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "بطاقة الرسوميات فيه تعمل عبر البرمجيات، وهذا بطيء جدًا على نموذج بهذا الحجم."
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "لم يكتب الذكاء الاصطناعي شيئًا هذه المرة. اضغط الزر لتحاول مرة أخرى."
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "على iPhone أو iPad: اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية."
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "أُبقي كما كتبته: لم يتمكن الذكاء الاصطناعي هذه المرة من إعادة كتابته بأسلوب %name%."
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "لن يضع الموقع هذا على لسان شخصية. جرّب كلمات أخرى."
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "تُرك %n% من %total% أجزاء نصك، لأن أي محاولة لم تقلها بكلمات %name%. اضغط الزر لتحاول مرة أخرى."
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

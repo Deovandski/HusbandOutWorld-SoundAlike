@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">lesen MIT</a>."
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "Pelayar ini tidak dapat menjalankan AI di sini."
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "bahasa"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "Selesai: %pass% hijau, %warn% kuning dan %fail% merah. Tekan lampu untuk melihat jawapannya, atau muat turun log."
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "Pelayar mengatakan peranti ini ada kira-kira %ram% GB memori, yang mungkin dikongsi dengan kad grafiknya."
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "Menekan butang akan memuat turun model pemadanan yang membaca bahasa halaman ini (kira-kira 120 MB) ke dalam pelayar ini."
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "saiz model"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "Telefon dan tablet jarang ada memori grafik sebanyak itu, jadi halaman mungkin terhenti atau dimuat semula."
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Saiz teks"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "Cara laman ini menukar apa yang anda taip menjadi suara watak: apa yang berjalan di mana, dari mana ayat datang, dan bagaimana jawapan yang buruk dibuang sebelum anda melihatnya."
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "Kad grafiknya memberikan memori dalam blok yang lebih kecil daripada yang digunakan oleh model besar."
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "Tandakan sekurang-kurangnya satu teks."
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "Model AI tidak dapat berjalan pada kad grafik komputer ini. Jika Sangat besar dipilih, Besar mungkin boleh. (%error%)"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "Tiada jawapan"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "watak"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% daripada %total% bahagian teks anda dikekalkan seperti yang anda tulis, kerana tiada cubaan yang mengekalkan maksudnya. Tekan butang untuk mencuba lagi."
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "Kali ini AI tidak menulis apa-apa. Tekan butang untuk mencuba lagi; jika ia terus berlaku, saiz model yang lebih kecil mungkin membantu."
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "Model AI tidak dapat berjalan pada kad grafik komputer ini. Saiz model yang lebih kecil mungkin berfungsi. (%error%)"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistik untuk nerd"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Besarkan"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "Ia tiada WebGPU, yang ada pada Chrome dan Edge desktop terkini, dan Safari 26."
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "Dihentikan. Watak yang sudah selesai ada di bawah."
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "Peranti ini mungkin tidak dapat menjalankan model ini. Ia memerlukan kira-kira %gb% GB memori grafik, dan:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "Mahu bahasa lain ditambah?"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "Kad grafiknya dijalankan oleh perisian, dan itu terlalu perlahan untuk model sebesar ini."
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "AI tidak menulis apa-apa kali ini. Tekan butang untuk cuba lagi."
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Pada iPhone atau iPad: ketik Kongsi, kemudian Tambah ke Skrin Utama."
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "Dikekalkan seperti yang anda tulis: kali ini AI tidak dapat menulisnya semula dalam gaya %name%."
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "Laman ini tidak akan meletakkan kata-kata itu di mulut watak. Cuba perkataan lain."
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "%n% daripada %total% bahagian teks anda ditinggalkan, kerana tiada cubaan yang menyebutnya dengan kata-kata %name%. Tekan butang untuk cuba lagi."
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

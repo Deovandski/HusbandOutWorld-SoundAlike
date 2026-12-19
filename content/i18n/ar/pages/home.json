@@ -3,6 +3,10 @@
   "en": "Starts at the character's own level. Children can't go past Mild.",
   "t": "تبدأ من مستوى الشخصية نفسها. لا يمكن للأطفال تجاوز «خفيف»."
  },
+ "05128f46d8c8": {
+  "en": "Extra large",
+  "t": "كبير جدًا"
+ },
  "087fef29493b": {
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "أورورا امرأة أكبر سنًا خبرت أشياء كثيرة في الحياة لكنها ظلت إيجابية رغم كل شيء. إحدى تلك التجارب أجبرتها على أن تتخذ مملكة سانبي وطنًا بدلًا من ذلك."
@@ -43,10 +47,6 @@
   "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
   "t": "إيوري: شابة بشعر بنفسجي طويل وفستان أزرق بلا أكمام مع وشاح أصفر وجوارب صفراء."
  },
- "1744c59edc47": {
-  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
-  "t": "نموذج ذكاء اصطناعي يعمل على حاسوبك أنت هو من يعيد الصياغة. يحتاج إلى متصفح حديث يدعم WebGPU (Chrome أو Edge على الحاسوب، أو Safari 26) وإلى تنزيل لمرة واحدة بحجم 1 غيغابايت تقريبًا."
- },
  "185b9c0fd300": {
   "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
   "t": "مايارا: امرأة بذيل حصان داكن طويل وصدرية بنية فوق زي أزرق."
@@ -67,10 +67,6 @@
   "en": "What the matching model is doing",
   "t": "ما يفعله نموذج المطابقة"
  },
- "263024b5c777": {
-  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
-  "t": "النماذج الأكبر تتبع الصوت بشكل أفضل، لكن تنزيلها أكبر وتحتاج إلى بطاقة رسوميات أقوى. النموذج القياسي يناسب معظم الحواسيب المحمولة من السنوات القليلة الماضية."
- },
  "27c43321374a": {
   "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
   "t": "كان لدى غابيرو دائمًا حدسٌ بطاقة الروح وآلياتها الداخلية، لكن حياةً من القدرات المتفوقة انتهت بالتأثير في مهاراته الاجتماعية؛ فجعلته عالمًا سيئ السمعة يُصدر الأوراق البحثية كما لا يفعل أحد، لكن لا أحد يجرؤ الآن على الجلوس معه لمناقشة تفاصيلها الدقيقة على كأس."
@@ -82,6 +78,10 @@
  "293dd18fbd4f": {
   "en": "What the page is doing",
   "t": "ما تفعله الصفحة"
+ },
+ "2a1fea0e3177": {
+  "en": "Qwen3.5-4B. It needs about 3.8 GB of graphics memory, so it suits a desktop or laptop with a recent graphics card.",
+  "t": "Qwen3.5-4B. يحتاج إلى نحو 3.8 GB من ذاكرة الرسوميات، فهو يناسب حاسوبًا مكتبيًا أو محمولًا فيه بطاقة رسوميات حديثة."
  },
  "2b575961c488": {
   "en": "What the AI thought before answering",
@@ -127,6 +127,10 @@
   "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
   "t": "إيتاجيبا: رجل بشعر أزرق داكن في سترة زرقاء وصفراء بنقش حراشف ورداء أبيض."
  },
+ "517f2d8c3775": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of a few GB.",
+  "t": "يُعيد كتابةَ النص نموذجُ ذكاء اصطناعي يعمل على حاسوبك نفسه. يحتاج إلى متصفح حديث فيه WebGPU (‏Chrome أو Edge على الحاسوب، أو Safari 26) وإلى تنزيل لمرة واحدة بحجم بضعة GB."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "تبدو مايارا مطابقة لأختها التوأم ياكاميم، حتى في كلامها الفظ. بل تبدو أكثر فظاظة ووقاحة من ياكاميم بكثير."
@@ -163,10 +167,6 @@
   "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
   "t": "سينوي: رجل عجوز رمادي الشعر يحمل غليونًا، بصدرية وسروال أزرقين منقوشين."
  },
- "5fc81372c024": {
-  "en": "Large: for strong graphics cards, bigger download",
-  "t": "كبير: لبطاقات الرسوميات القوية، تنزيل أكبر"
- },
  "65b7f41b6d44": {
   "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
   "t": "هيرومي: محارب عملاق مفتول العضلات بدرع أخضر وأحمر بياقة من الفرو، يحمل رمحًا، وبجانبه درع ورمح بنصل منجلي."
@@ -178,6 +178,14 @@
  "6a72085653e4": {
   "en": "All",
   "t": "الكل"
+ },
+ "6eebf77b1ef3": {
+  "en": "Qwen3.5-9B. It follows the voice more closely, but needs about 6.3 GB of graphics memory and takes longer to download and to write. For strong graphics cards only.",
+  "t": "Qwen3.5-9B. يتبع صوت الشخصية عن قرب أكثر، لكنه يحتاج إلى نحو 6.3 GB من ذاكرة الرسوميات ويستغرق وقتًا أطول في التنزيل والكتابة. لبطاقات الرسوميات القوية فقط."
+ },
+ "738fd1d2452f": {
+  "en": "Large",
+  "t": "كبير"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -231,10 +239,6 @@
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
   "t": "طريقة العمل خطوة بخطوة موجودة في صفحة <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">المواصفات التقنية</a>."
  },
- "adcaf8a3d5ef": {
-  "en": "Small: for older or weaker graphics cards",
-  "t": "صغير: لبطاقات الرسوميات الأقدم أو الأضعف"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "ملاحظات المؤلف عن طريقة كلامها، وقواعد الأسلوب، ومستوى البذاءة، تمامًا كما تلقاها نموذج الذكاء الاصطناعي قبل نصك."
@@ -274,10 +278,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "نينا: فتاة صغيرة بشعر بلون الخزامى ورداء وردي بأكمام زرقاء."
- },
- "eea31c53b8af": {
-  "en": "Standard: about 1 GB download",
-  "t": "قياسي: تنزيل بحجم 1 غيغابايت تقريبًا"
  },
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",

@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "사이트를 정적으로, 무료로 호스팅할 수 있게 하고, 입력한 내용은 비공개로 남아요. 대가는 한 번의 다운로드와 최신 브라우저예요."
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "라지 모델은 몇 GB"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "모델마다 자기 백그라운드 워커에서 돌아가니까, 모델이 생각하는 동안에도 페이지가 멈추지 않아요. ‘전체’에서는 AI 모델이 이번 캐릭터의 글을 쓰는 동안 더 작은 모델이 다음 캐릭터의 대사를 미리 준비해요. AI 모델 자체는 한 번에 한 캐릭터만 써요: 두 번째 사본을 돌리려면 그래픽 메모리가 1GB 이상 더 필요하기 때문이에요. 로딩 바 아래의 로그는 워커마다 따로 칸을 나눠 보여 줘요."
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "사양 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "영어에서는 당신의 문장이 누구에게도 말을 걸지 않을 때, \"you\"나 \"your\"로 당신에게 말을 거는 문장은 빠집니다. 다만 \"you know\" 같은 말은 남습니다. 할 말이 담긴 문장인데 외침뿐인 시도는 쓰지 않고, 남은 가장 좋은 시도도 당신 문장의 뜻과 거리가 멀면 당신이 쓴 문장을 그대로 두기 때문에 어떤 요점도 사라지지 않습니다. AI가 문장으로 쪼갠 단어(\"From. That. a. new.\")는 다시 이어 붙이고, 길게 늘어지는 문장은 당신 문장 길이쯤에서 자릅니다. 끝나지 않은 마지막 문장, 맨 앞에 붙은 쓸데없는 대시, 하는 사람이 없는 동사(\"is dead!\")는 빠집니다."
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "영어에서는 당신의 문장이 누구에게도 말을 걸지 않을 때, \"you\"나 \"your\"로 당신에게 말을 거는 문장은 빠집니다. 다만 \"you know\" 같은 말은 남습니다. 할 말이 담긴 문장인데 외침뿐인 시도는 쓰지 않습니다. AI가 문장으로 쪼갠 단어(\"From. That. a. new.\")는 다시 이어 붙이고, 길게 늘어지는 문장은 당신 문장 길이쯤에서 자릅니다. 끝나지 않은 마지막 문장, 맨 앞에 붙은 쓸데없는 대시, 하는 사람이 없는 동사(\"is dead!\")는 빠집니다."
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "여러분의 글을 가장 많이 지킨 것, 메모와 함께"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "표준 모델은 약 1GB"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "세 번 시도, 통과 없음"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "라지 모델과 그보다 큰 엑스트라 라지만 고를 수 있어요. 더 작은 모델은 당신의 말을 그대로 돌려줄 때가 많았거든요. 캐릭터의 말로 어떤 부분을 말한 시도가 하나도 없으면, 그 부분은 당신이 쓴 그대로 보여 주지 않고 빼며, 몇 부분을 뺐는지 카드에 적어요. 캐릭터가 원래 그렇게 말한다면, 요점과 모든 이름을 지키는 한 AI가 문장을 짧게 줄여 말할 수도 있어요. 시노이는 여전히 모든 요점을 말해요. 그 말을 그의 것으로 만드는 건 사투리이기 때문이에요."
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "방문한 페이지의 사본"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "복사한 다음 라운드에서는 그 복사본을 AI에게 보여 주지 않아요. 작은 모델은 보여 준 것을 따라 하기 쉽기 때문이에요. 그 부분에서 가장 긴 단어들을 적어 다른 말로 해 달라고 다시 요청하고, AI는 단어를 조금 더 자유롭게 골라요. 어떤 부분이 이름으로 시작해도 그 이름은 셉니다. 긴 문장이 쉼표 뒤에서 잘렸을 때의 '해리'처럼요."
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM이 바로 실행할 수 있게 세 가지 크기로 제공해요: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. 표준 모델은 최근 몇 년 사이의 노트북 대부분에 맞아요."
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "실제 대사와 비교해서"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM이 바로 돌릴 수 있게 제공해요. 이 페이지는 Qwen3.5-4B와 Qwen3.5-9B 두 가지 크기를 제공해요. 라지는 최근 그래픽카드가 있는 데스크톱이나 노트북에 맞고, 엑스트라 라지는 강한 카드에서 말투를 더 잘 따라 해요."
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

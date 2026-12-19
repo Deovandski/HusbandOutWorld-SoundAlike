@@ -81,8 +81,8 @@ test('pickExamples takes the nearest lines, then tops up with the most typical o
 });
 
 test('modelId picks the 16-bit build only when the graphics card supports it', () => {
-  assert.equal(modelId('standard', true), 'Qwen3.5-2B-q4f16_1-MLC');
-  assert.equal(modelId('small', false), 'Qwen3.5-0.8B-q4f32_1-MLC');
+  assert.equal(modelId('large', true), 'Qwen3.5-4B-q4f16_1-MLC');
+  assert.equal(modelId('xl', false), 'Qwen3.5-9B-q4f32_1-MLC');
 });
 
 test('buildMessages adds the minor rule only for characters who are not adults', () => {

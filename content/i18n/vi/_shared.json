@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "Thực hiện bởi <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Mã nguồn theo <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">giấy phép MIT</a>."
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "Trình duyệt này không thể chạy AI ở đây."
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "ngôn ngữ"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "Xong: %pass% xanh lá, %warn% vàng và %fail% đỏ. Nhấn vào một đèn để xem câu trả lời, hoặc tải nhật ký xuống."
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "Trình duyệt cho biết thiết bị này có khoảng %ram% GB bộ nhớ, có thể dùng chung với card đồ họa."
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "Bấm nút sẽ tải một mô hình so khớp đọc được ngôn ngữ của trang này (khoảng 120 MB) vào trình duyệt này."
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "kích thước mô hình"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "Điện thoại và máy tính bảng hiếm khi có nhiều bộ nhớ đồ họa như vậy, nên trang có thể bị đứng hoặc tải lại."
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Cỡ chữ"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "Cách trang biến những gì bạn gõ thành giọng của một nhân vật: cái gì chạy ở đâu, câu thoại đến từ đâu, và một câu trả lời tệ bị loại bỏ thế nào trước khi bạn thấy."
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "Card đồ họa của nó cấp bộ nhớ theo từng khối nhỏ hơn mức các mô hình lớn cần."
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "Hãy chọn ít nhất một đoạn văn."
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "Mô hình AI không chạy được trên card đồ họa của máy tính này. Nếu bạn đã chọn Rất lớn, Lớn có thể chạy được. (%error%)"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "Không có câu trả lời"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "nhân vật"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% trong %total% phần của văn bản bạn được giữ nguyên như bạn viết, vì không lần thử nào giữ được ý của chúng. Bấm nút để thử lại."
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "Lần này AI không viết được gì. Bấm nút để thử lại; nếu chuyện này cứ lặp lại, một kích thước mô hình nhỏ hơn có thể giúp ích."
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "Mô hình AI không chạy được trên card đồ họa của máy tính này. Kích thước mô hình nhỏ hơn có thể chạy được. (%error%)"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Thống kê cho dân kỹ thuật"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Phóng to"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "Nó không có WebGPU, thứ mà Chrome và Edge đời mới trên máy tính, và Safari 26 đều có."
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "Đã dừng. Các nhân vật đã xong nằm bên dưới."
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "Thiết bị này có thể không chạy nổi mô hình này. Nó cần khoảng %gb% GB bộ nhớ đồ họa, và:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "Muốn thêm một ngôn ngữ?"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "Card đồ họa của nó chạy bằng phần mềm, quá chậm cho một mô hình cỡ này."
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "Lần này AI không viết gì cả. Nhấn nút để thử lại."
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Trên iPhone hoặc iPad: chạm Chia sẻ, rồi Thêm vào MH chính."
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "Giữ nguyên như bạn đã viết: lần này AI không viết lại được theo giọng của %name%."
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "Trang sẽ không đặt câu đó vào miệng nhân vật. Hãy thử từ khác."
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "%n% trong %total% phần văn bản của bạn đã bị bỏ, vì không lần thử nào nói chúng bằng lời của %name%. Nhấn nút để thử lại."
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

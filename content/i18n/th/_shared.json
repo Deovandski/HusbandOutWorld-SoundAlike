@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "สร้างโดย <a href=\"https://github.com/Deovandski\">Deovandski</a> © 2026 Deovandski Skibinski Junior โค้ดอยู่ภายใต้<a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">สัญญาอนุญาต MIT</a>"
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "เบราว์เซอร์นี้รัน AI ที่นี่ไม่ได้"
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "ภาษา"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "เสร็จแล้ว: เขียว %pass% เหลือง %warn% แดง %fail% กดที่ไฟเพื่อดูคำตอบ หรือดาวน์โหลดบันทึก"
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "เบราว์เซอร์บอกว่าอุปกรณ์นี้มีหน่วยความจำราว %ram% GB ซึ่งการ์ดจออาจใช้ร่วมกัน"
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "การกดปุ่มจะดาวน์โหลดโมเดลจับคู่ที่อ่านภาษาของหน้านี้ได้ (ประมาณ 120 MB) ลงในเบราว์เซอร์นี้"
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "ขนาดโมเดล"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "โทรศัพท์และแท็บเล็ตไม่ค่อยมีหน่วยความจำกราฟิกมากขนาดนั้น หน้าเว็บจึงอาจค้างหรือโหลดใหม่"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "ขนาดตัวอักษร"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "เว็บไซต์เปลี่ยนสิ่งที่คุณพิมพ์ให้เป็นน้ำเสียงของตัวละครอย่างไร: อะไรทำงานที่ไหน บทพูดมาจากไหน และคำตอบที่ไม่ดีถูกทิ้งไปอย่างไรก่อนที่คุณจะเห็น"
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "การ์ดจอแบ่งหน่วยความจำเป็นก้อนเล็กกว่าที่โมเดลใหญ่ใช้"
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "เลือกข้อความอย่างน้อยหนึ่งชิ้น"
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "โมเดล AI ทำงานบนการ์ดจอของคอมพิวเตอร์เครื่องนี้ไม่ได้ ถ้าเลือกใหญ่พิเศษไว้ ใหญ่อาจใช้ได้ (%error%)"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "ไม่มีคำตอบ"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "ตัวละคร"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "%n% จาก %total% ส่วนของข้อความคุณยังคงเป็นแบบที่คุณเขียน เพราะไม่มีแบบไหนรักษาความหมายไว้ได้ กดปุ่มเพื่อลองใหม่"
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "รอบนี้ AI ไม่ได้เขียนอะไรออกมาเลย กดปุ่มเพื่อลองอีกครั้ง ถ้ายังเป็นแบบนี้อยู่ ลองเลือกขนาดโมเดลที่เล็กลงอาจช่วยได้"
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "โมเดล AI รันบนการ์ดจอของคอมพิวเตอร์เครื่องนี้ไม่ได้ โมเดลขนาดเล็กกว่าอาจใช้ได้ (%error%)"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "สถิติสำหรับคนเนิร์ด"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "ขยาย"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "ไม่มี WebGPU ซึ่ง Chrome และ Edge รุ่นใหม่บนเดสก์ท็อป และ Safari 26 มี"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "หยุดแล้ว ตัวละครที่เสร็จแล้วอยู่ด้านล่าง"
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "อุปกรณ์นี้อาจรันโมเดลนี้ไม่ไหว โมเดลต้องใช้หน่วยความจำกราฟิกราว %gb% GB และ:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "อยากให้เพิ่มภาษาไหม?"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "การ์ดจอทำงานด้วยซอฟต์แวร์ ซึ่งช้าเกินไปสำหรับโมเดลขนาดนี้"
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "ครั้งนี้ AI ไม่ได้เขียนอะไรเลย กดปุ่มเพื่อลองอีกครั้ง"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "บน iPhone หรือ iPad: แตะแชร์ แล้วเพิ่มไปยังหน้าจอโฮม"
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "คงไว้ตามที่คุณเขียน: ครั้งนี้ AI เขียนใหม่ในสไตล์ของ %name% ไม่ได้"
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "เว็บไซต์นี้จะไม่ให้ตัวละครพูดแบบนั้น ลองใช้คำอื่นดู"
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "%n% จาก %total% ส่วนของข้อความคุณถูกตัดออก เพราะไม่มีครั้งไหนที่พูดส่วนนั้นด้วยคำของ %name% กดปุ่มเพื่อลองอีกครั้ง"
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

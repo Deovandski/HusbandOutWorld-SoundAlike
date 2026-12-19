@@ -82,7 +82,7 @@ test('Sinoi: only short words run together, not every word', () => {
 
 test('the model is told to keep to the text, bring in no one, and not mention a cut', () => {
   const sys = buildMessages(voiceOf('eiri'), [], PR, 1)[0].content;
-  assert.match(sys, /about as long as the original/);
+  assert.match(sys, /Never make it longer than the original/);
   assert.match(sys, /Use only the people, places and things named in the text/);
   assert.match(sys, /never say that it is cut off/);
 });

@@ -106,7 +106,7 @@ const stats = [
             title: 'Are the models already saved?',
             branches: [
               { label: 'Yes', steps: [{ title: 'Load them from this browser' }] },
-              { label: 'No', steps: [{ title: 'Ask first, then download once', text: 'about 1 GB for the standard model' }] },
+              { label: 'No', steps: [{ title: 'Ask first, then download once', text: 'a few GB for the Large model' }] },
             ],
           },
           { icon: '🔎', title: 'Find the closest real lines', text: "8 lines nearest your text, plus 6 typical ones", code: 'pickExamples()' },
@@ -223,8 +223,7 @@ const stats = [
       </p>
       <p>
         In English, a sentence that speaks to you, with a "you" or "your", goes when yours speaks to nobody, though "you know" and the like
-        stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's
-        meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences ("From. That. a. new.") are joined
+        stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences ("From. That. a. new.") are joined
         back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb
         with no one doing it ("is dead!") go.
       </p>
@@ -255,6 +254,12 @@ const stats = [
         The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the
         part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part
         starts with it, like "Harry" in a long sentence cut after a comma.
+      </p>
+      <p>
+        Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says
+        a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may
+        also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every
+        point, since his accent is what makes it his.
       </p>
       <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
@@ -346,8 +351,8 @@ const stats = [
         <dd>It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.</dd>
         <dt>Why Qwen3.5?</dt>
         <dd>
-          WebLLM ships it ready to run, in three sizes: {Object.values(MODELS).join(', ')}. The standard one suits most laptops from the last
-          few years.
+          WebLLM ships it ready to run. The page offers two sizes, {Object.values(MODELS).map((m) => m.name).join(' and ')}: Large suits a
+          desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.
         </dd>
         <dt>Why a second, smaller model?</dt>
         <dd>
