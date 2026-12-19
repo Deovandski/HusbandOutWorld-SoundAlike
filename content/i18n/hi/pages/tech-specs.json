@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "बड़े मॉडल एक बार में पूरा अनुच्छेद लिखते हैं, आसपास के अनुच्छेदों को देखते हुए, और कोई अनुच्छेद छोटे टुकड़ों में तभी लिखा जाता है जब किसी कोशिश ने उसे बनाए नहीं रखा। वे 40 तक असली पंक्तियाँ देखते हैं, हर एक के साथ किताब के उस दृश्य का थोड़ा हिस्सा जहाँ से वह आई है, और लेखक के नोट्स कि पात्र कैसे बर्ताव करता है। पात्र के अपने शब्दों वाला वाक्यांश अब इसलिए नहीं काटा जाता कि उसमें आपके शब्द कम हैं, और कोई नाम तभी बना रहना ज़रूरी है जब वह कहानी का हो, बड़े अक्षरों में हो या दो शब्दों का हो। जिस सारांश में \"नहीं\" छूट जाए, उसे एक बार देख लेना चाहिए; उसे उलट देना अब भी समस्या है। AI से आपके काल को बनाए रखने को भी कहा जाता है।"
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "अगला सवाल"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "अपने लिखे तक ही रहें"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "हर पात्र का एक आवाज़ कार्ड है: वे कैसे बात करते हैं, इस पर लेखक के अपने नोट्स, और प्रकाशित किताबों (आर्क 1, खंड 1 से 3) से उनकी असली पंक्तियों का एक सेट। जब आप \"कहें\" दबाते हैं, तो पेज आपके लिखे के सबसे क़रीब असली पंक्तियाँ ढूँढता है, उन्हें आपके कंप्यूटर पर चल रहे एक छोटे AI मॉडल को दिखाता है, और उससे आपका टेक्स्ट उसी तरह कहने को कहता है, एक बार में एक वाक्य, ताकि आपकी कही हर बात बनी रहे और कहानी गढ़ने की कोई गुंजाइश न रहे। सिर्फ़ वही पात्र दिए जाते हैं जिनकी किताबों से कम से कम 5 असली पंक्तियाँ हैं।"
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "सिनोई की पंक्तियाँ Sinoi the Fisherman गेम से भी आती हैं: मछली पकड़ते हुए और रास्ते में वह जो बड़बड़ाता है। Deovandski ने इन्हें जाँचकर कैनन के रूप में स्वीकार किया है। इन पर स्रोत के रूप में गेम लिखा है, और अनुवादित पेज पर ये गेम के अपने अनुवाद से आती हैं।"
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "हर पात्र का एक आवाज़ कार्ड है: वे कैसे बात करते हैं, इस पर लेखक के अपने नोट्स, और प्रकाशित किताबों (आर्क 1, खंड 1 से 3) से उनकी असली पंक्तियों का एक सेट। जब आप \"कहें\" दबाते हैं, तो पेज आपके लिखे के सबसे क़रीब असली पंक्तियाँ ढूँढता है, उन्हें आपके कंप्यूटर पर चल रहे एक AI मॉडल को दिखाता है, और उससे आपका टेक्स्ट उसी तरह कहने को कहता है, एक बार में एक अनुच्छेद। सिर्फ़ वही पात्र दिए जाते हैं जिनकी किताबों से कम से कम 5 असली पंक्तियाँ हैं।"
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "\"कहें\" को एक बार दबाना"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "दो वर्कर क्यों?"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "40 तक: आधी आपके टेक्स्ट के सबसे क़रीब, आधी सबसे आम"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "क्या यह आपके टेक्स्ट या किताब की किसी पंक्ति की नक़ल है?"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "आपके टेक्स्ट के सबसे क़रीब 8 पंक्तियाँ, और 6 आम पंक्तियाँ"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

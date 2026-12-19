@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "Die großen Modelle schreiben jeweils einen ganzen Absatz und sehen dabei die Absätze drumherum. Nur wenn kein Versuch einen Absatz behalten hat, wird er in kleineren Stücken geschrieben. Sie sehen bis zu 40 echte Sätze, jeder mit einem Stück der Szene aus den Büchern, aus der er stammt, und die Notizen des Autors dazu, wie die Figur handelt. Ein Satzteil in den eigenen Worten der Figur wird nicht mehr gekürzt, nur weil er wenige deiner Wörter hat, und ein Name muss nur bleiben, wenn er aus der Geschichte stammt, in Großbuchstaben steht oder aus zwei Wörtern besteht. Eine Zusammenfassung, die ein „nicht“ weglässt, ist einen Blick wert; eins umzudrehen bleibt ein Problem. Die KI soll außerdem deine Zeitform beibehalten."
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "Nächste Frage"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "Bei deinem Text bleiben"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Jede Figur hat eine Stimmkarte: die eigenen Notizen des Autors dazu, wie sie redet, plus eine Reihe ihrer echten Sätze aus den veröffentlichten Büchern (Arc 1, Bände 1 bis 3). Wenn du auf „Sag es“ drückst, sucht die Seite die echten Sätze, die deinem Text am nächsten sind, zeigt sie einem kleinen KI-Modell auf deinem Computer und bittet es, deinen Text so zu sagen, Satz für Satz, damit jeder deiner Punkte erhalten bleibt und kein Platz bleibt, eine Geschichte zu erfinden. Angeboten werden nur Figuren mit mindestens 5 echten Sätzen aus den Büchern."
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "Sinois Sätze kommen auch aus dem Spiel Sinoi the Fisherman: was er beim Angeln und unterwegs vor sich hin murmelt. Deovandski hat sie geprüft und erkennt sie als Kanon an. Sie sind mit dem Spiel als Quelle gekennzeichnet, und auf einer übersetzten Seite kommen sie aus der eigenen Übersetzung des Spiels."
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Jede Figur hat eine Stimmkarte: die eigenen Notizen des Autors dazu, wie sie redet, plus eine Reihe ihrer echten Sätze aus den veröffentlichten Büchern (Arc 1, Bände 1 bis 3). Wenn du auf „Sag es“ drückst, sucht die Seite die echten Sätze, die deinem Text am nächsten sind, zeigt sie einem KI-Modell auf deinem Computer und bittet es, deinen Text so zu sagen, Absatz für Absatz. Angeboten werden nur Figuren mit mindestens 5 echten Sätzen aus den Büchern."
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "Ein Druck auf „Sag es“"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Warum zwei Worker?"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "bis zu 40: die Hälfte am nächsten an deinem Text, die Hälfte typisch"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Kopiert er deinen Text oder einen Satz aus dem Buch?"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "8 Sätze, die deinem Text am nächsten sind, plus 6 typische"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

@@ -27,7 +27,7 @@ test('the game\'s lines are read once each, from both files', () => {
 test('a reviewed game line goes into the bank with the game as its source', () => {
   const game = gameLines(fakeGame());
   const h = hashOf('GOT’CHA’!');
-  assert.deepEqual(bankFor('sinoi', { [h]: '' }, [], game), [{ h, text: 'GOT’CHA’!', src: GAME_SOURCE, note: '' }]);
+  assert.deepEqual(bankFor('sinoi', { [h]: '' }, [], game), [{ h, text: 'GOT’CHA’!', src: GAME_SOURCE, note: '', scene: '' }]);
   assert.throws(() => bankFor('sinoi', { [h]: '' }, []), /--game/, 'without the game, the build says how to add it');
 });
 

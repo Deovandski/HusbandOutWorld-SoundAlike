@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "تكتب النماذج الكبيرة فقرة كاملة في كل مرة، وهي ترى الفقرات المحيطة بها، ولا تُكتب الفقرة في أجزاء أصغر إلا إذا لم تحفظها أي محاولة. وترى حتى 40 جملة حقيقية، مع كل واحدة لمحة من المشهد الذي جاءت منه في الكتب، وملاحظات المؤلف عن طريقة تصرّف الشخصية. ولم يعد يُحذف جزء الجملة الذي بكلمات الشخصية نفسها لأنه يشارك القليل من كلماتك، ولا يجب أن يبقى الاسم إلا إذا كان من القصة، أو مكتوبًا بأحرف كبيرة، أو من كلمتين. والملخص الذي يترك «لا» يستحق نظرة؛ أما قلبها فما زال مشكلة. ويُطلب من الذكاء الاصطناعي أيضًا أن يحافظ على زمن نصك."
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "السؤال التالي"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "الالتزام بنصك"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "لكل شخصية بطاقة صوت: ملاحظات المؤلف نفسه عن طريقة كلامها، إضافة إلى مجموعة من جملها الحقيقية من الكتب المنشورة (الجزء 1، المجلدات من 1 إلى 3). عندما تضغط «قُلها»، تجد الصفحة أقرب الجمل الحقيقية إلى ما كتبته، وتعرضها على نموذج ذكاء اصطناعي صغير يعمل على حاسوبك، وتطلب منه أن يقول نصك بتلك الطريقة، جملةً جملة، فتبقى كل نقطة ذكرتها ولا يبقى مجال لاختلاق قصة. لا تُعرض إلا الشخصيات التي لها 5 جمل حقيقية على الأقل من الكتب."
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "تأتي جمل سينوي أيضًا من لعبة «سينوي الصياد»: ما يتمتم به وهو يصطاد وفي الطريق. راجعها Deovandski ويقبلها جزءًا رسميًا من القصة. وهي موسومة بأن مصدرها اللعبة، وفي الصفحة المترجمة تأتي من ترجمة اللعبة نفسها."
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "لكل شخصية بطاقة صوت: ملاحظات المؤلف نفسه عن طريقة كلامها، إضافة إلى مجموعة من جملها الحقيقية من الكتب المنشورة (الجزء 1، المجلدات من 1 إلى 3). عندما تضغط «قُلها»، تجد الصفحة أقرب الجمل الحقيقية إلى ما كتبته، وتعرضها على نموذج ذكاء اصطناعي يعمل على حاسوبك، وتطلب منه أن يقول نصك بتلك الطريقة، فقرةً فقرة. لا تُعرض إلا الشخصيات التي لها 5 جمل حقيقية على الأقل من الكتب."
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "ضغطة واحدة على «قُلها»"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "لماذا عاملان؟"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "حتى 40: نصفها الأقرب إلى نصك، ونصفها المعتاد"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "هل تنسخ نصك أو جملة من كتاب؟"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "أقرب 8 جمل إلى نصك، إضافة إلى 6 جمل نموذجية"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",

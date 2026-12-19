@@ -67,6 +67,10 @@
   "en": "Transformers.js",
   "t": "Transformers.js"
  },
+ "2a3c432cd7c5": {
+  "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
+  "t": "I modelli Grande scrivono un paragrafo intero alla volta, vedendo i paragrafi intorno, e un paragrafo viene scritto in pezzi più piccoli solo quando nessun tentativo l'ha mantenuto. Vedono fino a 40 battute vere, ognuna con un pezzetto della scena dei libri da cui viene, e le note dell'autore su come agisce il personaggio. Una parte di frase con le parole del personaggio non viene più tagliata perché ha poche delle tue parole, e un nome deve restare solo quando è della storia, è in maiuscolo o è di due parole. Un riassunto che lascia fuori un \"no\" merita un'occhiata; capovolgerlo resta un problema. All'IA si chiede anche di mantenere il tuo tempo verbale."
+ },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "Domanda successiva"
@@ -102,10 +106,6 @@
  "3a9bcc5be21e": {
   "en": "Keep it to your text",
   "t": "Restare sul tuo testo"
- },
- "3adeae5bcd4d": {
-  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to a small AI model running on your computer, and asks it to say your text that way, one sentence at a time, so every point you made is kept and there's no room to make up a story. Only characters with at least 5 real lines from the books are offered.",
-  "t": "Ogni personaggio ha una scheda della voce: le note dell’autore su come parla, più una serie di sue battute vere dai libri pubblicati (Arc 1, volumi da 1 a 3). Quando premi “Dillo”, la pagina trova le battute vere più vicine a ciò che hai scritto, le mostra a un piccolo modello di IA che gira sul tuo computer e gli chiede di dire il tuo testo in quel modo, una frase alla volta, così ogni punto che hai espresso viene mantenuto e non c’è spazio per inventare una storia. Sono proposti solo i personaggi con almeno 5 battute vere dai libri."
  },
  "3b50aad9dd12": {
   "en": "GitHub Pages",
@@ -219,6 +219,10 @@
   "en": "Sinoi's lines also come from the game Sinoi the Fisherman: what he mumbles while he fishes and on the road. Deovandski reviewed them and accepts them as canon. They are marked with the game as their source, and on a translated page they come from the game's own translation.",
   "t": "Le battute di Sinoi vengono anche dal gioco Sinoi the Fisherman: ciò che borbotta mentre pesca e lungo la strada. Deovandski le ha riviste e le accetta come canone. Sono indicate con il gioco come fonte, e in una pagina tradotta vengono dalla traduzione del gioco stesso."
  },
+ "875c27cc5481": {
+  "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
+  "t": "Ogni personaggio ha una scheda della voce: le note dell’autore su come parla, più una serie di sue battute vere dai libri pubblicati (Arc 1, volumi da 1 a 3). Quando premi “Dillo”, la pagina trova le battute vere più vicine a ciò che hai scritto, le mostra a un modello di IA che gira sul tuo computer e gli chiede di dire il tuo testo in quel modo, un paragrafo alla volta. Sono proposti solo i personaggi con almeno 5 battute vere dai libri."
+ },
  "882951967da1": {
   "en": "One press of Say it",
   "t": "Una pressione su “Dillo”"
@@ -282,6 +286,10 @@
  "a19bc1f0183d": {
   "en": "Why two workers?",
   "t": "Perché due worker?"
+ },
+ "a2067a55e896": {
+  "en": "up to 40: half nearest your text, half typical",
+  "t": "fino a 40: metà le più vicine al tuo testo, metà tipiche"
  },
  "a23e24fe4670": {
   "en": "Load them from this browser",
@@ -350,10 +358,6 @@
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Copia il tuo testo o una battuta dei libri?"
- },
- "cb5bb2189c67": {
-  "en": "8 lines nearest your text, plus 6 typical ones",
-  "t": "le 8 battute più vicine al tuo testo, più 6 tipiche"
  },
  "cdd1ec4e8dc3": {
   "en": "Your line breaks stay in the answer, and a short line with no full stop, like a title, is kept as you wrote it. A very short bit, like \"No.\", is written together with the sentence before it. In English, a try is thrown out if it turns your yes or no around or turns your question into a statement. A sound said at the start of every part (\"Hmmm—\") is kept the first time only, and scraps of a character's book lines stuck inside a sentence go. A sentence needs at least a third of its main words from yours, unless it is still close to yours in meaning, and a sentence that is cut to length is cut where a new thought starts, so it never stops halfway.",
