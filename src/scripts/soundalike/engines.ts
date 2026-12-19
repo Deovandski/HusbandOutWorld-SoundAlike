@@ -72,26 +72,29 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
 /**
  * Asks the loaded model for `n` different answers to the chat's last message. With `thinking` (the Think-Alike
  * Experiment) Qwen3.5 writes its thinking between <think> tags before the answer; without it the tags come back empty.
+ * `temperature` is how freely it picks words (round thirteen: a little higher in the round that asks for other words).
  */
-export async function generate(messages: ChatMessage[], n = 3, maxTokens = 220, thinking = false, timeoutMs = 0): Promise<string[]> {
+export async function generate(
+  messages: ChatMessage[], n = 3, maxTokens = 220, thinking = false, timeoutMs = 0, temperature = 0.8,
+): Promise<string[]> {
   if (!engine) throw new Error('model not loaded');
   // Round twelve: past `timeoutMs` the model is stopped, and the tries come back as far as they got (WebLLM's interrupt
   // ends every try of the request). Eiri once took 38 minutes on one text.
   const running = engine;
   const timer = timeoutMs > 0 ? setTimeout(() => { void running.interruptGenerate(); }, timeoutMs) : undefined;
   try {
-    return await ask(messages, n, maxTokens, thinking);
+    return await ask(messages, n, maxTokens, thinking, temperature);
   } finally {
     if (timer !== undefined) clearTimeout(timer);
   }
 }
 
-async function ask(messages: ChatMessage[], n: number, maxTokens: number, thinking: boolean): Promise<string[]> {
+async function ask(messages: ChatMessage[], n: number, maxTokens: number, thinking: boolean, temperature: number): Promise<string[]> {
   if (!engine) throw new Error('model not loaded');
   const reply = await engine.chat.completions.create({
     messages,
     n,
-    temperature: 0.8,
+    temperature,
     top_p: 0.95,
     max_tokens: maxTokens,
     extra_body: { enable_thinking: thinking },

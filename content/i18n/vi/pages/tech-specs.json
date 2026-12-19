@@ -323,6 +323,10 @@
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "Trên trang đã dịch, các câu thoại đó đến từ bản dịch truyện sang ngôn ngữ đó của chính HusbandOutWorld. Mỗi câu được tìm trong đoạn văn đã dịch theo vị trí của nó giữa các trích dẫn ở đó. Khi đoạn văn có số trích dẫn khác, câu đó bị bỏ ra cho ngôn ngữ đó thay vì đoán. Nếu một nhân vật cuối cùng có ít hơn 5 câu đã dịch, các câu tiếng Anh sẽ được dùng."
  },
+ "b693d24b66a7": {
+  "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
+  "t": "Vòng sau một lần chép lại không cho AI thấy bản chép, vì mô hình nhỏ hay lặp lại những gì nó được cho xem. Nó hỏi lại, kèm danh sách những từ dài nhất của phần đó để nói theo cách khác, và AI chọn từ thoải mái hơn một chút. Một cái tên vẫn được tính ngay cả khi một phần bắt đầu bằng nó, như \"Harry\" trong một câu dài bị cắt sau dấu phẩy."
+ },
  "b7981ca447ce": {
   "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
   "t": "WebLLM cung cấp sẵn để chạy, với ba kích thước: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Mô hình tiêu chuẩn hợp với hầu hết laptop vài năm gần đây."

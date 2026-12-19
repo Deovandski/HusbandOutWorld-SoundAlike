@@ -323,6 +323,10 @@
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "Di halaman terjemahan, kalimat yang sama berasal dari terjemahan buku-buku itu ke bahasa tersebut yang dibuat HusbandOutWorld sendiri. Setiap kalimat dicari di paragraf terjemahan berdasarkan urutannya di antara kutipan di sana. Kalau jumlah kutipan di paragraf itu berbeda, kalimat itu ditinggalkan untuk bahasa tersebut, bukan ditebak. Kalau seorang tokoh akhirnya punya kurang dari 5 kalimat terjemahan, kalimat bahasa Inggrisnya yang dipakai."
  },
+ "b693d24b66a7": {
+  "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
+  "t": "Putaran setelah salinan tidak menunjukkan salinan itu kepada AI, karena model kecil cenderung mengulang apa yang ditunjukkan kepadanya. Putaran itu meminta lagi dengan daftar kata terpanjang dari bagian tersebut untuk diucapkan dengan cara lain, dan AI memilih katanya sedikit lebih bebas. Sebuah nama tetap dihitung walaupun sebuah bagian dimulai dengan nama itu, seperti \"Harry\" dalam kalimat panjang yang dipotong setelah koma."
+ },
  "b7981ca447ce": {
   "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
   "t": "WebLLM menyediakannya siap pakai, dalam tiga ukuran: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Yang standar cocok untuk kebanyakan laptop dari beberapa tahun terakhir."

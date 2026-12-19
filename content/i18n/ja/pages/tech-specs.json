@@ -323,6 +323,10 @@
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "翻訳されたページでは、同じセリフを、HusbandOutWorld 自身によるその言語への本の翻訳から取ります。それぞれのセリフは、翻訳された段落の中で、引用の並びの中での位置をもとに見つけます。段落の引用の数が違うときは、推測せずに、その言語ではそのセリフを外します。翻訳されたセリフが 5 つ未満になったキャラクターには、英語のセリフを使います。"
  },
+ "b693d24b66a7": {
+  "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
+  "t": "コピーの後のラウンドでは、そのコピーを AI に見せません。小さなモデルは見せられたものを繰り返しがちだからです。そのパートのいちばん長い単語を並べて別の言い方を頼み直し、AI は少し自由に言葉を選びます。パートが名前で始まっていても、その名前は数に入ります。たとえば、長い文が読点の後で切られたときの「ハリー」です。"
+ },
  "b7981ca447ce": {
   "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
   "t": "WebLLM がすぐ動く形で、3 つのサイズで提供しています：Qwen3.5-0.8B、Qwen3.5-2B、Qwen3.5-4B。標準のモデルなら、ここ数年のたいていのノートパソコンで動きます。"

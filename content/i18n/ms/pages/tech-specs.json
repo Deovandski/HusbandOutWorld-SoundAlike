@@ -323,6 +323,10 @@
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "Pada halaman terjemahan, ayat yang sama datang daripada terjemahan buku oleh HusbandOutWorld sendiri ke dalam bahasa itu. Setiap ayat ditemui dalam perenggan terjemahan mengikut kedudukannya antara petikan di situ. Apabila perenggan itu mempunyai bilangan petikan yang berbeza, ayat itu ditinggalkan untuk bahasa tersebut dan bukannya diteka. Jika watak akhirnya mempunyai kurang daripada 5 ayat terjemahan, ayat bahasa Inggeris digunakan."
  },
+ "b693d24b66a7": {
+  "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
+  "t": "Pusingan selepas salinan tidak menunjukkan salinan itu kepada AI, kerana model kecil cenderung mengulang apa yang ditunjukkan kepadanya. Ia meminta sekali lagi dengan senarai perkataan paling panjang dalam bahagian itu untuk disebut dengan cara lain, dan AI memilih perkataannya dengan lebih bebas sedikit. Sesuatu nama tetap dikira walaupun sesuatu bahagian bermula dengannya, seperti \"Harry\" dalam ayat panjang yang dipotong selepas koma."
+ },
  "b7981ca447ce": {
   "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
   "t": "WebLLM menyediakannya sedia untuk dijalankan, dalam tiga saiz: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Saiz standard sesuai untuk kebanyakan komputer riba dari beberapa tahun kebelakangan ini."
