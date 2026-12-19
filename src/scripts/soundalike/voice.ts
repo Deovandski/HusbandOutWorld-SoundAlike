@@ -1301,17 +1301,17 @@ export function keyNames(text: string): string[] {
 }
 
 /** How many of the reader's names a try left out (English only); a name of several words counts only in full. */
-export function lostNames(answer: string, piece: string, lang = 'en'): number {
+export function lostNames(answer: string, piece: string, lang = 'en', names: string[] = keyNames(piece)): number {
   if (lang !== 'en') return 0;
   const said = answer.toLowerCase();
-  return keyNames(piece).filter((n) => {
+  return names.filter((n) => {
     const words = n.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return !new RegExp(`(?<![\\p{L}])${words.join('\\s+')}`, 'u').test(said);
   }).length;
 }
 
 /** Round nine: a try that drops any of the reader's names (SABRE, Mentour Pilot) has lost a point. */
-export const dropsNames = (answer: string, piece: string, lang = 'en'): boolean => lostNames(answer, piece, lang) > 0;
+export const dropsNames = (answer: string, piece: string, lang = 'en', names?: string[]): boolean => lostNames(answer, piece, lang, names) > 0;
 
 /** The model refusing or saying the text isn't true, instead of rewriting it (Nina: "I am not permitted to invent"). */
 const REFUSAL = /\b(?:not (?:permitted|allowed|able) to|(?:i|we) (?:can(?:no|['’])t|cannot|am unable to|['’]m unable to|won['’]t) (?:help|do|write|rewrite|invent|make up|fabricate|provide|create|comply)|fabricat(?:e|ed|ing)|as an ai|language model|i['’]m sorry,? but|i apologi[sz]e)\b/i;
@@ -1725,14 +1725,16 @@ export function cleanTry(
  * Why a try that has been through `cleanTry` is never used, or '' when it may be. `raw` is the model's answer before
  * the checks (a refusal is read from it). These are the same reasons the page's voice-checks log shows.
  */
-export function rejectTry(kept: string, raw: string, piece: string, lang = 'en', reply = false, story = false): string {
+export function rejectTry(
+  kept: string, raw: string, piece: string, lang = 'en', reply = false, story = false, names: string[] = keyNames(piece),
+): string {
   if (refuses(raw, piece, lang)) return 'refuses instead of rewriting';
   if (repeatsAsk(raw)) return 'repeats the instructions';
   if (reply || !kept) return '';
   if (flipsSpeaker(kept, piece, lang)) return 'talks back to you';
   if (story && tellsAsI(kept, lang)) return 'tells your story as I';
   if (onlyOutcries(kept, piece)) return 'only outcries';
-  if (dropsNames(kept, piece, lang)) return `dropped ${lostNames(kept, piece, lang)} of your names`;
+  if (dropsNames(kept, piece, lang, names)) return `dropped ${lostNames(kept, piece, lang, names)} of your names`;
   if (flipsYesNo(kept, piece, lang)) return 'turns your yes or no around';
   return '';
 }
@@ -1760,7 +1762,7 @@ function strayBits(answer: string, input: string): string[] {
  */
 export function checkCard(
   answer: string, input: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en',
-  parts: { asWritten?: number; total?: number } = {},
+  parts: { asWritten?: number; total?: number } = {}, names: string[] = keyNames(input),
 ): Problem[] {
   const out: Problem[] = [];
   const add = (kind: string, detail: string) => out.push({ kind, detail });
@@ -1777,8 +1779,8 @@ export function checkCard(
   if (ratio > 2.5) add('too long', `${Math.round(ratio * 10) / 10} times your text`);
   if (ratio < 0.3) add('too short', `${Math.round(ratio * 100)}% of your text`);
   if (voice.dialect) return out;
-  const lost = lostNames(said, input, lang);
-  if (lost) add('lost names', `${lost} of ${keyNames(input).length}`);
+  const lost = lostNames(said, input, lang, names);
+  if (lost) add('lost names', `${lost} of ${names.length}`);
   if (flipsYesNo(said, input, lang)) add('yes or no', 'turns your yes or no around');
   if (flipsSpeaker(said, input, lang)) add('talks back', 'speaks to you instead of as you');
   const reader = sentences(said).filter((s) => talksToReader(s, input, lang));
@@ -1805,7 +1807,7 @@ export function calmStutter(text: string): string {
 }
 
 /** The words of round twelve's model instruction that ask again, and the labels around a part: never part of an answer. */
-const ASK_ECHO = /hands the text back almost word for word|own words, and keep every point|rewrite only this|just (?:before|after) it \(do not rewrite\)|rewrite this text:/i;
+const ASK_ECHO = /hands the text back almost word for word|own words, and keep every point|rewrite only this|just (?:before|after) it \(do not rewrite\)|rewrite this text:|do not hand the sentence back|use other words than/i;
 
 /** A try that hands back the page's own instruction to the model instead of a rewrite (four tries did in the smoke test). */
 export function repeatsAsk(raw: string): boolean {
@@ -1907,3 +1909,52 @@ export function voicedCopy(
 export function timeBudget(parts: number): number {
   return (90 + 30 * Math.max(1, parts)) * 1000;
 }
+
+// ---- Round thirteen (Deovandski, Dec 19, 2026: "Fix those two") ----------------------------------------------------
+
+/**
+ * The reader's names in one part: the ones `keyNames` finds in the part, and the names of the whole text that the part
+ * has with a capital. A part that starts with a name ("Harry chowed down…", cut from "…for him, Harry chowed down…")
+ * reads like any sentence with a capital first word, so on its own the name is missed and a try that drops it passes.
+ */
+export function namesFor(piece: string, text: string): string[] {
+  const out = keyNames(piece);
+  for (const n of keyNames(text)) {
+    if (out.includes(n)) continue;
+    const words = n.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${words.join('\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
+    if ([...piece.matchAll(re)].some((m) => /^\p{Lu}/u.test(m[0]))) out.push(n);
+  }
+  return out;
+}
+
+/** The longest words of a part (five letters or more) that aren't names or a "no", most three: the words to say otherwise. */
+export function wordsToAvoid(piece: string, max = 3): string[] {
+  const names = new Set(keyNames(piece).flatMap((n) => n.split(' ')));
+  const seen = new Set<string>();
+  const words = (piece.replace(QUOTED, ' ').match(/[\p{L}][\p{L}'’-]*/gu) ?? [])
+    .filter((w) => /^\p{Ll}/u.test(w))
+    .map((w) => w.toLowerCase())
+    .filter((w) => w.length >= 5 && !names.has(w) && !NO_WORD.test(w) && !w.includes("'") && !w.includes('’'))
+    .filter((w) => (seen.has(w) ? false : (seen.add(w), true)));
+  return words.sort((a, b) => b.length - a.length).slice(0, max);
+}
+
+/**
+ * Round thirteen: the round after a try that handed the reader's words back. Round nine showed the model that try and
+ * asked again, but the model mostly repeated what it was shown (in the Dec 19 smoke test, 2 of every 3 tries after
+ * that ask were copies, against 1 in 7 at first). So the model no longer sees the copy: the same ask comes again, with
+ * a line asking for other words than the part's longest ones.
+ */
+export function askInOtherWords(messages: ChatMessage[], piece: string, voice: Pick<Voice, 'short'>): ChatMessage[] {
+  const avoid = wordsToAvoid(piece);
+  const ask = `Say it the way ${voice.short} would, in ${voice.short}'s own words: do not hand the sentence back.`
+    + (avoid.length ? ` Use other words than ${avoid.map((w) => `"${w}"`).join(', ')}, and keep the meaning.` : '');
+  const out = messages.slice(0, -1);
+  const last = messages[messages.length - 1];
+  out.push({ ...last, content: `${last.content}\n\n${ask}` });
+  return out;
+}
+
+/** How free the model is to pick its words: a little freer in the round that asks for other words. */
+export const TEMPERATURE = { first: 0.8, otherWords: 1.0 } as const;

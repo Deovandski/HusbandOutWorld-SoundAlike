@@ -323,6 +323,10 @@
   "en": "On a translated page, the same lines come from HusbandOutWorld's own translation of the books into that language. Each line is found in the translated paragraph by its place among the quotes there. When the paragraph has a different number of quotes, the line is left out for that language rather than guessed. If a character ends up with fewer than 5 translated lines, the English ones are used.",
   "t": "في الصفحة المترجمة، تأتي الجمل نفسها من ترجمة HusbandOutWorld للكتب إلى تلك اللغة. تُحدَّد كل جملة في الفقرة المترجمة بموقعها بين الاقتباسات هناك. وإذا كان عدد الاقتباسات في الفقرة مختلفًا، تُستبعد الجملة في تلك اللغة بدل تخمينها. وإذا انتهى الأمر بشخصية لديها أقل من 5 جمل مترجمة، تُستخدم الجمل الإنجليزية."
  },
+ "b693d24b66a7": {
+  "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
+  "t": "الجولة التي تلي النسخ لا تُري الذكاء الاصطناعي النسخة، لأن النموذج الصغير يميل إلى تكرار ما يُعرض عليه. بل تطلب من جديد مع قائمة بأطول كلمات الجزء ليقولها بطريقة أخرى، ويختار الذكاء الاصطناعي كلماته بحرية أكبر قليلًا. ويُحسب الاسم حتى عندما يبدأ به جزء، مثل «هاري» في جملة طويلة قُطعت بعد فاصلة."
+ },
  "b7981ca447ce": {
   "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
   "t": "يوفّره WebLLM جاهزًا للتشغيل، بثلاثة أحجام: Qwen3.5-0.8B وQwen3.5-2B وQwen3.5-4B. النموذج القياسي يناسب معظم الحواسيب المحمولة من السنوات القليلة الماضية."

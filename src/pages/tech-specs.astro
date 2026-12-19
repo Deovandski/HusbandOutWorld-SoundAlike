@@ -252,6 +252,11 @@ const stats = [
         letters ("A B R E") and empty brackets are cleaned up. Sinoi's catchphrase is always a sentence of its own.
       </p>
       <p>
+        The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the
+        part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part
+        starts with it, like "Harry" in a long sentence cut after a comma.
+      </p>
+      <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
         can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the
         translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies
