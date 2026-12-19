@@ -1,19 +1,95 @@
 ---
-// The model size picker (app.ts reads #sa-size). On the home page it's part of "Try it"; the Smoke test tab shows it
-// with its own controls, above the lights. One per page.
+// The model size switch (app.ts reads the picked option in #sa-size). On the home page it's part of "Try it"; the Smoke
+// test tab shows it with its own controls, above the lights. One per page.
+// Round fourteen (Deovandski, Dec 19, 2026): only Large and a bigger one are offered, and a warning shows when this
+// device may not run the one picked. The sizes and graphics memory come from models.ts.
+import PillSwitch from './reusable/PillSwitch.astro';
+import { MODELS, DEFAULT_SIZE, graphicsGb, type ModelSize } from '../scripts/soundalike/models';
+const sizes = Object.keys(MODELS) as ModelSize[];
+const labels: Record<ModelSize, string> = { large: 'Large', xl: 'Extra large' };
 ---
 <div class="sa-advanced">
-  <label for="sa-size" class="sa-size-label">Model size</label>
-  <p class="lede">Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.</p>
-  <select id="sa-size">
-    <option value="small">Small: for older or weaker graphics cards</option>
-    <option value="standard" selected>Standard: about 1 GB download</option>
-    <option value="large">Large: for strong graphics cards, bigger download</option>
-  </select>
+  <p class="sa-size-label" id="sa-size-label">Model size</p>
+  <div id="sa-size" class="sa-size" data-default={DEFAULT_SIZE}>
+    <PillSwitch
+      label="Model size"
+      selected={sizes.indexOf(DEFAULT_SIZE)}
+      options={sizes.map((s) => ({ id: `sa-size-${s}`, controls: `sa-size-${s}-about`, label: labels[s] }))}
+    />
+  </div>
+  <p id="sa-size-large-about" class="lede sa-size-about" role="tabpanel" aria-labelledby="sa-size-large" hidden={DEFAULT_SIZE !== 'large'}>
+    {MODELS.large.name}. It needs about {graphicsGb('large')} GB of graphics memory, so it suits a desktop or laptop with a
+    recent graphics card.
+  </p>
+  <p id="sa-size-xl-about" class="lede sa-size-about" role="tabpanel" aria-labelledby="sa-size-xl" hidden={DEFAULT_SIZE !== 'xl'}>
+    {MODELS.xl.name}. It follows the voice more closely, but needs about {graphicsGb('xl')} GB of graphics memory and takes
+    longer to download and to write. For strong graphics cards only.
+  </p>
+  <div id="sa-hw" class="sa-hw" role="status" hidden>
+    <p class="sa-hw__title" data-hw-title></p>
+    <ul data-hw-list></ul>
+  </div>
 </div>
 
 <style>
   .sa-advanced { margin-bottom: 18px; }
-  .sa-size-label { display: block; font-weight: 600; margin-bottom: 4px; }
-  .sa-advanced select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); max-width: 100%; }
+  .sa-size-label { font-weight: 600; margin: 0 0 6px; }
+  .sa-size {
+    --switch-accent: var(--accent);
+    --switch-surface: var(--paper-2);
+    --switch-text: var(--ink);
+    --switch-text-hover: var(--ink);
+    --switch-on-text: var(--on-accent, #fff);
+    --switch-size: calc(15px * var(--scale, 1));
+  }
+  .sa-size :global(.pill-switch) { margin: 0 0 8px; }
+  .sa-size-about { margin: 0 0 8px; }
+  .sa-hw {
+    border: 2px solid var(--accent-2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  }
+  .sa-hw__title { font-weight: 700; margin: 0 0 4px; }
+  .sa-hw__title::before { content: '⚠ '; }
+  .sa-hw ul { margin: 0; padding-inline-start: 1.2em; }
 </style>
+
+<script>
+  // Round fourteen: a warning when this device may not run the size picked. It only asks the browser about the
+  // graphics card (no download), and says nothing when it finds nothing.
+  import { t } from '../scripts/i18n';
+  import { deviceInfo } from '../scripts/soundalike/gpu';
+  import { concerns } from '../scripts/soundalike/hardware';
+  import { graphicsGb, MODELS, type ModelSize } from '../scripts/soundalike/models';
+
+  const box = document.getElementById('sa-hw');
+  const root = document.getElementById('sa-size');
+  if (box && root) {
+    const title = box.querySelector<HTMLElement>('[data-hw-title]')!;
+    const list = box.querySelector<HTMLElement>('[data-hw-list]')!;
+    const fill = (s: string, v: Record<string, string>) => s.replace(/%(\w+)%/g, (m, k: string) => v[k] ?? m);
+    const picked = (): ModelSize => {
+      const id = root.querySelector('[role="tab"][aria-selected="true"]')?.id ?? '';
+      const size = id.replace('sa-size-', '');
+      return (size in MODELS ? size : root.dataset.default) as ModelSize;
+    };
+    void deviceInfo().then((device) => {
+      const show = () => {
+        const size = picked();
+        const found = concerns(device, size);
+        box.hidden = found.length === 0;
+        if (box.hidden) return;
+        const v = { gb: String(graphicsGb(size, device.shaderF16)), ram: String(device.deviceMemory ?? '') };
+        title.textContent = fill(t(found[0] === 'no-gpu' ? 'sa-hw-title-none' : 'sa-hw-title'), v);
+        list.replaceChildren(...found.map((c) => {
+          const li = document.createElement('li');
+          li.textContent = fill(t(`sa-hw-${c}`), v);
+          return li;
+        }));
+      };
+      show();
+      root.addEventListener('switch:change', show);
+    });
+  }
+</script>

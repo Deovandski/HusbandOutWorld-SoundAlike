@@ -173,7 +173,7 @@ function facts(r: SmokeResult): string {
   const out = [`light: ${r.light}`];
   out.push(r.problems.length ? `flagged: ${r.problems.map((p) => `${p.kind}${p.detail ? ` (${p.detail})` : ''}`).join('; ')}` : 'flagged: nothing');
   out.push(`meaning ${two(d.meaning)} · voice ${two(d.voice)}${d.needs != null ? ` (needs ${two(d.needs)})` : ''}`);
-  if (r.parts) out.push(`parts kept as written: ${r.parts.asWritten} of ${r.parts.total}`);
+  if (r.parts) out.push(`parts left out: ${r.parts.leftOut} of ${r.parts.total}`);
   if (d.secondGo) out.push('second go: yes, with lines picked for how the character sounds');
   if (d.like) out.push(`sounds most like (${two(d.like.score)}, ${d.like.src}): ${d.like.text}`);
   if (d.plain) out.push(`before the accent: ${d.plain}`);

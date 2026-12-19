@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "ทำให้เว็บไซต์เป็นแบบสแตติกและโฮสต์ได้ฟรี และสิ่งที่คุณพิมพ์ก็เป็นความลับ ราคาที่ต้องจ่ายคือการดาวน์โหลดครั้งเดียวและเบราว์เซอร์รุ่นใหม่"
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "หลาย GB สำหรับโมเดลขนาดใหญ่"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "แต่ละโมเดลทำงานในเวิร์กเกอร์เบื้องหลังของตัวเอง หน้าเว็บจึงไม่ค้างระหว่างที่มันคิด เมื่อเลือกทั้งหมด โมเดลตัวเล็กกว่าจะเตรียมบทพูดของตัวละครถัดไปไว้ ระหว่างที่โมเดล AI เขียนให้ตัวละครนี้ ตัวโมเดล AI เองเขียนให้ทีละตัวละคร: สำเนาที่สองจะต้องใช้หน่วยความจำการ์ดจอเพิ่มอีก 1 GB ขึ้นไป บันทึกใต้แถบการโหลดแสดงแต่ละเวิร์กเกอร์ในช่องของตัวเอง"
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "สเปก 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "ในภาษาอังกฤษ ประโยคที่พูดกับคุณ โดยมีคำว่า \"you\" หรือ \"your\" จะถูกตัดออกเมื่อประโยคของคุณไม่ได้พูดกับใคร แต่ \"you know\" และคำทำนองนี้ยังอยู่ ครั้งที่ลองที่มีแต่คำอุทาน ทั้งที่ประโยคของคุณมีเนื้อหา จะไม่ถูกใช้ และเมื่อครั้งที่ลองที่ดีที่สุดที่เหลืออยู่ห่างไกลจากความหมายของประโยคคุณ ประโยคของคุณจะคงไว้ตามที่คุณเขียน เพื่อไม่ให้ประเด็นไหนหายไป คำที่ AI แยกออกเป็นประโยค (\"From. That. a. new.\") จะถูกต่อกลับ ประโยคที่ยาวยืดเยื้อจะถูกตัดที่ความยาวใกล้ ๆ กับประโยคของคุณ และประโยคสุดท้ายที่ยังไม่จบ ขีดที่หลงอยู่ตอนต้น และกริยาที่ไม่มีใครเป็นผู้ทำ (\"is dead!\") จะถูกตัดออก"
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "ในภาษาอังกฤษ ประโยคที่พูดกับคุณ โดยมีคำว่า \"you\" หรือ \"your\" จะถูกตัดออกเมื่อประโยคของคุณไม่ได้พูดกับใคร แต่ \"you know\" และคำทำนองนี้ยังอยู่ ครั้งที่ลองที่มีแต่คำอุทาน ทั้งที่ประโยคของคุณมีเนื้อหา จะไม่ถูกใช้ คำที่ AI แยกออกเป็นประโยค (\"From. That. a. new.\") จะถูกต่อกลับ ประโยคที่ยาวยืดเยื้อจะถูกตัดที่ความยาวใกล้ ๆ กับประโยคของคุณ และประโยคสุดท้ายที่ยังไม่จบ ขีดที่หลงอยู่ตอนต้น และกริยาที่ไม่มีใครเป็นผู้ทำ (\"is dead!\") จะถูกตัดออก"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "แบบที่รักษาข้อความของคุณไว้ได้มากที่สุด พร้อมหมายเหตุ"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "ประมาณ 1 GB สำหรับโมเดลมาตรฐาน"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "สามแบบ ไม่ผ่านสักแบบ"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "มีให้เลือกแค่โมเดลขนาดใหญ่และโมเดลที่ใหญ่กว่า คือใหญ่พิเศษ เพราะโมเดลที่เล็กกว่ามักส่งคำของคุณกลับมาตรง ๆ เมื่อไม่มีครั้งไหนที่พูดส่วนหนึ่งด้วยคำของตัวละคร ส่วนนั้นจะถูกตัดออกแทนที่จะแสดงตามที่คุณเขียน และการ์ดจะบอกว่ามีกี่ส่วน AI ยังสรุปประโยคให้สั้นลงได้ถ้าตัวละครพูดแบบนั้น ตราบใดที่ยังเก็บใจความและทุกชื่อไว้ ซีนอยยังพูดครบทุกประเด็นเหมือนเดิม เพราะสำเนียงของเขาคือสิ่งที่ทำให้มันเป็นคำพูดของเขา"
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "สำเนาของหน้าที่คุณเคยเข้าชม"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "รอบที่ตามหลังการลอกจะไม่ให้ AI เห็นข้อความที่ลอกมา เพราะโมเดลเล็กมักจะพูดซ้ำสิ่งที่มันเห็น แต่จะถามใหม่พร้อมรายการคำที่ยาวที่สุดในส่วนนั้นให้พูดด้วยคำอื่น และ AI จะเลือกคำได้อิสระขึ้นอีกนิด ชื่อยังนับอยู่แม้ส่วนนั้นจะขึ้นต้นด้วยชื่อ เช่น \"แฮร์รี\" ในประโยคยาวที่ถูกตัดหลังเครื่องหมายจุลภาค"
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM มีให้พร้อมใช้ในสามขนาด: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B ขนาดมาตรฐานเหมาะกับแล็ปท็อปส่วนใหญ่จากไม่กี่ปีที่ผ่านมา"
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "เทียบกับบทพูดจริงของพวกเขา"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM มีให้พร้อมรัน หน้านี้มีสองขนาด คือ Qwen3.5-4B และ Qwen3.5-9B: ใหญ่เหมาะกับคอมพิวเตอร์ตั้งโต๊ะหรือแล็ปท็อปที่มีการ์ดจอรุ่นใหม่ ส่วนใหญ่พิเศษเลียนน้ำเสียงได้ใกล้กว่าบนการ์ดแรง ๆ"
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

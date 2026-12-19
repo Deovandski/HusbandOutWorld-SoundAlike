@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "这样网站可以保持静态、免费托管，你输入的内容也能保持私密。代价是一次性下载和一个新版浏览器。"
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "大模型需要几 GB"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "每个模型都在各自的后台线程里运行，所以它思考时页面永远不会卡住。选择“全部”时，较小的模型会在 AI 模型为当前角色写作的同时，准备好下一个角色的台词。AI 模型本身一次只为一个角色写作：再开一份副本需要额外 1 GB 或更多显存。加载进度条下方的日志会把每个后台线程显示在各自的窗格里。"
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "规格 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "在英文中，如果你的句子不是在对谁说话，那么对你说话、带有“you”或“your”的句子会被删掉，不过“you know”之类的会保留。如果你的句子里有要点，而一次尝试只有感叹，这次尝试就不会被采用；如果剩下最好的尝试离你句子的意思很远，就保留你写的原句，这样不会丢掉任何要点。AI 拆成句子的词（“From. That. a. new.”）会被重新接起来，拖得太长的句子会在接近你句子长度的地方截断，没写完的最后一句、开头多出来的破折号，以及没有主语的动词（“is dead!”）都会被删掉。"
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "在英文中，如果你的句子不是在对谁说话，那么对你说话、带有“you”或“your”的句子会被删掉，不过“you know”之类的会保留。如果你的句子里有要点，而一次尝试只有感叹，这次尝试就不会被采用。AI 拆成句子的词（“From. That. a. new.”）会被重新接起来，拖得太长的句子会在接近你句子长度的地方截断，没写完的最后一句、开头多出来的破折号，以及没有主语的动词（“is dead!”）都会被删掉。"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "保留你文字最多的那一个，并附注说明"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "标准模型约 1 GB"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "三次尝试，都没通过"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "现在只提供大模型和更大的超大模型，因为较小的模型常常把你的话原样还回来。如果没有一次尝试能用角色的话说出某一部分，这部分就会被略去，而不是按你写的样子显示，卡片上会写明略去了几部分。如果角色本来就这样说话，AI 也可以把一句话概括得更短，只要保留要点和每个名字。西诺伊仍然会说出每个要点，因为让这些话成为他的话的是他的口音。"
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "你访问过的页面副本"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "复制之后的那一轮不会把复制的内容给 AI 看，因为小模型往往会重复它看到的东西。它会重新提问，列出这一部分里最长的几个词，请 AI 换个说法，而且 AI 选词会稍微更自由一些。即使某一部分以名字开头，这个名字也算数，比如一个长句在逗号后被切开时的“哈利”。"
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM 提供了现成可运行的版本，共三种大小：Qwen3.5-0.8B、Qwen3.5-2B、Qwen3.5-4B。标准模型适合近几年的大多数笔记本电脑。"
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "与他们的真实台词比较"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM 提供了可以直接运行的版本。本页提供两种大小，Qwen3.5-4B 和 Qwen3.5-9B：大适合配有较新显卡的台式机或笔记本电脑，超大在强劲的显卡上更贴近角色的语气。"
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

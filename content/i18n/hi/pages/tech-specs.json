@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "इससे साइट स्टैटिक और होस्ट करने में मुफ़्त रहती है, और आप जो लिखते हैं वह निजी रहता है। इसकी क़ीमत है एक बार का डाउनलोड और एक नया ब्राउज़र।"
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "बड़े मॉडल के लिए कुछ GB"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "हर मॉडल अपने अलग बैकग्राउंड वर्कर में चलता है, इसलिए सोचते समय पेज कभी अटकता नहीं। सभी चुनने पर, छोटा मॉडल अगले पात्र की पंक्तियाँ तैयार करता है, जबकि AI मॉडल इस पात्र के लिए लिखता है। AI मॉडल ख़ुद एक बार में एक ही पात्र के लिए लिखता है: दूसरी कॉपी के लिए 1 GB या उससे ज़्यादा ग्राफ़िक्स मेमोरी और चाहिए होगी। लोडिंग बार के नीचे का लॉग हर वर्कर को उसके अपने पैन में दिखाता है।"
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "स्पेक 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "अंग्रेज़ी में, जो वाक्य \"you\" या \"your\" के साथ आपसे बात करता है, वह हटा दिया जाता है जब आपका वाक्य किसी से बात नहीं करता, हालाँकि \"you know\" जैसे शब्द बने रहते हैं। जिस वाक्य में कोई बात कही गई हो, उसके लिए ऐसी कोशिश नहीं ली जाती जिसमें सिर्फ़ उद्गार हों, और जब बची हुई सबसे अच्छी कोशिश आपके वाक्य के अर्थ से बहुत दूर हो, तो आपका वाक्य वैसा ही रखा जाता है जैसा आपने लिखा, ताकि कोई बात न छूटे। जिन शब्दों को AI ने वाक्यों में तोड़ दिया (\"From. That. a. new.\") उन्हें फिर से जोड़ा जाता है, लंबा खिंचता वाक्य आपके वाक्य की लंबाई के आसपास काट दिया जाता है, और अधूरा आख़िरी वाक्य, शुरुआत में भटका हुआ डैश और ऐसी क्रिया जिसे करने वाला कोई न हो (\"is dead!\"), हटा दिए जाते हैं।"
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "अंग्रेज़ी में, जो वाक्य \"you\" या \"your\" के साथ आपसे बात करता है, वह हटा दिया जाता है जब आपका वाक्य किसी से बात नहीं करता, हालाँकि \"you know\" जैसे शब्द बने रहते हैं। जिस वाक्य में कोई बात कही गई हो, उसके लिए ऐसी कोशिश नहीं ली जाती जिसमें सिर्फ़ उद्गार हों। जिन शब्दों को AI ने वाक्यों में तोड़ दिया (\"From. That. a. new.\") उन्हें फिर से जोड़ा जाता है, लंबा खिंचता वाक्य आपके वाक्य की लंबाई के आसपास काट दिया जाता है, और अधूरा आख़िरी वाक्य, शुरुआत में भटका हुआ डैश और ऐसी क्रिया जिसे करने वाला कोई न हो (\"is dead!\"), हटा दिए जाते हैं।"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "वह जो आपके टेक्स्ट का सबसे ज़्यादा हिस्सा रखती है, एक नोट के साथ"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "स्टैंडर्ड मॉडल के लिए लगभग 1 GB"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "तीन कोशिशें, कोई पास नहीं"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "सिर्फ़ बड़ा मॉडल और उससे बड़ा, बहुत बड़ा, दिए जाते हैं, क्योंकि छोटे मॉडल अक्सर आपके ही शब्द लौटा देते थे। जब कोई कोशिश किसी हिस्से को किरदार के शब्दों में नहीं कहती, तो वह हिस्सा आपके लिखे रूप में दिखाने के बजाय छोड़ दिया जाता है, और कार्ड बताता है कि ऐसे कितने हिस्से थे। अगर किरदार ऐसे ही बोलता है, तो AI किसी वाक्य को छोटा करके भी कह सकता है, बशर्ते मुख्य बात और हर नाम बना रहे। सिनोई अब भी हर बात कहता है, क्योंकि उसकी बोली ही उसे उसका बनाती है।"
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "आपके देखे पेजों की कॉपियाँ"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "कॉपी के बाद वाले दौर में AI को वह कॉपी नहीं दिखाई जाती, क्योंकि छोटा मॉडल जो देखता है उसे दोहराने लगता है। वह दोबारा पूछता है और उस हिस्से के सबसे लंबे शब्दों की सूची देता है ताकि उन्हें दूसरे ढंग से कहा जाए, और AI अपने शब्द थोड़ा और खुलकर चुनता है। अगर कोई हिस्सा किसी नाम से शुरू हो, तब भी वह नाम गिना जाता है, जैसे किसी लंबे वाक्य को अल्पविराम के बाद काटने पर \"हैरी\"।"
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM इसे चलने के लिए तैयार देता है, तीन आकारों में: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B। स्टैंडर्ड मॉडल पिछले कुछ सालों के ज़्यादातर लैपटॉप पर ठीक चलता है।"
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "उनकी असली पंक्तियों से तुलना करके"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM इसे चलने के लिए तैयार देता है। यह पेज दो आकार देता है, Qwen3.5-4B और Qwen3.5-9B: बड़ा नए ग्राफ़िक्स कार्ड वाले डेस्कटॉप या लैपटॉप के लिए ठीक है, और बहुत बड़ा ताक़तवर कार्ड पर किरदार की आवाज़ को और क़रीब से पकड़ता है।"
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

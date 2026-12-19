@@ -11,6 +11,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT license</a>.",
   "t": "制作：<a href=\"https://github.com/Deovandski\">Deovandski</a>。© 2026 Deovandski Skibinski Junior。コードは <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/LICENSE\">MIT ライセンス</a>です。"
  },
+ "01fdb29c7b6c": {
+  "en": "This browser can't run the AI here.",
+  "t": "このブラウザでは、ここで AI を動かせません。"
+ },
  "0265a28be8ae": {
   "en": "languages",
   "t": "言語"
@@ -75,6 +79,10 @@
   "en": "Done: %pass% green, %warn% yellow and %fail% red. Press a light to see its answer, or download the log.",
   "t": "完了: 緑 %pass%、黄 %warn%、赤 %fail%。ライトを押すと答えが見られます。ログもダウンロードできます。"
  },
+ "33b4e79cbc76": {
+  "en": "The browser says this device has about %ram% GB of memory, which its graphics card may share.",
+  "t": "ブラウザによると、この端末のメモリは約 %ram% GB で、グラフィックカードと共有しているかもしれません。"
+ },
  "340e89d039e6": {
   "en": "Pressing the button downloads a matching model that reads this page's language (about 120 MB) into this browser.",
   "t": "ボタンを押すと、このページの言語を読める照合用モデル（約 120 MB）をこのブラウザにダウンロードします。"
@@ -87,6 +95,10 @@
   "en": "model sizes",
   "t": "モデルサイズ"
  },
+ "3adf06e9de15": {
+  "en": "Phones and tablets seldom have that much graphics memory, so the page may stop or reload.",
+  "t": "スマートフォンやタブレットにそれほどのグラフィックメモリがあることはまれで、ページが止まったり再読み込みされたりするかもしれません。"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "文字サイズ"
@@ -94,6 +106,10 @@
  "3da636ffc5ce": {
   "en": "How the site turns what you type into a character's voice: what runs where, where the lines come from, and how a bad answer gets thrown away before you see it.",
   "t": "入力した内容をキャラクターの話し方に変える仕組み：何がどこで動くのか、セリフはどこから来るのか、そしてダメな答えがあなたに見える前にどう捨てられるのか。"
+ },
+ "411165bd135c": {
+  "en": "Its graphics card hands out memory in smaller blocks than big models use.",
+  "t": "グラフィックカードがメモリを渡す単位が、大きなモデルが使うものより小さいです。"
  },
  "4414dc4de106": {
   "en": "Type something first.",
@@ -195,6 +211,10 @@
   "en": "Tick at least one text.",
   "t": "文章を少なくとも1つ選んでください。"
  },
+ "a5b9a01e5b25": {
+  "en": "The AI model couldn't run on this computer's graphics card. If Extra large was picked, Large may work. (%error%)",
+  "t": "このパソコンのグラフィックカードでは AI モデルを動かせませんでした。エクストララージを選んでいたなら、ラージなら動くかもしれません。（%error%）"
+ },
  "a9c16dd084ce": {
   "en": "No answer",
   "t": "答えなし"
@@ -203,18 +223,6 @@
   "en": "characters",
   "t": "キャラクター"
  },
- "adc0d41c1c4b": {
-  "en": "%n% of the %total% parts of your text are kept as you wrote them, because no try kept their meaning. Press the button to try again.",
-  "t": "あなたの文章の %total% か所のうち %n% か所は、どの試みも意味を保てなかったので、あなたが書いたままにしてあります。ボタンを押してもう一度試してください。"
- },
- "afba3a27f357": {
-  "en": "The AI didn't write anything this time. Press the button to try again; if it keeps happening, a smaller model size may help.",
-  "t": "今回は AI が何も書けませんでした。もう一度ボタンを押してください。何度も続くなら、小さいモデルサイズを選ぶとうまくいくかもしれません。"
- },
- "b26701674be9": {
-  "en": "The AI model couldn't run on this computer's graphics card. A smaller model size may work. (%error%)",
-  "t": "このパソコンのグラフィックカードでは AI モデルを動かせませんでした。小さいモデルサイズなら動くかもしれません。（%error%）"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "詳細統計情報"
@@ -222,6 +230,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "拡大"
+ },
+ "b9804d83239d": {
+  "en": "It has no WebGPU, which recent desktop Chrome and Edge, and Safari 26, have.",
+  "t": "WebGPU がありません。最近のデスクトップ版 Chrome と Edge、そして Safari 26 にはあります。"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -254,6 +266,10 @@
  "c3cefc15faf2": {
   "en": "Stopped. The characters done so far are below.",
   "t": "止めました。ここまでに終わったキャラクターは下にあります。"
+ },
+ "c41f28f3b9b5": {
+  "en": "This device may not be able to run this model. It needs about %gb% GB of graphics memory, and:",
+  "t": "この端末ではこのモデルを動かせないかもしれません。約 %gb% GB のグラフィックメモリが必要で、さらに:"
  },
  "c606f48648b6": {
   "en": "Specs sheet",
@@ -295,17 +311,21 @@
   "en": "Want a language added?",
   "t": "追加してほしい言語はありますか？"
  },
+ "d3def5675062": {
+  "en": "Its graphics card is run in software, which is far too slow for a model this size.",
+  "t": "グラフィックカードがソフトウェアで動いていて、この大きさのモデルには遅すぎます。"
+ },
  "d3e5214e7928": {
   "en": "#HusbandOutWorld",
   "t": "#HusbandOutWorld"
  },
+ "d551f1dac1ce": {
+  "en": "The AI didn't write anything this time. Press the button to try again.",
+  "t": "今回は AI が何も書きませんでした。もう一度試すにはボタンを押してください。"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone・iPad では：共有をタップして、ホーム画面に追加。"
- },
- "d67f27621a1f": {
-  "en": "Kept as you wrote it: the AI couldn't rewrite it in the style of %name% this time.",
-  "t": "あなたが書いたまま残しています。今回は AI が %name% の口調で書き直せませんでした。"
  },
  "dccac7422693": {
   "en": "Real lines it learned the voice from",
@@ -330,6 +350,10 @@
  "f1674f707a3d": {
   "en": "The site won't put that in a character's mouth. Try different words.",
   "t": "その言葉はキャラクターに言わせられません。別の言葉で試してください。"
+ },
+ "f17c1f9f1c23": {
+  "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
+  "t": "あなたの文章の %total% パートのうち %n% パートは省きました。%name% の言葉で言えた試行がなかったためです。もう一度試すにはボタンを押してください。"
  },
  "f18f99ccf3e0": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",

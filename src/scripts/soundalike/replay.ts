@@ -38,7 +38,7 @@ export interface Made {
   voice: Voice;
   text: string;
   note: string;
-  parts?: { asWritten: number; total: number };
+  parts?: { leftOut: number; total: number };
   /** Round eleven, for the smoke test's log: how the answer was made and scored. */
   detail?: {
     level?: number;
@@ -119,12 +119,12 @@ export type Light = 'pass' | 'warn' | 'fail';
 
 /**
  * The light for one answer. Red: no answer, or a problem the checks are meant to stop (HARD). Yellow: anything else
- * flagged, or a note on the card (it may not sound like the character, or parts were kept as written). Green: nothing.
+ * flagged, or a note on the card (it may not sound like the character, or parts were left out). Green: nothing.
  */
 export function lightOf(made: Made, input: string, lang = 'en'): { light: Light; problems: Problem[] } {
   if (!made.text) return { light: 'fail', problems: [{ kind: 'no answer', detail: made.note }] };
   const problems = checkCard(made.text, input, made.voice, lang, made.parts ?? {});
-  if (made.note && !problems.some((p) => p.kind === 'kept as written')) problems.push({ kind: 'note on the card', detail: made.note });
+  if (made.note && !problems.some((p) => p.kind === 'left out')) problems.push({ kind: 'note on the card', detail: made.note });
   const light: Light = problems.some((p) => HARD.has(p.kind)) ? 'fail' : problems.length ? 'warn' : 'pass';
   return { light, problems };
 }
@@ -139,7 +139,7 @@ export interface SmokeResult {
   problems: Problem[];
   answer: string;
   note: string;
-  parts?: { asWritten: number; total: number };
+  parts?: { leftOut: number; total: number };
   /** How long the character took, in seconds. */
   seconds: number;
   detail?: Made['detail'];

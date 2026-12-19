@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "Ia mengekalkan laman ini statik dan percuma untuk dihoskan, dan apa yang anda taip kekal peribadi. Harganya ialah muat turun sekali sahaja dan pelayar terkini."
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "beberapa GB untuk model Besar"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "Setiap model berjalan dalam pekerja latar belakangnya sendiri, jadi halaman tidak pernah tergantung semasa ia berfikir. Dengan Semua, model yang lebih kecil menyediakan ayat watak seterusnya sementara model AI menulis untuk watak ini. Model AI itu sendiri menulis untuk satu watak pada satu masa: salinan kedua memerlukan 1 GB atau lebih memori grafik tambahan. Log di bawah bar pemuatan menunjukkan setiap pekerja dalam panelnya sendiri."
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "SPEK 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "Dalam bahasa Inggeris, ayat yang bercakap kepada anda, dengan \"you\" atau \"your\", dibuang apabila ayat anda tidak bercakap kepada sesiapa, walaupun \"you know\" dan yang seumpamanya dikekalkan. Cubaan yang hanya berisi seruan, bagi ayat yang ada isinya, tidak digunakan, dan apabila cubaan terbaik yang tinggal jauh daripada maksud ayat anda, ayat anda dikekalkan seperti yang anda tulis, supaya tiada isi yang hilang. Perkataan yang dipecahkan oleh AI menjadi ayat (\"From. That. a. new.\") disambung semula, ayat yang meleret dipotong hampir dengan panjang ayat anda, dan ayat terakhir yang tidak habis, sengkang yang tersesat di permulaan dan kata kerja tanpa pelaku (\"is dead!\") dibuang."
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "Dalam bahasa Inggeris, ayat yang bercakap kepada anda, dengan \"you\" atau \"your\", dibuang apabila ayat anda tidak bercakap kepada sesiapa, walaupun \"you know\" dan yang seumpamanya dikekalkan. Cubaan yang hanya berisi seruan, bagi ayat yang ada isinya, tidak digunakan. Perkataan yang dipecahkan oleh AI menjadi ayat (\"From. That. a. new.\") disambung semula, ayat yang meleret dipotong hampir dengan panjang ayat anda, dan ayat terakhir yang tidak habis, sengkang yang tersesat di permulaan dan kata kerja tanpa pelaku (\"is dead!\") dibuang."
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "yang paling banyak mengekalkan teks anda, dengan nota"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "kira-kira 1 GB untuk model standard"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "Tiga cubaan, tiada yang lulus"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "Hanya model Besar dan yang lebih besar, Sangat besar, ditawarkan, kerana model yang lebih kecil sering memulangkan kata-kata anda sendiri. Apabila tiada cubaan yang menyebut sesuatu bahagian dengan kata-kata watak, bahagian itu ditinggalkan dan tidak ditunjukkan seperti yang anda tulis, dan kad menyatakan berapa banyak. AI juga boleh meringkaskan ayat apabila begitulah cara watak itu bercakap, asalkan ia mengekalkan isinya dan setiap nama. Sinoi tetap menyebut setiap isi, kerana loghatnyalah yang menjadikannya miliknya."
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "Salinan halaman yang anda lawati"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "Pusingan selepas salinan tidak menunjukkan salinan itu kepada AI, kerana model kecil cenderung mengulang apa yang ditunjukkan kepadanya. Ia meminta sekali lagi dengan senarai perkataan paling panjang dalam bahagian itu untuk disebut dengan cara lain, dan AI memilih perkataannya dengan lebih bebas sedikit. Sesuatu nama tetap dikira walaupun sesuatu bahagian bermula dengannya, seperti \"Harry\" dalam ayat panjang yang dipotong selepas koma."
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM menyediakannya sedia untuk dijalankan, dalam tiga saiz: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. Saiz standard sesuai untuk kebanyakan komputer riba dari beberapa tahun kebelakangan ini."
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "dibandingkan dengan ayat sebenar mereka"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM menyediakannya sedia untuk dijalankan. Halaman ini menawarkan dua saiz, Qwen3.5-4B dan Qwen3.5-9B: Besar sesuai untuk komputer meja atau komputer riba dengan kad grafik terkini, dan Sangat besar mengikut suara watak dengan lebih rapat pada kad yang kuat."
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

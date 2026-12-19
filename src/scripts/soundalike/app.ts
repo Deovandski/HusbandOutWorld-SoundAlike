@@ -7,7 +7,7 @@ import blocklist from '../../data/blocklist.json' with { type: 'json' };
 import {
   ALL, applySwaps, better, buildMessages, centroid, cleanOutput, closestInMeaning, containsBlocked, copiesInputSentence,
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
-  maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, pickExamples, protect, REPLY_MEANING_MIN, restore,
+  maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, MODELS, DEFAULT_SIZE, pickExamples, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
   dropBookScraps, madeUp, endWhole, isNarration, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
@@ -214,8 +214,8 @@ export function start(): void {
   // ---- Answer cards -------------------------------------------------------------------------------------------------
   interface Answer {
     text?: string; tag?: string; lines?: Line[]; accent?: boolean; brief?: string; thought?: string; note?: string;
-    /** How many parts the reader's text had, and how many were kept as written (the smoke test reads these). */
-    parts?: { asWritten: number; total: number };
+    /** How many parts the reader's text had, and how many were left out (the smoke test reads these). */
+    parts?: { leftOut: number; total: number };
     /** For the smoke test's log: how the whole answer scored, and the real line it sounds most like. */
     detail?: Made['detail'];
   }
@@ -449,7 +449,7 @@ export function start(): void {
         if (ok) break;
         if (echo && round < rounds) say(`${label}a try handed your words back, so the next round asks for the character's own words`, 'term-dim', 'checks');
       }
-      // A best try that lost the sentence's point (far from it in meaning) is not used: the sentence is kept as written.
+      // A best try that lost the sentence's point (far from it in meaning) is not used: the sentence is left out.
       if (best && !best.ok && !reply && best.meaning < LOST_MIN) {
         say(`${label}the best try lost your point (meaning ${best.meaning.toFixed(2)}, under ${LOST_MIN})`, 'term-amber', 'checks');
         return undefined;
@@ -461,14 +461,14 @@ export function start(): void {
     // never sees (the card says they are where the accent comes from).
     let base = { brief: briefText, lines: examples, accent: !!voice.dialect };
     const partVecs = parts.length > 1 ? await e.embed(parts, EMBED_MODEL) : [q];
-    interface Pass { answer: string; texts: string[]; thought: string; weak: boolean; asWritten: number; voiceScore: number; meaning: number; like?: { text: string; src: string; score: number } }
+    interface Pass { answer: string; texts: string[]; thought: string; weak: boolean; leftOut: number; voiceScore: number; meaning: number; like?: { text: string; src: string; score: number } }
     /** Writes every part with the given lines shown to the model, then scores the whole answer. */
     const writeParts = async (lines: Line[], rounds: number, tag: string): Promise<Pass> => {
       // What each of the reader's lines became; a title stays as written.
       const outs: Written[][] = layout.map(() => []);
       let thought = '';
       let weak = false;
-      let asWritten = 0;
+      let leftOut = 0;
       for (let i = 0; i < parts.length; i++) {
         const many = parts.length > 1;
         const label = `${tag}${many ? `part ${i + 1} of ${parts.length}: ` : ''}`;
@@ -479,14 +479,17 @@ export function start(): void {
           outs[partBlock[i]].push({ ...partRaw[i], text: best.text, asWritten: false });
           thought = best.thought;
           if (!best.ok) weak = true;
-        } else if (!reply) {
-          // No try kept this part: it stays as the reader wrote it (with the character's word swaps), so no point is
-          // lost, and the card says so.
+        } else if (!reply && voice.dialect) {
+          // For a character with an accent, plain words are the point: the part is kept in plain words and the accent
+          // is added to it after, so it doesn't come back as the reader wrote it.
           outs[partBlock[i]].push({ text: applySwaps(parts[i], voice.swaps), raw: applySwaps(partRaw[i].raw, voice.swaps), end: partRaw[i].end, asWritten: true });
-          // For a character with an accent, plain words are the point: the accent is still added to this part, so the
-          // card doesn't call it kept as written.
-          if (!voice.dialect) asWritten++;
-          say(`${label}no usable try, so this part is kept${voice.dialect ? ' in plain words, and the accent is added after' : ' as you wrote it'}`, 'term-warn', 'checks');
+          say(`${label}no usable try, so this part is kept in plain words, and the accent is added after`, 'term-warn', 'checks');
+        } else if (!reply) {
+          // Round fourteen (Deovandski, Dec 19, 2026: "outputs the same back. That is not helpful. I think we should just
+          // drop"): no try kept this part, so it is left out instead of handed back as the reader wrote it. The card
+          // says how many parts were left out.
+          leftOut++;
+          say(`${label}no usable try, so this part is left out`, 'term-warn', 'checks');
         }
       }
       // Written a part at a time, each piece may open with the same catchphrase: it is said once.
@@ -511,26 +514,26 @@ export function start(): void {
           if (parts.length > 1) say(`${tag}whole answer: meaning ${meaning.toFixed(2)}, voice ${voiceScore.toFixed(2)}${thin ? '' : ` (needs ${fullBar.toFixed(2)}): ${judgeWhole && voiceScore < fullBar ? 'does not pass' : 'passes'}`}`, judgeWhole && voiceScore < fullBar ? 'term-amber' : 'term-hi', 'checks');
         }
       }
-      return { answer, texts, thought, weak, asWritten, voiceScore, meaning, like };
+      return { answer, texts, thought, weak, leftOut, voiceScore, meaning, like };
     };
 
     let pass = await writeParts(forModel, ROUNDS, '');
     let secondGo = false;
     // Round seven: when the answer sounds plain, the model gets one more go with lines picked for how the character
     // sounds instead of for the topic. The new answer is kept when it sounds more like them and keeps the meaning.
-    if (centre && !thin && pass.answer && pass.weak && !pass.asWritten && left() > 0) {
+    if (centre && !thin && pass.answer && pass.weak && !pass.leftOut && left() > 0) {
       const typical = voiceExamples(voice.lines, vecs);
       say(`the answer sounds plain, so one more go with ${typical.length} lines picked for how ${voice.short} sounds`, 'term-amber', 'checks');
       const again = await writeParts(forModelOf(typical), 1, 'voice lines: ');
       const keepsMeaning = again.meaning >= pass.meaning - 0.05;
-      if (again.answer && !again.asWritten && again.voiceScore > pass.voiceScore && keepsMeaning) {
+      if (again.answer && again.leftOut <= pass.leftOut && again.voiceScore > pass.voiceScore && keepsMeaning) {
         say(`the voice-lines answer sounds more like ${voice.short} (voice ${again.voiceScore.toFixed(2)} against ${pass.voiceScore.toFixed(2)}), so it is used`, 'term-hi', 'checks');
         pass = again;
         secondGo = true;
         base = { ...base, lines: typical, brief: buildMessages(voice, forModelOf(typical), said, level, LANG, mode, {}, story)[0].content };
       } else say(`the first answer is kept (voice ${pass.voiceScore.toFixed(2)}, meaning ${pass.meaning.toFixed(2)})`, 'term-dim', 'checks');
     }
-    const { answer, texts, thought, weak, asWritten } = pass;
+    const { answer, texts, thought, weak, leftOut } = pass;
     const detail: Made['detail'] = {
       level, mode, meaning: round2(pass.meaning), voice: centre ? round2(pass.voiceScore) : null, needs: centre && !thin ? round2(fullBar) : null,
       lineCount: voice.lines.length, secondGo, like: pass.like, plain: voice.dialect ? answer : undefined,
@@ -538,8 +541,6 @@ export function start(): void {
     // Round twelve: even when no part could be used, the card shows the reader's text as written (with the character's
     // word swaps), says so in its label, and keeps the usual note, instead of an empty card.
     if (!answer) { say('no try was usable', 'term-warn'); addCard(voice, { ...base, detail, note: t('sa-no-rewrite') }); return; }
-    const allKept = asWritten > 0 && asWritten === parts.length;
-    if (allKept) say('no try was usable, so your text is shown as you wrote it', 'term-warn');
     // The accent goes on each line the model wrote; a title stays as the reader wrote it.
     const spoken = voice.dialect
       ? joinBlocks(layout.map((b, bi) => ({ gap: b.gap, text: b.heading || !texts[bi] ? texts[bi] : slur(texts[bi], voice.dialect!) })))
@@ -553,9 +554,9 @@ export function start(): void {
       ...base,
       text: chosen,
       thought,
-      tag: fill(t(reply ? 'sa-tag-reply' : allKept ? 'sa-tag-kept' : 'sa-tag-ai'), { name: voice.short }),
-      note: asWritten ? fill(t('sa-as-written'), { n: String(asWritten), total: String(parts.length) }) : weak ? t('sa-weak') : undefined,
-      parts: { asWritten, total: parts.length },
+      tag: fill(t(reply ? 'sa-tag-reply' : 'sa-tag-ai'), { name: voice.short }),
+      note: leftOut ? fill(t('sa-left-out'), { n: String(leftOut), total: String(parts.length), name: voice.short }) : weak ? t('sa-weak') : undefined,
+      parts: { leftOut, total: parts.length },
       detail,
     });
   }
@@ -589,7 +590,9 @@ export function start(): void {
       log(`WebGPU: ${gpu.ok ? `yes${gpu.shaderF16 ? ', with 16-bit numbers' : ''}` : 'no'}`);
       if (!gpu.ok) { showError(t('sa-no-gpu')); return; }
       const e = await loadEngines();
-      const model = modelId($<HTMLSelectElement>('sa-size').value as ModelSize, gpu.shaderF16);
+      // Round fourteen: the size is the option picked in the model size switch (Large unless the reader switched).
+      const pickedSize = document.querySelector('#sa-size [role="tab"][aria-selected="true"]')?.id.replace('sa-size-', '') ?? '';
+      const model = modelId((pickedSize in MODELS ? pickedSize : DEFAULT_SIZE) as ModelSize, gpu.shaderF16);
       runInfo.model = model;
       // Ask before any download: the small matching model and the AI model.
       const needEmbed = !agreed.embed && !(await embedSaved());

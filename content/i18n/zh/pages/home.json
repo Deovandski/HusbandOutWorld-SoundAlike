@@ -3,6 +3,10 @@
   "en": "Starts at the character's own level. Children can't go past Mild.",
   "t": "从角色本身的程度开始。儿童最高只能到“温和”。"
  },
+ "05128f46d8c8": {
+  "en": "Extra large",
+  "t": "超大"
+ },
  "087fef29493b": {
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "奥萝拉是一位上了年纪的女人，经历过人生中的许多事，却始终保持乐观。其中一段经历迫使她把桑比王国当成了家。"
@@ -43,10 +47,6 @@
   "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
   "t": "埃奥丽：一位留着紫色长发的年轻女子，身穿系黄色腰带的蓝色无袖连衣裙，穿着黄色袜子。"
  },
- "1744c59edc47": {
-  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
-  "t": "改写由运行在你自己电脑上的 AI 模型完成。它需要支持 WebGPU 的新版浏览器（桌面版 Chrome 或 Edge，或 Safari 26），并且需要一次性下载约 1 GB。"
- },
  "185b9c0fd300": {
   "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
   "t": "迈阿拉：一个扎着深色长马尾的女人，在蓝色服装外面穿着棕色背心。"
@@ -67,10 +67,6 @@
   "en": "What the matching model is doing",
   "t": "匹配模型在做什么"
  },
- "263024b5c777": {
-  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
-  "t": "模型越大，越能贴合角色的口吻，但下载量更大，也需要更强的显卡。标准模型适合近几年的大多数笔记本电脑。"
- },
  "27c43321374a": {
   "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
   "t": "加比罗一直对灵魂能量及其内部运作有着敏锐的直觉，但拥有超凡能力的一生最终影响了他的社交能力；这让他成了一位臭名昭著的科学家，发表研究论文的速度无人能及，可如今没人敢坐下来和他一边喝酒一边讨论其中的复杂细节。"
@@ -82,6 +78,10 @@
  "293dd18fbd4f": {
   "en": "What the page is doing",
   "t": "页面在做什么"
+ },
+ "2a1fea0e3177": {
+  "en": "Qwen3.5-4B. It needs about 3.8 GB of graphics memory, so it suits a desktop or laptop with a recent graphics card.",
+  "t": "Qwen3.5-4B。它需要约 3.8 GB 显存，适合配有较新显卡的台式机或笔记本电脑。"
  },
  "2b575961c488": {
   "en": "What the AI thought before answering",
@@ -127,6 +127,10 @@
   "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
   "t": "伊塔吉巴：一个深蓝色头发的男人，穿着蓝黄色鳞纹束腰外衣，披着白色斗篷。"
  },
+ "517f2d8c3775": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of a few GB.",
+  "t": "改写由运行在你自己电脑上的 AI 模型完成。它需要支持 WebGPU 的新版浏览器（桌面版 Chrome 或 Edge，或 Safari 26），以及一次几 GB 的下载。"
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "迈阿拉看起来和她的同卵姐妹娅卡敏一模一样，包括那口粗鲁的说话方式。实际上，她似乎比娅卡敏还要粗鲁放肆得多。"
@@ -163,10 +167,6 @@
   "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
   "t": "西诺伊：一个叼着烟斗的灰发老人，穿着蓝色花纹背心和长裤。"
  },
- "5fc81372c024": {
-  "en": "Large: for strong graphics cards, bigger download",
-  "t": "大：适合强劲的显卡，下载量更大"
- },
  "65b7f41b6d44": {
   "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
   "t": "弘美：一位身穿带毛皮领子的绿红色盔甲、肌肉发达的巨人战士，手持长矛，身旁放着盾牌和镰枪。"
@@ -178,6 +178,14 @@
  "6a72085653e4": {
   "en": "All",
   "t": "全部"
+ },
+ "6eebf77b1ef3": {
+  "en": "Qwen3.5-9B. It follows the voice more closely, but needs about 6.3 GB of graphics memory and takes longer to download and to write. For strong graphics cards only.",
+  "t": "Qwen3.5-9B。它更贴近角色的语气，但需要约 6.3 GB 显存，下载和写作都要更久。只适合强劲的显卡。"
+ },
+ "738fd1d2452f": {
+  "en": "Large",
+  "t": "大"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -231,10 +239,6 @@
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
   "t": "详细的工作原理请看<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">技术规格</a>页面。"
  },
- "adcaf8a3d5ef": {
-  "en": "Small: for older or weaker graphics cards",
-  "t": "小：适合较旧或较弱的显卡"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "作者对其说话方式的笔记、风格规则和粗俗程度，和 AI 模型在读到你的文字之前收到的一模一样。"
@@ -274,10 +278,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "妮娜：一个留着淡紫色头发、身穿蓝袖粉色长袍的小女孩。"
- },
- "eea31c53b8af": {
-  "en": "Standard: about 1 GB download",
-  "t": "标准：下载约 1 GB"
  },
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",

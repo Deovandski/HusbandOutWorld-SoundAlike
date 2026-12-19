@@ -3,6 +3,10 @@
   "en": "Starts at the character's own level. Children can't go past Mild.",
   "t": "Parte dal livello del personaggio. I bambini non possono andare oltre Leggero."
  },
+ "05128f46d8c8": {
+  "en": "Extra large",
+  "t": "Extra grande"
+ },
  "087fef29493b": {
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "Aurora è una donna più anziana che ha vissuto molte cose nella vita ma è rimasta positiva nonostante tutto. Una di quelle esperienze l’ha costretta a chiamare casa il Regno di Sanbi."
@@ -43,10 +47,6 @@
   "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
   "t": "Eori: una giovane donna con lunghi capelli viola in un vestito blu senza maniche con una fascia gialla e calzini gialli."
  },
- "1744c59edc47": {
-  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
-  "t": "La riscrittura la fa un modello di IA che gira sul tuo computer. Serve un browser recente con WebGPU (Chrome o Edge per desktop, oppure Safari 26) e un download una tantum di circa 1 GB."
- },
  "185b9c0fd300": {
   "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
   "t": "Maiara: una donna con una lunga coda di cavallo scura in un gilet marrone su un completo blu."
@@ -67,10 +67,6 @@
   "en": "What the matching model is doing",
   "t": "Cosa sta facendo il modello di confronto"
  },
- "263024b5c777": {
-  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
-  "t": "I modelli più grandi seguono meglio la voce, ma il download è più pesante e serve una scheda grafica più potente. Quello standard va bene per la maggior parte dei portatili degli ultimi anni."
- },
  "27c43321374a": {
   "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
   "t": "Gabiro ha sempre avuto un fiuto per l’energia dell’anima e i suoi meccanismi interni, ma una vita da persona con capacità superiori ha finito per influire sulle sue doti sociali; lo ha trasformato in un famigerato scienziato che sfornava articoli di ricerca come nessun altro, ma ora nessuno osa sedersi con lui a discuterne i dettagli intricati davanti a un bicchiere."
@@ -82,6 +78,10 @@
  "293dd18fbd4f": {
   "en": "What the page is doing",
   "t": "Cosa sta facendo la pagina"
+ },
+ "2a1fea0e3177": {
+  "en": "Qwen3.5-4B. It needs about 3.8 GB of graphics memory, so it suits a desktop or laptop with a recent graphics card.",
+  "t": "Qwen3.5-4B. Gli servono circa 3,8 GB di memoria grafica, quindi va bene per un computer fisso o portatile con una scheda grafica recente."
  },
  "2b575961c488": {
   "en": "What the AI thought before answering",
@@ -127,6 +127,10 @@
   "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
   "t": "Itagiba: un uomo con i capelli blu scuro in una tunica blu e gialla a motivo di squame e un mantello bianco."
  },
+ "517f2d8c3775": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of a few GB.",
+  "t": "La riscrittura la fa un modello di IA che gira sul tuo computer. Serve un browser recente con WebGPU (Chrome o Edge su computer, oppure Safari 26) e un solo download di qualche GB."
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "Maiara sembra uguale alla sorella gemella identica, Yacamim, compreso il suo linguaggio sgarbato. Anzi, sembra molto più sgarbata e sfrontata di Yacamim."
@@ -163,10 +167,6 @@
   "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
   "t": "Sinoi: un vecchio dai capelli grigi con una pipa, che indossa un gilet e pantaloni blu fantasia."
  },
- "5fc81372c024": {
-  "en": "Large: for strong graphics cards, bigger download",
-  "t": "Grande: per schede grafiche potenti, download più pesante"
- },
  "65b7f41b6d44": {
   "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
   "t": "Hiromi: un guerriero gigante e muscoloso in armatura verde e rossa con un colletto di pelliccia, che regge una lancia, con uno scudo e una lancia-falce accanto."
@@ -178,6 +178,14 @@
  "6a72085653e4": {
   "en": "All",
   "t": "Tutti"
+ },
+ "6eebf77b1ef3": {
+  "en": "Qwen3.5-9B. It follows the voice more closely, but needs about 6.3 GB of graphics memory and takes longer to download and to write. For strong graphics cards only.",
+  "t": "Qwen3.5-9B. Segue la voce più da vicino, ma gli servono circa 6,3 GB di memoria grafica e ci mette di più a scaricarsi e a scrivere. Solo per schede grafiche potenti."
+ },
+ "738fd1d2452f": {
+  "en": "Large",
+  "t": "Grande"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -231,10 +239,6 @@
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
   "t": "Come funziona, passo per passo, è spiegato nella pagina <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Specifiche tecniche</a>."
  },
- "adcaf8a3d5ef": {
-  "en": "Small: for older or weaker graphics cards",
-  "t": "Piccolo: per schede grafiche più vecchie o meno potenti"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Le note dell'autore su come parla, le regole di stile e il livello di volgarità, esattamente come il modello di IA le ha ricevute prima del tuo testo."
@@ -274,10 +278,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "Nina: una bambina con i capelli lavanda in una veste rosa con maniche blu."
- },
- "eea31c53b8af": {
-  "en": "Standard: about 1 GB download",
-  "t": "Standard: download di circa 1 GB"
  },
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",

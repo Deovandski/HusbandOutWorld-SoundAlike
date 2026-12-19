@@ -3,6 +3,10 @@
   "en": "It keeps the site static and free to host, and what you type stays private. The price is a one-time download and a recent browser.",
   "t": "サイトを静的なまま無料でホストでき、入力した内容も外に出ないからです。代わりに、初回のダウンロードと新しいブラウザが必要です。"
  },
+ "06b75da0d7ca": {
+  "en": "a few GB for the Large model",
+  "t": "ラージのモデルで数 GB"
+ },
  "07ede64ee6e8": {
   "en": "Each model runs in its own background worker, so the page never freezes while it thinks. With All, the smaller model gets the next character's lines ready while the AI model writes for this one. The AI model itself writes for one character at a time: a second copy would need another 1 GB or more of graphics memory. The log under the loading bar shows each worker in its own pane.",
   "t": "それぞれのモデルが専用のバックグラウンドワーカーで動くので、考えている間もページが固まりません。「すべて」では、AI モデルが今のキャラクターのために書いている間に、小さいほうのモデルが次のキャラクターのセリフを用意しておきます。AI モデル自体は一度に 1 人のキャラクターのためにしか書きません：もう 1 つコピーを動かすには、グラフィックメモリがさらに 1 GB 以上必要になるからです。読み込みバーの下のログには、ワーカーごとに別の枠が表示されます。"
@@ -111,9 +115,9 @@
   "en": "SPEC 01",
   "t": "仕様 01"
  },
- "40924fa697cb": {
-  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used, and when the best try left is far from your sentence's meaning, your sentence is kept as you wrote it, so no point is lost. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
-  "t": "英語では、あなたの文が誰にも話しかけていないとき、「you」や「your」を使ってあなたに話しかける文は消えます。ただし「you know」のようなものは残ります。要点のある文なのに叫び声だけの試行は使いません。残ったいちばん良い試行でもあなたの文の意味から遠いときは、あなたの文を書いたままにするので、要点はひとつも失われません。AI が文に分けてしまった言葉（「From. That. a. new.」）はつなぎ直し、長々と続く文はあなたの文くらいの長さで切ります。書きかけの最後の文、先頭に余分についたダッシュ、する人のいない動詞（「is dead!」）は消えます。"
+ "3f26f47e3a37": {
+  "en": "In English, a sentence that speaks to you, with a \"you\" or \"your\", goes when yours speaks to nobody, though \"you know\" and the like stay. A try that is only outcries, for a sentence with points in it, isn't used. Words the AI split into sentences (\"From. That. a. new.\") are joined back, a sentence that runs on is cut near the length of yours, and an unfinished last sentence, a stray dash at the start and a verb with no one doing it (\"is dead!\") go.",
+  "t": "英語では、あなたの文が誰にも話しかけていないとき、「you」や「your」を使ってあなたに話しかける文は消えます。ただし「you know」のようなものは残ります。要点のある文なのに叫び声だけの試行は使いません。AI が文に分けてしまった言葉（「From. That. a. new.」）はつなぎ直し、長々と続く文はあなたの文くらいの長さで切ります。書きかけの最後の文、先頭に余分についたダッシュ、する人のいない動詞（「is dead!」）は消えます。"
  },
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
@@ -162,10 +166,6 @@
  "5e1e24b92bd2": {
   "en": "the one that keeps the most of your text, with a note",
   "t": "あなたのテキストをいちばん多く残したもの、注意つきで"
- },
- "62c8e12d27ff": {
-  "en": "about 1 GB for the standard model",
-  "t": "標準モデルで約 1 GB"
  },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
@@ -295,6 +295,10 @@
   "en": "Three tries, none passed",
   "t": "3 回試して、合格なし"
  },
+ "a68036f436a3": {
+  "en": "Only the Large model and a bigger one, Extra large, are offered, since the smaller ones often handed your words back. When no try says a part in the character's words, that part is left out instead of shown as you wrote it, and the card says how many were. The AI may also sum a sentence up when that's how the character talks, as long as it keeps the point and every name. Sinoi still says every point, since his accent is what makes it his.",
+  "t": "選べるのはラージのモデルと、それより大きいエクストララージだけです。小さいモデルはあなたの言葉をそのまま返すことが多かったためです。キャラクターの言葉でパートを言えた試行がひとつもないときは、そのパートを書いたまま見せるのではなく省き、いくつ省いたかをカードに書きます。そのキャラクターの話し方に合うなら、要点とすべての名前を残す限り、AI が文を短くまとめることもできます。シノイはこれまでどおりすべての要点を言います。彼らしさを生むのは訛りだからです。"
+ },
  "a9d4eebcd470": {
   "en": "Copies of pages you visited",
   "t": "訪れたページのコピー"
@@ -326,10 +330,6 @@
  "b693d24b66a7": {
   "en": "The round after a copy doesn't show the AI the copy, since a small model tends to repeat what it's shown. It asks again with the part's longest words listed to say another way, and the AI picks its words a little more freely. A name counts even when a part starts with it, like \"Harry\" in a long sentence cut after a comma.",
   "t": "コピーの後のラウンドでは、そのコピーを AI に見せません。小さなモデルは見せられたものを繰り返しがちだからです。そのパートのいちばん長い単語を並べて別の言い方を頼み直し、AI は少し自由に言葉を選びます。パートが名前で始まっていても、その名前は数に入ります。たとえば、長い文が読点の後で切られたときの「ハリー」です。"
- },
- "b7981ca447ce": {
-  "en": "WebLLM ships it ready to run, in three sizes: Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B. The standard one suits most laptops from the last few years.",
-  "t": "WebLLM がすぐ動く形で、3 つのサイズで提供しています：Qwen3.5-0.8B、Qwen3.5-2B、Qwen3.5-4B。標準のモデルなら、ここ数年のたいていのノートパソコンで動きます。"
  },
  "ba8be290fe94": {
   "en": "labelled as new writing, with the lines it was shown",
@@ -366,6 +366,10 @@
  "d23af447d403": {
   "en": "compared with their real lines",
   "t": "本物のセリフと比べる"
+ },
+ "d64e550619d0": {
+  "en": "WebLLM ships it ready to run. The page offers two sizes, Qwen3.5-4B and Qwen3.5-9B: Large suits a desktop or laptop with a recent graphics card, and Extra large follows the voice more closely on a strong one.",
+  "t": "WebLLM がすぐ動く形で提供しています。このページで選べる大きさは Qwen3.5-4B と Qwen3.5-9B の二つです。ラージは最近のグラフィックカードを積んだデスクトップやノートパソコンに向き、エクストララージは強力なカードで口調をより忠実にまねます。"
  },
  "d6b4a1f1d1da": {
   "en": "What goes where",

@@ -3,6 +3,10 @@
   "en": "Starts at the character's own level. Children can't go past Mild.",
   "t": "पात्र के अपने स्तर से शुरू होता है। बच्चे \"हल्का\" से आगे नहीं जा सकते।"
  },
+ "05128f46d8c8": {
+  "en": "Extra large",
+  "t": "बहुत बड़ा"
+ },
  "087fef29493b": {
   "en": "Aurora is an older woman that has experienced many things in life but has remained positive through it all. One of those experiences coerced her to call Sanbi Kingdom home instead.",
   "t": "अरोरा एक बड़ी उम्र की औरत है जिसने बहुत कुछ झेला है पर फिर भी सकारात्मक बनी रही। उन्हीं अनुभवों में से एक ने उसे सनबी राज्य को अपना घर मानने पर मजबूर किया।"
@@ -43,10 +47,6 @@
   "en": "Eori: a young woman with long purple hair in a sleeveless blue dress with a yellow sash and yellow socks.",
   "t": "एओरी: पीली बेल्ट और पीले मोज़ों के साथ बिना आस्तीन की नीली पोशाक में लंबे बैंगनी बालों वाली एक नौजवान औरत।"
  },
- "1744c59edc47": {
-  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.",
-  "t": "आपके अपने कंप्यूटर पर चलने वाला एक AI मॉडल इसे दोबारा लिखता है। इसके लिए WebGPU वाला नया ब्राउज़र (डेस्कटॉप Chrome या Edge, या Safari 26) और लगभग 1 GB का एक बार का डाउनलोड चाहिए।"
- },
  "185b9c0fd300": {
   "en": "Maiara: a woman with a long dark ponytail in a brown vest over a blue outfit.",
   "t": "माइआरा: नीली पोशाक पर भूरी बनियान पहने लंबी गहरी चोटी वाली एक औरत।"
@@ -67,10 +67,6 @@
   "en": "What the matching model is doing",
   "t": "मिलान मॉडल क्या कर रहा है"
  },
- "263024b5c777": {
-  "en": "Bigger models follow the voice better but download more and need a stronger graphics card. The standard one suits most laptops from the last few years.",
-  "t": "बड़े मॉडल आवाज़ को बेहतर पकड़ते हैं, पर ज़्यादा डाउनलोड करते हैं और उन्हें ज़्यादा ताक़तवर ग्राफ़िक्स कार्ड चाहिए। स्टैंडर्ड मॉडल पिछले कुछ सालों के ज़्यादातर लैपटॉप पर ठीक चलता है।"
- },
  "27c43321374a": {
   "en": "Gabiro always had an inkling of Soul Energy and its inner workings, but a life of having superior abilities ended up affecting his social skills; it turned him into a notorious scientist that pumped out research papers like nobody else, but now nobody dares to sit down with him to discuss it’s intricate details over a drink.",
   "t": "गबीरो को हमेशा से आत्मा-ऊर्जा और उसके भीतरी कामकाज की भनक थी, पर बेहतर क्षमताओं वाली ज़िंदगी ने आख़िरकार उसके सामाजिक हुनर पर असर डाला; इसने उसे एक बदनाम वैज्ञानिक बना दिया जो किसी और की तरह नहीं, धड़ाधड़ शोध-पत्र निकालता था, पर अब कोई उसके साथ बैठकर शराब पीते हुए उनकी पेचीदा बारीकियों पर बात करने की हिम्मत नहीं करता।"
@@ -82,6 +78,10 @@
  "293dd18fbd4f": {
   "en": "What the page is doing",
   "t": "पेज क्या कर रहा है"
+ },
+ "2a1fea0e3177": {
+  "en": "Qwen3.5-4B. It needs about 3.8 GB of graphics memory, so it suits a desktop or laptop with a recent graphics card.",
+  "t": "Qwen3.5-4B. इसे लगभग 3.8 GB ग्राफ़िक्स मेमोरी चाहिए, इसलिए यह नए ग्राफ़िक्स कार्ड वाले डेस्कटॉप या लैपटॉप के लिए ठीक है।"
  },
  "2b575961c488": {
   "en": "What the AI thought before answering",
@@ -127,6 +127,10 @@
   "en": "Itagiba: a man with dark blue hair in a blue-and-yellow scale-patterned tunic and a white cape.",
   "t": "इटागीबा: नीली-पीली, शल्कों वाले नमूने की अंगरखी और सफ़ेद लबादे में गहरे नीले बालों वाला एक आदमी।"
  },
+ "517f2d8c3775": {
+  "en": "An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of a few GB.",
+  "t": "आपके अपने कंप्यूटर पर चलने वाला एक AI मॉडल दोबारा लिखता है। इसके लिए WebGPU वाला नया ब्राउज़र (डेस्कटॉप पर Chrome या Edge, या Safari 26) और एक बार कुछ GB का डाउनलोड चाहिए।"
+ },
  "517f821a3947": {
   "en": "Maiara appears to be the same as her identical sister, Yacamim, including her uncivil speech. Actually, She seems to be far more uncivil and brazen than Yacamim.",
   "t": "माइआरा अपनी जुड़वाँ बहन याकामिम जैसी ही लगती है, अपनी गंदी ज़ुबान समेत। असल में, वह याकामिम से कहीं ज़्यादा बदज़ुबान और मुँहफट लगती है।"
@@ -163,10 +167,6 @@
   "en": "Sinoi: an old gray-haired man with a pipe, wearing a blue patterned vest and trousers.",
   "t": "सिनोई: पाइप के साथ धूसर बालों वाला एक बूढ़ा आदमी, नमूनेदार नीली बनियान और पतलून पहने।"
  },
- "5fc81372c024": {
-  "en": "Large: for strong graphics cards, bigger download",
-  "t": "बड़ा: ताक़तवर ग्राफ़िक्स कार्ड के लिए, बड़ा डाउनलोड"
- },
  "65b7f41b6d44": {
   "en": "Hiromi: a giant, muscular warrior in green-and-red armor with a fur collar, holding a spear, with a shield and scythe-spear beside him.",
   "t": "हिरोमी: फ़र के कॉलर वाले हरे-लाल कवच में एक विशाल, मांसल योद्धा, भाला पकड़े, पास में एक ढाल और एक हँसिया-भाला।"
@@ -178,6 +178,14 @@
  "6a72085653e4": {
   "en": "All",
   "t": "सभी"
+ },
+ "6eebf77b1ef3": {
+  "en": "Qwen3.5-9B. It follows the voice more closely, but needs about 6.3 GB of graphics memory and takes longer to download and to write. For strong graphics cards only.",
+  "t": "Qwen3.5-9B. यह किरदार की आवाज़ को और क़रीब से पकड़ता है, पर इसे लगभग 6.3 GB ग्राफ़िक्स मेमोरी चाहिए और डाउनलोड होने व लिखने में ज़्यादा समय लगता है। सिर्फ़ ताक़तवर ग्राफ़िक्स कार्ड के लिए।"
+ },
+ "738fd1d2452f": {
+  "en": "Large",
+  "t": "बड़ा"
  },
  "75e65926f8f0": {
   "en": "Type something and hear it the way a #HusbandOutWorld character would say it. Runs in your own browser.",
@@ -231,10 +239,6 @@
   "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
   "t": "यह क़दम-दर-क़दम कैसे काम करता है, यह <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">तकनीकी विवरण</a> पेज पर है।"
  },
- "adcaf8a3d5ef": {
-  "en": "Small: for older or weaker graphics cards",
-  "t": "छोटा: पुराने या कमज़ोर ग्राफ़िक्स कार्ड के लिए"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "किरदार के बोलने के ढंग पर लेखक के नोट्स, शैली के नियम और अभद्रता का स्तर, ठीक वैसे ही जैसे AI मॉडल को आपके पाठ से पहले मिले।"
@@ -274,10 +278,6 @@
  "e35469dd6639": {
   "en": "Nina: a small girl with lavender hair in a pink robe with blue sleeves.",
   "t": "नीना: नीली आस्तीनों वाली गुलाबी पोशाक में लैवेंडर रंग के बालों वाली एक छोटी लड़की।"
- },
- "eea31c53b8af": {
-  "en": "Standard: about 1 GB download",
-  "t": "स्टैंडर्ड: लगभग 1 GB डाउनलोड"
  },
  "eed4434bab8c": {
   "en": "Kibe was raised at an orphanage and received an opportunity to ascend from nothing by becoming Gabiro's apprentice. His somewhat detached behavior can come off as being abrasive, but he will get the job done—in the \"it's technically done\" kind of way.",

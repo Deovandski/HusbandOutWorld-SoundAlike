@@ -59,7 +59,7 @@ const { smoke = false } = Astro.props;
 
     </div>
 
-    <p class="lede" hidden={smoke}>An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of about 1 GB.</p>
+    <p class="lede" hidden={smoke}>An AI model running on your own computer does the rewrite. It needs a recent browser with WebGPU (desktop Chrome or Edge, or Safari 26) and a one-time download of a few GB.</p>
     <p class="lede" hidden={smoke}>How it works, step by step, is on the <a href={url('tech-specs/')}>Tech Specs</a> page.</p>
 
     {!smoke && <ModelSize />}
