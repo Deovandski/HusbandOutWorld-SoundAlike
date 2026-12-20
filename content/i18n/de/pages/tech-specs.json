@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Die späteren Arcs sind unveröffentlichte Notizen, deshalb werden sie nie gelesen: keine Spoiler. Wenn sich ein Satz aus dem Buch im Original ändert, stoppt der Build, bis die Liste erneut geprüft ist, sodass ein geänderter Satz nie unbemerkt auf die Seite kommt."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "Der KI wird gesagt, welche deiner Namen sie behalten soll. Wenn deine Geschichte auch von der Figur handelt, darf sie ihren eigenen Teil in der Ich-Form erzählen, und das zählt als behaltener Name. Ein „nicht“ zählt auch dann, wenn es mit anderen Worten gesagt wird („sich weigern“, „statt“) oder früher im selben Satzteil steht, und eine Frage, die du gleich selbst beantwortest, darf zu einer Aussage werden. Ein Name aus zwei Wörtern gilt als behalten, wenn sein längstes Wort bleibt. Wie sehr eine Antwort nach der Figur klingt, wird Satz für Satz gelesen, weil die echten Sätze kurz sind, und sie besteht, wenn sie deutlich mehr nach der Figur klingt als dein eigener Text."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Kopiert er deinen Text oder einen Satz aus dem Buch?"

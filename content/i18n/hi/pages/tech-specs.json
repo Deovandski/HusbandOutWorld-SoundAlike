@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "बाद के आर्क अप्रकाशित नोट्स हैं, इसलिए उन्हें कभी पढ़ा नहीं जाता: कोई स्पॉइलर नहीं। अगर मूल में किताब की कोई पंक्ति बदलती है, तो सूची दोबारा जाँचे जाने तक बिल्ड रुक जाता है, ताकि कोई बदली हुई पंक्ति बिना ध्यान में आए साइट तक न पहुँचे।"
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI को बताया जाता है कि आपके कौन-से नाम बनाए रखने हैं। जब आपकी कहानी उस पात्र के बारे में भी हो, तो पात्र अपना हिस्सा \"मैं\" कहकर सुना सकता है, और इसे उसका नाम बनाए रखना माना जाता है। \"नहीं\" तब भी गिना जाता है जब उसे दूसरे शब्दों में कहा जाए (\"मना करना\", \"के बजाय\") या वह उसी उपवाक्य में पहले आए, और जिस सवाल का जवाब आप तुरंत देते हैं, वह एक कथन बन सकता है। दो शब्दों वाला नाम तब बना हुआ माना जाता है जब उसका सबसे लंबा शब्द बचा रहे। जवाब पात्र जैसा कितना लगता है, यह एक-एक वाक्य करके देखा जाता है, क्योंकि असली पंक्तियाँ छोटी होती हैं, और जवाब तब पास होता है जब वह आपके अपने टेक्स्ट से साफ़ तौर पर ज़्यादा उस पात्र जैसा लगे।"
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "क्या यह आपके टेक्स्ट या किताब की किसी पंक्ति की नक़ल है?"

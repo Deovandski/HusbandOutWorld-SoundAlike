@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "ภาคหลังๆ เป็นบันทึกที่ยังไม่ตีพิมพ์ จึงไม่ถูกอ่านเลย: ไม่มีสปอยล์ ถ้าบทในหนังสือต้นฉบับเปลี่ยน การบิลด์จะหยุดจนกว่าจะตรวจรายการอีกครั้ง บทที่เปลี่ยนจึงไม่มีทางหลุดขึ้นเว็บไซต์โดยไม่มีใครสังเกต"
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI จะได้รับการบอกว่าต้องคงชื่อไหนในข้อความของคุณไว้ เมื่อเรื่องของคุณเกี่ยวกับตัวละครนั้นด้วย ตัวละครเล่าส่วนของตัวเองโดยใช้คำว่า \"ฉัน\" ได้ และนับว่าคงชื่อของตัวเองไว้แล้ว คำว่า \"ไม่\" ยังนับอยู่แม้จะพูดด้วยคำอื่น (\"ปฏิเสธ\" \"แทนที่จะ\") หรืออยู่ก่อนหน้าในวลีเดียวกัน และคำถามที่คุณตอบเองทันทีจะกลายเป็นประโยคบอกเล่าก็ได้ ชื่อที่มีสองคำนับว่าคงไว้เมื่อคำที่ยาวที่สุดยังอยู่ ส่วนคำตอบฟังดูเหมือนตัวละครแค่ไหนจะดูทีละประโยค เพราะบทพูดจริงสั้น และจะผ่านเมื่อฟังดูเหมือนตัวละครชัดเจนกว่าข้อความของคุณเอง"
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "ลอกข้อความของคุณหรือบทจากหนังสือหรือเปล่า?"

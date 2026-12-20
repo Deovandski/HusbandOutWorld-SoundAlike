@@ -9,7 +9,7 @@ import {
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, MODELS, DEFAULT_SIZE, pickExamples, fitLines, LINES_MAX, AROUND_PARAGRAPH, LOOSE_RATIO, namesThatCount, roomLeft, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
-  dropBookScraps, madeUp, endWhole, isNarration, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
+  dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
@@ -220,11 +220,13 @@ export function start(): void {
     detail?: Made['detail'];
     /** Round fifteen: the reader's names an answer has to keep (namesThatCount), for the smoke test's check. */
     names?: string[];
+    /** Round sixteen: the character's own names when the story is about them too. */
+    self?: string[];
   }
   /** One answer card, copied from the hidden one on the page, with the character's name on it. */
   function addCard(voice: SiteVoice, a: Answer): void {
     const made: Made = {
-      id: voice.id, short: voice.short, voice, text: a.text ?? '', note: a.note ?? '', parts: a.parts, names: a.names,
+      id: voice.id, short: voice.short, voice, text: a.text ?? '', note: a.note ?? '', parts: a.parts, names: a.names, self: a.self,
       detail: { ...a.detail, shown: (a.lines ?? []).map((l) => ({ text: l.text, src: l.src })), brief: a.brief ?? '' },
     };
     cardsMade.push(made);
@@ -310,6 +312,8 @@ export function start(): void {
     const bare = !/\bL\d+\b/.test(text);
     // Round twelve: a story about other people (the fruit fight) stays told about them, not as the character's own.
     const story = !reply && isNarration(said, LANG);
+    // Round sixteen: the character's own names when the story is about them too (Eori in the fruit fight).
+    const self = selfInStory(said, [voice.short], story);
     const briefText = buildMessages(voice, forModel, said, level, LANG, mode, {}, story)[0].content;
     // A rewrite goes one sentence at a time, so every point is kept and there's no room to make up a story. A reply
     // answers the whole text at once.
@@ -346,6 +350,14 @@ export function start(): void {
     // text is written in pieces, each piece only has to keep its meaning (the voice still picks between the tries).
     const judgeWhole = centre !== null && !thin && paras.length > 1;
     const passBar = centre && !thin && !judgeWhole ? fullBar : -Infinity;
+    // Round sixteen: the voice is read a sentence at a time (the real lines are short), and compared with how the
+    // reader's own text sounds, so a paragraph isn't marked plain for being a paragraph.
+    const voiceOf = async (text: string): Promise<number> => {
+      const list = voiceSentences(text);
+      return centre && list.length ? meanCloseness(await e.embed(list, EMBED_MODEL), centre) : 0;
+    };
+    let ownVoiceAt: Promise<number> | undefined;
+    const ownVoice = () => (ownVoiceAt ??= voiceOf(layout.filter((b) => !b.heading).map((b) => b.text).join('\n')));
     say(`${reply ? 'Think-Alike: thinking on, the character replies to your whole text' : `rewrite: thinking off, a paragraph at a time (${paras.length} paragraph(s), ${parts.length} piece(s) if one has to be written in pieces${titles ? `, and ${titles} title line(s) kept as you wrote them` : ''})`}; crudeness ${level}; language ${LANG}; ${prot.kept.length} link(s) kept safe: ${prot.kept.join(', ') || 'none'}`);
     if (centre && thin) say(`${voice.short} has ${vecs.length} real lines, fewer than ${THIN_LINES}: the voice score is shown, but only the meaning has to pass`, 'term-amber', 'checks');
     say(`instructions for the AI: ${briefText.length} characters (shown under the answer)`);
@@ -402,13 +414,15 @@ export function start(): void {
       piece: string, pieceVec: ArrayLike<number>, label: string, place: string, lines = forModel, rounds = ROUNDS,
       near: { before?: string; after?: string } = {},
     ): Promise<Try | undefined> => {
-      const messages = buildMessages(voice, lines, piece, level, LANG, mode, near, story);
+      // Round thirteen: the reader's names in this part, with the whole text's (a part can start with "Harry").
+      const names = namesFor(piece, said, groups);
+      // Round sixteen: the model is told which names to keep, and a character in the story may tell their part as I.
+      const keepNames = namesAsWritten(names.filter((n) => !self.includes(n)), said);
+      const messages = buildMessages(voice, lines, piece, level, LANG, mode, near, story, keepNames, self.length > 0);
       const nearby = [near.before, near.after].filter((n): n is string => !!n);
       // Round nine: when a round's tries only hand the reader's words back, the next round asks again with one of them.
       let asking = messages;
       let temperature: number = TEMPERATURE.first;
-      // Round thirteen: the reader's names in this part, with the whole text's (a part can start with "Harry").
-      const names = namesFor(piece, said, groups);
       // Round fifteen: the answer gets what room the model has left after the instructions, the lines and the text.
       const tokens = Math.min(reply ? maxTokensForReply(piece) : maxTokensFor(piece), roomLeft(messages));
       const meaningMin = reply ? REPLY_MEANING_MIN : MEANING_MIN;
@@ -433,7 +447,7 @@ export function start(): void {
         // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
         // A rewrite that talks back to the writer, is only outcries, refuses, drops one of the reader's names or turns
         // their yes or no around is never used (rejectTry). One that lost the reader's link gets it back where it sat.
-        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story, names));
+        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story, names, self));
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
         const candidates = kept.map((k, i) => (why[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
@@ -456,7 +470,14 @@ export function start(): void {
           say(`${label}round ${round}: no usable try${echo && round < rounds ? '; a try handed your words back, so the next round asks for the character\'s own words' : ''}`, 'term-amber', 'checks');
           continue;
         }
-        const ok = verdict.ok;
+        let ok = verdict.ok;
+        // Round sixteen: a try that keeps the meaning but scored low as one block gets read a sentence at a time.
+        const pick = candidates[verdict.index];
+        if (!ok && centre && !thin && passBar > -Infinity && verdict.meaning >= meaningMin && pick && !copiesLine(pick, voice.lines)
+          && (reply || !echoesInput(pick, piece)) && soundsLike(await voiceOf(pick), await ownVoice(), fullBar)) {
+          ok = true;
+          say(`${label}round ${round}: try ${verdict.index + 1} sounds like ${voice.short} read a sentence at a time`, 'term-hi', 'checks');
+        }
         // When none passes, the try closest in meaning (the one that carries the most of the text) is kept.
         // Round twelve: never a copy of a book line or of the reader's words (the voiced copy judge() may fall back on).
         const plain = (c: string) => !c || copiesLine(c, voice.lines) || (!reply && !voice.dialect && echoesInput(c, piece));
@@ -546,10 +567,13 @@ export function start(): void {
         // The real line the answer sounds most like (for the smoke test's log).
         vecs.forEach((v, i) => { const s = cosine(whole, v); if (!like || s > like.score) like = { text: voice.lines[i].text, src: voice.lines[i].src, score: round2(s) }; });
         if (centre) {
-          voiceScore = cosine(whole, centre);
-          // The voice check for a text written in pieces: the whole answer against the character's lines.
-          if (judgeWhole && voiceScore < fullBar) weak = true;
-          if (parts.length > 1) say(`${tag}whole answer: meaning ${meaning.toFixed(2)}, voice ${voiceScore.toFixed(2)}${thin ? '' : ` (needs ${fullBar.toFixed(2)}): ${judgeWhole && voiceScore < fullBar ? 'does not pass' : 'passes'}`}`, judgeWhole && voiceScore < fullBar ? 'term-amber' : 'term-hi', 'checks');
+          // Round sixteen: the answer's voice is read a sentence at a time, and it passes when it reaches the lines'
+          // bar or sounds clearly more like the character than the reader's own text did.
+          voiceScore = await voiceOf(answer);
+          const own = await ownVoice();
+          const plainVoice = !soundsLike(voiceScore, own, fullBar);
+          if (judgeWhole && plainVoice) weak = true;
+          if (parts.length > 1) say(`${tag}whole answer: meaning ${meaning.toFixed(2)}, voice ${voiceScore.toFixed(2)} a sentence at a time, your text ${own.toFixed(2)}${thin ? '' : ` (needs ${fullBar.toFixed(2)}, or more than your text): ${judgeWhole && plainVoice ? 'does not pass' : 'passes'}`}`, judgeWhole && plainVoice ? 'term-amber' : 'term-hi', 'checks');
         }
       }
       return { answer, texts, thought, weak, leftOut, voiceScore, meaning, like };
@@ -596,6 +620,7 @@ export function start(): void {
       note: leftOut ? fill(t('sa-left-out'), { n: String(leftOut), total: String(parts.length), name: voice.short }) : weak ? t('sa-weak') : undefined,
       parts: { leftOut, total: parts.length },
       names: mustKeep,
+      self,
       detail,
     });
   }

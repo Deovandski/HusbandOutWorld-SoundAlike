@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "后面的弧还是未出版的笔记，所以从不读取：不会剧透。如果原作中的某句台词改变了，构建会停下来，直到清单重新检查过，所以改动过的台词绝不会在无人察觉的情况下出现在网站上。"
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI 会被告知要保留你写的哪些名字。当你的故事也和这个角色有关时，他们可以用“我”来讲自己的那部分，这样也算保留了他们的名字。“不”换一种说法（“拒绝”“而不是”）或出现在同一个分句的前面，仍然算数；你立刻回答的问题可以变成陈述句。由两个词组成的名字，只要最长的那个词还在就算保留。答案听起来有多像这个角色，是一句一句来判断的，因为真实台词都很短；只要它明显比你自己的文字更像这个角色，就算通过。"
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "它是否照抄了你的文字或书中的台词？"

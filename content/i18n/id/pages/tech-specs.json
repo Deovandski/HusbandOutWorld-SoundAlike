@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Arc-arc berikutnya masih berupa catatan yang belum terbit, jadi tidak pernah dibaca: tidak ada spoiler. Kalau sebuah kalimat buku berubah di versi aslinya, build berhenti sampai daftarnya diperiksa lagi, jadi kalimat yang berubah tidak pernah sampai ke situs tanpa ketahuan."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI diberi tahu nama Anda mana yang harus dipertahankan. Jika cerita Anda juga tentang tokoh itu, tokoh itu boleh menceritakan bagiannya sendiri sebagai \"aku\", dan itu dihitung sebagai mempertahankan namanya. \"Tidak\" tetap dihitung saat diucapkan dengan kata lain (\"menolak\", \"alih-alih\") atau lebih awal dalam klausa yang sama, dan pertanyaan yang langsung Anda jawab boleh menjadi kalimat pernyataan. Nama dua kata dianggap dipertahankan jika kata terpanjangnya tetap ada. Seberapa mirip jawaban dengan tokoh itu dibaca kalimat demi kalimat, karena kalimat aslinya pendek, dan jawaban lolos jika jelas terdengar lebih mirip tokoh itu daripada teks Anda sendiri."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Apakah ia menyalin teks Anda atau kalimat dari buku?"

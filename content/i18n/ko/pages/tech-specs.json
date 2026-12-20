@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "이후의 부는 출간되지 않은 메모라서 절대 읽지 않아요: 스포일러 없음. 원작에서 책 속 대사가 바뀌면 목록을 다시 확인할 때까지 빌드가 멈춰서, 바뀐 대사가 아무도 모르게 사이트에 올라가는 일은 없어요."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI에게는 여러분이 쓴 이름 중 어떤 것을 남겨야 하는지 알려 줘요. 여러분의 이야기가 그 캐릭터에 관한 것이기도 하면, 캐릭터는 자기 부분을 ‘나’로 말할 수 있고, 그렇게 해도 이름을 남긴 것으로 쳐요. ‘아니다’는 다른 말(‘거절하다’, ‘~ 대신’)로 하거나 같은 절 앞쪽에 있어도 그대로 인정되고, 여러분이 바로 답한 질문은 평서문이 되어도 괜찮아요. 두 단어로 된 이름은 가장 긴 단어가 남아 있으면 남긴 것으로 봐요. 답이 캐릭터처럼 들리는지는 실제 대사가 짧기 때문에 한 문장씩 보고, 여러분이 쓴 글보다 분명히 더 그 캐릭터처럼 들리면 통과예요."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "여러분의 글이나 책 속 대사를 베꼈나요?"

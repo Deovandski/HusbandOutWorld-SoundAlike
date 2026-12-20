@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "الأجزاء اللاحقة ملاحظات غير منشورة، لذا لا تُقرأ أبدًا: لا حرق للأحداث. إذا تغيّرت جملة في الكتاب الأصلي، يتوقف البناء حتى تُراجع القائمة من جديد، فلا تصل جملة متغيّرة إلى الموقع دون أن يلاحظها أحد."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "يُقال للذكاء الاصطناعي أيّ أسمائك يجب أن يحتفظ بها. وعندما تكون قصتك عن الشخصية أيضًا، يمكنها أن تروي جزءها بضمير المتكلم، وهذا يُحسب احتفاظًا باسمها. وتبقى «لا» محسوبة حين تُقال بكلمات أخرى («يرفض»، «بدلًا من») أو قبل ذلك في الجملة نفسها، ويمكن للسؤال الذي تجيب عنه فورًا أن يصبح جملة خبرية. ويُحتفظ بالاسم المكوّن من كلمتين بأطول كلماته. أما مدى قرب الإجابة من صوت الشخصية فيُقرأ جملةً جملة، لأن الجمل الحقيقية قصيرة، وتنجح الإجابة حين تبدو أقرب إلى الشخصية بوضوح من نصك أنت."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "هل تنسخ نصك أو جملة من كتاب؟"
