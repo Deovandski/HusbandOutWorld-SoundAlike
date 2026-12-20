@@ -5,6 +5,7 @@
   "age": 45,
   "spoiler": "published",
   "crudeness": 3,
+  "directness": 2,
   "blurb": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "author": {
     "verbal": [

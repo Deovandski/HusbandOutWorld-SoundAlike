@@ -1,8 +1,8 @@
 {
  "about": [
-  "The texts the Smoke test tab runs through every character (src/pages/smoke-test.astro, src/scripts/soundalike/smoke.ts): ten new ones, shortest first, then two from earlier test runs.",
+  "The texts the Smoke test tab runs through every character (src/pages/smoke-test.astro, src/scripts/soundalike/smoke.ts): ten new ones, shortest first, then three from earlier test runs.",
   "Each is Deovandski's own words, copied unchanged: from deovandski.com, from the published books (narration only, since spoken lines are already in the characters' line banks), or from his test runs.",
-  "One paragraph or title per line; an empty line is a paragraph break. Deovandski picked these twelve on Dec 18, 2026.",
+  "One paragraph or title per line; an empty line is a paragraph break. Deovandski picked the first twelve on Dec 18, 2026, and added Rakuja on Dec 20, 2026.",
   "A text's id is its column in the smoke test's log, so keep ids when you change the list."
  ],
  "texts": [
@@ -105,6 +105,14 @@
     "I still love aviation, though. The complexity of a cockpit and the endless systems to hyperfocus on keep pulling me back. That’s why I love Mentour Pilot’s videos: he gets deep into the weeds of airplane components while breaking down accident investigations.",
     "",
     "A private pilot license is still in my queue! In the meantime, I want to build a home cockpit simulator once I buy a house."
+   ]
+  },
+  {
+   "id": "rakuja",
+   "name": "Rakuja",
+   "from": "Deovandski's test run, Dec 20, 2026",
+   "lines": [
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?"
    ]
   }
  ]

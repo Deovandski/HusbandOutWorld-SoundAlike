@@ -1,8 +1,4 @@
 {
- "03f5b3c63036": {
-  "en": "Starts at the character's own level. Children can't go past Mild.",
-  "t": "캐릭터 본래의 수준에서 시작해요. 아이들은 ‘순함’을 넘을 수 없어요."
- },
  "05128f46d8c8": {
   "en": "Extra large",
   "t": "엑스트라 라지"
@@ -242,10 +238,6 @@
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "말투에 대한 작가의 메모, 스타일 규칙, 거친 말 수준이에요. AI 모델이 여러분의 글보다 먼저 받은 그대로예요."
- },
- "b2af968d5e5e": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
-  "t": "거친 정도: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">무례함</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",

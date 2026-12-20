@@ -5,6 +5,7 @@
   "age": 45,
   "spoiler": "published",
   "crudeness": 2,
+  "directness": 2,
   "blurb": "Itagiba is a long-time king of Sanbi. He enjoys living day-to-day while caring for his people in the usual straightforward manner because what matters is what you did, not how you did it—after all, that's what people remember at the end of the day.",
   "author": {
     "verbal": [

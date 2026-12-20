@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "가장 가까운 실제 대사 찾기"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "캐릭터마다 작가가 정해 둔 자기만의 거친 정도로 말해요. 깨끗한 말부터 거친 말까지 있어요. 18세 미만 캐릭터는 순한 정도까지만 가요."
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "실제 대사만 목록에 올려요"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "라지 모델은 문단 전체를 한 번에 쓰고, 그 앞뒤 문단도 함께 봐요. 어떤 시도도 그 문단을 지키지 못했을 때만 더 작은 조각으로 나눠 써요. 실제 대사는 최대 40개까지 보는데, 대사마다 책에서 나온 장면이 조금씩 붙어 있고, 캐릭터가 어떻게 행동하는지에 대한 작가의 메모도 봐요. 캐릭터 자신의 말로 된 구절은 여러분의 단어와 겹치는 게 적다는 이유로 더는 잘리지 않고, 이름은 이야기 속 이름이거나 대문자이거나 두 단어일 때만 꼭 남아 있어야 해요. ‘아니다’를 빼먹은 요약은 한번 살펴볼 만한 것으로, 뒤집은 것은 여전히 문제로 봐요. AI에게는 여러분의 시제를 지키라고도 말해요."
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "이 검사들은 두 가지 방법으로 테스트됩니다. GitHub의 컴퓨터에는 그래픽 카드가 없어 AI를 돌릴 수 없으므로, 변경할 때마다 이전 실행에서 저장한 AI의 실제 시도를 같은 검사에 통과시키고, 통과한 시도가 여전히 대꾸하거나 이름을 빠뜨리거나 '예'를 '아니요'로 바꾸면 실패로 처리합니다. <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">스모크 테스트</a> 탭은 정해진 글 13개를 당신의 컴퓨터에서 진짜 AI로 모든 캐릭터에 돌리고, 각 답을 이유와 함께 초록·노랑·빨강으로 표시하며, 내려받을 수 있는 로그도 줍니다."
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "사양 03 참고"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "말투 카드, 대사, 그리고 캐릭터 자신의 거친 정도와 직설 정도에 따라"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "이 브라우저 밖으로 절대 나가지 않음"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "말투 카드, 대사, 고른 거친 정도에 따라"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "사양 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "거친 정도 슬라이더는 캐릭터가 얼마나 거칠어도 되는지를 ‘깨끗함’부터 ‘상스러움’까지 바꿔요. 18세 미만 캐릭터는 슬라이더가 어디에 있든 ‘순함’에서 멈춰요."
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "‘말해 줘’는 꺼진 채로 있고 아무것도 다운로드하지 않아요"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "이 검사들은 두 가지 방법으로 테스트됩니다. GitHub의 컴퓨터에는 그래픽 카드가 없어 AI를 돌릴 수 없으므로, 변경할 때마다 이전 실행에서 저장한 AI의 실제 시도를 같은 검사에 통과시키고, 통과한 시도가 여전히 대꾸하거나 이름을 빠뜨리거나 '예'를 '아니요'로 바꾸면 실패로 처리합니다. <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">스모크 테스트</a> 탭은 정해진 글 12개를 당신의 컴퓨터에서 진짜 AI로 모든 캐릭터에 돌리고, 각 답을 이유와 함께 초록·노랑·빨강으로 표시하며, 내려받을 수 있는 로그도 줍니다."
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "AI의 시도 하나"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15개 언어"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "캐릭터마다 작가가 거친 정도처럼 정해 둔 직설 정도도 있어요. 빙빙 돌려 말하는 것부터 직설적으로 말하는 것까지 있고, AI에게도 알려 줘요. 긴 문단에 대한 시도는 그 문단의 약 3분의 1은 남겨야 하고, 그렇지 않으면 문단을 더 작은 조각으로 나눠 써요. 한 시도는 여러분의 ‘아니다’나 질문을 남기고 다른 시도는 빼먹으면, 남긴 쪽이 이겨요. 여러분의 글에도 캐릭터의 실제 대사에도 없는 지어낸 말이 계속 되풀이되면 그 문장은 빠져요."
  },
  "ff5a199d371c": {
   "en": "What you type",

@@ -5,6 +5,7 @@
   "age": 40,
   "spoiler": "published",
   "crudeness": 0,
+  "directness": 1,
   "blurb": "Neferteri is the long-time Queen of Sanbi and the counterpart the King desperately needs.",
   "author": {
     "verbal": [

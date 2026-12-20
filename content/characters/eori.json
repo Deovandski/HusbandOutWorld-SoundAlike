@@ -5,6 +5,7 @@
   "age": 18,
   "spoiler": "published",
   "crudeness": 3,
+  "directness": 3,
   "blurb": "Eori is the third princess of Sanbi and the sharpest princess of the bunch.",
   "author": {
     "verbal": [

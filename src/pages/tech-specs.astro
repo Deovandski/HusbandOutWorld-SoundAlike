@@ -110,7 +110,7 @@ const stats = [
             ],
           },
           { icon: '🔎', title: 'Find the closest real lines', text: "up to 40: half nearest your text, half typical", code: 'pickExamples()' },
-          { icon: '🧠', title: 'The AI writes three tries', text: "guided by the voice card, the lines and the crudeness you chose", code: 'generate()' },
+          { icon: '🧠', title: 'The AI writes three tries', text: "guided by the voice card, the lines, and the character's own crudeness and directness", code: 'generate()' },
           { icon: '✅', title: 'The voice check', text: 'see SPEC 03', code: 'judge()' },
           { kind: 'end', icon: '💬', title: 'You see the best try', text: 'labelled as new writing, with the lines it was shown' },
         ]}
@@ -130,8 +130,7 @@ const stats = [
         shown, with the volume and chapter they come from.
       </p>
       <p>
-        The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the
-        slider says.
+        Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.
       </p>
     </section>
 
@@ -276,6 +275,12 @@ const stats = [
         your own text did.
       </p>
       <p>
+        Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the
+        AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one
+        try keeps your "no" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again,
+        that's in neither your text nor the character's real lines, takes its sentence out.
+      </p>
+      <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
         can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the
         translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies
@@ -284,7 +289,7 @@ const stats = [
       <p>
         These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays
         tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back,
-        loses a name or turns a yes into a no. The <a href={url('smoke-test/')}>Smoke test</a> tab runs twelve set texts through every character
+        loses a name or turns a yes into a no. The <a href={url('smoke-test/')}>Smoke test</a> tab runs thirteen set texts through every character
         with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.
       </p>
     </section>

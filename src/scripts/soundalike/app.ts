@@ -9,7 +9,7 @@ import {
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, MODELS, DEFAULT_SIZE, pickExamples, fitLines, LINES_MAX, AROUND_PARAGRAPH, LOOSE_RATIO, namesThatCount, roomLeft, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
-  dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
+  dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, keepsTooLittle, dropsTheNo, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
@@ -81,9 +81,6 @@ export function start(): void {
   const proto = $('sa-card');
   const done = $('sa-done');
   const error = $('sa-error');
-  const crude = $<HTMLInputElement>('sa-crude');
-  const crudeName = $('sa-crude-name');
-  const crudeHint = $('sa-crude-hint');
   const think = $<HTMLInputElement>('sa-think');
   const inputLabel = $('sa-input-label');
   const logBox = $('sa-log-box');
@@ -164,26 +161,10 @@ export function start(): void {
 
   input.addEventListener('input', () => { $('sa-count').textContent = String(input.value.length); });
 
-  // ---- Picker, crudeness and the Think-Alike switch -----------------------------------------------------------------
-  // The crudeness slider starts at the character's own level, and a child can't go past "mild". With All, everyone
-  // speaks at their own level, so the slider rests.
+  // ---- Picker and the Think-Alike switch ----------------------------------------------------------------------------
+  // Round seventeen (Deovandski, Dec 20, 2026: "No more slider"): every character speaks at their own crudeness, set in
+  // their card, and a child never goes past "mild" (maxCrudeness).
   const selected = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
-  const showCrude = () => {
-    crudeName.textContent = selected('voice') === ALL ? t('sa-crude-own') : t(`sa-crude-${crude.value}`);
-    crude.setAttribute('aria-valuetext', crudeName.textContent ?? '');
-  };
-  const resetCrude = () => {
-    const el = document.querySelector<HTMLInputElement>('input[name="voice"]:checked');
-    if (!el) return;
-    const all = el.value === ALL;
-    crude.disabled = all;
-    crudeHint.textContent = all ? t('sa-crude-all') : t('sa-crude-hint');
-    crude.max = el.dataset.max ?? '3';
-    crude.value = el.dataset.crudeness ?? '0';
-    showCrude();
-  };
-  crude.addEventListener('input', showCrude);
-  resetCrude();
   const showMode = () => { inputLabel.textContent = think.checked ? t('sa-input-reply') : t('sa-input-say'); };
   think.addEventListener('change', showMode);
   showMode();
@@ -197,7 +178,7 @@ export function start(): void {
   };
   // A new pick clears the last answers (Eori's card must never show Eiri's words), unless a run is still going.
   document.querySelectorAll<HTMLInputElement>('input[name="voice"]').forEach((el) =>
-    el.addEventListener('change', () => { consent.hidden = true; resetCrude(); if (!busy) clearResults(); }));
+    el.addEventListener('change', () => { consent.hidden = true; if (!busy) clearResults(); }));
 
   // ---- Progress -----------------------------------------------------------------------------------------------------
   /** With All: whose turn it is, shown before each step. */
@@ -412,7 +393,7 @@ export function start(): void {
      */
     const attempt = async (
       piece: string, pieceVec: ArrayLike<number>, label: string, place: string, lines = forModel, rounds = ROUNDS,
-      near: { before?: string; after?: string } = {},
+      near: { before?: string; after?: string } = {}, whole = false,
     ): Promise<Try | undefined> => {
       // Round thirteen: the reader's names in this part, with the whole text's (a part can start with "Harry").
       const names = namesFor(piece, said, groups);
@@ -447,7 +428,12 @@ export function start(): void {
         // with points in it. One that lost the reader's link gets it back where it sat in the reader's sentence.
         // A rewrite that talks back to the writer, is only outcries, refuses, drops one of the reader's names or turns
         // their yes or no around is never used (rejectTry). One that lost the reader's link gets it back where it sat.
-        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story, names, self));
+        const why = kept.map((k, i) => rejectTry(k, split[i].answer, piece, LANG, reply, story, names, self)
+          // Round seventeen: a try for a whole paragraph has to keep most of it, or the paragraph is written in pieces.
+          || (whole && !reply && k && keepsTooLittle(k, piece) ? 'keeps too little of your paragraph' : ''));
+        // Round seventeen: when one try keeps the reader's "no" or question and another leaves it out, the one that
+        // keeps it wins.
+        if (!reply) dropsTheNo(kept.map((k, i) => (why[i] ? '' : k)), piece, LANG).forEach((d, i) => { if (d) why[i] = 'leaves out your no'; });
         const lost = kept.map((k) => (reply || !k ? [] : missingLinks(k, piece, bare)));
         const candidates = kept.map((k, i) => (why[i] ? '' : lost[i].length ? addLinks(k, lost[i], piece) : k));
         const candVecs = await e.embed(candidates.map((c) => c || ' '), EMBED_MODEL);
@@ -521,7 +507,7 @@ export function start(): void {
         const label = `${tag}${many ? `paragraph ${i + 1} of ${paras.length}: ` : ''}`;
         if (many) say(`${label}${short(p.text)}`, 'term-dim', 'ai');
         // Round fifteen: the whole paragraph first, with the paragraphs around it in view.
-        const best = await attempt(p.text, paraVecs[i], label, many ? ` ${i + 1}/${paras.length}` : '', lines, rounds, reply || !many ? {} : around(paraTexts, i, AROUND_PARAGRAPH));
+        const best = await attempt(p.text, paraVecs[i], label, many ? ` ${i + 1}/${paras.length}` : '', lines, rounds, reply || !many ? {} : around(paraTexts, i, AROUND_PARAGRAPH), p.pieces.length > 1);
         if (best?.text) {
           outs[p.block].push({ text: best.text, raw: p.text, end: true, asWritten: false });
           thought = best.thought;
@@ -707,9 +693,7 @@ export function start(): void {
         const say = sayFor(all ? prep.voice.short : '');
         hooks.turn?.(prep.voice.id);
         turn = all ? { name: prep.voice.short, n: i + 1, total: order.length } : null;
-        const level = all
-          ? Math.min(prep.voice.crudeness, maxCrudeness(prep.voice))
-          : Math.min(Number(crude.value), maxCrudeness(prep.voice));
+        const level = Math.min(prep.voice.crudeness, maxCrudeness(prep.voice));
         try {
           await write(e, prep, checked.text, q, level, mode, say);
           finished++;

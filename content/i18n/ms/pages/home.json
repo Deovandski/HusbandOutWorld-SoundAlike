@@ -1,8 +1,4 @@
 {
- "03f5b3c63036": {
-  "en": "Starts at the character's own level. Children can't go past Mild.",
-  "t": "Bermula pada tahap watak itu sendiri. Kanak-kanak tidak boleh melebihi Ringan."
- },
  "05128f46d8c8": {
   "en": "Extra large",
   "t": "Sangat besar"
@@ -242,10 +238,6 @@
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Nota pengarang tentang cara watak ini bercakap, peraturan gayanya dan tahap kekasarannya, sama seperti yang diterima oleh model AI sebelum teks anda."
- },
- "b2af968d5e5e": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
-  "t": "Tahap kasar: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Biadab</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",

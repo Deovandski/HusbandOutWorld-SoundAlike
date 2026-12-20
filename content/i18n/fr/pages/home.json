@@ -1,8 +1,4 @@
 {
- "03f5b3c63036": {
-  "en": "Starts at the character's own level. Children can't go past Mild.",
-  "t": "Part du niveau propre au personnage. Les enfants ne peuvent pas dépasser Léger."
- },
  "05128f46d8c8": {
   "en": "Extra large",
   "t": "Très grand"
@@ -242,10 +238,6 @@
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Les notes de l'auteur sur sa façon de parler, ses règles de style et le niveau de grossièreté, exactement comme le modèle d'IA les a reçues avant ton texte."
- },
- "b2af968d5e5e": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
-  "t": "Grossièreté : <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Grossier</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",

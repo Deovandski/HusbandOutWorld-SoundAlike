@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "Die ähnlichsten echten Sätze finden"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "Jede Figur spricht mit ihrer eigenen Derbheit, von Sauber bis Vulgär, so wie der Autor sie für sie festgelegt hat. Figuren unter 18 bleiben bei Mild stehen."
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "nur die echten werden aufgenommen"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "Die großen Modelle schreiben jeweils einen ganzen Absatz und sehen dabei die Absätze drumherum. Nur wenn kein Versuch einen Absatz behalten hat, wird er in kleineren Stücken geschrieben. Sie sehen bis zu 40 echte Sätze, jeder mit einem Stück der Szene aus den Büchern, aus der er stammt, und die Notizen des Autors dazu, wie die Figur handelt. Ein Satzteil in den eigenen Worten der Figur wird nicht mehr gekürzt, nur weil er wenige deiner Wörter hat, und ein Name muss nur bleiben, wenn er aus der Geschichte stammt, in Großbuchstaben steht oder aus zwei Wörtern besteht. Eine Zusammenfassung, die ein „nicht“ weglässt, ist einen Blick wert; eins umzudrehen bleibt ein Problem. Die KI soll außerdem deine Zeitform beibehalten."
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "Diese Prüfungen werden auf zwei Arten getestet. GitHub kann die KI nicht laufen lassen, weil seine Rechner keine Grafikkarte haben. Darum schickt jede Änderung echte Versuche der KI, gespeichert aus früheren Läufen, durch dieselben Prüfungen und schlägt fehl, wenn ein Versuch, der durchkommt, dir noch widerspricht, einen Namen verliert oder aus einem Ja ein Nein macht. Der Tab <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Schnelltest</a> schickt dreizehn feste Texte mit der echten KI auf deinem eigenen Computer durch jede Figur und lässt jede Antwort grün, gelb oder rot leuchten, mit dem Grund und einem Log zum Herunterladen."
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "siehe SPEZ 03"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "geleitet von der Stimmkarte, den Sätzen und der eigenen Derbheit und Direktheit der Figur"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "verlässt nie diesen Browser"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "geleitet von der Stimmkarte, den Sätzen und der gewählten Derbheit"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "SPEZ 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "Der Derbheits-Regler legt fest, wie grob die Figur sein darf, von Sauber bis Vulgär. Figuren unter 18 bleiben bei Mild stehen, egal was der Regler sagt."
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "„Sag es“ bleibt aus und nichts wird heruntergeladen"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "Diese Prüfungen werden auf zwei Arten getestet. GitHub kann die KI nicht laufen lassen, weil seine Rechner keine Grafikkarte haben. Darum schickt jede Änderung echte Versuche der KI, gespeichert aus früheren Läufen, durch dieselben Prüfungen und schlägt fehl, wenn ein Versuch, der durchkommt, dir noch widerspricht, einen Namen verliert oder aus einem Ja ein Nein macht. Der Tab <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Schnelltest</a> schickt zwölf feste Texte mit der echten KI auf deinem eigenen Computer durch jede Figur und lässt jede Antwort grün, gelb oder rot leuchten, mit dem Grund und einem Log zum Herunterladen."
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "Ein Versuch der KI"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 Sprachen"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "Jede Figur hat außerdem eine Direktheit, die der Autor wie ihre Derbheit festlegt, von „um den heißen Brei reden“ bis „unverblümt“, und die KI erfährt sie. Ein Versuch für einen langen Absatz muss etwa ein Drittel davon behalten, sonst wird der Absatz in kleineren Stücken geschrieben. Wenn ein Versuch dein „nicht“ oder deine Frage behält und ein anderer sie weglässt, gewinnt der, der sie behält. Ein ausgedachtes Wort, das immer wieder vorkommt und weder in deinem Text noch in den echten Sätzen der Figur steht, nimmt seinen Satz mit hinaus."
  },
  "ff5a199d371c": {
   "en": "What you type",

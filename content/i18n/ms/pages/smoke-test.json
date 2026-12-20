@@ -59,6 +59,10 @@
   "en": "From deovandski.com, Mentor",
   "t": "Dari deovandski.com, Mentor"
  },
+ "475a294bd5c8": {
+  "en": "From Deovandski's test run, Dec 20, 2026",
+  "t": "Ujian Deovandski, 20 Disember 2026"
+ },
  "4b7e8c694467": {
   "en": "Maiara",
   "t": "Maiara"
@@ -107,13 +111,13 @@
   "en": "Sora",
   "t": "Sora"
  },
+ "70108b3ce94e": {
+  "en": "Runs thirteen set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light.",
+  "t": "Menjalankan tiga belas teks tetap melalui setiap watak dengan AI pada komputer anda, dan memaparkan setiap jawapan sebagai lampu hijau, kuning atau merah."
+ },
  "710fdb16cc83": {
   "en": "From Vol. 3, Third Wheel",
   "t": "Dari Jilid 3 - Kacau Daun"
- },
- "76fe4af606f2": {
-  "en": "Runs twelve set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light.",
-  "t": "Menjalankan dua belas teks tetap melalui setiap watak dengan AI pada komputer anda, dan memaparkan setiap jawapan sebagai lampu hijau, kuning atau merah."
  },
  "78cdb03de63d": {
   "en": "Each light is one character and one text. It flashes purple while that character is writing, then turns green when nothing was flagged, yellow when an answer is worth a look, and red when a check found a real problem. Press a light to see its answer.",
@@ -178,6 +182,10 @@
  "c9c65891c4ea": {
   "en": "Eori",
   "t": "Eori"
+ },
+ "c9ec38441c16": {
+  "en": "Rakuja",
+  "t": "Rakuja"
  },
  "ca8b32fee186": {
   "en": "Download the log",

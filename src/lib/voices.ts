@@ -19,10 +19,10 @@ export const VOICES: SiteVoice[] = Object.entries(cards)
     if (!lines) return undefined;
     // Only the published story goes on the site (see "spoiler" in CLAUDE.md).
     if (card.spoiler !== 'published') return undefined;
-    const { blurb, name, short, adult, crudeness, author, rules, swaps, gold, dialect, tics } = card;
+    const { blurb, name, short, adult, crudeness, directness, author, rules, swaps, gold, dialect, tics } = card;
     return {
       id, name, short, adult, crudeness, author, rules, swaps, gold: gold ?? [],
-      ...(dialect ? { dialect } : {}), ...(tics ? { tics } : {}), lines, blurb,
+      ...(directness !== undefined ? { directness } : {}), ...(dialect ? { dialect } : {}), ...(tics ? { tics } : {}), lines, blurb,
     };
   })
   .filter((v) => v !== undefined)
