@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Los arcos posteriores son notas sin publicar, así que nunca se leen: nada de spoilers. Si una frase de los libros cambia en el original, la compilación se detiene hasta que se vuelva a revisar la lista, así que una frase cambiada nunca llega al sitio sin que nadie se dé cuenta."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "A la IA se le dice cuáles de tus nombres debe mantener. Cuando tu historia también trata del personaje, este puede contar su propia parte en primera persona, y eso cuenta como mantener su nombre. Un \"no\" sigue contando cuando se dice con otras palabras (\"negarse\", \"en vez de\") o antes en la misma oración, y una pregunta que respondes enseguida puede pasar a ser una afirmación. Un nombre de dos palabras se mantiene con su palabra más larga. Cuánto suena una respuesta al personaje se lee frase a frase, ya que las frases reales son cortas, y pasa cuando suena claramente más al personaje que tu propio texto."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "¿Copia tu texto o una frase de los libros?"

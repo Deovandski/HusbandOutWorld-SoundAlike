@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Les Arcs suivants sont des notes non publiées, donc ils ne sont jamais lus : pas de spoilers. Si une réplique d’un livre change dans l’original, le build s’arrête jusqu’à ce que la liste soit revérifiée, pour qu’une réplique modifiée n’arrive jamais sur le site sans qu’on le remarque."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "On dit à l’IA lesquels de tes noms garder. Quand ton histoire parle aussi du personnage, il peut raconter sa propre partie à la première personne, et ça compte comme garder son nom. Un « non » compte encore quand il est dit autrement (« refuser », « plutôt que ») ou plus tôt dans la même proposition, et une question à laquelle tu réponds tout de suite peut devenir une affirmation. Un nom de deux mots est gardé par son mot le plus long. À quel point une réponse sonne comme le personnage se lit une phrase à la fois, car les vraies répliques sont courtes, et elle passe quand elle sonne nettement plus comme lui que ton propre texte."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Est-ce qu’il copie ton texte ou une réplique des livres ?"

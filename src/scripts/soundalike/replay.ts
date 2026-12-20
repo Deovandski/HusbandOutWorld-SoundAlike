@@ -3,7 +3,7 @@
 // every saved try through the same checks the page uses (cleanTry and rejectTry in voice.ts), so a change to a check is
 // tested against real AI answers, with no model, browser or graphics card. No DOM here: the tests import it too.
 import {
-  applySwaps, checkCard, cleanOutput, cleanTry, joinSentences, limitDashes, namesFor, rejectTry, type Mode, type Problem, type Voice,
+  applySwaps, checkCard, cleanOutput, cleanTry, joinSentences, limitDashes, namesFor, rejectTry, selfInStory, type Mode, type Problem, type Voice,
 } from './voice.ts';
 
 /** One part of the reader's text and the AI's tries for it, as the model wrote them (before any check). */
@@ -41,6 +41,8 @@ export interface Made {
   parts?: { leftOut: number; total: number };
   /** Round fifteen: the reader's names an answer has to keep (story names, capitals, two-word names). */
   names?: string[];
+  /** Round sixteen: the character's own names when the reader's story is about them too (they may say I). */
+  self?: string[];
   /** Round eleven, for the smoke test's log: how the answer was made and scored. */
   detail?: {
     level?: number;
@@ -103,15 +105,15 @@ export function replayTry(
   const own = cleanTry(applySwaps(cleanOutput(raw, voice), voice.swaps), part.piece, voice, lang, reply, near, true);
   let kept = joinSentences(own);
   if (voice.tics?.maxDashes !== undefined) kept = limitDashes(kept, voice.tics.maxDashes);
-  return { kept, why: rejectTry(kept, raw, part.piece, lang, reply, story, namesFor(part.piece, text)) };
+  return { kept, why: rejectTry(kept, raw, part.piece, lang, reply, story, namesFor(part.piece, text), selfInStory(text, [voice.short], story)) };
 }
 
 /** The problems the replay test fails on: what the checks are meant to stop. The rest only shows in the smoke report. */
 export const HARD: ReadonlySet<string> = new Set(['refuses', 'stray bits', 'lost names', 'yes or no', 'talks back', 'book line']);
 
 /** The problems in a try the checks let through, counting only the ones they are meant to stop. */
-export function hardProblems(kept: string, part: Recorded, voice: Voice, lang = 'en', text = part.piece): Problem[] {
-  return checkCard(kept, part.piece, voice, lang, {}, namesFor(part.piece, text)).filter((p) => HARD.has(p.kind));
+export function hardProblems(kept: string, part: Recorded, voice: Voice, lang = 'en', text = part.piece, story = false): Problem[] {
+  return checkCard(kept, part.piece, voice, lang, {}, namesFor(part.piece, text), selfInStory(text, [voice.short], story)).filter((p) => HARD.has(p.kind));
 }
 
 // ---- Round eleven: the Smoke test tab's lights and its log ----------------------------------------------------------
@@ -125,7 +127,7 @@ export type Light = 'pass' | 'warn' | 'fail';
  */
 export function lightOf(made: Made, input: string, lang = 'en'): { light: Light; problems: Problem[] } {
   if (!made.text) return { light: 'fail', problems: [{ kind: 'no answer', detail: made.note }] };
-  const problems = checkCard(made.text, input, made.voice, lang, made.parts ?? {}, made.names);
+  const problems = checkCard(made.text, input, made.voice, lang, made.parts ?? {}, made.names, made.self ?? []);
   if (made.note && !problems.some((p) => p.kind === 'left out')) problems.push({ kind: 'note on the card', detail: made.note });
   const light: Light = problems.some((p) => HARD.has(p.kind)) ? 'fail' : problems.length ? 'warn' : 'pass';
   return { light, problems };

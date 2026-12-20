@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "後のアークは未出版のメモなので、一切読みません：ネタバレなしです。原作の本のセリフが変わると、リストをもう一度確認するまでビルドが止まるので、変わったセリフが気づかれないままサイトに載ることはありません。"
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI には、あなたの名前のうちどれを残すかが伝えられます。あなたの話にそのキャラクター自身も出てくるときは、自分の部分を「私」で語ってもよく、それで名前を残したことになります。「ない」が別の言葉（「断る」「〜ではなく」）で言われていても、同じ節の前のほうにあっても、ちゃんと数えます。すぐに自分で答えている質問は、普通の文になってもかまいません。2 語からなる名前は、いちばん長い語が残っていれば残したことになります。答えがどれだけキャラクターらしく聞こえるかは、本物のセリフが短いので 1 文ずつ見ます。あなた自身の文よりはっきりそのキャラクターらしく聞こえれば合格です。"
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "あなたのテキストや本のセリフをコピーしている？"

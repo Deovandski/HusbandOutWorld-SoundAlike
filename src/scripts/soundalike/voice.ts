@@ -359,7 +359,7 @@ export function guard(input: string, blocked: string[]): GuardResult {
  */
 export function buildMessages(
   voice: Voice, examples: Line[], input: string, crudeness: number = voice.crudeness, lang = 'en', mode: Mode = 'rewrite',
-  around: Around = {}, story = false,
+  around: Around = {}, story = false, keepNames: string[] = [], inStory = false,
 ): ChatMessage[] {
   const level = Math.max(0, Math.min(maxCrudeness(voice), Math.round(crudeness)));
   const parts = [
@@ -439,8 +439,15 @@ export function buildMessages(
   );
   // Round nine: the text is one part of a longer one, so the model sees its neighbours and rewrites instead of replying.
   // Round twelve: a story about other people stays told about them (Nina wrote "I gave Maiara a win").
-  if (story) {
+  // Round sixteen: a character who is in the story (Eori in the fruit fight) may tell their own part as I.
+  if (story && inStory) {
+    parts.push(`- The text tells a story that ${voice.short} is in. ${voice.short} may tell their own part as I, me and my; everyone else keeps their name and he, she or they.`);
+  } else if (story) {
     parts.push('- The text tells a story about other people. Keep telling it that way, with their names and he, she or they: never turn it into I, me, my or we.');
+  }
+  // Round sixteen: the model is told the names to keep (lost names threw out 247 tries in the Large smoke test).
+  if (keepNames.length) {
+    parts.push(`- Keep ${keepNames.length === 1 ? 'this name' : 'these names'} in the rewrite, spelled as in the text: ${keepNames.join(', ')}.`);
   }
   if (around.before || around.after) {
     parts.push('- The user also shows the sentences just before and after the text. They are only there so you know what the text is about: rewrite only the text marked "Rewrite only this", and never answer it, reply to it or rewrite the sentences around it.');
@@ -1315,18 +1322,28 @@ export function keyNames(text: string): string[] {
   return [...found];
 }
 
-/** How many of the reader's names a try left out (English only); a name of several words counts only in full. */
-export function lostNames(answer: string, piece: string, lang = 'en', names: string[] = keyNames(piece)): number {
+/**
+ * How many of the reader's names a try left out (English only). Round sixteen: a name of several words is kept when
+ * its longest word is ("HusbandOutWorld" for "HusbandOutWorld Lore", "Mentour" for "Mentour Pilot"), and `self`, the
+ * character's own name, is kept when a story told as I has an I, me or my.
+ */
+export function lostNames(answer: string, piece: string, lang = 'en', names: string[] = keyNames(piece), self: string[] = []): number {
   if (lang !== 'en') return 0;
   const said = answer.toLowerCase();
+  const asI = self.length > 0 && count(answer.replace(QUOTED, ' '), FIRST) > 0;
+  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return names.filter((n) => {
-    const words = n.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    return !new RegExp(`(?<![\\p{L}])${words.join('\\s+')}`, 'u').test(said);
+    if (asI && self.includes(n.toLowerCase())) return false;
+    const words = n.split(' ');
+    if (new RegExp(`(?<![\\p{L}])${words.map(esc).join('\\s+')}`, 'u').test(said)) return false;
+    if (words.length < 2) return true;
+    const longest = [...words].sort((a, b) => b.length - a.length)[0];
+    return !new RegExp(`(?<![\\p{L}])${esc(longest)}(?![\\p{L}])`, 'u').test(said);
   }).length;
 }
 
 /** Round nine: a try that drops any of the reader's names (SABRE, Mentour Pilot) has lost a point. */
-export const dropsNames = (answer: string, piece: string, lang = 'en', names?: string[]): boolean => lostNames(answer, piece, lang, names) > 0;
+export const dropsNames = (answer: string, piece: string, lang = 'en', names?: string[], self: string[] = []): boolean => lostNames(answer, piece, lang, names, self) > 0;
 
 /** The model refusing or saying the text isn't true, instead of rewriting it (Nina: "I am not permitted to invent"). */
 const REFUSAL = /\b(?:not (?:permitted|allowed|able) to|(?:i|we) (?:can(?:no|['’])t|cannot|am unable to|['’]m unable to|won['’]t) (?:help|do|write|rewrite|invent|make up|fabricate|provide|create|comply)|fabricat(?:e|ed|ing)|as an ai|language model|i['’]m sorry,? but|i apologi[sz]e)\b/i;
@@ -1508,7 +1525,7 @@ const NEGATION = /\b(?:no|not|never|nothing|nobody|none|nowhere|neither|nor|nah|
  * Round nine: sayings with a "no" in them that say yes ("it's no surprise I love aviation", "no wonder", "no doubt").
  * They are left out before the no's are counted, so "no surprise" isn't a no to keep or to lose.
  */
-const NO_IDIOM = /\b(?:no|small|little) (?:surprise|wonder|doubt)\b|\bnot surprisingly\b|\bno matter\b|\bno problem\b|\bnot only\b|\bnever mind\b|\bnothing but\b/gi;
+const NO_IDIOM = /\b(?:no|small|little) (?:surprise|wonder|doubt)\b|\bnot (?:surprising(?:ly)?|a surprise)\b|\bunsurprising(?:ly)?\b|\bno matter\b|\bno problem\b|\bnot only\b|\bnever mind\b|\bnothing but\b/gi;
 export const withoutIdioms = (text: string): string => text.replace(NO_IDIOM, '');
 
 /**
@@ -1746,14 +1763,16 @@ export function cleanTry(
  */
 export function rejectTry(
   kept: string, raw: string, piece: string, lang = 'en', reply = false, story = false, names: string[] = keyNames(piece),
+  self: string[] = [],
 ): string {
   if (refuses(raw, piece, lang)) return 'refuses instead of rewriting';
   if (repeatsAsk(raw)) return 'repeats the instructions';
   if (reply || !kept) return '';
   if (flipsSpeaker(kept, piece, lang)) return 'talks back to you';
-  if (story && tellsAsI(kept, lang)) return 'tells your story as I';
+  // Round sixteen: a character who is in the story (`self`, Eori in the fruit fight) may tell their own part as I.
+  if (story && !self.length && tellsAsI(kept, lang)) return 'tells your story as I';
   if (onlyOutcries(kept, piece)) return 'only outcries';
-  if (dropsNames(kept, piece, lang, names)) return `dropped ${lostNames(kept, piece, lang, names)} of your names`;
+  if (dropsNames(kept, piece, lang, names, self)) return `dropped ${lostNames(kept, piece, lang, names, self)} of your names`;
   // Round fifteen: a summary may leave a "no" out; turning it around is still thrown out.
   if (yesNoChange(kept, piece, lang) === 'flip') return 'turns your yes or no around';
   return '';
@@ -1769,7 +1788,8 @@ function strayBits(answer: string, input: string): string[] {
   if (spelled) found.push(spelled[0]);
   const empty = answer.match(/[[(][^\p{L}\p{N}\])]*[\])]/u);
   if (empty) found.push(empty[0]);
-  for (const tag of answer.match(/#[\p{L}\p{N}_]+/gu) ?? []) if (!input.includes(tag)) found.push(tag);
+  // Round sixteen: the reader's own hashtag, shouted ("#HUSBANDOUTWORLD"), is still theirs.
+  for (const tag of answer.match(/#[\p{L}\p{N}_]+/gu) ?? []) if (!input.toLowerCase().includes(tag.toLowerCase())) found.push(tag);
   const emoji = answer.match(/\p{Extended_Pictographic}/u);
   if (emoji && !input.includes(emoji[0])) found.push(emoji[0]);
   return found;
@@ -1782,7 +1802,7 @@ function strayBits(answer: string, input: string): string[] {
  */
 export function checkCard(
   answer: string, input: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en',
-  parts: { leftOut?: number; total?: number } = {}, names: string[] = keyNames(input),
+  parts: { leftOut?: number; total?: number } = {}, names: string[] = keyNames(input), self: string[] = [],
 ): Problem[] {
   const out: Problem[] = [];
   const add = (kind: string, detail: string) => out.push({ kind, detail });
@@ -1799,7 +1819,7 @@ export function checkCard(
   if (ratio > 2.5) add('too long', `${Math.round(ratio * 10) / 10} times your text`);
   if (ratio < 0.3) add('too short', `${Math.round(ratio * 100)}% of your text`);
   if (voice.dialect) return out;
-  const lost = lostNames(said, input, lang, names);
+  const lost = lostNames(said, input, lang, names, self);
   if (lost) add('lost names', `${lost} of ${names.length}`);
   // Round fifteen: turning a yes or no around is red; a summary that leaves one out is only worth a look.
   const yn = yesNoChange(said, input, lang);
@@ -1854,15 +1874,46 @@ export function isNarration(text: string, lang = 'en'): boolean {
 
 /** A try that tells the reader's story as the character's own: an I, me, my or we outside quote marks and thoughts. */
 export function tellsAsI(kept: string, lang = 'en'): boolean {
-  return lang === 'en' && count(kept.replace(QUOTED, ' '), FIRST) > 0;
+  // Round sixteen: a stammered "I—" or "I..." ("I—I—saw the fruit hit Eori's cheek", Sora) is a sound, not the teller.
+  const told = kept.replace(QUOTED, ' ').replace(/\bI(?:\s*[—–-]\s*)+(?=[\p{L}.…!])/gu, ' ').replace(/\bI\s*(?:\.{3}|…)/gu, ' ');
+  return lang === 'en' && count(told, FIRST) > 0;
+}
+
+/**
+ * Round sixteen: the reader's names as they wrote them ("Maiara", "SABRE", "Mentour Pilot"), for the model's
+ * instructions; the checks keep names in lower case. A name not found in the text is left as it is.
+ */
+export function namesAsWritten(names: string[], text: string): string[] {
+  return names.map((n) => {
+    const words = n.split(' ').map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return text.match(new RegExp(`(?<![\\p{L}])${words.join('\\s+')}(?![\\p{L}])`, 'iu'))?.[0] ?? n;
+  });
+}
+
+/**
+ * Round sixteen: the character's own names, in lower case, when a story the reader tells is about them too (Eori in
+ * the fruit fight): they may tell their part as I, and an I counts as keeping their name. Empty otherwise.
+ */
+export function selfInStory(text: string, names: string[], story: boolean): string[] {
+  if (!story) return [];
+  const own = names.map((n) => n.toLowerCase()).filter(Boolean);
+  const said = text.toLowerCase();
+  return own.some((n) => new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(said)) ? own : [];
 }
 
 /** A word that says no: "not", "never", "none", and any word ending in n't ("don't", "ain't"). */
 const NO_WORD = /^(?:no|not|never|nothing|nobody|none|nowhere|neither|nor|nah|nope|cannot|without)$|n['’]t$/i;
+/**
+ * Round sixteen: in an answer, these say "no" in other words ("ignored our letters", "failing to stay", "rather than
+ * something I enjoyed", "I'd advise against wrestling"), so a "no" of the reader's said this way is still kept.
+ */
+const NO_NEAR = /^(?:rather|instead|against|unable|inability|refus(?:e|es|ed|ing|al)|disregard(?:s|ed|ing)?|lack(?:s|ed|ing)?|ignor(?:e|es|ed|ing)|skip(?:s|ped|ping)?|fail(?:s|ed|ing)?|avoid(?:s|ed|ing)?|stopp?(?:s|ed|ing)?)$/i;
+const noNear = (w: string) => NO_WORD.test(w) || NO_NEAR.test(w);
 /** Small words a "no" is never about. */
 const NOT_KEY = new Set(['the', 'and', 'but', 'are', 'was', 'were', 'its', 'for', 'you', 'his', 'her', 'our', 'all', 'any',
   'that', 'this', 'with', 'what', 'who', 'them', 'they', 'their', 'she', 'him', 'one', 'can', 'could', 'would', 'will',
-  'have', 'has', 'had', 'been', 'from', 'into', 'your', 'mine', 'just', 'than', 'then', 'there']);
+  'have', 'has', 'had', 'been', 'from', 'into', 'your', 'mine', 'just', 'than', 'then', 'there', 'even', 'either', 'ever',
+  'anymore', 'really', 'something', 'anything']);
 const tokens = (sentence: string) => sentence.split(/\s+/).filter(Boolean);
 const bare = (token: string) => token.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'’]+$/gu, '');
 
@@ -1877,8 +1928,20 @@ export function negatedWords(piece: string): string[] {
   for (const s of sentences(withoutIdioms(piece))) {
     const list = tokens(s);
     const negated = list.some((w) => NO_WORD.test(bare(w)));
+    // Round sixteen: in a sentence with a "no", the words before it or past its reach are free too ("I went for stress
+    // relief" and "I don't go to relieve stress anymore" in one paragraph: "stress" is said both ways).
+    const reach = new Set<number>();
     list.forEach((w, i) => {
-      if (!negated) { free.add(bare(w)); return; }
+      if (!negated || !NO_WORD.test(bare(w))) return;
+      for (let j = i + 1; j < Math.min(list.length, i + 6); j++) {
+        const b = bare(list[j]);
+        if (b === 'and' || b === 'but' || NO_WORD.test(b)) break;
+        reach.add(j);
+        if (/[,;:—–]$/u.test(list[j])) break;
+      }
+    });
+    list.forEach((w, i) => {
+      if (!negated || (!reach.has(i) && !NO_WORD.test(bare(w)))) { free.add(bare(w)); return; }
       if (!NO_WORD.test(bare(w))) return;
       for (const next of list.slice(i + 1, i + 6)) {
         const b = bare(next);
@@ -1901,11 +1964,18 @@ export function dropsNegation(answer: string, piece: string): boolean {
   if (!keys.length) return false;
   let found = 0, lost = 0;
   for (const s of sentences(withoutIdioms(answer))) {
-    const list = tokens(s).map(bare);
+    // Round sixteen: a dash splits words too ("Hmmm—none", Sora's "N—none"), and a "no" earlier in the same clause
+    // still counts ("I don't think any of my tattoos are perfect").
+    const raw = s.split(/[\s—–]+/u).filter(Boolean);
+    const list = raw.map(bare);
+    let clauseNo = false;
     list.forEach((w, i) => {
-      if (!keys.some((k) => sameWord(w, k))) return;
-      found++;
-      if (!list.slice(Math.max(0, i - 4), i + 5).some((x) => NO_WORD.test(x))) lost++;
+      if (keys.some((k) => sameWord(w, k))) {
+        found++;
+        if (!clauseNo && !list.slice(Math.max(0, i - 4), i + 5).some(noNear)) lost++;
+      }
+      if (noNear(w)) clauseNo = true;
+      if (/[,;:]$/u.test(raw[i]) || w === 'but') clauseNo = false;
     });
   }
   return found > 0 && lost * 2 > found;
@@ -1995,13 +2065,20 @@ export function yesNoChange(answer: string, piece: string, lang = 'en'): 'flip' 
   if (lang !== 'en' || !answer) return '';
   const negIn = count(withoutIdioms(piece), NEGATION);
   if (negIn > 0 && dropsNegation(answer, piece)) return 'flip';
-  if (negIn > 0 && count(withoutIdioms(answer), NEGATION) === 0) return 'omit';
+  // Round sixteen: "refuse to write anything down" keeps "I don't write stuff down" (NO_NEAR words count here).
+  if (negIn > 0 && count(withoutIdioms(answer), NEGATION) === 0 && !withoutIdioms(answer).split(/[\s—–]+/u).map(bare).some((w) => NO_NEAR.test(w))) return 'omit';
   if (negIn === 0) {
     const said = sentences(withoutIdioms(answer)).filter((s) => s.split(/\s+/).length > 2).join(' ');
     if (count(said, NEGATION) > 0) return 'flip';
   }
+  // Round sixteen: a question the reader answers at once ("Am I religious? No.") may become a statement ("No, I'm not
+  // religious!"), as long as the answer's yes or no is kept (checked above).
+  if (ANSWERED.test(piece)) return '';
   return /[?？]/u.test(piece) && !/[?？]/u.test(answer) ? 'omit' : '';
 }
+
+/** A question the reader answers right after it: "Am I religious? No." or "Am I a machine? Maybe." */
+const ANSWERED = /[?？]\s*["”’]?\s*(?:no|yes|nope|yeah|yep|maybe|perhaps|not really|of course)\b/i;
 
 /**
  * The reader's names that a try has to keep: names of two words or more ("Mentour Pilot"), words in capitals ("SABRE",
@@ -2050,3 +2127,31 @@ export const AROUND_PARAGRAPH = 700;
 
 /** How long an answer may run against the reader's text when the Large models may sum up and comment. */
 export const LOOSE_RATIO = 1.5;
+
+// ---- Round sixteen (Deovandski, Dec 19, 2026: "All six") -----------------------------------------------------------
+
+/** The sentences a voice score is taken on: three words or more, at most this many (a long answer is sampled evenly). */
+export const VOICE_SENTENCES = 12;
+/** How much closer to the character than the reader's own text an answer has to be, to count as in their voice. */
+export const VOICE_GAIN = 0.03;
+
+/** The sentences of a text that a voice score reads: three words or more, at most `max`, spread over the text. */
+export function voiceSentences(text: string, max = VOICE_SENTENCES): string[] {
+  const list = sentences(text).filter((s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length >= 3);
+  if (list.length <= max) return list;
+  return Array.from({ length: max }, (_, i) => list[Math.floor((i * list.length) / max)]);
+}
+
+/** The mean closeness of sentence vectors to the character's centre: how a text sounds, read a sentence at a time. */
+export function meanCloseness(vecs: ArrayLike<number>[], centre: ArrayLike<number>): number {
+  return vecs.length ? vecs.reduce((n, v) => n + cosine(v, centre), 0) / vecs.length : 0;
+}
+
+/**
+ * Does an answer sound like the character? The real lines are short, so a whole paragraph next to them always scores
+ * low: the answer is read a sentence at a time (`answerVoice`). It passes when it reaches the bar the lines set, or when
+ * it sounds clearly more like the character than the reader's own text did (`ownVoice`).
+ */
+export function soundsLike(answerVoice: number, ownVoice: number, bar: number): boolean {
+  return answerVoice >= bar || answerVoice > ownVoice + VOICE_GAIN;
+}

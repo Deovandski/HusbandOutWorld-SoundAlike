@@ -10,6 +10,10 @@
   "smoke-test/index.html": {
    "js": 34,
    "_why": "The Smoke test tab loads the whole rewrite code (app.ts) at once to run every character; round 15 added paragraph writing, fitLines and the new checks to it. It is a testing page, not one visitors land on."
+  },
+  "index.html": {
+   "js": 34,
+   "_why": "The home page loads the rewrite code (app.ts) as soon as it opens; round 16 added the name list, the sentence-by-sentence voice score and the new checks to it, which took it just past 30 KB. The AI models themselves still download only after the button."
   }
  }
 }

@@ -355,6 +355,10 @@
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Các arc sau là ghi chú chưa xuất bản, nên chúng không bao giờ được đọc: không tiết lộ nội dung. Nếu một câu trong truyện thay đổi ở bản gốc, quá trình dựng sẽ dừng cho đến khi danh sách được kiểm tra lại, nên một câu đã thay đổi không bao giờ lọt lên trang mà không ai biết."
  },
+ "c294ed44ad50": {
+  "en": "The AI is told which of your names to keep. When your story is about the character too, they may tell their own part as I, and that keeps their name. A \"no\" still counts when it's said in other words (\"refuse\", \"rather than\") or earlier in the same clause, and a question you answer at once may become a statement. A name of two words is kept by its longest word. How much an answer sounds like the character is read a sentence at a time, since the real lines are short, and it passes when it sounds clearly more like them than your own text did.",
+  "t": "AI được cho biết cần giữ những cái tên nào của bạn. Khi câu chuyện của bạn cũng nói về nhân vật, nhân vật có thể kể phần của mình bằng \"tôi\", và như vậy vẫn tính là giữ tên của họ. Chữ \"không\" vẫn được tính khi được nói bằng từ khác (\"từ chối\", \"thay vì\") hoặc nằm trước đó trong cùng một vế câu, và một câu hỏi bạn trả lời ngay có thể trở thành câu khẳng định. Một cái tên gồm hai từ được tính là giữ khi từ dài nhất của nó còn đó. Mức độ câu trả lời nghe giống nhân vật được xét từng câu một, vì các câu thoại thật đều ngắn, và nó đạt khi nghe rõ ràng giống nhân vật hơn chính văn bản của bạn."
+ },
  "c63e093440ee": {
   "en": "Does it copy your text or a book line?",
   "t": "Nó có chép văn bản của bạn hay một câu trong truyện không?"
