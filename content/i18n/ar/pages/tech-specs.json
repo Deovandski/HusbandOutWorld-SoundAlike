@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "ابحث عن أقرب الجمل الحقيقية"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "تتكلم كل شخصية بمستوى بذاءتها الخاص، من النظيف إلى البذيء، كما حدده المؤلف لها. وتتوقف الشخصيات التي تقل أعمارها عن 18 عند الخفيف."
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "لا تُدرج إلا الجمل الحقيقية"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "تكتب النماذج الكبيرة فقرة كاملة في كل مرة، وهي ترى الفقرات المحيطة بها، ولا تُكتب الفقرة في أجزاء أصغر إلا إذا لم تحفظها أي محاولة. وترى حتى 40 جملة حقيقية، مع كل واحدة لمحة من المشهد الذي جاءت منه في الكتب، وملاحظات المؤلف عن طريقة تصرّف الشخصية. ولم يعد يُحذف جزء الجملة الذي بكلمات الشخصية نفسها لأنه يشارك القليل من كلماتك، ولا يجب أن يبقى الاسم إلا إذا كان من القصة، أو مكتوبًا بأحرف كبيرة، أو من كلمتين. والملخص الذي يترك «لا» يستحق نظرة؛ أما قلبها فما زال مشكلة. ويُطلب من الذكاء الاصطناعي أيضًا أن يحافظ على زمن نصك."
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "تُختبر هذه الفحوص بطريقتين. لا يستطيع GitHub تشغيل الذكاء الاصطناعي لأن أجهزته بلا بطاقة رسومات، لذلك يمرّر كل تغيير محاولات حقيقية كتبها الذكاء الاصطناعي، محفوظة من تشغيلات سابقة، على الفحوص نفسها، ويفشل إن بقيت محاولة اجتازتها ترد عليك أو تُسقط اسمًا أو تقلب «نعم» إلى «لا». أما تبويب <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">اختبار سريع</a> فيمرّر ثلاثة عشر نصًا ثابتًا على كل الشخصيات بالذكاء الاصطناعي الحقيقي على حاسوبك، ويضيء كل إجابة بالأخضر أو الأصفر أو الأحمر، مع السبب وسجل للتنزيل."
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "انظر المواصفة 03"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "مسترشدًا ببطاقة الصوت والجمل ومستوى بذاءة الشخصية وصراحتها"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "لا يغادر هذا المتصفح أبدًا"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "بتوجيه من بطاقة الصوت والجمل ودرجة الفظاظة التي اخترتها"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "المواصفة 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "شريط الفظاظة يغيّر مدى الخشونة المسموح بها للشخصية، من «نظيف» إلى «بذيء». الشخصيات دون 18 عامًا تتوقف عند «خفيف»، مهما قال الشريط."
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "يبقى «قُلها» معطّلًا ولا يُنزَّل شيء"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "تُختبر هذه الفحوص بطريقتين. لا يستطيع GitHub تشغيل الذكاء الاصطناعي لأن أجهزته بلا بطاقة رسومات، لذلك يمرّر كل تغيير محاولات حقيقية كتبها الذكاء الاصطناعي، محفوظة من تشغيلات سابقة، على الفحوص نفسها، ويفشل إن بقيت محاولة اجتازتها ترد عليك أو تُسقط اسمًا أو تقلب «نعم» إلى «لا». أما تبويب <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">اختبار سريع</a> فيمرّر اثني عشر نصًا ثابتًا على كل الشخصيات بالذكاء الاصطناعي الحقيقي على حاسوبك، ويضيء كل إجابة بالأخضر أو الأصفر أو الأحمر، مع السبب وسجل للتنزيل."
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "محاولة واحدة من الذكاء الاصطناعي"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 لغة"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "ولكل شخصية أيضًا مستوى من الصراحة يحدده المؤلف كما يحدد بذاءتها، من الدوران حول الفكرة إلى الصراحة التامة، ويُبلَّغ به الذكاء الاصطناعي. ويجب أن تحتفظ المحاولة لفقرة طويلة بنحو ثلثها، وإلا كُتبت الفقرة في أجزاء أصغر. وحين تحتفظ محاولة بـ«لا» أو بسؤالك وتتركها محاولة أخرى، تفوز التي احتفظت بها. والكلمة المختلَقة التي تتكرر مرة بعد مرة، وليست في نصك ولا في جمل الشخصية الحقيقية، تُحذف جملتها."
  },
  "ff5a199d371c": {
   "en": "What you type",

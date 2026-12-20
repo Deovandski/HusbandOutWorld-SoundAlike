@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "いちばん近い本物のセリフを探す"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "どのキャラクターも、作者が決めたその人自身の下品さで話します。上品から下品まであります。18 歳未満のキャラクターは控えめまでです。"
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "本物のセリフだけを載せる"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "ラージのモデルは段落をまるごと一度に書き、その前後の段落も見ています。どの試行もその段落を残せなかったときだけ、もっと小さな部分に分けて書きます。本物のセリフは最大 40 個まで見られ、それぞれに本のどの場面のものかが少し添えられています。キャラクターがどう動くかについての作者のメモも見ます。キャラクター自身の言葉で言った節は、あなたの言葉との重なりが少ないという理由ではもう削られません。名前が残っていなければならないのは、物語の名前、大文字の言葉、2 語からなる名前のときだけです。「ない」を省いた要約は確認したほうがよい、という扱いになり、ひっくり返したものは今も問題として扱います。AI にはあなたの時制を保つようにも伝えます。"
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "これらのチェックは二つの方法でテストされています。GitHub のマシンにはグラフィックカードがないため AI を動かせません。そこで変更のたびに、以前の実行から保存した AI の実際の試行を同じチェックに通し、通過したものがまだ言い返していたり、名前を落としていたり、「はい」を「いいえ」に変えていたりすれば失敗にします。<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">スモークテスト</a>のタブは、決まった13の文章をあなた自身のコンピューター上の本物の AI で全キャラクターに通し、それぞれの答えを理由つきで緑・黄・赤に光らせ、ダウンロードできるログも出します。"
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "仕様 03 を参照"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "話し方カード、セリフ、そのキャラクター自身の下品さと率直さをもとに"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "このブラウザから出ない"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "話し方カード、セリフ、選んだ下品さをもとに"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "仕様 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "下品さのスライダーは、キャラクターがどこまで乱暴になっていいかを、上品から下品まで変えます。18 歳未満のキャラクターは、スライダーがどうなっていても控えめまでです。"
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "「言わせる」は押せないまま、何もダウンロードしない"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "これらのチェックは二つの方法でテストされています。GitHub のマシンにはグラフィックカードがないため AI を動かせません。そこで変更のたびに、以前の実行から保存した AI の実際の試行を同じチェックに通し、通過したものがまだ言い返していたり、名前を落としていたり、「はい」を「いいえ」に変えていたりすれば失敗にします。<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">スモークテスト</a>のタブは、決まった12の文章をあなた自身のコンピューター上の本物の AI で全キャラクターに通し、それぞれの答えを理由つきで緑・黄・赤に光らせ、ダウンロードできるログも出します。"
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "AI の 1 回の試み"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 言語"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "各キャラクターには、作者が下品さと同じように決めた率直さのレベルもあり、遠回しに言うものからずばり言うものまであって、AI にも伝えられます。長い段落の試行は、その段落のおよそ 3 分の 1 を残さなければならず、そうでなければ段落はもっと小さな部分に分けて書かれます。ある試行があなたの「ない」や質問を残し、別の試行がそれを省いたときは、残したほうが選ばれます。あなたの文にもキャラクターの本物のセリフにもない作り言葉が何度も繰り返されると、その文は取り除かれます。"
  },
  "ff5a199d371c": {
   "en": "What you type",

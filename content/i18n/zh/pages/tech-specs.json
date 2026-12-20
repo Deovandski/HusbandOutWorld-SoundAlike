@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "找出最接近的真实台词"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "每个角色都按作者为他们设定的粗俗程度说话，从干净到粗俗。未满 18 岁的角色最多只到温和。"
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "只列出真正的台词"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "大模型一次写一整段，并能看到它前后的段落；只有当没有一次尝试保留下这一段时，才会把它拆成更小的片段来写。它们最多能看到 40 句真实台词，每句都附带一点书中出处的场景，还有作者关于这个角色怎么行动的笔记。用角色自己的话说出的分句，不会再因为和你的词重合太少而被删掉；名字只有在来自故事、全部大写或由两个词组成时才必须保留。一个省掉了“不”的概括值得看一眼；把“不”说反仍然算问题。AI 还会被要求保持你的时态。"
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "这些检查有两种测试方式。GitHub 的机器没有显卡，无法运行 AI，所以每次改动都会把以前运行中保存下来的 AI 真实尝试交给同样的检查，如果通过的尝试仍然反过来跟你说话、丢掉名字或把“是”变成“不”，测试就会失败。<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">冒烟测试</a>标签页在你自己的电脑上用真正的 AI 把 13 段固定文字交给每个角色，用绿、黄、红灯标出每个回答，附上原因和可下载的日志。"
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "见规格 03"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "依据口吻卡、这些台词，以及角色自己的粗俗程度和直接程度"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "永远不会离开这个浏览器"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "依据口吻卡、这些台词和你选择的粗俗程度"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "规格 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "粗俗程度滑块决定角色可以有多粗，从干净到粗俗。未满 18 岁的角色最多只到温和，不管滑块怎么设。"
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "“说出来”保持关闭，不会下载任何内容"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "这些检查有两种测试方式。GitHub 的机器没有显卡，无法运行 AI，所以每次改动都会把以前运行中保存下来的 AI 真实尝试交给同样的检查，如果通过的尝试仍然反过来跟你说话、丢掉名字或把“是”变成“不”，测试就会失败。<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">冒烟测试</a>标签页在你自己的电脑上用真正的 AI 把 12 段固定文字交给每个角色，用绿、黄、红灯标出每个回答，附上原因和可下载的日志。"
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "AI 的一次尝试"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 种语言"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "每个角色还有一个直接程度，由作者像设定粗俗程度一样设定，从绕着弯子说到直截了当，AI 也会被告知。长段落的一次尝试必须保留大约三分之一的内容，否则这一段会拆成更小的片段来写。当一次尝试保留了你的“不”或你的问题、另一次却省掉了，保留的那次胜出。一个在你的文字和角色真实台词里都没有、却被一遍遍重复的生造词，会让它所在的句子被删掉。"
  },
  "ff5a199d371c": {
   "en": "What you type",

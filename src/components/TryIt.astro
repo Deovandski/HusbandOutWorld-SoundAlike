@@ -24,9 +24,8 @@ const items: Tile[] = [
     label: v.short,
     image: pictureOf(v.id),
     alt: altOf(v.id),
-    note: crudeness[v.crudeness],
+    note: crudeness[Math.min(v.crudeness, maxCrudeness(v))],
     text: v.blurb,
-    data: { crudeness: Math.min(v.crudeness, maxCrudeness(v)), max: maxCrudeness(v) },
   })),
   // Every character, one after another, each at their own crudeness: one answer card each, with their name.
   { value: ALL, label: 'All', translate: true, icon: String(VOICES.length), text: 'Every character, one after another, each at their own crudeness. Takes a few minutes.' },
@@ -42,11 +41,6 @@ const { smoke = false } = Astro.props;
 
     <PictureChoice name="voice" legend="Who says it?" class="sa-voices" items={items} />
 
-    <div class="sa-crude">
-      <label class="sa-label" for="sa-crude">Crudeness: <span id="sa-crude-name">{crudeness[VOICES[0]?.crudeness ?? 0]}</span></label>
-      <input id="sa-crude" type="range" min="0" max="3" step="1" value={VOICES[0]?.crudeness ?? 0} />
-      <p class="sa-hint" id="sa-crude-hint">Starts at the character's own level. Children can't go past Mild.</p>
-    </div>
 
     <div class="sa-think">
       <label class="sa-switch"><input id="sa-think" type="checkbox" /> <span><strong>Think-Alike Experiment</strong></span></label>
@@ -139,8 +133,6 @@ const { smoke = false } = Astro.props;
   .sa legend, .sa-label { font-weight: 700; margin-bottom: 8px; display: block; }
   /* The character picker (reusable PictureChoice), in the site's colours. */
   .sa :global(.sa-voices) { --pick-color: var(--accent); --pick-face: var(--card); --pick-ink: var(--ink); --pick-soft: var(--ink-soft); --pick-edge: color-mix(in srgb, var(--paper) 70%, #000); margin-bottom: 18px; }
-  .sa-crude { margin: 0 0 18px; max-width: 24rem; }
-  .sa-crude input { width: 100%; accent-color: var(--red); }
   .sa-hint { margin: 2px 0 0; font-size: .85em; color: var(--ink-soft); }
   #sa-input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); resize: vertical; }
   .sa-count { margin: 4px 0 16px; text-align: end; font-size: .85em; color: var(--ink-soft); }

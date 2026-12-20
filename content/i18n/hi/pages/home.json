@@ -1,8 +1,4 @@
 {
- "03f5b3c63036": {
-  "en": "Starts at the character's own level. Children can't go past Mild.",
-  "t": "पात्र के अपने स्तर से शुरू होता है। बच्चे \"हल्का\" से आगे नहीं जा सकते।"
- },
  "05128f46d8c8": {
   "en": "Extra large",
   "t": "बहुत बड़ा"
@@ -242,10 +238,6 @@
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "किरदार के बोलने के ढंग पर लेखक के नोट्स, शैली के नियम और अभद्रता का स्तर, ठीक वैसे ही जैसे AI मॉडल को आपके पाठ से पहले मिले।"
- },
- "b2af968d5e5e": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
-  "t": "फूहड़पन: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">बदतमीज़</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",

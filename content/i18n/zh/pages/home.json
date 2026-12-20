@@ -1,8 +1,4 @@
 {
- "03f5b3c63036": {
-  "en": "Starts at the character's own level. Children can't go past Mild.",
-  "t": "从角色本身的程度开始。儿童最高只能到“温和”。"
- },
  "05128f46d8c8": {
   "en": "Extra large",
   "t": "超大"
@@ -242,10 +238,6 @@
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "作者对其说话方式的笔记、风格规则和粗俗程度，和 AI 模型在读到你的文字之前收到的一模一样。"
- },
- "b2af968d5e5e": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
-  "t": "粗俗程度：<span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">粗鲁</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",

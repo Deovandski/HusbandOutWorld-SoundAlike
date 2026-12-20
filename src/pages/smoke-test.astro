@@ -1,5 +1,5 @@
 ---
-// Smoke test (/smoke-test/), round eleven: runs twelve set texts (src/data/smoke-texts.json) through every character
+// Smoke test (/smoke-test/), round eleven: runs thirteen set texts (src/data/smoke-texts.json) through every character
 // with the real AI in this browser. A panel of lights shows one row per character and one column per text: purple while
 // a character is writing, then green, yellow or red. The four terminals from "Try it" show the work underneath, and
 // "Download the log" saves everything to this device for the next round of fixes. Code: src/scripts/soundalike/smoke.ts.
@@ -16,7 +16,7 @@ const texts = smoke.texts;
 const rows = VOICES.map((v) => ({ id: v.id, label: v.short }));
 const cols = texts.map((s, i) => ({ id: s.id, label: String(i + 1), title: s.name }));
 ---
-<Base title="Smoke test" section={SITE_NAME} description="Runs twelve set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light." noindex>
+<Base title="Smoke test" section={SITE_NAME} description="Runs thirteen set texts through every character with the AI on your computer, and shows each answer as a green, yellow or red light." noindex>
   <section class="page st">
     <h1>Smoke test</h1>
     <p class="lead">Runs set texts through every character with the AI on your own computer, then checks each answer for the problems earlier test runs found.</p>

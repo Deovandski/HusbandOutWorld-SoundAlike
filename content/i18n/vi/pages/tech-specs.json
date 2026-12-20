@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "Tìm các câu thoại thật gần nhất"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "Mỗi nhân vật nói với mức thô tục của riêng mình, từ sạch sẽ đến thô tục, đúng như tác giả đặt cho họ. Nhân vật dưới 18 tuổi chỉ dừng ở mức nhẹ."
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "chỉ những câu thật được đưa vào"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "Các mô hình Lớn viết cả một đoạn mỗi lần, có nhìn thấy các đoạn xung quanh, và một đoạn chỉ được viết thành những mẩu nhỏ hơn khi không lần thử nào giữ được nó. Chúng thấy tới 40 câu thoại thật, mỗi câu kèm một chút cảnh trong truyện mà nó xuất hiện, cùng ghi chú của tác giả về cách nhân vật hành động. Một vế câu bằng lời của chính nhân vật không còn bị cắt chỉ vì có ít từ của bạn, và một cái tên chỉ cần được giữ khi nó thuộc câu chuyện, viết hoa toàn bộ hoặc gồm hai từ. Một bản tóm tắt bỏ mất chữ \"không\" thì nên xem lại; còn đảo ngược nó vẫn là lỗi. AI cũng được dặn giữ nguyên thì của văn bản bạn."
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "Các bước kiểm tra này được thử theo hai cách. GitHub không chạy được AI vì máy của họ không có card đồ họa, nên mỗi thay đổi sẽ cho các lần thử thật của AI, đã lưu từ những lần chạy trước, đi qua cùng các bước kiểm tra, và báo lỗi nếu một lần thử lọt qua vẫn nói ngược lại với bạn, mất một cái tên hoặc biến có thành không. Thẻ <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Kiểm tra nhanh</a> chạy mười ba đoạn văn cố định qua mọi nhân vật bằng AI thật trên chính máy tính của bạn, rồi bật đèn xanh lá, vàng hoặc đỏ cho từng câu trả lời, kèm lý do và một nhật ký để tải xuống."
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "xem THÔNG SỐ 03"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "dựa trên thẻ giọng nói, các câu thoại, cùng mức thô tục và mức thẳng thắn của chính nhân vật"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "không bao giờ rời khỏi trình duyệt này"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "dựa theo thẻ giọng nói, các câu thoại và độ thô tục bạn chọn"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "THÔNG SỐ 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "Thanh trượt độ thô tục thay đổi mức nhân vật được phép thô đến đâu, từ Sạch sẽ đến Tục tĩu. Nhân vật dưới 18 tuổi dừng ở mức Nhẹ, bất kể thanh trượt ở đâu."
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "Nút Nói đi vẫn tắt và không gì được tải xuống"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "Các bước kiểm tra này được thử theo hai cách. GitHub không chạy được AI vì máy của họ không có card đồ họa, nên mỗi thay đổi sẽ cho các lần thử thật của AI, đã lưu từ những lần chạy trước, đi qua cùng các bước kiểm tra, và báo lỗi nếu một lần thử lọt qua vẫn nói ngược lại với bạn, mất một cái tên hoặc biến có thành không. Thẻ <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Kiểm tra nhanh</a> chạy mười hai đoạn văn cố định qua mọi nhân vật bằng AI thật trên chính máy tính của bạn, rồi bật đèn xanh lá, vàng hoặc đỏ cho từng câu trả lời, kèm lý do và một nhật ký để tải xuống."
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "Một lần thử của AI"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 ngôn ngữ"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "Mỗi nhân vật còn có một mức thẳng thắn, do tác giả đặt giống như mức thô tục, từ nói vòng vo đến nói thẳng, và AI cũng được cho biết. Một lần thử cho một đoạn dài phải giữ được khoảng một phần ba đoạn đó, nếu không đoạn sẽ được viết thành những mẩu nhỏ hơn. Khi một lần thử giữ chữ \"không\" hoặc câu hỏi của bạn còn lần khác bỏ mất, lần giữ lại sẽ thắng. Một từ bịa ra được lặp đi lặp lại, không có trong văn bản của bạn cũng như trong câu thoại thật của nhân vật, sẽ khiến câu chứa nó bị bỏ đi."
  },
  "ff5a199d371c": {
   "en": "What you type",

@@ -55,6 +55,10 @@
   "en": "Find the closest real lines",
   "t": "Cari ayat sebenar yang paling hampir"
  },
+ "1ecb38fbd5c1": {
+  "en": "Each character speaks at their own crudeness, from clean to crude, as the author set it for them. Characters under 18 stop at mild.",
+  "t": "Setiap watak bercakap mengikut tahap kasarnya sendiri, daripada bersih hingga kasar, seperti yang ditetapkan oleh pengarang untuknya. Watak di bawah 18 tahun berhenti pada sederhana."
+ },
  "1fde226050a7": {
   "en": "only the real ones are listed",
   "t": "hanya yang sebenar disenaraikan"
@@ -70,6 +74,10 @@
  "2a3c432cd7c5": {
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "Model Besar menulis satu perenggan penuh pada satu masa, sambil melihat perenggan di sekelilingnya, dan sesuatu perenggan ditulis dalam bahagian yang lebih kecil hanya apabila tiada cubaan yang mengekalkannya. Ia melihat sehingga 40 ayat sebenar, setiap satu dengan sedikit babak dalam buku tempat ia datang, serta nota pengarang tentang cara watak itu bertindak. Klausa dalam kata-kata watak sendiri tidak lagi dipotong kerana berkongsi sedikit perkataan anda, dan sesuatu nama hanya perlu kekal apabila ia daripada cerita, ditulis dalam huruf besar atau terdiri daripada dua perkataan. Ringkasan yang meninggalkan \"tidak\" patut dilihat; membalikkannya masih satu masalah. AI juga diminta mengekalkan kala teks anda."
+ },
+ "2c9870c43439": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "Semakan ini diuji dengan dua cara. GitHub tidak dapat menjalankan AI kerana mesinnya tiada kad grafik, jadi setiap perubahan menjalankan cubaan sebenar AI yang disimpan daripada larian sebelum ini melalui semakan yang sama, dan gagal jika cubaan yang lepas masih membalas kepada anda, kehilangan nama atau menukar ya kepada tidak. Tab <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Ujian pantas</a> menjalankan tiga belas teks tetap melalui setiap watak dengan AI sebenar pada komputer anda sendiri, dan menyalakan setiap jawapan hijau, kuning atau merah, dengan sebabnya dan log untuk dimuat turun."
  },
  "2cc42c6ef156": {
   "en": "Next question",
@@ -94,6 +102,10 @@
  "3563e353641f": {
   "en": "see SPEC 03",
   "t": "lihat SPEK 03"
+ },
+ "35b5c5a51cd0": {
+  "en": "guided by the voice card, the lines, and the character's own crudeness and directness",
+  "t": "berpandukan kad suara, ayat-ayat itu, serta tahap kasar dan keterusterangan watak itu sendiri"
  },
  "38efd2acf825": {
   "en": "Saved to: ",
@@ -134,10 +146,6 @@
  "480a5ed79a17": {
   "en": "never leaves this browser",
   "t": "tidak pernah keluar dari pelayar ini"
- },
- "4918adff2bae": {
-  "en": "guided by the voice card, the lines and the crudeness you chose",
-  "t": "berpandukan kad suara, ayat-ayat itu dan tahap kasar yang anda pilih"
  },
  "4fb91f769e99": {
   "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
@@ -182,10 +190,6 @@
  "7591a1b960cb": {
   "en": "SPEC 06",
   "t": "SPEK 06"
- },
- "75a9fd265929": {
-  "en": "The crudeness slider changes how rough the character is allowed to be, from clean to crude. Characters under 18 stop at mild, whatever the slider says.",
-  "t": "Gelangsar tahap kasar mengubah sejauh mana watak dibenarkan bersikap kasar, dari sopan hingga lucah. Watak di bawah 18 tahun berhenti pada ringan, walau apa pun tetapan gelangsar."
  },
  "77c7e8c6fdb5": {
   "en": "The AI writes three tries",
@@ -471,10 +475,6 @@
   "en": "Say it stays off and nothing downloads",
   "t": "Sebutkan kekal dimatikan dan tiada apa-apa dimuat turun"
  },
- "eeab4c0196b2": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs twelve set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "Semakan ini diuji dengan dua cara. GitHub tidak dapat menjalankan AI kerana mesinnya tiada kad grafik, jadi setiap perubahan menjalankan cubaan sebenar AI yang disimpan daripada larian sebelum ini melalui semakan yang sama, dan gagal jika cubaan yang lepas masih membalas kepada anda, kehilangan nama atau menukar ya kepada tidak. Tab <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Ujian pantas</a> menjalankan dua belas teks tetap melalui setiap watak dengan AI sebenar pada komputer anda sendiri, dan menyalakan setiap jawapan hijau, kuning atau merah, dengan sebabnya dan log untuk dimuat turun."
- },
  "efa698d28f2d": {
   "en": "One try from the AI",
   "t": "Satu cubaan daripada AI"
@@ -498,6 +498,10 @@
  "f9e1534a3fa4": {
   "en": "15 languages",
   "t": "15 bahasa"
+ },
+ "fa4823a9430f": {
+  "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
+  "t": "Setiap watak juga ada tahap keterusterangan, ditetapkan oleh pengarang seperti tahap kasarnya, daripada berbelit-belit hingga berterus terang, dan AI diberitahu tentangnya. Cubaan untuk perenggan yang panjang mesti mengekalkan kira-kira satu pertiga daripadanya, jika tidak perenggan itu ditulis dalam bahagian yang lebih kecil. Apabila satu cubaan mengekalkan \"tidak\" atau soalan anda dan cubaan lain meninggalkannya, cubaan yang mengekalkannya menang. Perkataan rekaan yang diulang berkali-kali, yang tiada dalam teks anda mahupun dalam ayat sebenar watak itu, membuang ayatnya."
  },
  "ff5a199d371c": {
   "en": "What you type",

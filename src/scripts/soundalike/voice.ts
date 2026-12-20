@@ -16,6 +16,11 @@ export interface Voice {
   adult: boolean;
   /** 0 = clean, 1 = mild, 2 = rude, 3 = swears freely. The author sets it. */
   crudeness: 0 | 1 | 2 | 3;
+  /**
+   * Round seventeen: how straight to the point the character is, 0 = talks around it to 3 = blunt. The author sets it,
+   * like crudeness; a card without it gets no directness rule.
+   */
+  directness?: 0 | 1 | 2 | 3;
   /** The author's own notes from Characters.md, word for word. */
   author: { verbal: string[]; action: string[]; traits: string[] };
   /** Plain style rules written from the author's notes, for the model. */
@@ -71,6 +76,14 @@ export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: s
 
 /** Longest input the page accepts. Short keeps the small model on track and the wait short. */
 export const MAX_INPUT = 939;
+
+/** Round seventeen: what each directness level tells the model (Deovandski, Dec 20, 2026: "A level per character"). */
+export const DIRECTNESS = [
+  'Talks around the point: hints, hedges and softens before getting to it.',
+  'Gets to the point gently, with a little softening first.',
+  'Says the point plainly, with little padding.',
+  'Blunt: says the point first, straight out, with no softening.',
+];
 
 const CRUDENESS = [
   'Keep it clean: no swearing.',
@@ -374,6 +387,7 @@ export function buildMessages(
     'Style rules:',
     ...voice.rules.map((r) => `- ${r}`),
     `- ${CRUDENESS[level]}`,
+    ...(voice.directness !== undefined ? [`- ${DIRECTNESS[Math.max(0, Math.min(3, voice.directness))]}`] : []),
     ...voice.swaps.map(([from, to]) => `- Say "${to}" instead of "${from}".`),
   ];
   if (voice.dialect) {
@@ -1734,7 +1748,8 @@ export function cleanTry(
   // Round twelve: a part with no line break comes back on one line ("Do\nnot\nwrestle"), and a stutter said four
   // times or more is said twice ("a—a—a a—lifemaxxing").
   const flat = reply ? answer : calmStutter(oneLine(answer, piece));
-  const tidied = stopLoops(reply ? dropExtras(flat, piece) : cleanLetters(dropExtras(flat, piece), piece));
+  // Round seventeen: sentences with made-up filler ("jia jia") go first, so they can't carry a try.
+  const tidied = dropFiller(stopLoops(reply ? dropExtras(flat, piece) : cleanLetters(dropExtras(flat, piece), piece)), piece, voice.lines);
   // Round fifteen: with `loose` (the Large models), a clause that shares few of the reader's words isn't cut: a bigger
   // model sums up and comments in the character's words, and cutting those clauses cut real points.
   const claims = (s: string) => (loose ? s : cutClaims(s, piece, lang));
@@ -2154,4 +2169,44 @@ export function meanCloseness(vecs: ArrayLike<number>[], centre: ArrayLike<numbe
  */
 export function soundsLike(answerVoice: number, ownVoice: number, bar: number): boolean {
   return answerVoice >= bar || answerVoice > ownVoice + VOICE_GAIN;
+}
+
+// ---- Round seventeen (Deovandski, Dec 20, 2026: "Go for all") -----------------------------------------------------
+
+/** A paragraph at least this long (in characters) has to be kept to at least `PARA_SHARE` of its length by a try. */
+export const PARA_MIN_CHARS = 200;
+/** Nina turned the 735-character brew paragraph into "Harry is swallowing meat stick quickly!" (5%). */
+export const PARA_SHARE = 0.33;
+
+/** A try for a whole paragraph that keeps too little of it to stand for it: that paragraph is written in pieces. */
+export function keepsTooLittle(kept: string, piece: string, share = PARA_SHARE, min = PARA_MIN_CHARS): boolean {
+  const len = piece.trim().length;
+  return len >= min && kept.trim().length < share * len;
+}
+
+/**
+ * Of the tries, the ones to drop because another usable try keeps the reader's "no" or question and they don't
+ * ("Am I religious? No." kept by one try, left out by the others). When none keeps it, none is dropped.
+ */
+export function dropsTheNo(tries: string[], piece: string, lang = 'en'): boolean[] {
+  const omit = tries.map((t) => !!t && yesNoChange(t, piece, lang) === 'omit');
+  return tries.some((t, i) => t && !omit[i]) ? omit : tries.map(() => false);
+}
+
+/**
+ * Takes out sentences with made-up filler: a word said twice in a row and three times or more in all ("jia jia", Nina)
+ * that isn't in the reader's text or in any of the character's real lines.
+ */
+export function dropFiller(text: string, piece: string, lines: Pick<Line, 'text'>[]): string {
+  const known = `${piece} ${lines.map((l) => l.text).join(' ')}`.toLowerCase();
+  const words = text.toLowerCase().match(/\p{L}{2,}/gu) ?? [];
+  const counts = new Map<string, number>();
+  for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
+  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const filler = [...counts].filter(([w, n]) => n >= 3
+    && new RegExp(`(?<![\\p{L}])${esc(w)}[\\s,—–-]+${esc(w)}(?![\\p{L}])`, 'iu').test(text)
+    && !new RegExp(`(?<![\\p{L}])${esc(w)}(?![\\p{L}])`, 'u').test(known)).map(([w]) => w);
+  if (!filler.length) return text;
+  const has = (s: string) => filler.some((w) => new RegExp(`(?<![\\p{L}])${esc(w)}(?![\\p{L}])`, 'iu').test(s));
+  return joinSentences(sentences(text).filter((s) => !has(s)));
 }

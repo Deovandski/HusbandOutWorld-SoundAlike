@@ -5,6 +5,7 @@
   "age": 20,
   "spoiler": "published",
   "crudeness": 1,
+  "directness": 0,
   "blurb": "Harry is a stranger born somewhere in the western part of our world. He was living a mundane life until he had a heart attack and dropped dead.",
   "author": {
     "verbal": [

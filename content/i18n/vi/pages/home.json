@@ -1,8 +1,4 @@
 {
- "03f5b3c63036": {
-  "en": "Starts at the character's own level. Children can't go past Mild.",
-  "t": "Bắt đầu ở mức của chính nhân vật. Trẻ em không thể vượt quá mức Nhẹ."
- },
  "05128f46d8c8": {
   "en": "Extra large",
   "t": "Rất lớn"
@@ -242,10 +238,6 @@
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Ghi chú của tác giả về cách nhân vật nói, các quy tắc văn phong và mức độ thô tục, đúng như mô hình AI nhận được trước văn bản của bạn."
- },
- "b2af968d5e5e": {
-  "en": "Crudeness: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Rude</span>",
-  "t": "Độ thô tục: <span id=\"sa-crude-name\" data-astro-cid-clkszgye=\"\">Thô lỗ</span>"
  },
  "b9d5c5da69c2": {
   "en": "Gabiro: an old bald man with a blue stripe on his head in a dark hooded robe, leaning on a cane, with a fish icon note.",

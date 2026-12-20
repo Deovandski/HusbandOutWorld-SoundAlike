@@ -1,0 +1,587 @@
+{
+ "about": [
+  "The AI's tries from one run of HusbandOutWorld-SoundAlike, saved with \"Save the AI's tries\".",
+  "Put it in tests/replays/ and npm test runs every try through the page's checks, with no AI."
+ ],
+ "saved": "2026-12-20T04:38:57.539Z",
+ "lang": "en",
+ "mode": "rewrite",
+ "model": "Qwen3.5-4B-q4f16_1-MLC",
+ "input": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+ "parts": [
+  {
+   "character": "arukia",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I love Rakuja! They're the best! I'd eat one right now if I could! Do you have any?",
+    "Rakuja are the absolute best. I'd eat one right now if I could! Do you have any?",
+    "Tsk! Rakuja are nothing but slop. I'd eat one right now if I could. Do you have any?"
+   ],
+   "round": 1,
+   "kept": [
+    "I love Rakuja! They're the best! Do you have any?",
+    "Rakuja are the absolute best. Do you have any?",
+    "Tsk! Rakuja are nothing but slop. Do you have any?"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.84,
+    0.76,
+    0.71
+   ],
+   "voice": [
+    0.2,
+    0.19,
+    0.32
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "aurora",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "Honey, Rakuja are absolutely the best! Oh, I would love to eat one right away! Do you have any for me?",
+    "Oh, honey, of course! I love them too, they are simply the best! Oh my dear, I wish I could grab one for you right this very moment! Do you happen to have any?",
+    "\"Sweetie, Rakuja are absolutely the best! You're hunkering down to eat one right now? Honey, I've got some! I'll show you!\""
+   ],
+   "round": 1,
+   "kept": [
+    "Rakuja are absolutely the best! Oh, I would love to eat one right away! Do you have any for me?",
+    "I love them too, they are simply the best! Do you happen to have any?",
+    "Sweetie, Rakuja are absolutely the best! You're hunkering down to eat one right now? I've got some!"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.96,
+    0.43,
+    0.87
+   ],
+   "voice": [
+    0.21,
+    0.2,
+    0.3
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "eiri",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I adore Rakuja! They are truly the best! I'd love to eat one right now if I could! Do you have any?",
+    "I'd love a Rakuja! They're the best! I'd give anything to eat one right now! Do you have any?",
+    "I love Rakuja! Rakuja are the best! I'd love to eat one right now if I could! Do you have some?"
+   ],
+   "round": 1,
+   "kept": [
+    "I adore Rakuja! They are truly the best! Do you have any?",
+    "I'd love a Rakuja! They're the best! I'd give anything to eat one right now! Do you have any?",
+    "I love Rakuja! Rakuja are the best!"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.8,
+    0.92,
+    0.77
+   ],
+   "voice": [
+    0.23,
+    0.24,
+    0.24
+   ],
+   "chosen": 1,
+   "passes": true
+  },
+  {
+   "character": "eori",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "Fucking Rakuja are the best! I want one NOW! Do you have some?",
+    "\"Rakuja! I want one NOW! Do you have any? Give it to me!\"",
+    "\"Rakuja are the absolute best! I want to eat one right now, do you have any?\""
+   ],
+   "round": 1,
+   "kept": [
+    "Fucking Rakuja are the best! I want one NOW!",
+    "Rakuja! I want one NOW!",
+    "Rakuja are the absolute best! I want to eat one right now, do you have any?"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.73,
+    0.72,
+    0.95
+   ],
+   "voice": [
+    0.34,
+    0.32,
+    0.26
+   ],
+   "chosen": 2,
+   "passes": true
+  },
+  {
+   "character": "gabiro",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "Love Rakuja! They're the best! I'd eat one right now if I could! Got any?",
+    "\"Rakuja? The fuck! I love them! I want to eat one right now, if I can get my hands on one! Do you have some?! Where the hell are they?!\"",
+    "\"Rakuja? Best? You're insane! Do you have one? Now give me one!\""
+   ],
+   "round": 1,
+   "kept": [
+    "Love Rakuja! They're the best! I'd eat one right now if I could! Got any?",
+    "Rakuja? The fuck! I love them! I want to eat one right now, if I can get my hands on one!",
+    "Rakuja? Best? Now give me one!"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.95,
+    0.9,
+    0.73
+   ],
+   "voice": [
+    0.2,
+    0.24,
+    0.26
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "harry",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I—I love Rakuja! They're really good! I—I'd like to eat one if I could! Do you have some?",
+    "I—I love Rakuja! They're the best! I—I would like to eat one right now if I could! Do you have some?",
+    "I—I like Rakuja! I think they're really good! I—I would love to eat one right now if I could! Do you have any?"
+   ],
+   "round": 1,
+   "kept": [
+    "I—I love Rakuja! They're really good!",
+    "I—I love Rakuja! They're the best!",
+    "I—I like Rakuja!"
+   ],
+   "why": [
+    "only outcries",
+    "only outcries",
+    "only outcries"
+   ],
+   "meaning": [
+    null,
+    null,
+    null
+   ],
+   "voice": [
+    null,
+    null,
+    null
+   ],
+   "chosen": -1
+  },
+  {
+   "character": "harry",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "\"Love— love Rakuja? Huh— maybe they are kinda great? But I think I—ahh— I wanna eat one now if I could, if it— if I could just get one! Do—do— you got—any?\"",
+    "I—do I love Rakuja? Aww, I think I would! And—Er—Rakuja they—well, I—I wish I could eat one! Would you have any around here?",
+    "I-oh—Rakuja! Maybe maybe maybe they're the best! I-think I could have one right—but probably can't! Do—do you have any?"
+   ],
+   "round": 2,
+   "kept": [
+    "But I think I—ahh—I wanna eat one now if I could, if it if I could just get one! Do—do—you got any?",
+    "I do I love Rakuja? And—Er—Rakuja they well, I I wish I could eat one!",
+    "Rakuja! I could have one right but probably can't! Do—do you have any?"
+   ],
+   "why": [
+    "",
+    "",
+    "turns your yes or no around"
+   ],
+   "meaning": [
+    0.52,
+    0.86,
+    null
+   ],
+   "voice": [
+    0.45,
+    0.35,
+    null
+   ],
+   "chosen": 1,
+   "passes": true
+  },
+  {
+   "character": "hiromi",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "Aight! I absolutely love Rakuja! They're the best, amirite? I'd eat one right now if I could! Do ya got any?",
+    "Aww! I love Rakuja! They're the best, ya know! I'd eat one right away if I could! Got any for me?",
+    "I love Rakuja! They're the absolute best! I'd kill for one right now if I could! Got some around here?"
+   ],
+   "round": 1,
+   "kept": [
+    "I absolutely love Rakuja! They're the best? Do ya got any?",
+    "Aww! I love Rakuja! They're the best! I'd eat one right away if I could! Got any for me?",
+    "I love Rakuja! They're the absolute best! I'd kill for one right now if I could! Got some around here?"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.81,
+    0.95,
+    0.83
+   ],
+   "voice": [
+    0.22,
+    0.3,
+    0.28
+   ],
+   "chosen": 1,
+   "passes": true
+  },
+  {
+   "character": "itagiba",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I love Rakuja! They're the best! I wanna eat one right now! Do ya got some?",
+    "Love Rakuja! They're the best! I wanna eat one right now, ya got any?",
+    "Yo! Rakuja are the absolute best! I wanna eat one right now! Got any for me?"
+   ],
+   "round": 1,
+   "kept": [
+    "I love Rakuja! They're the best! I wanna eat one right now! Do ya got some?",
+    "Love Rakuja! They're the best! I wanna eat one right now, ya got any?",
+    "Rakuja are the absolute best! I wanna eat one right now! Got any for me?"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.95,
+    0.94,
+    0.93
+   ],
+   "voice": [
+    0.29,
+    0.28,
+    0.24
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "kaiana",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "FUCK OFF! I HATE RAKUJA! THEY'RE THE WORST! I WANT ONE RIGHT NOW! DO YOU HAVE ANY?",
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+    "I love Rakuja! I'd eat one right now if I could! Do you have any?"
+   ],
+   "round": 1,
+   "kept": [
+    "FUCK OFF! I HATE RAKUJA! I WANT ONE RIGHT NOW!",
+    "I love Rakuja! Rakuja are the best!",
+    "I love Rakuja! Do you have any?"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.61,
+    0.77,
+    0.83
+   ],
+   "voice": [
+    0.38,
+    0.12,
+    0.23
+   ],
+   "chosen": 2,
+   "passes": true
+  },
+  {
+   "character": "kibe",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I—I like Rakuja. They're fine. If I could have one, maybe. I don't know if you got any.",
+    "I—I do. I can't just have one.",
+    "I-I love Rakuja! They're fine. I'd eat one if I could. Do you have any?"
+   ],
+   "round": 1,
+   "kept": [
+    "I—I like Rakuja.",
+    "I—I do. I can't just have one.",
+    "I'd eat one if I could. Do you have any?"
+   ],
+   "why": [
+    "only outcries",
+    "turns your yes or no around",
+    ""
+   ],
+   "meaning": [
+    null,
+    null,
+    0.58
+   ],
+   "voice": [
+    null,
+    null,
+    0.24
+   ],
+   "chosen": 2,
+   "passes": true
+  },
+  {
+   "character": "maiara",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I would eat one of those motherfucking Rakuja right now if I could! I fucking love them! Do you have any?",
+    "I don't give a fuck about Rakuja! I want one right now, you fucking idiot! Do you have any?",
+    "\"Fuck! I love Rakuja, you idiot! I want to eat one right now! You better have some! —\""
+   ],
+   "round": 1,
+   "kept": [
+    "I would eat one of those motherfucking Rakuja right now if I could! I fucking love them! Do you have any?",
+    "I don't give a fuck about Rakuja! Do you have any?",
+    "Fuck! I love Rakuja, you idiot! I want to eat one right now! You better have some!"
+   ],
+   "why": [
+    "",
+    "turns your yes or no around",
+    ""
+   ],
+   "meaning": [
+    0.9,
+    null,
+    0.87
+   ],
+   "voice": [
+    0.29,
+    null,
+    0.38
+   ],
+   "chosen": 2,
+   "passes": true
+  },
+  {
+   "character": "neferteri",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I am delighted by the prospect of Rakuja, for they are indeed exquisite. I would most fondly indulge in one were it possible to procure one; do you happen to have some available?",
+    "I adore Rakuja; indeed, they are the finest, and I would welcome the privilege of partaking in one should the means be available, but I remain uncertain whether any are currently at your disposal.",
+    "\"Indeed. The Rakuja are the finest creatures of our kingdom. I would greatly indulge in one should you possess any. Do you have any to offer?\""
+   ],
+   "round": 1,
+   "kept": [
+    "I am delighted by the prospect of Rakuja, for they are indeed exquisite.",
+    "I adore Rakuja; indeed, they are the finest, and I would welcome the privilege of partaking in one should the means be available.",
+    "Indeed. The Rakuja are the finest creatures of our kingdom."
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.69,
+    0.65,
+    0.55
+   ],
+   "voice": [
+    0.26,
+    0.31,
+    0.43
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "nina",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I love Rakuja! Rakuja are the best! I want to eat one right now if I could! Do you have some?",
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?"
+   ],
+   "round": 1,
+   "kept": [
+    "I love Rakuja! Rakuja are the best!",
+    "I love Rakuja! Rakuja are the best!",
+    "I love Rakuja! Rakuja are the best!"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.78,
+    0.78,
+    0.78
+   ],
+   "voice": [
+    0.55,
+    0.55,
+    0.55
+   ],
+   "chosen": -1
+  },
+  {
+   "character": "nina",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I love MY RAKUJA! RAKUJAS are GREAT! I want to eat one! Do you have any?",
+    "I wanna eat a rakuja now! And then I'll munch it up! Do you have some?",
+    "I LOVE RAKUJA! They are the best! I want to eat one now! Do you have some?"
+   ],
+   "round": 2,
+   "kept": [
+    "I love MY RAKUJA! RAKUJAS are GREAT! I want to eat one!",
+    "I wanna eat a rakuja now!",
+    "I LOVE RAKUJA! They are the best! I want to eat one now!"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.93,
+    0.82,
+    0.92
+   ],
+   "voice": [
+    0.47,
+    0.56,
+    0.46
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "sinoi",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some? Ah'wi'do",
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+    "Ah'wi'do. I love Rakuja. Rakuja are best. I'd eat one if I could. Do you have some?"
+   ],
+   "round": 1,
+   "kept": [
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+    "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+    "Ah'wi'do. I love Rakuja. Rakuja are best. I'd eat one if I could."
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    1,
+    1,
+    0.85
+   ],
+   "voice": [
+    null,
+    null,
+    null
+   ],
+   "chosen": 0,
+   "passes": true
+  },
+  {
+   "character": "sora",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "I—I—love Rakuja! I would love to eat one right now, if I could! Do you have any?",
+    "I-I... I l-love Rakuja! Rakuja are the b-best! I—I would like to eat o-one if I c-could! D-do you have s-some?",
+    "I—i—love Rakuja! Rakuja are the best! I—I'd like to eat one right now, if I could! Do—you have some?"
+   ],
+   "round": 1,
+   "kept": [
+    "I love Rakuja! Do you have any?",
+    "I-I... I—I would like to eat o-one if I c-could!",
+    "I love Rakuja! Rakuja are the best!"
+   ],
+   "why": [
+    "",
+    "",
+    ""
+   ],
+   "meaning": [
+    0.83,
+    0.36,
+    0.78
+   ],
+   "voice": [
+    0.31,
+    0.36,
+    0.18
+   ],
+   "chosen": 0,
+   "passes": false
+  },
+  {
+   "character": "sora",
+   "piece": "I love Rakuja! Rakuja are the best! I would like to eat one right now if I could! Do you have some?",
+   "tries": [
+    "\"I-I-love Rakuja! They're the-best! I-I-wish I could have one right now... D-Do you have any, sir?\"",
+    "Mm... Rakuja? They're... ugh, the most tummy-arming treats, I just—I—\"Oh! Have any by the kitchen, s-sir? I c-could try one for you? P-please?\"",
+    "\"I—I love the Rakuja! They're the absolute best! Could I—I eat one right now, please? Do you have any... I'm sorry, I just... do you have some?\""
+   ],
+   "round": 2,
+   "kept": [
+    "Rakuja! They're the-best! I could have one right now... D-Do you have any, sir?",
+    "Mm... Rakuja? They're...",
+    "I—I love the Rakuja! They're the absolute best! Could I—I eat one right now, please? Do you have any..."
+   ],
+   "why": [
+    "",
+    "only outcries",
+    ""
+   ],
+   "meaning": [
+    0.8,
+    null,
+    0.94
+   ],
+   "voice": [
+    0.28,
+    null,
+    0.3
+   ],
+   "chosen": 2,
+   "passes": true
+  }
+ ]
+}
