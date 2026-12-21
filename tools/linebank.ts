@@ -21,6 +21,12 @@
 // canon (Dec 18, 2026: "You can also pull his lines from the game as they reviewed by me and accepts as canon"). With
 // --game, their "say" texts can be listed in content/lines/sinoi.json like any book line, by the same hash; their
 // translations come from the game's own game/i18n/<lang>.po. Only Sinoi's lines are read, and only from those files.
+//
+// Deovandski's voice notes (issue #28, Dec 21, 2026: "In HusbandOutWorld"): characters with few lines in the books get
+// more lines that Deovandski writes himself, kept in the HusbandOutWorld repo at content/voice-lines/<id>.md, one line
+// per bullet ("- ..."). They are his own words, so every bullet goes in without a review list, with the source
+// "Deovandski's voice notes" in place of a volume and chapter. HTML comments in the file are skipped. They have no
+// translations yet, so the translated line banks leave them out.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -158,6 +164,35 @@ export function sceneOf(paragraph: string, max = SCENE_MAX): string {
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
   if (end > 40) return cut.slice(0, end + 1);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/u, '')}…`;
+}
+
+/** Where Deovandski's voice notes live in a HusbandOutWorld checkout, and how the site names them. */
+export const VOICE_DIR = 'content/voice-lines';
+export const VOICE_SOURCE = "Deovandski's voice notes";
+
+/** The lines of one voice notes file: each top-level bullet, without quote marks around it, once each. */
+export function voiceNotes(md: string): string[] {
+  const seen = new Set<string>();
+  for (const raw of md.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+    const m = raw.match(/^[-*]\s+(.+?)\s*$/u);
+    if (!m) continue;
+    const text = m[1].replace(/^["“](.*)["”]$/u, '$1').trim();
+    if (text) seen.add(text);
+  }
+  return [...seen];
+}
+
+/** A character's voice notes as bank lines, from <lore>/content/voice-lines/<id>.md (none when there's no file). */
+export function notesFor(lore: string, id: string): BankLine[] {
+  const file = path.join(lore, VOICE_DIR, `${id}.md`);
+  if (!fs.existsSync(file)) return [];
+  return voiceNotes(fs.readFileSync(file, 'utf8')).map((text) => ({ h: hashOf(text), text, src: VOICE_SOURCE, note: '', scene: '' }));
+}
+
+/** The book (and game) lines with the voice notes added, a note the same as a line already there left out, by hash. */
+export function withNotes(bank: BankLine[], notes: BankLine[]): BankLine[] {
+  const have = new Set(bank.map((l) => l.h));
+  return [...bank, ...notes.filter((n) => !have.has(n.h))].sort((a, b) => a.h.localeCompare(b.h));
 }
 
 /** A line Sinoi says in the Sinoi the Fisherman game: what he mumbles, as written there. */
@@ -401,14 +436,15 @@ function main() {
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     const id = file.replace(/\.json$/, '');
     const reviewed = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Record<string, string>;
-    if (!write(`src/data/lines/${file}`, serialize(bankFor(id, reviewed, quotes, game)))) stale++;
+    const notes = notesFor(lore, id);
+    if (!write(`src/data/lines/${file}`, serialize(withNotes(bankFor(id, reviewed, quotes, game), notes)))) stale++;
     const counts: string[] = [];
     for (const lang of languages) {
       const bank = translatedBank(reviewed, quotes, segments.get(lang) ?? [], lang, game, poByLang.get(lang));
       if (!write(`src/data/lines/${lang}/${file}`, `[\n${bank.map((l) => `  ${JSON.stringify(l)}`).join(',\n')}\n]\n`)) stale++;
       counts.push(`${lang} ${bank.length}`);
     }
-    if (!args.includes('--check')) console.log(`${id}: ${Object.keys(reviewed).length} lines (${counts.join(', ')})`);
+    if (!args.includes('--check')) console.log(`${id}: ${Object.keys(reviewed).length} lines${notes.length ? ` + ${notes.length} voice notes` : ''} (${counts.join(', ')})`);
   }
   const lineTexts = fs.readdirSync(path.join(ROOT, 'src/data/lines')).filter((f) => f.endsWith('.json'))
     .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/lines', f), 'utf8')) as { text: string }[]).map((l) => l.text));

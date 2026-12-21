@@ -29,7 +29,8 @@ The site's [Tech Specs](https://deovandski.github.io/HusbandOutWorld-SoundAlike/
 2. List their real lines: `npm run lines -- --candidates <id> --lore ../HusbandOutWorld > review.jsonl` prints every quote in Arc 1 that might be theirs, with the paragraph around it. Pick the ones that are really theirs and put their hashes in `content/lines/<id>.json` (`{ "<hash>": "" }`; the value is an optional note on the scene).
 3. `npm run lines -- --lore ../HusbandOutWorld` writes `src/data/lines/<id>.json`. It fails if a listed hash isn't in the books any more, so a changed line can't slip through.
 4. Add their picture: put the path of their character sheet in `SHEETS` in `tools/portraits.ts` and run `npm run portraits -- --lore ../HusbandOutWorld`. The sheet needs alt text in HusbandOutWorld's `content/alt-text.json`.
-5. Optional, and the best way to sharpen a voice: add `gold`, a few of the author's own before and after rewrites (`[["plain line", "how they'd say it"]]`).
+5. Few lines in the books? Deovandski can write more in HusbandOutWorld's `content/voice-lines/<id>.md`, one per bullet. Step 3 adds every bullet, shown as "Deovandski's voice notes" (issue #28). The characters with fewer than 40 book lines, the most the AI sees at once, are Aurora (7), Maiara (9), Kaiana (9), Nina (17) and Gabiro (24).
+6. Optional, and the best way to sharpen a voice: add `gold`, a few of the author's own before and after rewrites (`[["plain line", "how they'd say it"]]`).
 
 ## Commands
 
