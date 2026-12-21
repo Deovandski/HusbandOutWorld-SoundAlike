@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "den, der am meisten von deinem Text behält, mit einem Hinweis"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "Wenn die KI deine Geschichte in der Ich-Form erzählt, als wäre die Figur die Person darin, bittet die nächste Runde sie klar, stattdessen von ihnen zu erzählen. Ein kurzer Satz, der zu deinem passt, etwa eine Frage, bleibt, wenn der Rest der Antwort in den eigenen Worten der Figur ist. Und „weißt du“ oder „siehst du“ zählt nicht als Widerworte an dich."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "Jedes Zitat wird herausgezogen"

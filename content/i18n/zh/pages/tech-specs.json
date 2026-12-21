@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "保留你文字最多的那一个，并附注说明"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "当 AI 用“我”来讲你的故事，好像角色就是故事里的人时，下一轮会直接要求它改为讲他们的故事。一个和你的句子相同的短句，比如一个问题，只要答案其余部分是角色自己的话，就会保留。“你知道”或“你看”也不再算作在跟你顶嘴。"
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "取出每一段引语"

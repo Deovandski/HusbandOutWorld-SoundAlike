@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "あなたのテキストをいちばん多く残したもの、注意つきで"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "AI があなたの話を、キャラクター自身がその中の人物であるかのように「私」で語ったときは、次の回で、その人たちについて語るようにはっきり頼みます。あなたの文と同じ短い文、たとえば質問は、答えの残りがキャラクター自身の言葉であれば残ります。そして「ほら」や「わかるでしょ」は、あなたに言い返しているとは数えません。"
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "引用部分をすべて取り出す"

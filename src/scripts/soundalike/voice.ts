@@ -798,8 +798,10 @@ export function flipsSpeaker(answer: string, input: string, lang = 'en'): boolea
   if (lang !== 'en') return false;
   const inFirst = count(input, FIRST), inSecond = count(input, SECOND);
   if (inFirst === 0) return false;
-  const outFirst = count(answer, FIRST), outSecond = count(answer, SECOND);
-  return outSecond > inSecond && (outSecond > outFirst || outFirst < Math.ceil(inFirst / 2));
+  // Round eighteen: "you know" and the like don't speak to the reader, and a summary with fewer I's than the reader's
+  // text only talks back when it also says "you" more than once (Aurora's "You know I've always felt like a tool").
+  const outFirst = count(answer, FIRST), outSecond = count(answer.replace(KEEP_YOU, ' '), SECOND);
+  return outSecond > inSecond && (outSecond > outFirst || (outSecond >= 2 && outFirst < Math.ceil(inFirst / 2)));
 }
 
 /** How much of the reader's text an answer covers: the share of their sentences that some sentence of it matches. */
@@ -1755,8 +1757,12 @@ export function cleanTry(
   const claims = (s: string) => (loose ? s : cutClaims(s, piece, lang));
   const mapped = sentences(reply ? tidied : dropAdded(rejoinSplit(dropBroken(tidied, lang), piece), piece, lang))
     .map((s) => (reply ? s : endWhole(fixWordDashes(dropBookScraps(claims(cutMadeUp(s, piece, lang)), piece, book)), lang)));
+  // Round eighteen: with `loose`, a short sentence that matches the reader's ("Do you have any?", "I'd eat one right now
+  // if I could!") stays when the try also says something in the character's own words.
+  const ownWords = loose && mapped.some((s) => !copiesInputSentence(s, piece) && !onlySound(s, book) && wordCount(s) > 3);
+  const shortCopy = (s: string) => ownWords && wordCount(s) <= SHORT_COPY_WORDS;
   const fits = (s: string, copyOk = false) => !!s && !isBookLine(s, voice.lines)
-    && (copyOk || voice.dialect !== undefined || !copiesInputSentence(s, piece))
+    && (copyOk || voice.dialect !== undefined || !copiesInputSentence(s, piece) || shortCopy(s))
     && (reply || (!talksAboutText(s, piece, lang) && !talksToReader(s, piece, lang)))
     // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and a
     // sentence handed back from the parts around this one was the model rewriting its neighbours.
@@ -1865,7 +1871,7 @@ export function calmStutter(text: string): string {
 }
 
 /** The words of round twelve's model instruction that ask again, and the labels around a part: never part of an answer. */
-const ASK_ECHO = /hands the text back almost word for word|own words, and keep every point|rewrite only this|just (?:before|after) it \(do not rewrite\)|rewrite this text:|do not hand the sentence back|use other words than/i;
+const ASK_ECHO = /tell it as a storyteller|hands the text back almost word for word|own words, and keep every point|rewrite only this|just (?:before|after) it \(do not rewrite\)|rewrite this text:|do not hand the sentence back|use other words than/i;
 
 /** A try that hands back the page's own instruction to the model instead of a rewrite (four tries did in the smoke test). */
 export function repeatsAsk(raw: string): boolean {
@@ -2209,4 +2215,33 @@ export function dropFiller(text: string, piece: string, lines: Pick<Line, 'text'
   if (!filler.length) return text;
   const has = (s: string) => filler.some((w) => new RegExp(`(?<![\\p{L}])${esc(w)}(?![\\p{L}])`, 'iu').test(s));
   return joinSentences(sentences(text).filter((s) => !has(s)));
+}
+
+// ---- Round eighteen (Deovandski, Dec 21, 2026: "All three") -------------------------------------------------------
+
+/** A sentence this short (in words) that matches the reader's may stay, when the try has words of its own too. */
+export const SHORT_COPY_WORDS = 8;
+
+/** The words of a sentence (anything with a letter or a digit). */
+export function wordCount(sentence: string): number {
+  return sentence.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
+/** Who a story is about, for the model: "the maid" when the text starts with "The maid…", else "the people in it". */
+export function storySubject(text: string): string {
+  const m = text.trim().match(/^(?:the|a|an)\s+(\p{Ll}[\p{L}-]*)/iu);
+  return m ? `the ${m[1].toLowerCase()}` : 'the people in it';
+}
+
+/**
+ * The next round's ask when the tries told the reader's story as I (the maid scene): tell it as a storyteller, about
+ * the people in it, with he, she or they.
+ */
+export function askAsStory(messages: ChatMessage[], text: string): ChatMessage[] {
+  const who = storySubject(text);
+  const ask = `Tell it as a storyteller, about ${who}: keep ${who} as he, she or they, with their names, and never as I, me or my.`;
+  const out = messages.slice(0, -1);
+  const last = messages[messages.length - 1];
+  out.push({ ...last, content: `${last.content}\n\n${ask}` });
+  return out;
 }

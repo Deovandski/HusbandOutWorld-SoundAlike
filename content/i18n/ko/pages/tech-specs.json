@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "여러분의 글을 가장 많이 지킨 것, 메모와 함께"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "AI가 캐릭터가 이야기 속 인물인 것처럼 여러분의 이야기를 ‘나’로 말하면, 다음 차례에는 그 사람들에 대해 이야기하라고 분명히 다시 요청해요. 여러분의 문장과 같은 짧은 문장, 예를 들어 질문은, 답의 나머지가 캐릭터 자신의 말이면 그대로 남아요. 그리고 “있잖아”나 “봐봐”는 여러분에게 말대꾸하는 것으로 치지 않아요."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "따옴표 안의 글을 모두 뽑아내요"

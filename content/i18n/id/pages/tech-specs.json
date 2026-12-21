@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "yang paling banyak mempertahankan teks Anda, dengan catatan"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "Saat AI menceritakan cerita Anda sebagai \"aku\", seolah-olah tokoh itulah orang di dalamnya, putaran berikutnya memintanya dengan jelas untuk menceritakannya tentang mereka. Kalimat pendek yang sama dengan kalimat Anda, seperti pertanyaan, tetap ada jika sisa jawabannya dalam kata-kata tokoh itu sendiri. Dan \"tahu nggak\" atau \"lihat\" tidak dihitung sebagai membalas Anda."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "Setiap bagian yang berupa kutipan diambil"

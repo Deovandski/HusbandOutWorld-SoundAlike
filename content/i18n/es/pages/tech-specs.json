@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "el que mantiene más de tu texto, con una nota"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "Cuando la IA cuenta tu historia como \"yo\", como si el personaje fuera quien está en ella, la siguiente ronda le pide con claridad que la cuente sobre ellos. Una frase corta igual a la tuya, como una pregunta, se queda cuando el resto de la respuesta está en las propias palabras del personaje. Y \"¿sabes?\" o \"mira\" no cuenta como contestarte."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "Se extrae cada fragmento entre comillas"

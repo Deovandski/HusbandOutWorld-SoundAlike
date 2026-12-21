@@ -9,7 +9,7 @@ import {
   addLinks, cosine, dropBroken, LOST_MIN, onlyOutcries, rejoinSplit, talksToReader, trimRunOn, cutMadeUp, dropExtras, embedModelFor, fixWordDashes, flipsSpeaker, guard, inLanguage, isBookLine, isThin, joinSentences, judge, keepToInput, limitDashes,
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, MODELS, DEFAULT_SIZE, pickExamples, fitLines, LINES_MAX, AROUND_PARAGRAPH, LOOSE_RATIO, namesThatCount, roomLeft, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
-  dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, keepsTooLittle, dropsTheNo, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
+  dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, keepsTooLittle, dropsTheNo, askAsStory, storySubject, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
@@ -452,6 +452,9 @@ export function start(): void {
         const verdict: Verdict = judge(candidates, candVecs, pieceVec, centre, voice.lines, voice.dialect ? '' : piece, passBar, meaningMin);
         // Round thirteen: the next round doesn't show the copy (the model repeated it); it asks for other words.
         if (echo && round < rounds) { asking = askInOtherWords(messages, piece, voice); temperature = TEMPERATURE.otherWords; }
+        // Round eighteen: when tries told the reader's story as I, the next round says plainly to tell it about them.
+        const asI = story && !self.length && why.includes('tells your story as I');
+        if (asI && round < rounds) { asking = askAsStory(echo ? asking : messages, said); say(`${label}a try told your story as I, so the next round asks to tell it about ${storySubject(said)}`, 'term-dim', 'checks'); }
         if (verdict.index < 0) {
           say(`${label}round ${round}: no usable try${echo && round < rounds ? '; a try handed your words back, so the next round asks for the character\'s own words' : ''}`, 'term-amber', 'checks');
           continue;
