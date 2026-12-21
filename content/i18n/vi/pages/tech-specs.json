@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "lần giữ được nhiều nhất văn bản của bạn, kèm một ghi chú"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "Khi AI kể câu chuyện của bạn bằng \"tôi\", như thể nhân vật chính là người trong đó, vòng tiếp theo sẽ yêu cầu rõ ràng là kể về họ thay vào đó. Một câu ngắn trùng với câu của bạn, như một câu hỏi, vẫn được giữ khi phần còn lại của câu trả lời là lời của chính nhân vật. Và \"bạn biết đấy\" hay \"bạn thấy đấy\" không bị tính là cãi lại bạn."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "Mọi đoạn trích dẫn đều được lấy ra"

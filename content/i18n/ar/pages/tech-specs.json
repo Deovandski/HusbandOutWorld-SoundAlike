@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "المحاولة التي تحافظ على أكبر قدر من نصك، مع ملاحظة"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "عندما يروي الذكاء الاصطناعي قصتك بضمير المتكلم، كأن الشخصية هي من في القصة، تطلب منه الجولة التالية بوضوح أن يرويها عنهم. وتبقى الجملة القصيرة المطابقة لجملتك، مثل سؤال، حين يكون باقي الإجابة بكلمات الشخصية نفسها. ولا تُحسب «تعرف» أو «ترى» ردًّا عليك."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "يُستخرج كل مقطع بين علامتي اقتباس"

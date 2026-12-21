@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "celui qui garde le plus de ton texte, avec une note"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "Quand l’IA raconte ton histoire à la première personne, comme si le personnage était celui qui la vit, le tour suivant lui demande clairement de la raconter à leur sujet. Une phrase courte identique à la tienne, comme une question, reste quand le reste de la réponse est dans les mots du personnage. Et « tu sais » ou « tu vois » ne compte pas comme te répondre."
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "Chaque passage entre guillemets est extrait"

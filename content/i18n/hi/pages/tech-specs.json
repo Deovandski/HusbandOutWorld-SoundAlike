@@ -175,6 +175,10 @@
   "en": "the one that keeps the most of your text, with a note",
   "t": "वह जो आपके टेक्स्ट का सबसे ज़्यादा हिस्सा रखती है, एक नोट के साथ"
  },
+ "69a7a374ab0d": {
+  "en": "When the AI tells your story as \"I\", as if the character were the one in it, the next round asks it plainly to tell it about them instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And \"you know\" or \"you see\" doesn't count as talking back to you.",
+  "t": "जब AI आपकी कहानी \"मैं\" बनकर सुनाता है, मानो पात्र ही उसमें मौजूद हो, तो अगला दौर उससे साफ़ कहता है कि वह उनके बारे में सुनाए। आपके वाक्य जैसा कोई छोटा वाक्य, जैसे कोई सवाल, तब बना रहता है जब जवाब का बाकी हिस्सा पात्र के अपने शब्दों में हो। और \"पता है\" या \"देखो\" को आपसे पलटकर बोलना नहीं माना जाता।"
+ },
  "6fd33996c86f": {
   "en": "Every quoted piece is taken out",
   "t": "हर उद्धृत हिस्सा निकाला जाता है"

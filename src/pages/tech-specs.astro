@@ -281,6 +281,11 @@ const stats = [
         that's in neither your text nor the character's real lines, takes its sentence out.
       </p>
       <p>
+        When the AI tells your story as "I", as if the character were the one in it, the next round asks it plainly to tell it about them
+        instead. A short sentence that matches yours, like a question, stays when the rest of the answer is in the character's own words. And
+        "you know" or "you see" doesn't count as talking back to you.
+      </p>
+      <p>
         A character with an accent, like Sinoi, is checked in plain words first. The accent is added after the check, since the smaller model
         can't read it, so a try that says your sentence in plain words is fine for them. On a translated page there's no extra step: the
         translated lines already carry the accent the translation gave them. The AI never sees Sinoi's real lines, since a small model copies
