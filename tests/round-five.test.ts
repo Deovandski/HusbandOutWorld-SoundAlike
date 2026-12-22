@@ -1,11 +1,11 @@
-// Run with `npm test`. Round five of voice fixes, from Deovandski's All run on the 701x paragraph (Dec 18, 2026: "Send all six").
+// Run with `npm test`. Round five of voice fixes, from Deovandski's All run on the 123x paragraph (Dec 18, 2026: "Send all six").
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   addLinks, cutMadeUp, dropExtras, fixWordDashes, flipsSpeaker, linksIn, missingLinks, onceEach, talksAboutText,
 } from '../src/scripts/soundalike/voice.ts';
 
-const S1 = 'I am designing a fully featured AI chatbot for [L1] and all other 701x registries that can create JIRA '
+const S1 = 'I am designing a fully featured AI chatbot for [L1] and all other 123x registries that can create JIRA '
   + "support tickets and interact on screen to guide users through the system step by step, inspired by Microsoft's "
   + '#Dynamics Task Guide...';
 const S2 = 'But why stop there when I can challenge myself and make use of LLMs for A Husband Out Of This World?';
@@ -13,13 +13,13 @@ const S3 = 'From that, a new website was born today!';
 
 test('1. a try that lost the link is found, and the link goes back at the end of the sentence', () => {
   assert.deepEqual(linksIn(S1), ['1']);
-  assert.deepEqual(missingLinks("I'm designing an AI chatbot for all 701x registries.", S1), ['1']);
+  assert.deepEqual(missingLinks("I'm designing an AI chatbot for all 123x registries.", S1), ['1']);
   assert.deepEqual(missingLinks('An AI chatbot for [ L1 ] and all registries.', S1), []);
   assert.deepEqual(missingLinks('An AI chatbot for L1 and all registries.', S1), [], 'a bare L1 counts when restore puts it back');
   assert.deepEqual(missingLinks('An AI chatbot for L1 and all registries.', S1, false), ['1']);
   assert.deepEqual(missingLinks('Anything.', S2), [], 'no link in the sentence, nothing to lose');
-  assert.equal(addLinks("I'm designing an AI chatbot for all 701x registries!", ['1']),
-    "I'm designing an AI chatbot for all 701x registries [L1]!");
+  assert.equal(addLinks("I'm designing an AI chatbot for all 123x registries!", ['1']),
+    "I'm designing an AI chatbot for all 123x registries [L1]!");
   assert.equal(addLinks('No end mark', ['1', '2']), 'No end mark [L1] [L2]');
 });
 
@@ -42,8 +42,8 @@ test('2. remarks about the message are caught, unless the reader wrote about a m
 });
 
 test('3. a catchphrase is said once per answer', () => {
-  const hiromi = 'Aiight! We got 701x and a whole lot of them! Aiight! I’m gonna make use of LLMs! Aiight! New website! Born today!';
-  assert.equal(onceEach(hiromi, [S1, S2, S3].join(' ')), 'Aiight! We got 701x and a whole lot of them! I’m gonna make use of LLMs! New website! Born today!');
+  const hiromi = 'Aiight! We got 123x and a whole lot of them! Aiight! I’m gonna make use of LLMs! Aiight! New website! Born today!';
+  assert.equal(onceEach(hiromi, [S1, S2, S3].join(' ')), 'Aiight! We got 123x and a whole lot of them! I’m gonna make use of LLMs! New website! Born today!');
   const gabiro = 'Dammit! An interface for JIRA! Fuck! AWW! I can challenge myself! Fuck! A new website? Fuck.';
   assert.equal(onceEach(gabiro, S1), 'Dammit! An interface for JIRA! Fuck! AWW! I can challenge myself! A new website?');
   const kibe = 'Well, I’m designing this AI chatbot. Well, just made a new website.';
@@ -58,8 +58,8 @@ test('4. hashtags and emoji the reader didn’t write are taken out', () => {
 });
 
 test('4. made-up events are cut: "and then…" chains and a he or she the reader never mentioned', () => {
-  const nina = 'I am designing a chatbot for all 701x registries that can create JIRA tickets, and then Mommy said it is very special, and then I jumped.';
-  assert.equal(cutMadeUp(nina, S1), 'I am designing a chatbot for all 701x registries that can create JIRA tickets.');
+  const nina = 'I am designing a chatbot for all 123x registries that can create JIRA tickets, and then Mommy said it is very special, and then I jumped.';
+  assert.equal(cutMadeUp(nina, S1), 'I am designing a chatbot for all 123x registries that can create JIRA tickets.');
   assert.equal(cutMadeUp('And then I will make use of LLMs!', S2), 'And then I will make use of LLMs!', 'at the start it is only a joint');
   const itanema = 'A new website was born today, and I brought him with me.';
   assert.equal(cutMadeUp(itanema, S3), 'A new website was born today.');
