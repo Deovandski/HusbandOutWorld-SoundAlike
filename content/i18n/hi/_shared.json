@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "असली पंक्तियाँ कहाँ से आती हैं"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "टेक्स्ट %n% / %total%: %name%। AI को फिर से शुरू किया जा रहा है, ताकि ग्राफ़िक्स मेमोरी कम न पड़े।"
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "आवाज़ की जाँच"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "फ़ोटो"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "AI मॉडल को फिर से शुरू करने के बाद भी ग्राफ़िक्स कार्ड बीच में रुक गया। ग्राफ़िक्स इस्तेमाल करने वाले दूसरे टैब और ऐप बंद करके फिर से कोशिश करने से मदद मिल सकती है। (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

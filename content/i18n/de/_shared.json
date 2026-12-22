@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "Woher die echten Sätze kommen"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "Text %n% von %total%: %name%. Die KI wird neu gestartet, damit der Grafikspeicher nicht ausgeht."
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "Die Stimmprüfung"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "Foto"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "Die Grafikkarte ist mittendrin stehen geblieben, auch nachdem das KI-Modell neu gestartet wurde. Es kann helfen, andere Tabs und Apps zu schließen, die Grafik nutzen, und es dann noch mal zu versuchen. (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

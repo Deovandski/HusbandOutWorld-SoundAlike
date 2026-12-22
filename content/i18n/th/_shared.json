@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "บทพูดจริงมาจากไหน"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "ข้อความ %n% จาก %total%: %name% กำลังเริ่ม AI ใหม่ เพื่อไม่ให้หน่วยความจำกราฟิกหมด"
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "การตรวจน้ำเสียง"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "รูปภาพ"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "การ์ดจอหยุดกลางคัน แม้จะเริ่มโมเดล AI ใหม่แล้ว ลองปิดแท็บและแอปอื่นที่ใช้กราฟิก แล้วลองอีกครั้ง อาจช่วยได้ (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

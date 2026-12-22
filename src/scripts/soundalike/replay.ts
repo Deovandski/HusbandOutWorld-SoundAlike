@@ -166,6 +166,8 @@ export interface SmokeLog {
   runs: ReplayFile[];
   /** Anything that stopped the run early. */
   stopped?: string;
+  /** Round nineteen: each restart of the AI model during the run, with why and how many seconds it took. */
+  restarts?: { why: string; seconds: number }[];
 }
 
 /** Lines are joined with a line break; an empty line is a paragraph break. */
@@ -173,7 +175,7 @@ export const textOf = (s: Pick<SmokeText, 'lines'>) => s.lines.join('\n');
 
 /** Puts a smoke test's log together. `planned` is how many answers the picked texts and characters called for. */
 export function smokeLog(
-  info: { model: string; lang: string; stopped?: string }, texts: SmokeText[], results: SmokeResult[], runs: ReplayFile[], planned: number,
+  info: { model: string; lang: string; stopped?: string; restarts?: { why: string; seconds: number }[] }, texts: SmokeText[], results: SmokeResult[], runs: ReplayFile[], planned: number,
 ): SmokeLog {
   const count = (l: Light) => results.filter((r) => r.light === l).length;
   const byCharacter: SmokeLog['summary']['byCharacter'] = {};
@@ -206,5 +208,6 @@ export function smokeLog(
     briefs,
     runs,
     ...(info.stopped ? { stopped: info.stopped } : {}),
+    ...(info.restarts?.length ? { restarts: info.restarts } : {}),
   };
 }

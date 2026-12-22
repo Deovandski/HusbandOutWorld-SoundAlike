@@ -1,6 +1,7 @@
 // The heavy parts of the page, loaded with import() only when the reader presses a button (see app.ts).
 // Two workers: one for embeddings (small, works on any computer) and one for the language model (needs WebGPU).
 import type { ChatMessage } from './voice.ts';
+import { gpuLost } from './gpu-lost.ts';
 
 export type Progress = (fraction: number, label: string) => void;
 
@@ -41,7 +42,16 @@ export { gpuInfo, type GpuInfo } from './gpu.ts';
 
 type Engine = Awaited<ReturnType<typeof import('@mlc-ai/web-llm').CreateWebWorkerMLCEngine>>;
 let engine: Engine | undefined;
+let llmWorker: Worker | undefined;
 let loadedModel = '';
+let restarts = 0;
+let onRestart: ((why: string) => void) | undefined;
+
+/** Round nineteen: called each time the AI model is restarted, with the reason (for the page's log). */
+export function whenRestarted(fn: ((why: string) => void) | undefined): void { onRestart = fn; }
+
+/** How many times the AI model was restarted since the page opened. */
+export function restartCount(): number { return restarts; }
 
 /** Graphics memory a model needs, in MB, as WebLLM lists it (0 if unknown). */
 export async function vramNeeded(model: string): Promise<number> {
@@ -63,10 +73,29 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
   if (engine) {
     await engine.reload(model);
   } else {
-    const worker = new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' });
-    engine = await webllm.CreateWebWorkerMLCEngine(worker, model, { initProgressCallback: report });
+    llmWorker = new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' });
+    engine = await webllm.CreateWebWorkerMLCEngine(llmWorker, model, { initProgressCallback: report });
   }
   loadedModel = model;
+}
+
+/**
+ * Round nineteen: frees the AI model and its thread, then loads the same model again from the browser's saved copy
+ * (no download when it's still saved). Closing the thread hands all of its graphics memory back, so nothing left over
+ * from hours of work carries on. The smoke test does this between texts; generate() does it once when the graphics
+ * card gives up partway.
+ */
+export async function restartModel(why: string, onProgress: Progress = () => {}): Promise<void> {
+  const model = loadedModel;
+  const old = engine;
+  engine = undefined;
+  loadedModel = '';
+  try { await old?.unload(); } catch { /* the graphics objects may be gone already */ }
+  llmWorker?.terminate();
+  llmWorker = undefined;
+  restarts++;
+  onRestart?.(why);
+  if (model) await loadModel(model, onProgress);
 }
 
 /**
@@ -80,10 +109,17 @@ export async function generate(
   if (!engine) throw new Error('model not loaded');
   // Round twelve: past `timeoutMs` the model is stopped, and the tries come back as far as they got (WebLLM's interrupt
   // ends every try of the request). Eiri once took 38 minutes on one text.
-  const running = engine;
-  const timer = timeoutMs > 0 ? setTimeout(() => { void running.interruptGenerate(); }, timeoutMs) : undefined;
+  // Round nineteen: whichever engine is running when time is up (a restart below swaps it).
+  const timer = timeoutMs > 0 ? setTimeout(() => { void engine?.interruptGenerate(); }, timeoutMs) : undefined;
   try {
-    return await ask(messages, n, maxTokens, thinking, temperature);
+    try {
+      return await ask(messages, n, maxTokens, thinking, temperature);
+    } catch (err) {
+      // Round nineteen: the graphics card gave up partway. A fresh start of the model, then the same request once more.
+      if (!gpuLost(err) || !loadedModel) throw err;
+      await restartModel(`graphics card stopped: ${String((err as Error).message ?? err).slice(0, 120)}`);
+      return await ask(messages, n, maxTokens, thinking, temperature);
+    }
   } finally {
     if (timer !== undefined) clearTimeout(timer);
   }

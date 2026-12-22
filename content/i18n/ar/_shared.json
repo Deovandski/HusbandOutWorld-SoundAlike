@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "من أين تأتي الجمل الحقيقية"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "النص %n% من %total%: %name%. يجري تشغيل الذكاء الاصطناعي من جديد كي لا تنفد ذاكرة الرسوميات."
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "فحص الصوت"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "صورة"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "توقفت بطاقة الرسوميات في منتصف العمل، حتى بعد إعادة تشغيل نموذج الذكاء الاصطناعي من جديد. قد يفيد إغلاق علامات التبويب والتطبيقات الأخرى التي تستخدم الرسوميات، ثم المحاولة مرة أخرى. (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
