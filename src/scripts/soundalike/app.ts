@@ -10,7 +10,7 @@ import {
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, MODELS, DEFAULT_SIZE, pickExamples, fitLines, LINES_MAX, AROUND_PARAGRAPH, LOOSE_RATIO, namesThatCount, roomLeft, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
   dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, keepsTooLittle, dropsTheNo, askAsStory, storySubject, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
-  cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
+  cleanTry, rejectTry, carriesNo, dropAsides, linesCopied, yesNoChange, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
 import { replayFile, type Made, type Recorded } from './replay.ts';
@@ -399,7 +399,12 @@ export function start(): void {
       const names = namesFor(piece, said, groups);
       // Round sixteen: the model is told which names to keep, and a character in the story may tell their part as I.
       const keepNames = namesAsWritten(names.filter((n) => !self.includes(n)), said);
-      const messages = buildMessages(voice, lines, piece, level, LANG, mode, near, story, keepNames, self.length > 0);
+      let messages = buildMessages(voice, lines, piece, level, LANG, mode, near, story, keepNames, self.length > 0);
+      // Round nineteen: a part that holds a name or the reader's "no" isn't left out when no try passes. The try closest
+      // in meaning that keeps them is used, even one in mostly the reader's words (a copy of a real line never).
+      const mustKeep = !reply && !voice.dialect && (names.length > 0 || carriesNo(piece, LANG));
+      let fallback: Try | undefined;
+      let shown = lines;
       const nearby = [near.before, near.after].filter((n): n is string => !!n);
       // Round nine: when a round's tries only hand the reader's words back, the next round asks again with one of them.
       let asking = messages;
@@ -421,7 +426,8 @@ export function start(): void {
           say(`${label}try ${i + 1}: ${r.answer ? `${r.answer.length} chars: ${short(r.answer.replace(/\s+/g, ' '))}` : reply && r.thought ? '(ran out of room while thinking)' : '(empty)'}`, r.answer ? '' : 'term-warn', 'ai');
         });
         const kept: string[] = [];
-        for (const r of split) kept.push(await keep(applySwaps(cleanOutput(r.answer, voice), voice.swaps), piece, pieceVec, nearby));
+        // Round nineteen: asides in brackets ("[His name is Harry.]") go before anything else.
+        for (const r of split) kept.push(await keep(applySwaps(dropAsides(cleanOutput(r.answer, voice), piece), voice.swaps), piece, pieceVec, nearby));
         // A character with an accent is meant to say the reader's words plainly, so only the others are asked again.
         const echo = reply || voice.dialect ? undefined : split.map((r) => cleanOutput(r.answer, voice)).find((a) => a && echoesInput(a, piece));
         // A rewrite that talks back to the writer is never used, and neither is one that is only outcries for a sentence
@@ -446,6 +452,21 @@ export function start(): void {
           chosen: -1,
         };
         recording.push(record);
+        if (mustKeep) {
+          candidates.forEach((c, i) => {
+            if (!c || copiesLine(c, voice.lines) || (carriesNo(piece, LANG) && yesNoChange(c, piece, LANG) === 'omit')) return;
+            const m = cosine(candVecs[i], pieceVec);
+            if (m >= LOST_MIN && (!fallback || m > fallback.meaning)) fallback = { ok: false, covered: 1, meaning: m, text: c, thought: split[i].thought };
+          });
+        }
+        // Round nineteen: the real lines this round's tries copied aren't shown in the next round.
+        const copied = round < rounds ? linesCopied(split.map((r) => r.answer), shown) : [];
+        if (copied.length) {
+          shown = shown.filter((l) => !copied.includes(l));
+          messages = buildMessages(voice, shown, piece, level, LANG, mode, near, story, keepNames, self.length > 0);
+          asking = messages;
+          say(`${label}a try copied ${copied.length === 1 ? 'a real line' : `${copied.length} real lines`}, so the next round leaves ${copied.length === 1 ? 'it' : 'them'} out`, 'term-dim', 'checks');
+        }
         kept.forEach((k, i) => say(`${label}try ${i + 1} after the checks: ${k ? short(k) : '(nothing left)'}${why[i] ? ` [${why[i]}]` : ''}${lost[i].length ? ' [lost the link, put back]' : ''}`, 'term-dim', 'checks'));
         // A character with an accent is meant to say the reader's sentence in plain words (the accent comes after), so
         // a plain copy of it isn't thrown out for them.
@@ -483,6 +504,10 @@ export function start(): void {
         if (better(scored, best)) best = scored;
         if (ok) break;
         if (echo && round < rounds) say(`${label}a try handed your words back, so the next round asks for the character's own words`, 'term-dim', 'checks');
+      }
+      if (!best && fallback) {
+        say(`${label}no try passed, but this part holds ${names.length ? 'a name' : 'your "no"'}, so the closest try that keeps it is used`, 'term-amber', 'checks');
+        return fallback;
       }
       // A best try that lost the sentence's point (far from it in meaning) is not used: the sentence is left out.
       if (best && !best.ok && !reply && best.meaning < LOST_MIN) {

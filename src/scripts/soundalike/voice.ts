@@ -2246,3 +2246,30 @@ export function askAsStory(messages: ChatMessage[], text: string): ChatMessage[]
   out.push({ ...last, content: `${last.content}\n\n${ask}` });
   return out;
 }
+
+// ---- Round nineteen (Deovandski, Dec 22, 2026: "take it as far as you can") ---------------------------------------
+
+/** Does the reader's text say "no", "never", "don't" and the like (outside idioms such as "no surprise")? */
+export function carriesNo(piece: string, lang = 'en'): boolean {
+  return lang === 'en' && count(withoutIdioms(piece), NEGATION) > 0;
+}
+
+/**
+ * Takes out asides in square brackets ("[His name is Harry.]", "[L1]") and, when the reader wrote no brackets of their
+ * own, stage directions in round ones ("(eyes sparkling with pride)"). The model writes them about the text, not as the
+ * character.
+ */
+export function dropAsides(text: string, piece: string): string {
+  let s = /\[/.test(piece) ? text : text.replace(/\s*\[[^\]\n]*\]\s*/g, ' ');
+  if (!/\(/.test(piece)) s = s.replace(/\s*\([^)\n]*\)\s*/g, ' ');
+  return s.replace(/[ \t]{2,}/g, ' ').replace(/ ([,.!?;:])/g, '$1').trim();
+}
+
+/**
+ * The real lines a try copied: shown again, the model copies them again (Aurora gave the same voice note three times
+ * for the tattoos text, and each copy was thrown out), so the next round leaves them out.
+ */
+export function linesCopied(tries: string[], lines: Line[]): Line[] {
+  const said = tries.flatMap((t) => sentences(t));
+  return lines.filter((l) => said.some((s) => copiesLine(s, [l])));
+}
