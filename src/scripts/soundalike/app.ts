@@ -10,7 +10,7 @@ import {
   maxCrudeness, maxTokensFor, maxTokensForReply, MEANING_MIN, modelId, MODELS, DEFAULT_SIZE, pickExamples, fitLines, LINES_MAX, AROUND_PARAGRAPH, LOOSE_RATIO, namesThatCount, roomLeft, protect, REPLY_MEANING_MIN, restore,
   missingLinks, splitLongParts, joinShortParts, stitchParts, around, askInOtherWords, TEMPERATURE, namesFor, echoesInput, cleanLetters, madeUpShort, type Part, type Written, dropsNames, lostNames, refuses, cutClaims, dropAdded, dropTailShouts, voiceExamples, blocks, joinBlocks, flipsYesNo,
   dropBookScraps, madeUp, endWhole, isNarration, namesAsWritten, selfInStory, keepsTooLittle, dropsTheNo, askAsStory, storySubject, meanCloseness, soundsLike, voiceSentences, timeBudget, copiesLine, onceEachBlocks, type Block, runOrder, sentences, siteLang, talksAboutText, slur, splitThinking, stopLoops, stripNames, THIN_LINES, tidy, voiceBar, type Line, type Mode,
-  cleanTry, rejectTry, carriesNo, dropAsides, linesCopied, yesNoChange, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
+  cleanTry, rejectTry, carriesNo, dropAsides, linesCopied, yesNoChange, keepTheNo, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
 import { gpuLost } from './gpu-lost.ts';
@@ -385,7 +385,7 @@ export function start(): void {
       const kept = reply ? fitted : trimRunOn(fitted, piece, LOOSE_RATIO);
       return voice.tics?.maxDashes !== undefined ? limitDashes(kept, voice.tics.maxDashes) : kept;
     };
-    type Try = Scored & { text: string; thought: string };
+    type Try = Scored & { text: string; thought: string; omits?: boolean };
     /**
      * The voice check for one piece: meaning first, then voice. Copies of a book line and near copies of the reader's
      * own text never count, and a rewrite that talks back to the writer instead of speaking as them doesn't pass (a
@@ -501,10 +501,23 @@ export function start(): void {
         if (lost[index].length) say(`${label}this try lost your link, so it is put back where it sat in your sentence`, 'term-amber', 'checks');
         record.chosen = index;
         record.passes = ok;
-        const scored: Try = { ok, covered: candidates[index] ? 1 : 0, meaning, text: candidates[index], thought: split[index].thought };
+        // Round twenty: a try that leaves out the reader's "no" or question counts as covering less of the part, and
+        // while a round is left the model is asked again, with the sentence to keep named (in the Dec 22 Extra large run
+        // every try in a round could drop it, one passed, and the page stopped there).
+        const omits = !reply && yesNoChange(candidates[index], piece, LANG) === 'omit';
+        const scored: Try = { ok, covered: candidates[index] ? (omits ? 0.5 : 1) : 0, meaning, text: candidates[index], thought: split[index].thought, omits };
         if (better(scored, best)) best = scored;
-        if (ok) break;
+        if (ok && !omits) break;
+        if (omits && round < rounds) {
+          asking = keepTheNo(asking, piece, LANG);
+          say(`${label}round ${round}: the best try leaves out your "no" or question, so the next round asks to keep it`, 'term-amber', 'checks');
+        }
         if (echo && round < rounds) say(`${label}a try handed your words back, so the next round asks for the character's own words`, 'term-dim', 'checks');
+      }
+      // Round twenty: a try that keeps the reader's "no" (the fallback above) beats one that drops it when neither passes.
+      if (best?.omits && !best.ok && fallback) {
+        say(`${label}no try passed, and the best one leaves out your "no", so the closest try that keeps it is used`, 'term-amber', 'checks');
+        return fallback;
       }
       if (!best && fallback) {
         say(`${label}no try passed, but this part holds ${names.length ? 'a name' : 'your "no"'}, so the closest try that keeps it is used`, 'term-amber', 'checks');

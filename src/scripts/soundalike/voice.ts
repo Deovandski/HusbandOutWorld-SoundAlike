@@ -2273,3 +2273,29 @@ export function linesCopied(tries: string[], lines: Line[]): Line[] {
   const said = tries.flatMap((t) => sentences(t));
   return lines.filter((l) => said.some((s) => copiesLine(s, [l])));
 }
+
+// ---- Round twenty (Dec 22, 2026: the Extra large run after PRs 33 and 34) -----------------------------------------
+
+/**
+ * The reader's sentences in a part that carry a "no" (outside idioms) or ask a question nobody answers right after, as
+ * the reader wrote them. These are the sentences a summary tends to drop ("I don't let it happen." in the mantra).
+ */
+export function noSentences(piece: string, lang = 'en'): string[] {
+  if (lang !== 'en') return [];
+  const answered = ANSWERED.test(piece);
+  return sentences(piece).filter((s) => count(withoutIdioms(s), NEGATION) > 0 || (!answered && /[?？]/u.test(s)));
+}
+
+/**
+ * The next round's ask when the try the page would use left out the reader's "no" or question (round twenty: in the
+ * Extra large run of Dec 22, every try in a round dropped it, one passed, and no second round was asked for). It names
+ * the sentence to keep, so the character can still say it their own way.
+ */
+export function keepTheNo(messages: ChatMessage[], piece: string, lang = 'en'): ChatMessage[] {
+  const keep = noSentences(piece, lang).slice(0, 2);
+  if (!keep.length) return messages;
+  const ask = `Keep the meaning of ${keep.map((s) => `"${s}"`).join(' and ')}: say it in the character's own words, but keep its no${keep.some((s) => /[?？]/u.test(s)) ? ' or its question' : ''}.`;
+  const last = messages[messages.length - 1];
+  if (last.content.includes(ask)) return messages;
+  return [...messages.slice(0, -1), { ...last, content: `${last.content}\n\n${ask}` }];
+}
