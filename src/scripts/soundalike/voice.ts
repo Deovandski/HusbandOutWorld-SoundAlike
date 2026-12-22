@@ -1,6 +1,8 @@
 // Pure helpers for the sound-alike page: no DOM, no network, so `node --test` can run them.
 // The page (app.ts) and the two workers do the loading; everything that decides what to say lives here.
 
+import type { ModelSize } from './models.ts';
+
 /** One real line from the books, as src/pages/voices/[id].json.ts serves it. */
 export interface Line {
   h: string; text: string; src: string; note: string;
@@ -2245,6 +2247,41 @@ export function askAsStory(messages: ChatMessage[], text: string): ChatMessage[]
   const last = messages[messages.length - 1];
   out.push({ ...last, content: `${last.content}\n\n${ask}` });
   return out;
+}
+
+// ---- Round twenty-one (Deovandski, Dec 22, 2026: "All three") ----------------------------------------------------
+
+/**
+ * Which smoke test text each of Deovandski's voice notes came from, by line hash (src/data/voice-note-from.json, read
+ * from the "From" column of the "Voice lines to review" file he edited on Dec 22). The notes were picked from the AI's
+ * own smoke answers, so on that same text the AI copied them and the copy checks threw the copies out (Aurora's pigs,
+ * Kaiana's mantra). A smoke run on a text leaves the notes from that text out, as if the reader had typed something new.
+ */
+export type NoteSources = Record<string, Record<string, string>>;
+
+/** For each of a character's lines, whether a smoke run on `textId` keeps it (every line, outside a smoke run). */
+export function keepForSmoke(character: string, lines: Pick<Line, 'h'>[], from: NoteSources, textId?: string): boolean[] {
+  if (!textId) return lines.map(() => true);
+  const mine = from[character] ?? {};
+  return lines.map((l) => mine[l.h] !== textId);
+}
+
+/**
+ * Extra large is slower (about 7 minutes a character on the aviation text, against under a minute on Large), so it gets
+ * half as long again before the time limit leaves parts out.
+ */
+export const XL_TIME = 1.5;
+/** A paragraph this long (in characters) gets 2 tries a round on Extra large instead of 3. */
+export const LONG_PARAGRAPH = 400;
+
+/** How long one character may take on one text with this model size (timeBudget, longer for Extra large). */
+export function timeFor(parts: number, size: ModelSize): number {
+  return Math.round(timeBudget(parts) * (size === 'xl' ? XL_TIME : 1));
+}
+
+/** How many tries a round asks the model for: 3, or 2 for a long paragraph on Extra large. */
+export function triesFor(piece: string, size: ModelSize): number {
+  return size === 'xl' && piece.trim().length >= LONG_PARAGRAPH ? 2 : 3;
 }
 
 // ---- Round nineteen (Deovandski, Dec 22, 2026: "take it as far as you can") ---------------------------------------
