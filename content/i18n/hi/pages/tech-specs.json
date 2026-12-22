@@ -147,10 +147,6 @@
   "en": "never leaves this browser",
   "t": "कभी इस ब्राउज़र से बाहर नहीं जाता"
  },
- "4fb91f769e99": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "अभी साइट पर: अरुकिया (52), अरोरा (7), एरी (196), एओरी (152), गबीरो (24), हैरी (207), हिरोमी (54), इटागीबा (184), काइआना (9), किबे (69), माइआरा (9), नेफ़रटेरी (140), नीना (17), सिनोई (119), सोरा (45)।"
- },
  "50e5d1584d0e": {
   "en": "You see the best try",
   "t": "आपको सबसे अच्छी कोशिश दिखती है"
@@ -230,6 +226,10 @@
  "875c27cc5481": {
   "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
   "t": "हर पात्र का एक आवाज़ कार्ड है: वे कैसे बात करते हैं, इस पर लेखक के अपने नोट्स, और प्रकाशित किताबों (आर्क 1, खंड 1 से 3) से उनकी असली पंक्तियों का एक सेट। जब आप \"कहें\" दबाते हैं, तो पेज आपके लिखे के सबसे क़रीब असली पंक्तियाँ ढूँढता है, उन्हें आपके कंप्यूटर पर चल रहे एक AI मॉडल को दिखाता है, और उससे आपका टेक्स्ट उसी तरह कहने को कहता है, एक बार में एक अनुच्छेद। सिर्फ़ वही पात्र दिए जाते हैं जिनकी किताबों से कम से कम 5 असली पंक्तियाँ हैं।"
+ },
+ "8823588aec3c": {
+  "en": "On the site now: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45).",
+  "t": "अभी साइट पर: अरुकिया (52), अरोरा (39), एरी (196), एओरी (152), गबीरो (43), हैरी (207), हिरोमी (54), इटागीबा (184), काइआना (36), किबे (69), माइआरा (40), नेफ़रटेरी (140), नीना (40), सिनोई (119), सोरा (45)।"
  },
  "882951967da1": {
   "en": "One press of Say it",

@@ -147,10 +147,6 @@
   "en": "never leaves this browser",
   "t": "không bao giờ rời khỏi trình duyệt này"
  },
- "4fb91f769e99": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "Hiện có trên trang: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45)."
- },
  "50e5d1584d0e": {
   "en": "You see the best try",
   "t": "Bạn thấy lần thử tốt nhất"
@@ -230,6 +226,10 @@
  "875c27cc5481": {
   "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
   "t": "Mỗi nhân vật có một thẻ giọng nói: ghi chú riêng của tác giả về cách họ nói chuyện, cùng một tập câu thoại thật của họ trong các tập truyện đã xuất bản (Arc 1, Tập 1 đến 3). Khi bạn bấm Nói đi, trang tìm các câu thoại thật gần nhất với những gì bạn gõ, đưa chúng cho một mô hình AI chạy trên máy tính của bạn, và yêu cầu nó nói văn bản của bạn theo cách đó, từng đoạn một. Chỉ những nhân vật có ít nhất 5 câu thoại thật trong truyện mới được đưa ra."
+ },
+ "8823588aec3c": {
+  "en": "On the site now: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45).",
+  "t": "Hiện có trên trang: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45)."
  },
  "882951967da1": {
   "en": "One press of Say it",

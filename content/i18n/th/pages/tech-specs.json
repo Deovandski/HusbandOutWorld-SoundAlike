@@ -147,10 +147,6 @@
   "en": "never leaves this browser",
   "t": "ไม่เคยออกจากเบราว์เซอร์นี้"
  },
- "4fb91f769e99": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "อยู่บนเว็บไซต์ตอนนี้: อารุเกีย (52) ออโรรา (7) เอรี (196) เอโอรี (152) กาบีโร (24) แฮร์รี (207) ฮิโรมิ (54) อิตากิบา (184) ไคอานา (9) คิเบะ (69) ไมอารา (9) เนเฟอร์เตรี (140) นีนา (17) ซีนอย (119) โซระ (45)"
- },
  "50e5d1584d0e": {
   "en": "You see the best try",
   "t": "คุณเห็นแบบที่ดีที่สุด"
@@ -230,6 +226,10 @@
  "875c27cc5481": {
   "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
   "t": "ตัวละครแต่ละตัวมีการ์ดน้ำเสียง: บันทึกของผู้เขียนเองว่าพวกเขาพูดอย่างไร บวกกับชุดบทพูดจริงจากหนังสือที่ตีพิมพ์แล้ว (ภาค 1 เล่ม 1 ถึง 3) เมื่อคุณกดพูดเลย หน้าเว็บจะหาบทพูดจริงที่ใกล้กับสิ่งที่คุณพิมพ์ที่สุด ส่งให้โมเดล AI ที่ทำงานบนคอมพิวเตอร์ของคุณดู แล้วขอให้มันพูดข้อความของคุณในแบบนั้นทีละย่อหน้า มีให้เลือกเฉพาะตัวละครที่มีบทพูดจริงจากหนังสืออย่างน้อย 5 บท"
+ },
+ "8823588aec3c": {
+  "en": "On the site now: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45).",
+  "t": "อยู่บนเว็บไซต์ตอนนี้: อารุเกีย (52) ออโรรา (39) เอรี (196) เอโอรี (152) กาบีโร (43) แฮร์รี (207) ฮิโรมิ (54) อิตากิบา (184) ไคอานา (36) คิเบะ (69) ไมอารา (40) เนเฟอร์เตรี (140) นีนา (40) ซีนอย (119) โซระ (45)"
  },
  "882951967da1": {
   "en": "One press of Say it",

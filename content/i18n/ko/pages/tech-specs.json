@@ -147,10 +147,6 @@
   "en": "never leaves this browser",
   "t": "이 브라우저 밖으로 절대 나가지 않음"
  },
- "4fb91f769e99": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "지금 사이트에 있는 캐릭터: 아루키아(52), 오로라(7), 에이리(196), 에오리(152), 가비로(24), 해리(207), 히로미(54), 이타지바(184), 카이아나(9), 키베(69), 마이아라(9), 네페르테리(140), 니나(17), 시노이(119), 소라(45)."
- },
  "50e5d1584d0e": {
   "en": "You see the best try",
   "t": "가장 좋은 시도를 보여 줘요"
@@ -230,6 +226,10 @@
  "875c27cc5481": {
   "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
   "t": "캐릭터마다 말투 카드가 있어요: 그 캐릭터가 어떻게 말하는지에 대한 작가 본인의 메모와, 출간된 책(1부, 1~3권)에서 가져온 실제 대사 모음이에요. ‘말해 줘’를 누르면 페이지는 입력한 글과 가장 가까운 실제 대사를 찾아 여러분의 컴퓨터에서 돌아가는 AI 모델에게 보여 주고, 여러분의 글을 그런 식으로 한 문단씩 말해 달라고 해요. 책에서 가져온 실제 대사가 5개 이상인 캐릭터만 고를 수 있어요."
+ },
+ "8823588aec3c": {
+  "en": "On the site now: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45).",
+  "t": "지금 사이트에 있는 캐릭터: 아루키아(52), 오로라(39), 에이리(196), 에오리(152), 가비로(43), 해리(207), 히로미(54), 이타지바(184), 카이아나(36), 키베(69), 마이아라(40), 네페르테리(140), 니나(40), 시노이(119), 소라(45)."
  },
  "882951967da1": {
   "en": "One press of Say it",
