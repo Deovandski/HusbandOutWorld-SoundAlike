@@ -819,8 +819,9 @@ export const COVER_SHARE = 0.75;
 
 /**
  * Links pass through the model untouched: they become [L1], [L2] … for the model, and `restore` puts them back. Keeps
- * "demo.701x.com" from turning into "demo. 701x. com". Only links: names like JIRA and #Dynamics stay plain words the
- * model can use (Deovandski, Dec 18, 2026: the voice fixes), since it copied their tokens or dropped whole tries.
+ * "demo.123x.example.com" from turning into "demo. 123x. example. com". Only links: names like JIRA and #Dynamics stay
+ * plain words the model can use (Deovandski, Dec 18, 2026: the voice fixes), since it copied their tokens or dropped
+ * whole tries.
  */
 export function protect(text: string): { text: string; kept: string[] } {
   const kept: string[] = [];

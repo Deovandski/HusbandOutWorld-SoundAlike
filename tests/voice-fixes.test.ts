@@ -13,14 +13,14 @@ const voice: Voice = {
 };
 
 test('protect sets aside links only: JIRA, #Dynamics and @names stay words', () => {
-  const p = protect('File a JIRA ticket for #Dynamics at https://demo.701x.com/ and tag @Deovandski.');
-  assert.deepEqual(p.kept, ['https://demo.701x.com/']);
+  const p = protect('File a JIRA ticket for #Dynamics at https://demo.123x.example.com/ and tag @Deovandski.');
+  assert.deepEqual(p.kept, ['https://demo.123x.example.com/']);
   assert.equal(p.text, 'File a JIRA ticket for #Dynamics at [L1] and tag @Deovandski.');
 });
 
 test('restore puts back a bare L1 the model wrote without brackets, unless told not to', () => {
-  const kept = ['https://demo.701x.com/'];
-  assert.equal(restore('Go to L1 now.', kept), 'Go to https://demo.701x.com/ now.');
+  const kept = ['https://demo.123x.example.com/'];
+  assert.equal(restore('Go to L1 now.', kept), 'Go to https://demo.123x.example.com/ now.');
   assert.equal(restore('Go to L1 now.', kept, false, false), 'Go to L1 now.');
   assert.equal(restore('Go to L1 now.', []), 'Go to L1 now.');
   assert.equal(restore('Try L7.', kept), 'Try L7.');

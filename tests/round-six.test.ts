@@ -5,7 +5,7 @@ import {
   addLinks, dropBroken, onlyOutcries, rejoinSplit, talksToReader, trimRunOn,
 } from '../src/scripts/soundalike/voice.ts';
 
-const S1 = 'I am designing a fully featured AI chatbot for [L1] and all other 701x registries that can create JIRA '
+const S1 = 'I am designing a fully featured AI chatbot for [L1] and all other 123x registries that can create JIRA '
   + "support tickets and interact on screen to guide users through the system step by step, inspired by Microsoft's "
   + '#Dynamics Task Guide...';
 const S2 = 'But why stop there when I can challenge myself and make use of LLMs for A Husband Out Of This World?';
@@ -13,7 +13,7 @@ const S3 = 'From that, a new website was born today!';
 
 test('1. a try that is only outcries carries no points', () => {
   assert.ok(onlyOutcries('damn! WHAT?! Fuck! AWW', S1), 'Gabiro');
-  assert.ok(!onlyOutcries("Tsk. I'm building an AI chatbot for every 701x registry.", S1));
+  assert.ok(!onlyOutcries("Tsk. I'm building an AI chatbot for every 123x registry.", S1));
   assert.ok(!onlyOutcries('Ack! Wow!', 'Hi there!'), 'a short sentence may be answered with a shout');
 });
 
@@ -27,8 +27,8 @@ test('2. a sentence that speaks to the reader is dropped when theirs speaks to n
 });
 
 test('3. a lost link goes back where it sat in the reader\'s sentence', () => {
-  assert.equal(addLinks("Tsk. I'm making an AI chatbot for the 701x registries.", ['1'], S1),
-    "Tsk. I'm making an AI chatbot for [L1] the 701x registries.");
+  assert.equal(addLinks("Tsk. I'm making an AI chatbot for the 123x registries.", ['1'], S1),
+    "Tsk. I'm making an AI chatbot for [L1] the 123x registries.");
   assert.equal(addLinks("It's my job. A bot. And all other registries get it too.", ['1'], S1),
     "It's my job. A bot. [L1] And all other registries get it too.", 'before the word after it');
   assert.equal(addLinks('Tsk. Building a bot that files tickets.', ['1'], S1),

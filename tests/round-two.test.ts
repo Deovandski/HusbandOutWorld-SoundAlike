@@ -9,7 +9,7 @@ import {
 } from '../src/scripts/soundalike/voice.ts';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
-const DEO = 'I am designing a fully featured AI chatbot for https://demo.701x.com/ and all other 701x registries that '
+const DEO = 'I am designing a fully featured AI chatbot for https://demo.123x.example.com/ and all other 123x registries that '
   + 'can create JIRA support tickets and interact on screen to guide users through the system step by step, inspired '
   + "by Microsoft's #Dynamics Task Guide... But why stop there when I can challenge myself and make use of LLMs for A "
   + 'Husband Out Of This World? From that, a new website was born today!';
@@ -23,7 +23,7 @@ test('a loop stops at the first repeated sentence', () => {
 });
 
 test('a sentence handed back from the reader is caught, a rewritten one is not', () => {
-  const aurora = "I've designed a fully featured AI chatbot for 701x and all the other registries, because I can create "
+  const aurora = "I've designed a fully featured AI chatbot for 123x and all the other registries, because I can create "
     + 'JIRA support tickets and interact on screen to guide users through the system step by step';
   assert.ok(copiesInputSentence(aurora, DEO));
   assert.ok(copiesInputSentence('From that, a new website was born today!', DEO));
@@ -55,7 +55,7 @@ test('an answer that talks back to the writer is caught; one that speaks as them
   const arukia = "Tsk! You're trying to solve the whole thing with a JIRA helpdesk? You're just trying to get me to "
     + "generate tickets? And you're trying to make me use LLMs.";
   assert.ok(flipsSpeaker(arukia, DEO));
-  const itagiba = "WWEHAAAAH! I'm building a full AI chatbot for every 701x registry! Why stop? I'll challenge myself "
+  const itagiba = "WWEHAAAAH! I'm building a full AI chatbot for every 123x registry! Why stop? I'll challenge myself "
     + 'with LLMs too! A whole new website, born today!';
   assert.ok(!flipsSpeaker(itagiba, DEO));
   assert.ok(!flipsSpeaker("You won't believe it!", 'The site is live.'), 'no first person in the text, nothing to keep');
@@ -72,23 +72,23 @@ test('coverage counts the reader’s sentences an answer carries', () => {
 
 test('links pass through untouched (names like JIRA stay plain words since the Dec 18 voice fixes)', () => {
   const p = protect(DEO);
-  assert.deepEqual(p.kept, ['https://demo.701x.com/']);
-  assert.ok(!p.text.includes('demo.701x'));
+  assert.deepEqual(p.kept, ['https://demo.123x.example.com/']);
+  assert.ok(!p.text.includes('demo.123x'));
   assert.ok(p.text.includes('JIRA') && p.text.includes('#Dynamics'));
   assert.equal(restore(p.text, p.kept), DEO);
-  assert.equal(restore('Go to [ L1 ] and file a JIRA ticket.', p.kept), 'Go to https://demo.701x.com/ and file a JIRA ticket.');
-  assert.equal(protect('See demo.701x.com now').kept[0], 'demo.701x.com');
+  assert.equal(restore('Go to [ L1 ] and file a JIRA ticket.', p.kept), 'Go to https://demo.123x.example.com/ and file a JIRA ticket.');
+  assert.equal(protect('See demo.123x.example.com now').kept[0], 'demo.123x.example.com');
   assert.equal(protect('Tag @Deovandski and visit www.husbandoutworld.com.').kept.join(' '), 'www.husbandoutworld.com');
 });
 
 test('an accent never glues a link to the words around it', () => {
   const sinoi = read('../content/characters/sinoi.json') as Voice;
-  const p = protect('We are going to make a ticket on JIRA for https://demo.701x.com/ today.');
+  const p = protect('We are going to make a ticket on JIRA for https://demo.123x.example.com/ today.');
   const said = slur(p.text, sinoi.dialect!);
   const out = restore(said, p.kept, true);
   assert.ok(out.includes('JIRA'), out);
-  assert.ok(out.includes('https://demo.701x.com/'), out);
-  assert.ok(!/[’']https|https:\/\/demo\.701x\.com\/[’']/.test(out), out);
+  assert.ok(out.includes('https://demo.123x.example.com/'), out);
+  assert.ok(!/[’']https|https:\/\/demo\.123x\.example\.com\/[’']/.test(out), out);
 });
 
 test('the model is told to keep the speaker, not to repeat itself and to keep the tokens', () => {
