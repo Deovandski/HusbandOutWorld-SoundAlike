@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "Câu thoại thật đến từ đâu"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "Văn bản %n% / %total%: %name%. Đang khởi động lại AI để không hết bộ nhớ đồ họa."
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "Bước kiểm tra giọng"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "Ảnh"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "Card đồ họa dừng giữa chừng, ngay cả sau khi khởi động lại mô hình AI. Đóng các thẻ và ứng dụng khác dùng đồ họa rồi thử lại có thể giúp ích. (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

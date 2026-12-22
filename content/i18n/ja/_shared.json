@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "本物のセリフはどこから来るか"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "文章 %n% / %total%: %name%。グラフィックメモリが足りなくならないよう、AI を起動し直しています。"
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "話し方チェック"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "写真"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "AI モデルを最初から起動し直しても、グラフィックカードが途中で止まりました。グラフィックを使うほかのタブやアプリを閉じてから、もう一度試すとうまくいくかもしれません。（%error%）"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

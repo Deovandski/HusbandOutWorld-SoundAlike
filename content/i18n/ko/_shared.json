@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "실제 대사는 어디서 오나"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "글 %n%/%total%: %name%. 그래픽 메모리가 모자라지 않도록 AI를 새로 시작하는 중입니다."
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "말투 검사"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "사진"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "AI 모델을 새로 시작했는데도 그래픽카드가 중간에 멈췄어요. 그래픽을 쓰는 다른 탭과 앱을 닫고 다시 해 보면 도움이 될 수 있어요. (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

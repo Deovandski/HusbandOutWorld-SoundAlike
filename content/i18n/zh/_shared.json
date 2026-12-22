@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "真实台词从哪里来"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "第 %n% 段，共 %total% 段：%name%。正在重新启动 AI，免得显存不够用。"
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "口吻检查"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "照片"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "即使重新启动了 AI 模型，显卡还是在中途停了下来。关掉其他用到显卡的标签页和应用，再试一次，也许会有帮助。（%error%）"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

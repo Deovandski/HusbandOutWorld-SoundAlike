@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "Da dove vengono le battute vere"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "Testo %n% di %total%: %name%. Riavvio l'IA, così non finisce la memoria grafica."
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "Il controllo della voce"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "Foto"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "La scheda grafica si è fermata a metà, anche dopo aver riavviato il modello di IA. Chiudere altre schede e app che usano la grafica, poi riprovare, può aiutare. (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

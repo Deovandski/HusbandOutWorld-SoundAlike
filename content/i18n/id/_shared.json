@@ -159,6 +159,10 @@
   "en": "Where the real lines come from",
   "t": "Dari mana kalimat asli berasal"
  },
+ "725c0ea090c3": {
+  "en": "Text %n% of %total%: %name%. Starting the AI fresh, so it doesn't run out of graphics memory.",
+  "t": "Teks %n% dari %total%: %name%. Memulai ulang AI agar memori grafis tidak habis."
+ },
  "754b1602d353": {
   "en": "The voice check",
   "t": "Pemeriksaan suara"
@@ -302,6 +306,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "Foto"
+ },
+ "d1a7630cd367": {
+  "en": "The graphics card stopped partway through, even after a fresh start of the AI model. Closing other tabs and apps that use graphics, then trying again, may help. (%error%)",
+  "t": "Kartu grafis berhenti di tengah jalan, bahkan setelah model AI dimulai ulang. Menutup tab dan aplikasi lain yang memakai grafis, lalu mencoba lagi, mungkin membantu. (%error%)"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

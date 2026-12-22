@@ -13,6 +13,7 @@ import {
   cleanTry, rejectTry, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
+import { gpuLost } from './gpu-lost.ts';
 import { replayFile, type Made, type Recorded } from './replay.ts';
 
 type SiteVoice = Voice;
@@ -670,6 +671,7 @@ export function start(): void {
       log(`AI model: ${model}`, '', 'ai');
       await e.loadModel(model, (f, txt) => { step(t('sa-loading-model'), f, txt || `AI model ${pct(f)}`); logProgress('load', `loading ${pct(f)}`, 'ai'); });
       log('AI model ready', 'term-hi', 'ai');
+      e.whenRestarted((why) => log(`AI model restarted (${why})`, 'term-amber', 'ai'));
       if (all) { stop.hidden = false; stop.disabled = false; }
       // With All, the next character's lines are read and matched (matching model's thread) while the AI model writes
       // for this one (its own thread). The AI model itself runs one character at a time: a second copy would need
@@ -704,7 +706,10 @@ export function start(): void {
           // A graphics card can say yes to WebGPU and still fail to run the model (too little memory, driver bugs).
           // It would fail the same way for the next character, so the run stops here.
           say(`error: ${String((err as Error).stack ?? err).slice(0, 600)}`, 'term-warn');
-          showError(fill(t('sa-gpu-failed'), { error: String((err as Error).message ?? err) }));
+          // Round nineteen: when the card ran the model before and stopped partway (and a restart didn't help), it isn't
+          // too small for it, so the page says so instead of pointing at Large.
+          const partway = finished > 0 || gpuLost(err);
+          showError(fill(t(partway ? 'sa-gpu-lost' : 'sa-gpu-failed'), { error: String((err as Error).message ?? err) }));
           break;
         }
       }
@@ -752,6 +757,12 @@ export function start(): void {
       },
       stop: () => { if (busy) { stopAsked = true; stop.disabled = true; } },
       stopped: () => stopAsked,
+      // Round nineteen: a fresh start of the AI model between texts, so nothing from hours of work carries over.
+      restart: async () => {
+        if (!engines) return;
+        const e = await engines;
+        await e.restartModel('between smoke test texts');
+      },
       lang: LANG,
     }));
   }

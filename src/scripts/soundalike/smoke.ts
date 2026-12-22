@@ -23,6 +23,8 @@ export interface SmokeApi {
   }>;
   stop(): void;
   stopped(): boolean;
+  /** Round nineteen: frees the AI model and loads it again, so each text starts on a fresh copy. */
+  restart(): Promise<void>;
   lang: string;
 }
 
@@ -50,6 +52,7 @@ export function start(api: SmokeApi): void {
   let picked: SmokeText[] = [];
   let model = '';
   let ended = '';
+  let restarts: { why: string; seconds: number }[] = [];
 
   const set = (el: HTMLElement | null, state: Light | 'off' | 'wait' | 'run', note = '', seconds?: number) => {
     if (!el) return;
@@ -77,6 +80,7 @@ export function start(api: SmokeApi): void {
       results = [];
       runs = [];
       model = '';
+      restarts = [];
       for (const l of lights()) set(l, ticked.has(l.dataset.col!) ? 'wait' : 'off');
     } else {
       for (const s of picked) for (const r of missingFor(s)) set(cell(r, s.id), 'wait');
@@ -88,12 +92,28 @@ export function start(api: SmokeApi): void {
     go.disabled = true;
     stop.hidden = false;
     stop.disabled = false;
+    let ran = 0;
     try {
       for (const [i, s] of picked.entries()) {
         const missing = missingFor(s);
         if (!missing.length) continue;
         const n = all.indexOf(s) + 1;
         const text = textOf(s);
+        // Round nineteen: an Extra large run stopped at text 11 when the graphics card gave up after about two hours.
+        // Every text after the first starts on a fresh copy of the AI model (loaded from the browser's saved copy), and so
+        // does the first text of a resumed run, since the run before it may have stopped on a graphics card that gave up.
+        if (ran > 0 || !fresh) {
+          status.textContent = fill(t('st-restarting'), { n: i + 1, total: picked.length, name: s.name });
+          const began = performance.now();
+          try {
+            await api.restart();
+            restarts.push({ why: `before text ${n}`, seconds: Math.round((performance.now() - began) / 100) / 10 });
+          } catch (err) {
+            restarts.push({ why: `before text ${n}, failed: ${err instanceof Error ? err.message : String(err)}`, seconds: 0 });
+          }
+          if (api.stopped()) { ended ||= 'stopped by you'; break; }
+        }
+        ran++;
         status.textContent = fill(t('st-starting'), { n: i + 1, total: picked.length, name: s.name });
         let started = performance.now();
         const got = await api.runAll(text, {
@@ -158,7 +178,7 @@ export function start(api: SmokeApi): void {
 
   saveLog.addEventListener('click', () => {
     const planned = picked.length * rows.length;
-    const log = smokeLog({ model, lang: api.lang, ...(ended ? { stopped: ended } : {}) }, picked, results, runs, planned);
+    const log = smokeLog({ model, lang: api.lang, ...(ended ? { stopped: ended } : {}), restarts }, picked, results, runs, planned);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([`${JSON.stringify(log, null, 1)}\n`], { type: 'application/json' }));
     a.download = `soundalike-smoke-log-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`;
