@@ -147,10 +147,6 @@
   "en": "never leaves this browser",
   "t": "このブラウザから出ない"
  },
- "4fb91f769e99": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "現在サイトに載っているキャラクター：アルキア（52）、アウロラ（7）、エイリ（196）、エオリ（152）、ガビロ（24）、ハリー（207）、ヒロミ（54）、イタジバ（184）、カイアナ（9）、キベ（69）、マイアラ（9）、ネフェルテリ（140）、ニナ（17）、シノイ（119）、ソラ（45）。"
- },
  "50e5d1584d0e": {
   "en": "You see the best try",
   "t": "いちばん良いものが表示される"
@@ -230,6 +226,10 @@
  "875c27cc5481": {
   "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
   "t": "キャラクターにはそれぞれ話し方カードがあります。作者自身による話し方のメモと、出版された本（アーク 1、第 1〜3 巻）からの本物のセリフ一式です。「言わせる」を押すと、ページは入力した内容に最も近い本物のセリフを探し、あなたのパソコンで動く AI モデルに見せて、あなたのテキストをその調子で 1 段落ずつ言うよう頼みます。本の本物のセリフが 5 つ以上あるキャラクターだけが選べます。"
+ },
+ "8823588aec3c": {
+  "en": "On the site now: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45).",
+  "t": "現在サイトに載っているキャラクター：アルキア（52）、アウロラ（39）、エイリ（196）、エオリ（152）、ガビロ（43）、ハリー（207）、ヒロミ（54）、イタジバ（184）、カイアナ（36）、キベ（69）、マイアラ（40）、ネフェルテリ（140）、ニナ（40）、シノイ（119）、ソラ（45）。"
  },
  "882951967da1": {
   "en": "One press of Say it",

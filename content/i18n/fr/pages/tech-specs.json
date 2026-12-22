@@ -147,10 +147,6 @@
   "en": "never leaves this browser",
   "t": "ne quitte jamais ce navigateur"
  },
- "4fb91f769e99": {
-  "en": "On the site now: Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45).",
-  "t": "Sur le site en ce moment : Arukia (52), Aurora (7), Eiri (196), Eori (152), Gabiro (24), Harry (207), Hiromi (54), Itagiba (184), Kaiana (9), Kibe (69), Maiara (9), Neferteri (140), Nina (17), Sinoi (119), Sora (45)."
- },
  "50e5d1584d0e": {
   "en": "You see the best try",
   "t": "Tu vois le meilleur essai"
@@ -230,6 +226,10 @@
  "875c27cc5481": {
   "en": "Each character has a voice card: the author's own notes on how they talk, plus a set of their real lines from the published books (Arc 1, Volumes 1 to 3). When you press Say it, the page finds the real lines closest to what you typed, shows them to an AI model running on your computer, and asks it to say your text that way, a paragraph at a time. Only characters with at least 5 real lines from the books are offered.",
   "t": "Chaque personnage a une fiche de voix : les notes de l’auteur sur sa façon de parler, plus une série de ses vraies répliques tirées des livres publiés (Arc 1, tomes 1 à 3). Quand tu appuies sur « Dis-le », la page trouve les vraies répliques les plus proches de ce que tu as écrit, les montre à un modèle d’IA qui tourne sur ton ordinateur, et lui demande de dire ton texte de cette façon, un paragraphe à la fois. Seuls les personnages qui ont au moins 5 vraies répliques dans les livres sont proposés."
+ },
+ "8823588aec3c": {
+  "en": "On the site now: Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45).",
+  "t": "Sur le site en ce moment : Arukia (52), Aurora (39), Eiri (196), Eori (152), Gabiro (43), Harry (207), Hiromi (54), Itagiba (184), Kaiana (36), Kibe (69), Maiara (40), Neferteri (140), Nina (40), Sinoi (119), Sora (45)."
  },
  "882951967da1": {
   "en": "One press of Say it",
