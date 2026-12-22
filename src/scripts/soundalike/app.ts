@@ -15,6 +15,8 @@ import {
 import { gpuInfo } from './gpu.ts';
 import { gpuLost } from './gpu-lost.ts';
 import { replayFile, type Made, type Recorded } from './replay.ts';
+// Round twenty-one: fair smoke runs, and more room for Extra large.
+import { keepForSmoke, timeFor, triesFor, type NoteSources } from './voice.ts';
 
 type SiteVoice = Voice;
 
@@ -95,7 +97,10 @@ export function start(): void {
   let cardsMade: Made[] = [];
   let runInfo = { input: '', model: '', mode: 'rewrite' as Mode };
   // The smoke test tab (src/scripts/soundalike/smoke.ts) listens for each character's turn and card through these.
-  let hooks: { turn?: (id: string) => void; card?: (made: Made) => void; only?: string[] } = {};
+  // Round twenty-one: in a smoke run, the smoke text's id and where each voice note came from (smoke.ts sends both).
+  let hooks: { turn?: (id: string) => void; card?: (made: Made) => void; only?: string[]; smoke?: { text: string; from: NoteSources } } = {};
+  /** Round twenty-one: the model size this run uses (Extra large gets more time and fewer tries on long paragraphs). */
+  let size: ModelSize = DEFAULT_SIZE;
 
   // ---- The log: four panes ------------------------------------------------------------------------------------------
   // The page's steps; the AI model (its own worker thread); the matching model (its own worker thread); and what the
@@ -265,9 +270,15 @@ export function start(): void {
    * for the next character in the matching model's thread while the AI model writes for this one.
    */
   async function prepare(e: Engines, id: string, q: number[], say: Say): Promise<Prepared> {
-    const voice = await getVoice(id);
-    say(`${voice.short}: ${voice.lines.length} real lines${LANG !== 'en' ? ` (in ${LANG} where translated)` : ''}`);
-    const vecs = await vecsFor(e, voice, say);
+    const whole = await getVoice(id);
+    const wholeVecs = await vecsFor(e, whole, say);
+    // Round twenty-one: a smoke run leaves out the voice notes that came from this same smoke text, from the lines the
+    // model sees and from the copy checks alike.
+    const keepLine = keepForSmoke(id, whole.lines, hooks.smoke?.from ?? {}, hooks.smoke?.text);
+    const skipped = keepLine.filter((k) => !k).length;
+    const voice = skipped ? { ...whole, lines: whole.lines.filter((_, i) => keepLine[i]) } : whole;
+    const vecs = skipped ? wholeVecs.filter((_, i) => keepLine[i]) : wholeVecs;
+    say(`${voice.short}: ${voice.lines.length} real lines${LANG !== 'en' ? ` (in ${LANG} where translated)` : ''}${skipped ? `; ${skipped} voice note(s) from this smoke text left out` : ''}`);
     // Round fifteen: the Large models get up to 40 lines (half near your topic, half typical) within a size limit.
     const examples = fitLines(pickExamples(q, voice.lines, vecs, LINES_MAX / 2, LINES_MAX / 2));
     say(`picked ${examples.length} real lines closest to your text`, '', 'match');
@@ -320,7 +331,7 @@ export function start(): void {
     const titles = layout.filter((b) => b.heading).length;
     // Round twelve: how long this character may take on this text. Past it, no new round starts, the model is stopped
     // mid-try, and a part not yet written is kept as written.
-    const deadline = performance.now() + timeBudget(parts.length);
+    const deadline = performance.now() + timeFor(parts.length, size);
     const left = () => deadline - performance.now();
     // A character with an accent is compared in plain words, before slur() adds it, since the embedding model can't
     // read the accent; their lines are compared by letters only, accent or not. A character with few real lines is
@@ -413,14 +424,16 @@ export function start(): void {
       // Round fifteen: the answer gets what room the model has left after the instructions, the lines and the text.
       const tokens = Math.min(reply ? maxTokensForReply(piece) : maxTokensFor(piece), roomLeft(messages));
       const meaningMin = reply ? REPLY_MEANING_MIN : MEANING_MIN;
+      // Round twenty-one: 2 tries a round for a long paragraph on Extra large, 3 otherwise.
+      const tries = triesFor(piece, size);
       let best: Try | undefined;
       for (let round = 1; round <= rounds; round++) {
-        if (left() <= 0) { say(`${label}out of time (${Math.round(timeBudget(parts.length) / 1000)}s for this text), so no new round`, 'term-amber', 'checks'); break; }
+        if (left() <= 0) { say(`${label}out of time (${Math.round(timeFor(parts.length, size) / 1000)}s for this text), so no new round`, 'term-amber', 'checks'); break; }
         step(`${round === 1 ? t('sa-writing') : t('sa-retrying')}${place}`);
-        say(`${label}round ${round} of ${rounds}: asking for 3 tries, up to ${tokens} tokens each${reply ? ', thinking first' : ''}`, '', 'ai');
+        say(`${label}round ${round} of ${rounds}: asking for ${tries} tries, up to ${tokens} tokens each${reply ? ', thinking first' : ''}`, '', 'ai');
         const t0 = performance.now();
-        const raw = await e.generate(asking, 3, tokens, reply, Math.max(5000, left()), temperature);
-        say(`${label}round ${round}: 3 tries in ${((performance.now() - t0) / 1000).toFixed(1)}s`, '', 'ai');
+        const raw = await e.generate(asking, tries, tokens, reply, Math.max(5000, left()), temperature);
+        say(`${label}round ${round}: ${tries} tries in ${((performance.now() - t0) / 1000).toFixed(1)}s`, '', 'ai');
         const split = raw.map(splitThinking);
         split.forEach((r, i) => {
           if (reply) say(`try ${i + 1} thought: ${r.thought ? `${r.thought.length} chars: ${short(r.thought.replace(/\s+/g, ' '))}` : '(none)'}`, 'term-dim', 'ai');
@@ -671,7 +684,8 @@ export function start(): void {
       const e = await loadEngines();
       // Round fourteen: the size is the option picked in the model size switch (Large unless the reader switched).
       const pickedSize = document.querySelector('#sa-size [role="tab"][aria-selected="true"]')?.id.replace('sa-size-', '') ?? '';
-      const model = modelId((pickedSize in MODELS ? pickedSize : DEFAULT_SIZE) as ModelSize, gpu.shaderF16);
+      size = (pickedSize in MODELS ? pickedSize : DEFAULT_SIZE) as ModelSize;
+      const model = modelId(size, gpu.shaderF16);
       runInfo.model = model;
       // Ask before any download: the small matching model and the AI model.
       const needEmbed = !agreed.embed && !(await embedSaved());

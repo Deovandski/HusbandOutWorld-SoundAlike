@@ -8,6 +8,9 @@
 // works while the page stays open.
 import { t } from '../i18n.ts';
 import texts from '../../data/smoke-texts.json' with { type: 'json' };
+// Round twenty-one: which smoke text each voice note came from, so a run on a text leaves that text's notes out.
+import noteFrom from '../../data/voice-note-from.json' with { type: 'json' };
+import type { NoteSources } from './voice.ts';
 import {
   lightOf, replayFile, smokeLog, textOf, type Light, type Made, type Recorded, type ReplayFile, type SmokeResult, type SmokeText,
 } from './replay.ts';
@@ -18,7 +21,7 @@ export interface SmokeApi {
    * Runs All on one text (no thinking), calling `on.turn` as each character starts and `on.card` as each answer lands.
    * With `only`, just those characters run.
    */
-  runAll(text: string, on?: { turn?: (id: string) => void; card?: (made: Made) => void }, only?: string[]): Promise<{
+  runAll(text: string, on?: { turn?: (id: string) => void; card?: (made: Made) => void; smoke?: { text: string; from: NoteSources } }, only?: string[]): Promise<{
     cards: Made[]; tries: Recorded[]; model: string; error: string;
   }>;
   stop(): void;
@@ -117,6 +120,7 @@ export function start(api: SmokeApi): void {
         status.textContent = fill(t('st-starting'), { n: i + 1, total: picked.length, name: s.name });
         let started = performance.now();
         const got = await api.runAll(text, {
+          smoke: { text: s.id, from: noteFrom.notes as NoteSources },
           turn: (id) => {
             started = performance.now();
             set(cell(id, s.id), 'run');
