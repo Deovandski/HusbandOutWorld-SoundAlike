@@ -1931,7 +1931,9 @@ const NO_WORD = /^(?:no|not|never|nothing|nobody|none|nowhere|neither|nor|nah|no
  * Round sixteen: in an answer, these say "no" in other words ("ignored our letters", "failing to stay", "rather than
  * something I enjoyed", "I'd advise against wrestling"), so a "no" of the reader's said this way is still kept.
  */
-const NO_NEAR = /^(?:rather|instead|against|unable|inability|refus(?:e|es|ed|ing|al)|disregard(?:s|ed|ing)?|lack(?:s|ed|ing)?|ignor(?:e|es|ed|ing)|skip(?:s|ped|ping)?|fail(?:s|ed|ing)?|avoid(?:s|ed|ing)?|stopp?(?:s|ed|ing)?)$/i;
+// Round twenty-two (Deovandski, Dec 22, 2026: "Build it"): Neferteri's formal no's too ("One must refrain from
+// wrestling with swine", "it would be ill-advised"), which the check took for a no turned around.
+const NO_NEAR = /^(?:rather|instead|against|unable|inability|refus(?:e|es|ed|ing|al)|disregard(?:s|ed|ing)?|lack(?:s|ed|ing)?|ignor(?:e|es|ed|ing)|skip(?:s|ped|ping)?|fail(?:s|ed|ing)?|avoid(?:s|ed|ing)?|stopp?(?:s|ed|ing)?|refrain(?:s|ed|ing)?|abstain(?:s|ed|ing)?|forb(?:id|ids|ade|idden|idding)|prohibit(?:s|ed|ing|ion)?|ceas(?:e|es|ed|ing)|declin(?:e|es|ed|ing)|eschew(?:s|ed|ing)?|shun(?:s|ned|ning)?|neglect(?:s|ed|ing)?|unwise|inadvisable|ill-advised|devoid)$/i;
 const noNear = (w: string) => NO_WORD.test(w) || NO_NEAR.test(w);
 /** Small words a "no" is never about. */
 const NOT_KEY = new Set(['the', 'and', 'but', 'are', 'was', 'were', 'its', 'for', 'you', 'his', 'her', 'our', 'all', 'any',
