@@ -252,12 +252,14 @@ export function start(): void {
   }
 
   // ---- The work for one character -----------------------------------------------------------------------------------
+  /** Round twenty-four: "from this computer" when the models come from the offline download, for the progress line. */
+  let modelsFrom = 'download';
   /** Vectors for the character's real lines, worked out once per visit in the browser (matching model's thread). */
   async function vecsFor(e: Engines, voice: SiteVoice, say: Say): Promise<number[][]> {
     let v = lineVecs.get(voice.id);
     if (!v) {
       say(`reading ${voice.lines.length} real lines with ${EMBED_MODEL}`, '', 'match');
-      v = await e.embed(voice.lines.map((l) => l.text), EMBED_MODEL, (f) => step(t('sa-loading-embed'), f, `matching model download ${pct(f)}`));
+      v = await e.embed(voice.lines.map((l) => l.text), EMBED_MODEL, (f) => step(t('sa-loading-embed'), f, `matching model ${modelsFrom} ${pct(f)}`));
       lineVecs.set(voice.id, v);
       say(`${v.length} lines turned into vectors`, '', 'match');
     }
@@ -696,7 +698,13 @@ export function start(): void {
       if (!gpu.ok) { showError(t('sa-no-gpu')); return; }
       const e = await loadEngines();
       // Round twenty-three: with the offline download (tools/offline.ps1), every model comes from this computer.
-      if (await e.localModels()) log('models: from this computer (models/local.json), not Hugging Face or GitHub', 'term-hi', 'ai');
+      // Round twenty-four: said in the page's own pane, the download notice and the progress line too, so it's seen.
+      const local = !!(await e.localModels());
+      modelsFrom = local ? 'from this computer' : 'download';
+      if (local) {
+        log('models: from this computer (models/local.json), not Hugging Face or GitHub', 'term-hi');
+        log('models: from this computer (models/local.json), not Hugging Face or GitHub', 'term-hi', 'ai');
+      } else log('models: from the internet (no models/local.json on this site)', 'term-dim', 'ai');
       // Round fourteen: the size is the option picked in the model size switch (Large unless the reader switched).
       const pickedSize = document.querySelector('#sa-size [role="tab"][aria-selected="true"]')?.id.replace('sa-size-', '') ?? '';
       size = (pickedSize in MODELS ? pickedSize : DEFAULT_SIZE) as ModelSize;
@@ -706,9 +714,10 @@ export function start(): void {
       const needEmbed = !agreed.embed && !(await embedSaved());
       const needModel = !agreed.model && !(await e.isSaved(model));
       if (!fromConsent && (needEmbed || needModel)) {
+        if (local) $('sa-consent-title').textContent = t('sa-consent-local-title');
         $('sa-consent-text').textContent = needModel
-          ? fill(t('sa-consent-model'), { gb: ((await e.vramNeeded(model)) / 1024).toFixed(1) })
-          : t(LANG === 'en' ? 'sa-consent-embed' : 'sa-consent-embed-multi');
+          ? fill(t(local ? 'sa-consent-model-local' : 'sa-consent-model'), { gb: ((await e.vramNeeded(model)) / 1024).toFixed(1) })
+          : t(local ? 'sa-consent-embed-local' : LANG === 'en' ? 'sa-consent-embed' : 'sa-consent-embed-multi');
         consent.hidden = false;
         progress.hidden = true;
         log('waiting for you to say yes to the download', 'term-amber');
@@ -719,11 +728,11 @@ export function start(): void {
       // The reader's text as a vector, once for every character.
       step(t('sa-matching'));
       log(`matching model: ${EMBED_MODEL}`, '', 'match');
-      const [q] = await e.embed([checked.text], EMBED_MODEL, (f) => step(t('sa-loading-embed'), f, `matching model download ${pct(f)}`));
+      const [q] = await e.embed([checked.text], EMBED_MODEL, (f) => step(t('sa-loading-embed'), f, `matching model ${modelsFrom} ${pct(f)}`));
       log('your text turned into a vector', '', 'match');
       // The AI model, loaded once in its own thread.
       log(`AI model: ${model}`, '', 'ai');
-      await e.loadModel(model, (f, txt) => { step(t('sa-loading-model'), f, txt || `AI model ${pct(f)}`); logProgress('load', `loading ${pct(f)}`, 'ai'); });
+      await e.loadModel(model, (f, txt) => { step(t('sa-loading-model'), f, local && f < 1 ? `AI model from this computer ${pct(f)}` : txt || `AI model ${pct(f)}`); logProgress('load', `loading ${pct(f)}`, 'ai'); });
       log('AI model ready', 'term-hi', 'ai');
       e.whenRestarted((why) => log(`AI model restarted (${why})`, 'term-amber', 'ai'));
       if (all) { stop.hidden = false; stop.disabled = false; }
