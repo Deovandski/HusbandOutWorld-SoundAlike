@@ -12,6 +12,12 @@ export const MODELS = {
   xl: { name: 'Qwen3.5-9B', mb16: 6434, mb32: 7545 },
 } as const;
 export type ModelSize = keyof typeof MODELS;
+
+/**
+ * Round twenty-five: the Ollama model for each size, when the AI runs in the local server on his own computer
+ * (tools/local-ai.ts, tools/offline.ps1): Ollama's 4-bit builds of the same Qwen3.5.
+ */
+export const OLLAMA_MODELS: Record<ModelSize, string> = { large: 'qwen3.5:4b', xl: 'qwen3.5:9b' };
 /** The size picked when the page opens. */
 export const DEFAULT_SIZE: ModelSize = 'large';
 

@@ -29,7 +29,7 @@
 //   node tools/i18n.ts prune                         drop translations whose English no longer exists
 //   node tools/i18n.ts rehash                        re-key stored translations from their "en" (after a find/replace
 //                                                    that touched the English, e.g. renaming HusbandOutWorld-SoundAlike)
-//   node tools/i18n.ts serve [--port 4322] [--models <folder>]
+//   node tools/i18n.ts serve [--port 4322] [--models <folder>] [--ai]
 //                                                    serve _site/ at the base path, the way GitHub Pages does (with
 //                                                    --models, the offline model folder at <base>/models/: tools/offline.ts)
 import { createHash } from 'node:crypto';
@@ -38,6 +38,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
+import { aiRoutes, ollamaStatus, OLLAMA_MODELS } from './local-ai.ts';
 
 type Doc = ReturnType<typeof parseHTML>['document'];
 type El = Element;
@@ -435,8 +436,12 @@ function cmdServe(args: Args): void {
   // page loads every model from this computer.
   const models = typeof args.models === 'string' ? path.resolve(args.models) : '';
   if (models && !fs.existsSync(path.join(models, 'local.json'))) die(`No local.json in ${models}: run \`node tools/offline.ts download --to <folder>\` first.`);
-  http.createServer((req, res) => {
+  // Round twenty-five: --ai runs the AI (in Ollama) and the matching models in this server, and the page uses them
+  // instead of the browser (tools/local-ai.ts).
+  const ai = args.ai ? aiRoutes(BASE, models, () => `http://127.0.0.1:${port}${BASE}`) : undefined;
+  http.createServer(async (req, res) => {
     const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
+    if (ai && (await ai(req, res, url))) return;
     if (!url.startsWith(BASE + '/')) { res.writeHead(302, { location: BASE + '/' }); res.end(); return; }
     const inModels = !!models && url.startsWith(`${BASE}/models/`);
     const root = inModels ? models : OUT;
@@ -447,7 +452,13 @@ function cmdServe(args: Args): void {
     if (!fs.existsSync(file)) { res.writeHead(404, { 'content-type': TYPES['.html'] }); res.end(fs.existsSync(path.join(OUT, '404.html')) ? fs.readFileSync(path.join(OUT, '404.html')) : 'Not found'); return; }
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'content-length': fs.statSync(file).size });
     fs.createReadStream(file).pipe(res);
-  }).listen(port, () => console.log(`serving _site/ at http://localhost:${port}${BASE}/${models ? `, with the models in ${models}` : ''}`));
+  }).listen(port, () => {
+    console.log(`serving _site/ at http://localhost:${port}${BASE}/${models ? `, with the models in ${models}` : ''}`);
+    if (ai) void ollamaStatus().then((s) => console.log(!s.ollama
+      ? 'AI on this computer: Ollama is not running. Install it from https://ollama.com and start it.'
+      : s.missing.length ? `AI on this computer: Ollama is running, but these models aren't pulled: ${s.missing.join(', ')}`
+        : `AI on this computer: Ollama is running with ${Object.values(OLLAMA_MODELS).join(' and ')}`));
+  });
 }
 
 function die(msg: string): never {

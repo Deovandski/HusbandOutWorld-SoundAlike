@@ -23,7 +23,7 @@ The website is also offered in other languages. Those versions were translated a
 
 The code that runs the small model comes from this site itself.
 
-When you press the button, the page also asks this site for `models/local.json`, which the public site doesn't have. That file exists only when you run SoundAlike on your own computer with `tools/offline.ps1` (or `tools/offline.ts`): the page then loads every model from your computer, and nothing is fetched from Hugging Face or GitHub. The script itself downloads the same files from the same two hosts, once, into a folder you pick.
+When you press the button, the page also asks this site for `models/local.json`, which the public site doesn't have. That file exists only when you run SoundAlike on your own computer with `tools/offline.ps1` (or `tools/offline.ts`): the page then loads every model from your computer, and nothing is fetched from Hugging Face or GitHub. The script itself downloads the same files from the same two hosts, once, into a folder you pick. The page also asks for `api/health`, which answers only when that script runs the AI in a local server on your computer (with Ollama, which pulls its models from ollama.com once): the page then sends your text to that server, on your own computer, and runs no model in the browser.
 
 Those services see your IP address when you download, as any website does. They don't see what you type.
 

@@ -13,6 +13,7 @@ import {
   cleanTry, rejectTry, carriesNo, dropAsides, linesCopied, yesNoChange, keepTheNo, type NameGroup, type ModelSize, type Scored, type Verdict, type Voice,
 } from './voice.ts';
 import { gpuInfo } from './gpu.ts';
+import { serverAI } from './server-ai.ts';
 import { gpuLost } from './gpu-lost.ts';
 import { replayFile, type Made, type Recorded } from './replay.ts';
 // Round twenty-one: fair smoke runs, and more room for Extra large.
@@ -692,15 +693,20 @@ export function start(): void {
     log(`page language ${LANG}; your text: ${checked.text.length} characters; ${all ? `All: ${order.length} characters, one after another` : order[0]}; ${mode === 'reply' ? 'Think-Alike Experiment on' : 'Think-Alike Experiment off'}`);
     try {
       step(t('sa-loading-voice'));
+      // Round twenty-five: on his own computer with `serve --ai`, the local server runs the AI and the matching models,
+      // so the browser needs no WebGPU and downloads nothing.
+      const server = await serverAI();
       // No WebGPU, no AI: the page says so and downloads nothing.
-      const gpu = await gpuInfo();
-      log(`WebGPU: ${gpu.ok ? `yes${gpu.shaderF16 ? ', with 16-bit numbers' : ''}` : 'no'}`);
+      const gpu = server ? { ok: true, shaderF16: true, fallback: false } : await gpuInfo();
+      if (server) log(`AI: in the local server on this computer (Ollama), not in this browser; matching models from ${server.matching}`, 'term-hi');
+      else log(`WebGPU: ${gpu.ok ? `yes${gpu.shaderF16 ? ', with 16-bit numbers' : ''}` : 'no'}`);
       if (!gpu.ok) { showError(t('sa-no-gpu')); return; }
+      if (server && !server.ollama) { showError('The local server is running, but Ollama is not. Start Ollama (or install it from ollama.com), then press the button again.'); return; }
       const e = await loadEngines();
       // Round twenty-three: with the offline download (tools/offline.ps1), every model comes from this computer.
       // Round twenty-four: said in the page's own pane, the download notice and the progress line too, so it's seen.
-      const local = !!(await e.localModels());
-      modelsFrom = local ? 'from this computer' : 'download';
+      const local = !server && !!(await e.localModels());
+      modelsFrom = server ? 'in the local server' : local ? 'from this computer' : 'download';
       if (local) {
         log('models: from this computer (models/local.json), not Hugging Face or GitHub', 'term-hi');
         log('models: from this computer (models/local.json), not Hugging Face or GitHub', 'term-hi', 'ai');
@@ -710,6 +716,12 @@ export function start(): void {
       size = (pickedSize in MODELS ? pickedSize : DEFAULT_SIZE) as ModelSize;
       const model = modelId(size, gpu.shaderF16);
       runInfo.model = model;
+      const pulled = server?.models[size === 'xl' ? 'xl' : 'large'];
+      if (server) log(`AI model: Ollama's ${pulled ?? '?'} for the ${size} size`, 'term-hi', 'ai');
+      if (server && pulled && server.missing.includes(pulled)) {
+        showError(`Ollama doesn't have ${pulled} yet. Run "ollama pull ${pulled}" once (it needs the internet that one time), then press the button again.`);
+        return;
+      }
       // Ask before any download: the small matching model and the AI model.
       const needEmbed = !agreed.embed && !(await embedSaved());
       const needModel = !agreed.model && !(await e.isSaved(model));
@@ -835,8 +847,8 @@ export function start(): void {
   stop.addEventListener('click', () => { stopAsked = true; stop.disabled = true; log('stop asked: finishing this character first', 'term-amber'); });
 
   // Say it up front when this browser can't run the AI, instead of after the reader has typed something.
-  void gpuInfo().then((gpu) => {
-    if (gpu.ok) return;
+  void Promise.all([gpuInfo(), serverAI()]).then(([gpu, server]) => {
+    if (gpu.ok || server) return;
     showError(t('sa-no-gpu'));
     go.disabled = true;
   });

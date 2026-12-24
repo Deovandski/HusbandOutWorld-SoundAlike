@@ -2,7 +2,7 @@
 // SoundAlike runs on this computer even if Hugging Face or WebLLM's files on GitHub go away. tools/offline.ps1 runs
 // this for you on Windows; on any computer with Node:
 //
-//   node tools/offline.ts download --to <folder> [--f32] [--only large|xl]
+//   node tools/offline.ts download --to <folder> [--f32] [--only large|xl|match]
 //       copies the Large and Extra large AI models (their 16-bit builds; --f32 adds the 32-bit ones for graphics cards
 //       without 16-bit maths), their graphics code, and the two matching models into <folder>, then writes
 //       <folder>/local.json. Files already there at the right size are skipped, so a stopped download picks up again.
@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MODELS, modelId, type ModelSize } from '../src/scripts/soundalike/models.ts';
 import { EMBED_MODELS } from '../src/scripts/soundalike/voice.ts';
-import { filesToCopy, type LocalModels } from '../src/scripts/soundalike/local-models.ts';
+import { filesToCopy, readLocal, type LocalModels } from '../src/scripts/soundalike/local-models.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HF = 'https://huggingface.co';
@@ -93,11 +93,13 @@ export async function fetchFile(from: string, to: string, size: number): Promise
 
 const gb = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 
-async function download(to: string, f32: boolean, only?: ModelSize): Promise<void> {
+// Round twenty-five: --only match copies the matching models alone, for the AI in the local server (tools/local-ai.ts),
+// where Ollama keeps the AI models itself.
+async function download(to: string, f32: boolean, only?: ModelSize | 'match'): Promise<void> {
   const webllm = path.join(ROOT, 'node_modules', '@mlc-ai', 'web-llm', 'lib', 'index.js');
   if (!fs.existsSync(webllm)) throw new Error('No WebLLM in node_modules: run `npm ci` first.');
   const source = fs.readFileSync(webllm, 'utf8');
-  const sizes = (only ? [only] : Object.keys(MODELS)) as ModelSize[];
+  const sizes = (only === 'match' ? [] : only ? [only] : Object.keys(MODELS)) as ModelSize[];
   const records = sizes.flatMap((s) => (f32 ? [true, false] : [true]).map((f16) => mlcRecord(source, modelId(s, f16))));
   const repos = [...records.map((r) => r.repo), ...Object.values(EMBED_MODELS)];
   let total = 0;
@@ -118,7 +120,13 @@ async function download(to: string, f32: boolean, only?: ModelSize): Promise<voi
     const state = await fetchFile(r.lib, path.join(to, 'libs', path.posix.basename(r.lib)), -1);
     console.log(`graphics code for ${r.id}: ${state === 'copied' ? 'downloaded' : 'already there'}`);
   }
-  fs.writeFileSync(path.join(to, 'local.json'), `${JSON.stringify(localJson(records), null, 1)}\n`);
+  // An earlier download's AI models stay listed (copying the matching models alone keeps them).
+  const json = localJson(records);
+  try {
+    const before = readLocal(JSON.parse(fs.readFileSync(path.join(to, 'local.json'), 'utf8')));
+    if (before) json.mlc = { ...before.mlc, ...json.mlc };
+  } catch { /* no earlier download */ }
+  fs.writeFileSync(path.join(to, 'local.json'), `${JSON.stringify(json, null, 1)}\n`);
   console.log(`done: ${gb(total)} of model files in ${to}`);
 }
 
@@ -126,9 +134,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [cmd, ...rest] = process.argv.slice(2);
   const arg = (name: string) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
   const to = arg('to');
-  const only = arg('only') as ModelSize | undefined;
-  if (cmd !== 'download' || !to || (only && !(only in MODELS))) {
-    console.error('usage: node tools/offline.ts download --to <folder> [--f32] [--only large|xl] (see the top of tools/offline.ts)');
+  const only = arg('only') as ModelSize | 'match' | undefined;
+  if (cmd !== 'download' || !to || (only && only !== 'match' && !(only in MODELS))) {
+    console.error('usage: node tools/offline.ts download --to <folder> [--f32] [--only large|xl|match] (see the top of tools/offline.ts)');
     process.exit(2);
   }
   download(path.resolve(to), rest.includes('--f32'), only).catch((err) => { console.error(String(err?.message ?? err)); process.exit(1); });

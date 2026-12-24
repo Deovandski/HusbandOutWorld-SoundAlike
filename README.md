@@ -55,15 +55,15 @@ GitHub's machines have no graphics card, so they can't run the AI. Two things co
 
 ## Running it on your own computer, offline
 
-The site's [Offline Usage](https://deovandski.github.io/HusbandOutWorld-SoundAlike/offline/) page has the full steps. Every model the page uses can be kept in a folder of your own, so SoundAlike keeps working if Hugging Face or WebLLM's files on GitHub ever go away. On Windows, from the repository folder:
+The site's [Offline Usage](https://deovandski.github.io/HusbandOutWorld-SoundAlike/offline/) page has the full steps. On your own computer, the AI runs in a small local server instead of the browser: the AI model in [Ollama](https://ollama.com) (which uses an NVIDIA graphics card), the matching models in Node, so the page asks for no download and needs no WebGPU. After the first run it needs no internet, so SoundAlike keeps working if Hugging Face ever goes away. Install Ollama and start it, then on Windows, from the repository folder:
 
 ```powershell
-.\tools\offline.ps1 -Rebuild                         # first run: install, build, copy the models (several GB), serve
-.\tools\offline.ps1 -SkipDownload                    # later, with no internet: serve with the models already copied
-.\tools\offline.ps1 -ModelsDir 'D:\SoundAlike-models' # another folder (the default is \\DARKWATCH\Deep Storage\SoundAlike-models)
+.\tools\offline.ps1 -Rebuild                         # first run: install, build, copy the matching models, pull qwen3.5:4b and qwen3.5:9b into Ollama, serve
+.\tools\offline.ps1 -SkipDownload                    # later, with no internet
+.\tools\offline.ps1 -ModelsDir 'D:\SoundAlike-models' # another folder for the matching models (the default is \\DARKWATCH\Deep Storage\SoundAlike-models)
 ```
 
-It opens `http://localhost:4322/HusbandOutWorld-SoundAlike/` in your browser; use desktop Chrome or Edge, which have WebGPU. `-AlsoF32` adds the 32-bit model builds for graphics cards without 16-bit maths, `-Only large` or `-Only xl` copies one size, and `-Rebuild` installs the packages and builds the site again (the first time, and after you pull new changes). On another system, run the same steps by hand: `npm ci`, `npm run build`, `node tools/offline.ts download --to <folder>`, then `node tools/i18n.ts serve --models <folder>`.
+It opens `http://localhost:4322/HusbandOutWorld-SoundAlike/` in your browser. `-InBrowser` runs the AI in the browser with WebGPU instead (every model copied into the folder; desktop Chrome or Edge), `-Only large` or `-Only xl` takes one size, and `-Rebuild` installs the packages and builds the site again (the first time, and after you pull new changes). On another system, run the same steps by hand: `npm ci`, `npm run build`, `node tools/offline.ts download --to <folder> --only match`, `ollama pull qwen3.5:4b` and `qwen3.5:9b`, then `node tools/i18n.ts serve --models <folder> --ai`.
 
 After pulling a change that updates WebLLM, run the download again: it skips the files already there and fetches the rest. The models are under the Apache 2.0 license (Qwen3.5 by the Qwen team; all-MiniLM-L6-v2 and paraphrase-multilingual-MiniLM-L12-v2 by sentence-transformers), and each repo's README and LICENSE are copied with it.
 
