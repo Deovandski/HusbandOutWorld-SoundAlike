@@ -17,6 +17,8 @@ import { gpuLost } from './gpu-lost.ts';
 import { replayFile, type Made, type Recorded } from './replay.ts';
 // Round twenty-one: fair smoke runs, and more room for Extra large.
 import { keepForSmoke, timeFor, triesFor, type NoteSources } from './voice.ts';
+// Round twenty-four: name parts, story parts cut mid-sentence, and the reader's no.
+import { askAbout, continuesSentence, NO_MARGIN, touchedCopy } from './voice.ts';
 
 type SiteVoice = Voice;
 
@@ -411,11 +413,20 @@ export function start(): void {
       const names = namesFor(piece, said, groups);
       // Round sixteen: the model is told which names to keep, and a character in the story may tell their part as I.
       const keepNames = namesAsWritten(names.filter((n) => !self.includes(n)), said);
-      let messages = buildMessages(voice, lines, piece, level, LANG, mode, near, story, keepNames, self.length > 0);
+      // Round twenty-four: a story part cut from the middle of a sentence ("giving Maiara a win…") is told about who the
+      // sentence is about, the first name in the part before it, so the model doesn't write it as I.
+      const about = !reply && story && !self.length && continuesSentence(piece) && near.before
+        ? namesAsWritten(namesFor(near.before, said, groups), said)[0] : undefined;
+      const told = (m: ReturnType<typeof buildMessages>) => (about ? askAbout(m, about) : m);
+      let messages = told(buildMessages(voice, lines, piece, level, LANG, mode, near, story, keepNames, self.length > 0));
+      if (about) say(`${label}this part goes on from the one before, so the AI is told it's about ${about}`, 'term-dim', 'checks');
       // Round nineteen: a part that holds a name or the reader's "no" isn't left out when no try passes. The try closest
       // in meaning that keeps them is used, even one in mostly the reader's words (a copy of a real line never).
       const mustKeep = !reply && !voice.dialect && (names.length > 0 || carriesNo(piece, LANG));
       let fallback: Try | undefined;
+      // Round twenty-four: for a part with a name, the tries that hand the reader's words back with the character's own
+      // touch, kept in case nothing better comes (a whole paragraph handed back is never one).
+      const touched: { text: string; thought: string }[] = [];
       let shown = lines;
       const nearby = [near.before, near.after].filter((n): n is string => !!n);
       // Round nine: when a round's tries only hand the reader's words back, the next round asks again with one of them.
@@ -473,11 +484,19 @@ export function start(): void {
             if (m >= LOST_MIN && (!fallback || m > fallback.meaning)) fallback = { ok: false, covered: 1, meaning: m, text: c, thought: split[i].thought };
           });
         }
+        if (mustKeep && names.length && !whole) {
+          split.forEach((r) => {
+            const c = joinSentences(cleanTry(applySwaps(dropAsides(cleanOutput(r.answer, voice), piece), voice.swaps), piece, voice, LANG, false, nearby, true, true));
+            if (!c || !touchedCopy(c, piece) || copiesLine(c, voice.lines) || rejectTry(c, r.answer, piece, LANG, false, story, names, self)) return;
+            if (carriesNo(piece, LANG) && yesNoChange(c, piece, LANG) === 'omit') return;
+            if (!touched.some((t) => t.text === c)) touched.push({ text: c, thought: r.thought });
+          });
+        }
         // Round nineteen: the real lines this round's tries copied aren't shown in the next round.
         const copied = round < rounds ? linesCopied(split.map((r) => r.answer), shown) : [];
         if (copied.length) {
           shown = shown.filter((l) => !copied.includes(l));
-          messages = buildMessages(voice, shown, piece, level, LANG, mode, near, story, keepNames, self.length > 0);
+          messages = told(buildMessages(voice, shown, piece, level, LANG, mode, near, story, keepNames, self.length > 0));
           asking = messages;
           say(`${label}a try copied ${copied.length === 1 ? 'a real line' : `${copied.length} real lines`}, so the next round leaves ${copied.length === 1 ? 'it' : 'them'} out`, 'term-dim', 'checks');
         }
@@ -528,13 +547,26 @@ export function start(): void {
         if (echo && round < rounds) say(`${label}a try handed your words back, so the next round asks for the character's own words`, 'term-dim', 'checks');
       }
       // Round twenty: a try that keeps the reader's "no" (the fallback above) beats one that drops it when neither passes.
-      if (best?.omits && !best.ok && fallback) {
-        say(`${label}no try passed, and the best one leaves out your "no", so the closest try that keeps it is used`, 'term-amber', 'checks');
+      // Round twenty-four: and also when the one that drops it passes, if the one that keeps it is about as close in
+      // meaning (Eori's "I don't FUCKING let it happen." lost to "I will make it happen.").
+      if (best?.omits && fallback && (!best.ok || fallback.meaning >= best.meaning - NO_MARGIN)) {
+        say(best.ok
+          ? `${label}the best try leaves out your "no", and one that keeps it is about as close in meaning, so that one is used`
+          : `${label}no try passed, and the best one leaves out your "no", so the closest try that keeps it is used`, 'term-amber', 'checks');
         return fallback;
       }
       if (!best && fallback) {
         say(`${label}no try passed, but this part holds ${names.length ? 'a name' : 'your "no"'}, so the closest try that keeps it is used`, 'term-amber', 'checks');
         return fallback;
+      }
+      if (!best && touched.length) {
+        const vecs = await e.embed(touched.map((t) => t.text), EMBED_MODEL);
+        const i = closestInMeaning(touched.map((t) => t.text), vecs, pieceVec);
+        const m = i >= 0 ? cosine(vecs[i], pieceVec) : 0;
+        if (i >= 0 && m >= LOST_MIN) {
+          say(`${label}every try that kept your name handed your words back, so the one with ${voice.short}'s own touch is used`, 'term-amber', 'checks');
+          return { ok: false, covered: 1, meaning: m, text: touched[i].text, thought: touched[i].thought };
+        }
       }
       // A best try that lost the sentence's point (far from it in meaning) is not used: the sentence is left out.
       if (best && !best.ok && !reply && best.meaning < LOST_MIN) {
