@@ -1,0 +1,113 @@
+---
+// Offline Usage (/offline/): how to run the whole site on your own computer, with every model kept in a folder of
+// your own (Deovandski, Dec 24, 2026: "create a page 'Offline Usage' and then have the instructions to run the whole
+// thing offline"). The script is tools/offline.ps1, the copying is tools/offline.ts and the page side is
+// src/scripts/soundalike/local-models.ts. README.md › "Running it on your own computer, offline" says the same in
+// short: change both. The model sizes and memory figures come from MODELS (models.ts), not typed in here.
+import Base from '../layouts/Base.astro';
+import { MODELS, graphicsGb, type ModelSize } from '../scripts/soundalike/models';
+import { site, REPO_URL, SITE_NAME } from '../lib/site';
+
+const base = (site.base || '').replace(/\/$/, '');
+const local = `http://localhost:4322${base}/`;
+const sizeName: Record<ModelSize, string> = { large: 'Large', xl: 'Extra large' };
+const sizes = (Object.keys(MODELS) as ModelSize[]).map((s) => ({ name: sizeName[s], model: MODELS[s].name, gb: graphicsGb(s) }));
+const folder = REPO_URL.split('/').pop();
+
+const options = [
+  ['-ModelsDir <folder>', 'Where the model files go. The default is \\\\DARKWATCH\\Deep Storage\\SoundAlike-models; any folder or network share works.'],
+  ['-SkipDownload', 'Serve with the models already copied, with no internet. Use it for every run after the first.'],
+  ['-Rebuild', 'Install the packages and build the site again. Use it the first time, and after you pull new changes.'],
+  ['-Only large', 'Copy one model size only: large or xl. Both by default.'],
+  ['-AlsoF32', 'Also copy the 32-bit builds, for a graphics card without 16-bit maths.'],
+  ['-Port <number>', 'Serve on another port. The default is 4322.'],
+  ['-NoBrowser', 'Don\'t open the browser.'],
+];
+---
+
+<Base title="Offline Usage" section={SITE_NAME} description="How to run the HusbandOutWorld Sound-Alike on your own computer with no internet, with every AI model kept in a folder of your own.">
+  <section class="page prose offline">
+    <h1>Offline Usage</h1>
+    <p>
+      The site normally downloads its AI models from Hugging Face and the code that runs them from GitHub. You can keep a copy of every one of
+      those files in a folder of your own and run the whole site on your computer. After the first run it needs no internet at all, so it keeps
+      working even if those services go away.
+    </p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>Windows with PowerShell. On another system, the same steps run by hand (below).</li>
+      <li><a href="https://nodejs.org/">Node.js</a> 22 or newer, and <a href="https://git-scm.com/">Git</a>.</li>
+      <li>Desktop Chrome or Edge, which have WebGPU.</li>
+      <li>
+        A graphics card with enough memory for the model you'll use:
+        {sizes.map((s, i) => <>{i ? ', or ' : ''}<b>{s.name}</b> (<span translate="no">{s.model}</span>) about <span translate="no">{s.gb}</span> GB</>)}.
+      </li>
+      <li>Several GB of free space for the models, and an internet connection for the first run only.</li>
+    </ul>
+
+    <h2>The first run, with internet</h2>
+    <p>Get the code, then run the script from its folder:</p>
+    <pre><code>git clone {REPO_URL}.git
+cd {folder}
+.\tools\offline.ps1 -Rebuild</code></pre>
+    <p>The script:</p>
+    <ol>
+      <li>checks that Node.js 22 or newer is installed;</li>
+      <li>installs the site's packages and builds the site;</li>
+      <li>copies both AI models, the code that runs them on the graphics card and the two matching models into the models folder, once;</li>
+      <li>starts the site on your computer and opens <code translate="no">{local}</code> in your browser.</li>
+    </ol>
+    <p>The download takes a while. If it stops partway, run the script again: it skips the files already there and fetches the rest.</p>
+
+    <h2>Every run after, with no internet</h2>
+    <pre><code>.\tools\offline.ps1 -SkipDownload</code></pre>
+    <p>
+      The page finds the copied models and loads them from your computer, never from Hugging Face or GitHub. The AI model pane of the log says
+      so when you press the button. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in PowerShell to stop the site.
+    </p>
+
+    <h2>After you pull new changes</h2>
+    <pre><code>git pull
+.\tools\offline.ps1 -Rebuild</code></pre>
+    <p>This builds the site again and fetches any model files a new version needs.</p>
+
+    <h2>The script's options</h2>
+    <table class="offline__options">
+      <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+      <tbody>
+        {options.map(([o, what]) => <tr><td><code translate="no">{o}</code></td><td>{what}</td></tr>)}
+      </tbody>
+    </table>
+
+    <h2>Without Windows</h2>
+    <p>On macOS or Linux, run the same steps by hand from the repository folder:</p>
+    <pre><code>npm ci
+npm run build
+node tools/offline.ts download --to &lt;folder&gt;
+node tools/i18n.ts serve --models &lt;folder&gt;</code></pre>
+    <p>Then open <code translate="no">{local}</code> in a browser with WebGPU.</p>
+
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><b>"This browser can't run the AI":</b> open the address in desktop Chrome or Edge. If you already are, close every window of it and open it again.</li>
+      <li><b>The page still downloads from Hugging Face:</b> the site was built before the offline mode existed. Run the script with <code translate="no">-Rebuild</code>.</li>
+      <li><b>The download stopped:</b> run the script again without <code translate="no">-SkipDownload</code>; it picks up where it was.</li>
+    </ul>
+
+    <h2>Licenses</h2>
+    <p>
+      The models are under the Apache 2.0 license, which lets you keep a copy: Qwen3.5 by the Qwen team, run with WebLLM, and all-MiniLM-L6-v2
+      and paraphrase-multilingual-MiniLM-L12-v2 by sentence-transformers. Each model's README and LICENSE are copied with it.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .offline h2 { margin-top: 1.6em; }
+  .offline pre { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
+  .offline pre code { background: none; padding: 0; }
+  .offline__options { border-collapse: collapse; width: 100%; }
+  .offline__options th, .offline__options td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  .offline__options td:first-child { white-space: nowrap; }
+</style>
