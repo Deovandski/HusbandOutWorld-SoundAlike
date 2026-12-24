@@ -24,8 +24,11 @@ function load(model: string): Promise<FeatureExtractionPipeline> {
   return extractor;
 }
 
-self.onmessage = async (e: MessageEvent<{ id: number; texts: string[]; model: string }>) => {
-  const { id, texts, model } = e.data;
+self.onmessage = async (e: MessageEvent<{ id: number; texts: string[]; model: string; host?: string }>) => {
+  const { id, texts, model, host } = e.data;
+  // Round twenty-three: `host` is the site's own copy of the Hugging Face files (models/hf/), when the offline
+  // download put one there; the model is then fetched from this computer and never from huggingface.co.
+  if (host && env.remoteHost !== host) env.remoteHost = host;
   try {
     const run = await load(model);
     const out = await run(texts, { pooling: 'mean', normalize: true });

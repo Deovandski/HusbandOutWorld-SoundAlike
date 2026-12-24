@@ -23,6 +23,8 @@ The website is also offered in other languages. Those versions were translated a
 
 The code that runs the small model comes from this site itself.
 
+When you press the button, the page also asks this site for `models/local.json`, which the public site doesn't have. That file exists only when you run SoundAlike on your own computer with `tools/offline.ps1` (or `tools/offline.ts`): the page then loads every model from your computer, and nothing is fetched from Hugging Face or GitHub. The script itself downloads the same files from the same two hosts, once, into a folder you pick.
+
 Those services see your IP address when you download, as any website does. They don't see what you type.
 
 **Saved on your device.** Your browser keeps the downloaded models in this site's storage (Cache Storage, under names like `webllm/model` and `transformers-cache`), so you don't download them again. They stay on your device and are never sent anywhere; clearing the site's data removes them.

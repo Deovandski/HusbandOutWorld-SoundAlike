@@ -53,6 +53,20 @@ GitHub's machines have no graphics card, so they can't run the AI. Two things co
 - **Smoke test:** open the **Smoke test** tab (`/smoke-test/`). It runs the thirteen texts in `src/data/smoke-texts.json` through every character with the real AI on your computer. A panel of lights shows one row per character and one column per text: purple while a character writes, then green (nothing flagged), yellow (worth a look) or red (a real problem). Press a light to see its answer. **Download the log** saves every answer with its light and why, its scores, the real lines the AI was shown, and every try; the same file goes in `tests/replays/`.
 - **Replays:** after any run, the page's **Save the AI's tries** button (or the smoke test's log) downloads a `.json` file. Put it in `tests/replays/` and `npm test` runs every saved try through the same checks the page uses. It fails if a try that gets through still refuses, talks back, loses a name, turns a yes or no around, copies a book line or keeps stray letters. Add `"never": { "<character id>": ["text"] }` to fail on a bit that must never show again. The replay can't run the checks that need the matching model (meaning and voice), so those only show in the smoke test.
 
+## Running it on your own computer, offline
+
+Every model the page uses can be kept in a folder of your own, so SoundAlike keeps working if Hugging Face or WebLLM's files on GitHub ever go away. On Windows, from the repository folder:
+
+```powershell
+.\tools\offline.ps1                                  # first run: install, build, copy the models (several GB), serve
+.\tools\offline.ps1 -SkipDownload                    # later, with no internet: serve with the models already copied
+.\tools\offline.ps1 -ModelsDir 'D:\SoundAlike-models' # another folder (the default is \\DARKWATCH\Deep Storage\SoundAlike-models)
+```
+
+It opens `http://localhost:4322/HusbandOutWorld-SoundAlike/` in your browser; use desktop Chrome or Edge, which have WebGPU. `-AlsoF32` adds the 32-bit model builds for graphics cards without 16-bit maths, `-Only large` or `-Only xl` copies one size, and `-Rebuild` builds the site again after you pull new changes. On another system, run the same steps by hand: `npm ci`, `npm run build`, `node tools/offline.ts download --to <folder>`, then `node tools/i18n.ts serve --models <folder>`.
+
+After pulling a change that updates WebLLM, run the download again: it skips the files already there and fetches the rest. The models are under the Apache 2.0 license (Qwen3.5 by the Qwen team; all-MiniLM-L6-v2 and paraphrase-multilingual-MiniLM-L12-v2 by sentence-transformers), and each repo's README and LICENSE are copied with it.
+
 ## Layout
 
 ```

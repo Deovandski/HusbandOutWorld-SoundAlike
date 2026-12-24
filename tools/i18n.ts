@@ -29,7 +29,9 @@
 //   node tools/i18n.ts prune                         drop translations whose English no longer exists
 //   node tools/i18n.ts rehash                        re-key stored translations from their "en" (after a find/replace
 //                                                    that touched the English, e.g. renaming HusbandOutWorld-SoundAlike)
-//   node tools/i18n.ts serve [--port 4322]           serve _site/ at the base path, the way GitHub Pages does
+//   node tools/i18n.ts serve [--port 4322] [--models <folder>]
+//                                                    serve _site/ at the base path, the way GitHub Pages does (with
+//                                                    --models, the offline model folder at <base>/models/: tools/offline.ts)
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -420,6 +422,7 @@ function cmdRehash(): void {
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2',
+  '.wasm': 'application/wasm', '.mjs': 'text/javascript', '.bin': 'application/octet-stream',
   '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.md': 'text/markdown; charset=utf-8', '.xml': 'application/xml',
   '.webmanifest': 'application/manifest+json',
 };
@@ -428,15 +431,23 @@ const TYPES: Record<string, string> = {
 function cmdServe(args: Args): void {
   if (!fs.existsSync(OUT)) die('No _site/ yet: run `npm run build` first.');
   const port = Number(args.port) || 4322;
+  // Round twenty-three: --models <folder> serves the offline download (tools/offline.ts) at <base>/models/, so the
+  // page loads every model from this computer.
+  const models = typeof args.models === 'string' ? path.resolve(args.models) : '';
+  if (models && !fs.existsSync(path.join(models, 'local.json'))) die(`No local.json in ${models}: run \`node tools/offline.ts download --to <folder>\` first.`);
   http.createServer((req, res) => {
     const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
     if (!url.startsWith(BASE + '/')) { res.writeHead(302, { location: BASE + '/' }); res.end(); return; }
-    let file = path.join(OUT, path.normalize(url.slice(BASE.length)).replace(/^(\.\.[/\\])+/, ''));
+    const inModels = !!models && url.startsWith(`${BASE}/models/`);
+    const root = inModels ? models : OUT;
+    const rel = path.normalize(url.slice(inModels ? `${BASE}/models`.length : BASE.length)).replace(/^(\.\.[/\\])+/, '');
+    let file = path.join(root, rel);
+    if (!path.resolve(file).startsWith(path.resolve(root))) { res.writeHead(403); res.end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) { res.writeHead(404, { 'content-type': TYPES['.html'] }); res.end(fs.existsSync(path.join(OUT, '404.html')) ? fs.readFileSync(path.join(OUT, '404.html')) : 'Not found'); return; }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'content-length': fs.statSync(file).size });
     fs.createReadStream(file).pipe(res);
-  }).listen(port, () => console.log(`serving _site/ at http://localhost:${port}${BASE}/`));
+  }).listen(port, () => console.log(`serving _site/ at http://localhost:${port}${BASE}/${models ? `, with the models in ${models}` : ''}`));
 }
 
 function die(msg: string): never {
