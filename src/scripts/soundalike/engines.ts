@@ -2,6 +2,31 @@
 // Two workers: one for embeddings (small, works on any computer) and one for the language model (needs WebGPU).
 import type { ChatMessage } from './voice.ts';
 import { gpuLost } from './gpu-lost.ts';
+import { url } from '../../lib/site';
+import { localHfHost, localModelList, readLocal, type LocalModels } from './local-models.ts';
+
+// ---- Models kept on this computer (round twenty-three) ----------------------------------------------------------
+
+let localAt: Promise<LocalModels | null> | undefined;
+/**
+ * The models the offline download copied next to the site (models/local.json, see tools/offline.ts), or null on the
+ * public site, where the file isn't there. Asked once, when the reader first presses a button.
+ */
+export function localModels(): Promise<LocalModels | null> {
+  return (localAt ??= fetch(url('models/local.json'), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then(readLocal)
+    .catch(() => null));
+}
+const modelsUrl = () => new URL(url('models/'), location.href).href;
+
+/** WebLLM's settings with the copied models pointing at this computer, or undefined to use WebLLM's own. */
+async function appConfig() {
+  const local = await localModels();
+  if (!local) return undefined;
+  const { prebuiltAppConfig } = await import('@mlc-ai/web-llm');
+  return { ...prebuiltAppConfig, model_list: localModelList(prebuiltAppConfig.model_list, local, modelsUrl()) };
+}
 
 export type Progress = (fraction: number, label: string) => void;
 
@@ -27,12 +52,15 @@ function getEmbedWorker(): Worker {
 }
 
 /** Vectors for some texts, in the same order, from `model` (see EMBED_MODELS). The first call downloads that model. */
-export function embed(texts: string[], model: string, onProgress?: Progress): Promise<number[][]> {
+export async function embed(texts: string[], model: string, onProgress?: Progress): Promise<number[][]> {
   embedProgress = onProgress;
   const id = nextId++;
+  // Round twenty-three: with the models kept on this computer, the matching model comes from there too.
+  const local = await localModels();
+  const host = local ? localHfHost(local, modelsUrl()) : undefined;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
-    getEmbedWorker().postMessage({ id, texts, model });
+    getEmbedWorker().postMessage({ id, texts, model, host });
   });
 }
 
@@ -62,7 +90,7 @@ export async function vramNeeded(model: string): Promise<number> {
 /** Is the model already saved in this browser (so loading it downloads nothing)? */
 export async function isSaved(model: string): Promise<boolean> {
   const { hasModelInCache } = await import('@mlc-ai/web-llm');
-  try { return await hasModelInCache(model); } catch { return false; }
+  try { return await hasModelInCache(model, await appConfig()); } catch { return false; }
 }
 
 /** Loads (and on first use downloads) a model. Loading another model replaces the one in memory. */
@@ -74,7 +102,8 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
     await engine.reload(model);
   } else {
     llmWorker = new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' });
-    engine = await webllm.CreateWebWorkerMLCEngine(llmWorker, model, { initProgressCallback: report });
+    const config = await appConfig();
+    engine = await webllm.CreateWebWorkerMLCEngine(llmWorker, model, { initProgressCallback: report, ...(config ? { appConfig: config } : {}) });
   }
   loadedModel = model;
 }
