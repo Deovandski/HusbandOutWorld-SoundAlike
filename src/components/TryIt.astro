@@ -59,7 +59,7 @@ const { smoke = false } = Astro.props;
     {!smoke && <ModelSize />}
 
     <div id="sa-consent" class="sa-panel" hidden>
-      <p><strong>One-time download.</strong> <span id="sa-consent-text"></span></p>
+      <p><strong id="sa-consent-title">One-time download.</strong> <span id="sa-consent-text"></span></p>
       <p class="lede">It's saved in this browser, so next time it starts in seconds. You can delete it any time by clearing this site's data.</p>
       <button class="btn small" id="sa-download" type="button">Download and continue</button>
     </div>
