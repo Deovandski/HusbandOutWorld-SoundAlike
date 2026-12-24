@@ -83,7 +83,7 @@ export async function fetchFile(from: string, to: string, size: number): Promise
   const part = `${to}.part`;
   const file = fs.createWriteStream(part);
   for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
-    if (!file.write(chunk)) await new Promise((r) => file.once('drain', r));
+    if (!file.write(chunk)) await new Promise<void>((r) => { file.once('drain', () => r()); });
   }
   await new Promise<void>((resolve, reject) => file.end((err?: Error | null) => (err ? reject(err) : resolve())));
   if (size >= 0 && fs.statSync(part).size !== size) throw new Error(`${from}: got ${fs.statSync(part).size} bytes, expected ${size}`);
