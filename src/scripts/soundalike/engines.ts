@@ -4,6 +4,11 @@ import type { ChatMessage } from './voice.ts';
 import { gpuLost } from './gpu-lost.ts';
 import { url } from '../../lib/site';
 import { localHfHost, localModelList, readLocal, type LocalModels } from './local-models.ts';
+import { askServer, serverAI } from './server-ai.ts';
+
+// Round twenty-five: on his own computer with `serve --ai`, every function below sends the work to the local server
+// (tools/local-ai.ts) instead of running a model in the browser.
+export { serverAI };
 
 // ---- Models kept on this computer (round twenty-three) ----------------------------------------------------------
 
@@ -53,6 +58,11 @@ function getEmbedWorker(): Worker {
 
 /** Vectors for some texts, in the same order, from `model` (see EMBED_MODELS). The first call downloads that model. */
 export async function embed(texts: string[], model: string, onProgress?: Progress): Promise<number[][]> {
+  if (await serverAI()) {
+    const { vectors } = await askServer<{ vectors: number[][] }>('embed', { texts, model });
+    onProgress?.(1, 'embed');
+    return vectors;
+  }
   embedProgress = onProgress;
   const id = nextId++;
   // Round twenty-three: with the models kept on this computer, the matching model comes from there too.
@@ -89,12 +99,21 @@ export async function vramNeeded(model: string): Promise<number> {
 
 /** Is the model already saved in this browser (so loading it downloads nothing)? */
 export async function isSaved(model: string): Promise<boolean> {
+  if (await serverAI()) return true;
   const { hasModelInCache } = await import('@mlc-ai/web-llm');
   try { return await hasModelInCache(model, await appConfig()); } catch { return false; }
 }
 
 /** Loads (and on first use downloads) a model. Loading another model replaces the one in memory. */
 export async function loadModel(model: string, onProgress: Progress): Promise<void> {
+  if (await serverAI()) {
+    if (loadedModel === model) return;
+    onProgress(0, 'AI model: loading onto the graphics card in the local server');
+    await askServer('load', { size: model });
+    loadedModel = model;
+    onProgress(1, 'AI model ready in the local server');
+    return;
+  }
   if (engine && loadedModel === model) return;
   const webllm = await import('@mlc-ai/web-llm');
   const report = (r: { progress: number; text: string }) => onProgress(r.progress, r.text);
@@ -116,6 +135,14 @@ export async function loadModel(model: string, onProgress: Progress): Promise<vo
  */
 export async function restartModel(why: string, onProgress: Progress = () => {}): Promise<void> {
   const model = loadedModel;
+  if (await serverAI()) {
+    loadedModel = '';
+    await askServer('unload', { size: model }).catch(() => {});
+    restarts++;
+    onRestart?.(why);
+    if (model) await loadModel(model, onProgress);
+    return;
+  }
   const old = engine;
   engine = undefined;
   loadedModel = '';
@@ -135,6 +162,13 @@ export async function restartModel(why: string, onProgress: Progress = () => {})
 export async function generate(
   messages: ChatMessage[], n = 3, maxTokens = 220, thinking = false, timeoutMs = 0, temperature = 0.8,
 ): Promise<string[]> {
+  if (await serverAI()) {
+    if (!loadedModel) throw new Error('model not loaded');
+    const { answers } = await askServer<{ answers: string[] }>('generate', {
+      messages, n, maxTokens, thinking, timeoutMs, temperature, size: loadedModel,
+    });
+    return answers;
+  }
   if (!engine) throw new Error('model not loaded');
   // Round twelve: past `timeoutMs` the model is stopped, and the tries come back as far as they got (WebLLM's interrupt
   // ends every try of the request). Eiri once took 38 minutes on one text.
