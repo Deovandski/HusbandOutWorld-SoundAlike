@@ -36,7 +36,8 @@ param(
   [switch]$AlsoF32,
   # Only one model size: 'large' or 'xl'. Both by default.
   [ValidateSet('', 'large', 'xl')][string]$Only = '',
-  # Build the site again even if _site/ is already there (after pulling new changes).
+  # Install the packages and build the site again, even if they are already there (the first time, and after pulling
+  # new changes).
   [switch]$Rebuild,
   # Don't open the browser.
   [switch]$NoBrowser
@@ -52,7 +53,7 @@ try {
   $major = [int]((& node --version).TrimStart('v').Split('.')[0])
   if ($major -lt 22) { throw "Node $(& node --version) is too old: SoundAlike needs Node 22 or newer." }
 
-  if (-not (Test-Path (Join-Path $repo 'node_modules'))) {
+  if ($Rebuild -or -not (Test-Path (Join-Path $repo 'node_modules'))) {
     Write-Host 'Installing the site''s packages (npm ci)...'
     & npm ci
     if ($LASTEXITCODE -ne 0) { throw 'npm ci failed.' }

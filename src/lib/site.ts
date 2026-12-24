@@ -38,6 +38,7 @@ export const SISTER_SITES: { href: string; label: string }[] = [
 export const NAV: { href: string; label: string }[] = [
   { href: url('#try'), label: 'Try it' },
   { href: url('tech-specs/'), label: 'Tech Specs' },
+  { href: url('offline/'), label: 'Offline Usage' },
   { href: url('smoke-test/'), label: 'Smoke test' },
   { href: url('privacy/'), label: 'Privacy' },
   { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld' },

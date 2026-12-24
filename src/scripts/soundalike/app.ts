@@ -695,6 +695,8 @@ export function start(): void {
       log(`WebGPU: ${gpu.ok ? `yes${gpu.shaderF16 ? ', with 16-bit numbers' : ''}` : 'no'}`);
       if (!gpu.ok) { showError(t('sa-no-gpu')); return; }
       const e = await loadEngines();
+      // Round twenty-three: with the offline download (tools/offline.ps1), every model comes from this computer.
+      if (await e.localModels()) log('models: from this computer (models/local.json), not Hugging Face or GitHub', 'term-hi', 'ai');
       // Round fourteen: the size is the option picked in the model size switch (Large unless the reader switched).
       const pickedSize = document.querySelector('#sa-size [role="tab"][aria-selected="true"]')?.id.replace('sa-size-', '') ?? '';
       size = (pickedSize in MODELS ? pickedSize : DEFAULT_SIZE) as ModelSize;
