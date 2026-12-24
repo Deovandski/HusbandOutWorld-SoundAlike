@@ -1747,7 +1747,7 @@ export function cleanLetters(text: string, piece: string): string {
  */
 export function cleanTry(
   answer: string, piece: string, voice: Pick<Voice, 'lines' | 'dialect'>, lang = 'en', reply = false, near: string[] = [],
-  loose = false,
+  loose = false, copyOk = false,
 ): string[] {
   const book = voice.dialect ? [] : voice.lines;
   // Round twelve: a part with no line break comes back on one line ("Do\nnot\nwrestle"), and a stutter said four
@@ -1770,7 +1770,9 @@ export function cleanTry(
     // Round nine: a short sentence with none of the reader's words that isn't a sound was made up ("AFK."), and a
     // sentence handed back from the parts around this one was the model rewriting its neighbours.
     && (reply || (!madeUpShort(s, piece, book, lang) && (loose || !near.some((n) => copiesInputSentence(s, n)))));
-  let own = mapped.filter((s) => fits(s));
+  // Round twenty-four: `copyOk` keeps sentences that hand the reader's back too, for the last-chance try of a part that
+  // holds a name ("Hon, Harry chowed down the last of his meat stick so quickly!").
+  let own = mapped.filter((s) => fits(s, copyOk));
   // Round twelve: when the checks would leave only sounds ("FUCK!"), the try's sentence that says the reader's sentence
   // comes back too, so the yes-or-no check reads the whole thought ("FUCK! I don't let it happen!").
   const sound = (s: string) => onlySound(s, book) || s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 3;
@@ -2338,3 +2340,38 @@ export function keepTheNo(messages: ChatMessage[], piece: string, lang = 'en'): 
   if (last.content.includes(ask)) return messages;
   return [...messages.slice(0, -1), { ...last, content: `${last.content}\n\n${ask}` }];
 }
+
+// ---- Round twenty-four (Deovandski, Dec 24, 2026: "Go for large and extra-large fixes in one go") ---------------
+
+/**
+ * A try that hands the reader's words back, but with the character's own touch ("Hon, Harry chowed down the last of
+ * his meat stick so quickly!"): not their text letter for letter. For a part with a name, such a try is kept when
+ * nothing better came (Aurora and Sora lost Harry on the brew text, Dec 24, because every try that kept him was one).
+ */
+export function touchedCopy(kept: string, piece: string): boolean {
+  const a = letters(kept), b = letters(piece);
+  return !!a && a !== b && !b.includes(a);
+}
+
+/**
+ * Does this part go on from the one before it, cut from the middle of a long sentence ("giving Maiara a win by a
+ * technical knockout…")? Such a part starts with a small letter (splitLongParts keeps it as the reader wrote it).
+ */
+export function continuesSentence(piece: string): boolean {
+  return /^\p{Ll}/u.test(piece.trim());
+}
+
+/**
+ * The ask for a part cut from the middle of a sentence in a story, which has no one doing it ("giving Maiara a win…"):
+ * says who the sentence is about, so the model doesn't make it "I gave Maiara the win". `who` is the first name in the
+ * part before it, as the reader wrote it.
+ */
+export function askAbout(messages: ChatMessage[], who: string): ChatMessage[] {
+  const ask = `This part goes on from the sentence before it, which is about ${who}: tell it about ${who} as he, she or they, never as I, me or my.`;
+  const last = messages[messages.length - 1];
+  if (last.content.includes(ask)) return messages;
+  return [...messages.slice(0, -1), { ...last, content: `${last.content}\n\n${ask}` }];
+}
+
+/** How much closer in meaning a try that drops the reader's "no" has to be to win over one that keeps it. */
+export const NO_MARGIN = 0.05;
