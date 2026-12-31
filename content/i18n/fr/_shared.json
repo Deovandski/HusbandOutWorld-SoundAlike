@@ -151,10 +151,6 @@
   "en": "real lines from the books and the game",
   "t": "vraies répliques des livres et du jeu"
  },
- "6e80931a6890": {
-  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
-  "t": "Plus de la série : <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">campagne Vraki West March</a>."
- },
  "6fd39c191e63": {
   "en": "What do you say to them?",
   "t": "Qu’est-ce que tu lui dis ?"
@@ -198,6 +194,10 @@
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Chargement"
+ },
+ "95f99eddf412": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://westmarch.husbandoutworld.com/\">Vraki West March campaign</a>.",
+  "t": "Plus de la série : <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://westmarch.husbandoutworld.com/\">campagne Vraki West March</a>."
  },
  "9a3f719fb9f3": {
   "en": "Getting the character's lines…",
