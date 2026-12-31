@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "Die großen Modelle schreiben jeweils einen ganzen Absatz und sehen dabei die Absätze drumherum. Nur wenn kein Versuch einen Absatz behalten hat, wird er in kleineren Stücken geschrieben. Sie sehen bis zu 40 echte Sätze, jeder mit einem Stück der Szene aus den Büchern, aus der er stammt, und die Notizen des Autors dazu, wie die Figur handelt. Ein Satzteil in den eigenen Worten der Figur wird nicht mehr gekürzt, nur weil er wenige deiner Wörter hat, und ein Name muss nur bleiben, wenn er aus der Geschichte stammt, in Großbuchstaben steht oder aus zwei Wörtern besteht. Eine Zusammenfassung, die ein „nicht“ weglässt, ist einen Blick wert; eins umzudrehen bleibt ein Problem. Die KI soll außerdem deine Zeitform beibehalten."
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "Diese Prüfungen werden auf zwei Arten getestet. GitHub kann die KI nicht laufen lassen, weil seine Rechner keine Grafikkarte haben. Darum schickt jede Änderung echte Versuche der KI, gespeichert aus früheren Läufen, durch dieselben Prüfungen und schlägt fehl, wenn ein Versuch, der durchkommt, dir noch widerspricht, einen Namen verliert oder aus einem Ja ein Nein macht. Der Tab <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Schnelltest</a> schickt dreizehn feste Texte mit der echten KI auf deinem eigenen Computer durch jede Figur und lässt jede Antwort grün, gelb oder rot leuchten, mit dem Grund und einem Log zum Herunterladen."
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "Nächste Frage"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "Hat dieser Browser WebGPU?"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "Die Modelle kommen von <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> und der Code, der sie auf deiner Grafikkarte ausführt, von GitHub, deshalb sehen diese Dienste beim Download deine IP-Adresse. Alles Weitere steht auf der Seite <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Datenschutz</a>."
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "Drei weitere Versuche"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "Die Modelle kommen von <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> und der Code, der sie auf deiner Grafikkarte ausführt, von GitHub, deshalb sehen diese Dienste beim Download deine IP-Adresse. Alles Weitere steht auf der Seite <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Datenschutz</a>."
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Die späteren Arcs sind unveröffentlichte Notizen, deshalb werden sie nie gelesen: keine Spoiler. Wenn sich ein Satz aus dem Buch im Original ändert, stoppt der Build, bis die Liste erneut geprüft ist, sodass ein geänderter Satz nie unbemerkt auf die Seite kommt."
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "Jede Figur hat außerdem eine Direktheit, die der Autor wie ihre Derbheit festlegt, von „um den heißen Brei reden“ bis „unverblümt“, und die KI erfährt sie. Ein Versuch für einen langen Absatz muss etwa ein Drittel davon behalten, sonst wird der Absatz in kleineren Stücken geschrieben. Wenn ein Versuch dein „nicht“ oder deine Frage behält und ein anderer sie weglässt, gewinnt der, der sie behält. Ein ausgedachtes Wort, das immer wieder vorkommt und weder in deinem Text noch in den echten Sätzen der Figur steht, nimmt seinen Satz mit hinaus."
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "Diese Prüfungen werden auf zwei Arten getestet. GitHub kann die KI nicht laufen lassen, weil seine Rechner keine Grafikkarte haben. Darum schickt jede Änderung echte Versuche der KI, gespeichert aus früheren Läufen, durch dieselben Prüfungen und schlägt fehl, wenn ein Versuch, der durchkommt, dir noch widerspricht, einen Namen verliert oder aus einem Ja ein Nein macht. Der Tab <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Schnelltest</a> schickt dreizehn feste Texte mit der echten KI auf deinem eigenen Computer durch jede Figur und lässt jede Antwort grün, gelb oder rot leuchten, mit dem Grund und einem Log zum Herunterladen."
  },
  "ff5a199d371c": {
   "en": "What you type",

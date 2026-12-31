@@ -119,6 +119,10 @@
   "en": "Text %n% of %total%: %name%. Now writing: %character%.",
   "t": "Texte %n% sur %total% : %name%. En train d'écrire : %character%."
  },
+ "4d8a52eec7ab": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/privacy/\">Privacy</a>.",
+  "t": "Réalisé avec l'aide de l'IA à partir des originaux de l'auteur : <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">déclaration sur l'IA</a>. <a href=\"/privacy/\">Confidentialité</a>."
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
@@ -166,10 +170,6 @@
  "754b1602d353": {
   "en": "The voice check",
   "t": "Le contrôle de la voix"
- },
- "79603a54e89b": {
-  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
-  "t": "Tu veux les chiffres en direct de ce build précis ? C’est dans <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Statistiques pour les geeks</a>."
  },
  "7a596e51e00a": {
   "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
@@ -222,6 +222,10 @@
  "aa908a40ba51": {
   "en": "characters",
   "t": "personnages"
+ },
+ "b0135586d1bf": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "Tu veux les chiffres en direct de ce build précis ? C’est dans <a href=\"/debug/\" data-astro-cid-mlhdqss3=\"\">Statistiques pour les geeks</a>."
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -354,10 +358,6 @@
  "f17c1f9f1c23": {
   "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
   "t": "%n% des %total% parties de ton texte sont laissées de côté, parce qu’aucun essai ne les a dites avec les mots de %name%. Appuie sur le bouton pour réessayer."
- },
- "f18f99ccf3e0": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
-  "t": "Réalisé avec l'aide de l'IA à partir des originaux de l'auteur : <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">déclaration sur l'IA</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Confidentialité</a>."
  },
  "f29dbf8432f0": {
   "en": "The AI is busy. Wait for it to finish, then press the button again.",

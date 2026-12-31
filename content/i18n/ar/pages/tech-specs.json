@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "تكتب النماذج الكبيرة فقرة كاملة في كل مرة، وهي ترى الفقرات المحيطة بها، ولا تُكتب الفقرة في أجزاء أصغر إلا إذا لم تحفظها أي محاولة. وترى حتى 40 جملة حقيقية، مع كل واحدة لمحة من المشهد الذي جاءت منه في الكتب، وملاحظات المؤلف عن طريقة تصرّف الشخصية. ولم يعد يُحذف جزء الجملة الذي بكلمات الشخصية نفسها لأنه يشارك القليل من كلماتك، ولا يجب أن يبقى الاسم إلا إذا كان من القصة، أو مكتوبًا بأحرف كبيرة، أو من كلمتين. والملخص الذي يترك «لا» يستحق نظرة؛ أما قلبها فما زال مشكلة. ويُطلب من الذكاء الاصطناعي أيضًا أن يحافظ على زمن نصك."
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "تُختبر هذه الفحوص بطريقتين. لا يستطيع GitHub تشغيل الذكاء الاصطناعي لأن أجهزته بلا بطاقة رسومات، لذلك يمرّر كل تغيير محاولات حقيقية كتبها الذكاء الاصطناعي، محفوظة من تشغيلات سابقة، على الفحوص نفسها، ويفشل إن بقيت محاولة اجتازتها ترد عليك أو تُسقط اسمًا أو تقلب «نعم» إلى «لا». أما تبويب <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">اختبار سريع</a> فيمرّر ثلاثة عشر نصًا ثابتًا على كل الشخصيات بالذكاء الاصطناعي الحقيقي على حاسوبك، ويضيء كل إجابة بالأخضر أو الأصفر أو الأحمر، مع السبب وسجل للتنزيل."
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "السؤال التالي"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "هل يدعم هذا المتصفح WebGPU؟"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "تأتي النماذج من <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>، والشيفرة التي تشغّلها على بطاقة الرسوميات من GitHub، لذا ترى هذه الخدمات عنوان IP الخاص بك عند التنزيل. كل شيء آخر موجود في صفحة <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">الخصوصية</a>."
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "ثلاث محاولات أخرى"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "تأتي النماذج من <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>، والشيفرة التي تشغّلها على بطاقة الرسوميات من GitHub، لذا ترى هذه الخدمات عنوان IP الخاص بك عند التنزيل. كل شيء آخر موجود في صفحة <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">الخصوصية</a>."
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "الأجزاء اللاحقة ملاحظات غير منشورة، لذا لا تُقرأ أبدًا: لا حرق للأحداث. إذا تغيّرت جملة في الكتاب الأصلي، يتوقف البناء حتى تُراجع القائمة من جديد، فلا تصل جملة متغيّرة إلى الموقع دون أن يلاحظها أحد."
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "ولكل شخصية أيضًا مستوى من الصراحة يحدده المؤلف كما يحدد بذاءتها، من الدوران حول الفكرة إلى الصراحة التامة، ويُبلَّغ به الذكاء الاصطناعي. ويجب أن تحتفظ المحاولة لفقرة طويلة بنحو ثلثها، وإلا كُتبت الفقرة في أجزاء أصغر. وحين تحتفظ محاولة بـ«لا» أو بسؤالك وتتركها محاولة أخرى، تفوز التي احتفظت بها. والكلمة المختلَقة التي تتكرر مرة بعد مرة، وليست في نصك ولا في جمل الشخصية الحقيقية، تُحذف جملتها."
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "تُختبر هذه الفحوص بطريقتين. لا يستطيع GitHub تشغيل الذكاء الاصطناعي لأن أجهزته بلا بطاقة رسومات، لذلك يمرّر كل تغيير محاولات حقيقية كتبها الذكاء الاصطناعي، محفوظة من تشغيلات سابقة، على الفحوص نفسها، ويفشل إن بقيت محاولة اجتازتها ترد عليك أو تُسقط اسمًا أو تقلب «نعم» إلى «لا». أما تبويب <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">اختبار سريع</a> فيمرّر ثلاثة عشر نصًا ثابتًا على كل الشخصيات بالذكاء الاصطناعي الحقيقي على حاسوبك، ويضيء كل إجابة بالأخضر أو الأصفر أو الأحمر، مع السبب وسجل للتنزيل."
  },
  "ff5a199d371c": {
   "en": "What you type",

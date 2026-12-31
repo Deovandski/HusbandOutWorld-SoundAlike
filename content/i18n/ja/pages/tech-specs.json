@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "ラージのモデルは段落をまるごと一度に書き、その前後の段落も見ています。どの試行もその段落を残せなかったときだけ、もっと小さな部分に分けて書きます。本物のセリフは最大 40 個まで見られ、それぞれに本のどの場面のものかが少し添えられています。キャラクターがどう動くかについての作者のメモも見ます。キャラクター自身の言葉で言った節は、あなたの言葉との重なりが少ないという理由ではもう削られません。名前が残っていなければならないのは、物語の名前、大文字の言葉、2 語からなる名前のときだけです。「ない」を省いた要約は確認したほうがよい、という扱いになり、ひっくり返したものは今も問題として扱います。AI にはあなたの時制を保つようにも伝えます。"
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "これらのチェックは二つの方法でテストされています。GitHub のマシンにはグラフィックカードがないため AI を動かせません。そこで変更のたびに、以前の実行から保存した AI の実際の試行を同じチェックに通し、通過したものがまだ言い返していたり、名前を落としていたり、「はい」を「いいえ」に変えていたりすれば失敗にします。<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">スモークテスト</a>のタブは、決まった13の文章をあなた自身のコンピューター上の本物の AI で全キャラクターに通し、それぞれの答えを理由つきで緑・黄・赤に光らせ、ダウンロードできるログも出します。"
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "次の質問へ"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "このブラウザは WebGPU に対応している？"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "モデルは <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> から、グラフィックカードでモデルを動かすコードは GitHub から取得するので、ダウンロードの際にはこれらのサービスにあなたの IP アドレスが伝わります。それ以外のことはすべて<a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">プライバシー</a>のページにあります。"
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "さらに 3 回"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "モデルは <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> から、グラフィックカードでモデルを動かすコードは GitHub から取得するので、ダウンロードの際にはこれらのサービスにあなたの IP アドレスが伝わります。それ以外のことはすべて<a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">プライバシー</a>のページにあります。"
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "後のアークは未出版のメモなので、一切読みません：ネタバレなしです。原作の本のセリフが変わると、リストをもう一度確認するまでビルドが止まるので、変わったセリフが気づかれないままサイトに載ることはありません。"
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "各キャラクターには、作者が下品さと同じように決めた率直さのレベルもあり、遠回しに言うものからずばり言うものまであって、AI にも伝えられます。長い段落の試行は、その段落のおよそ 3 分の 1 を残さなければならず、そうでなければ段落はもっと小さな部分に分けて書かれます。ある試行があなたの「ない」や質問を残し、別の試行がそれを省いたときは、残したほうが選ばれます。あなたの文にもキャラクターの本物のセリフにもない作り言葉が何度も繰り返されると、その文は取り除かれます。"
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "これらのチェックは二つの方法でテストされています。GitHub のマシンにはグラフィックカードがないため AI を動かせません。そこで変更のたびに、以前の実行から保存した AI の実際の試行を同じチェックに通し、通過したものがまだ言い返していたり、名前を落としていたり、「はい」を「いいえ」に変えていたりすれば失敗にします。<a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">スモークテスト</a>のタブは、決まった13の文章をあなた自身のコンピューター上の本物の AI で全キャラクターに通し、それぞれの答えを理由つきで緑・黄・赤に光らせ、ダウンロードできるログも出します。"
  },
  "ff5a199d371c": {
   "en": "What you type",

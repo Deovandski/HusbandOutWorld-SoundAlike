@@ -231,10 +231,6 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "Arukia trong Arc 1: hai bộ trang phục của một cô gái trẻ tóc nâu, một bộ váy hầu gái đen xanh và một áo xanh thường ngày với váy tím."
  },
- "aab5871ffe65": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
-  "t": "Cách hoạt động từng bước có ở trang <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Thông số kỹ thuật</a>."
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "Ghi chú của tác giả về cách nhân vật nói, các quy tắc văn phong và mức độ thô tục, đúng như mô hình AI nhận được trước văn bản của bạn."
@@ -254,6 +250,10 @@
  "bd835e1d2c7e": {
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "Hiromi sinh ra và lớn lên ở Gandew, nhưng trái tim anh khao khát được thấy biển xanh bao la mà anh từng thấy trong những cuốn sách tranh thời thơ ấu. Khi bắt đầu khám phá thế giới, niềm đam mê xê dịch của anh mạnh đến mức hiếm khi bạn thấy anh ở cùng một nơi hai lần!"
+ },
+ "d55bb74c8247": {
+  "en": "How it works, step by step, is on the <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "Cách hoạt động từng bước có ở trang <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">Thông số kỹ thuật</a>."
  },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",

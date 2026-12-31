@@ -119,6 +119,10 @@
   "en": "Text %n% of %total%: %name%. Now writing: %character%.",
   "t": "टेक्स्ट %n% / %total%: %name%। अभी लिख रहा है: %character%।"
  },
+ "4d8a52eec7ab": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/privacy/\">Privacy</a>.",
+  "t": "लेखक की मूल कृतियों से AI की मदद से बनाया गया: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI प्रकटीकरण</a>। <a href=\"/privacy/\">निजता</a>।"
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "मेनू"
@@ -166,10 +170,6 @@
  "754b1602d353": {
   "en": "The voice check",
   "t": "आवाज़ की जाँच"
- },
- "79603a54e89b": {
-  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
-  "t": "इसी बिल्ड के लाइव आँकड़े चाहिए? वे <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">तकनीकी आँकड़े</a> में हैं।"
  },
  "7a596e51e00a": {
   "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
@@ -222,6 +222,10 @@
  "aa908a40ba51": {
   "en": "characters",
   "t": "पात्र"
+ },
+ "b0135586d1bf": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "इसी बिल्ड के लाइव आँकड़े चाहिए? वे <a href=\"/debug/\" data-astro-cid-mlhdqss3=\"\">तकनीकी आँकड़े</a> में हैं।"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -354,10 +358,6 @@
  "f17c1f9f1c23": {
   "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
   "t": "आपके पाठ के %total% हिस्सों में से %n% हिस्से छोड़ दिए गए, क्योंकि किसी कोशिश ने उन्हें %name% के शब्दों में नहीं कहा। फिर से कोशिश करने के लिए बटन दबाएँ।"
- },
- "f18f99ccf3e0": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
-  "t": "लेखक की मूल कृतियों से AI की मदद से बनाया गया: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI प्रकटीकरण</a>। <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">निजता</a>।"
  },
  "f29dbf8432f0": {
   "en": "The AI is busy. Wait for it to finish, then press the button again.",

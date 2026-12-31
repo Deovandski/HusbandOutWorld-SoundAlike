@@ -231,10 +231,6 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "第 1 弧的阿露琪娅：一位棕发年轻女子的两套服装，一套黑蓝色女仆裙，一套休闲的蓝色上衣配紫色裙子。"
  },
- "aab5871ffe65": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
-  "t": "详细的工作原理请看<a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">技术规格</a>页面。"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "作者对其说话方式的笔记、风格规则和粗俗程度，和 AI 模型在读到你的文字之前收到的一模一样。"
@@ -254,6 +250,10 @@
  "bd835e1d2c7e": {
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "弘美在甘杜出生长大，但他的心一直向往着小时候图画书里看到的那片辽阔的蓝色大海。一旦开始探索世界，他的漫游癖就变得强烈到你很难在同一个地方见到他两次！"
+ },
+ "d55bb74c8247": {
+  "en": "How it works, step by step, is on the <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "详细的工作原理请看<a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">技术规格</a>页面。"
  },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",
