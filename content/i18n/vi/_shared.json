@@ -151,10 +151,6 @@
   "en": "real lines from the books and the game",
   "t": "câu thoại thật trong truyện và trò chơi"
  },
- "6e80931a6890": {
-  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
-  "t": "Thêm từ bộ truyện: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">chiến dịch Vraki West March</a>."
- },
  "6fd39c191e63": {
   "en": "What do you say to them?",
   "t": "Bạn muốn nói gì với họ?"
@@ -198,6 +194,10 @@
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Đang tải"
+ },
+ "95f99eddf412": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://westmarch.husbandoutworld.com/\">Vraki West March campaign</a>.",
+  "t": "Thêm từ bộ truyện: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://westmarch.husbandoutworld.com/\">chiến dịch Vraki West March</a>."
  },
  "9a3f719fb9f3": {
   "en": "Getting the character's lines…",

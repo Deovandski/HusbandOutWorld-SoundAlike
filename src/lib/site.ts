@@ -30,7 +30,7 @@ export const REPO_URL = 'https://github.com/Deovandski/HusbandOutWorld-SoundAlik
  *  GitHub repository gives as its website. */
 export const SISTER_SITES: { href: string; label: string }[] = [
   { href: 'https://www.husbandoutworld.com/', label: '#HusbandOutWorld' },
-  { href: 'https://deovandski.github.io/Vraki-West-March-Campaign-D-D/', label: 'Vraki West March campaign' },
+  { href: 'https://westmarch.husbandoutworld.com/', label: 'Vraki West March campaign' },
 ];
 
 /** The header menu (NavMenu in Base.astro): a row of links on wide screens, a drop-down on phones. Add a page by adding

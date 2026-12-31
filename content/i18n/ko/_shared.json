@@ -151,10 +151,6 @@
   "en": "real lines from the books and the game",
   "t": "책과 게임에서 가져온 실제 대사"
  },
- "6e80931a6890": {
-  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">Vraki West March campaign</a>.",
-  "t": "시리즈의 다른 작품: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://deovandski.github.io/Vraki-West-March-Campaign-D-D/\">브라키 웨스트 마치 캠페인</a>."
- },
  "6fd39c191e63": {
   "en": "What do you say to them?",
   "t": "캐릭터에게 뭐라고 할까요?"
@@ -198,6 +194,10 @@
  "8f26c6520d61": {
   "en": "Loading",
   "t": "불러오는 중"
+ },
+ "95f99eddf412": {
+  "en": "More from the series: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://westmarch.husbandoutworld.com/\">Vraki West March campaign</a>.",
+  "t": "시리즈의 다른 작품: <a href=\"https://www.husbandoutworld.com/\">#HusbandOutWorld</a> · <a href=\"https://westmarch.husbandoutworld.com/\">브라키 웨스트 마치 캠페인</a>."
  },
  "9a3f719fb9f3": {
   "en": "Getting the character's lines…",
