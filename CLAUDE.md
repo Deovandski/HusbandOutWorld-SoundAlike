@@ -25,6 +25,7 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 - **Plain English** in docs, commits and PRs: short sentences, no jargon the author didn't use first.
 
 ## Characters and voices
+- **The voices are done** (Deovandski, 2026-12-31, #47: "We are close enough. This website was mostly a learning tool for me and a tool for DMs to run their campaign."). Deovandski confirmed how crude each character is, and accepted the picked lines and having no `gold` rewrites. Don't ask about them again; change one when Deovandski says that it sounds wrong.
 - **Where:** a voice card in `content/characters/<id>.json` and a reviewed list of line hashes in `content/lines/<id>.json`; `npm run lines -- --lore <path to HusbandOutWorld> --atlas <path to vraki-atlas>` writes `src/data/lines/<id>.json`. README.md › "Adding a character" has the steps.
 - **Only published story.** The line bank reads Arc 1 (Volumes 1 to 3) only. Arcs 2 to 5 are unpublished notes: never read them for lines, rules or examples. A card shows on the site only with `"spoiler": "published"`.
 - **Sinoi's game lines.** Deovandski, 2026-12-18: "You can also pull his lines from the game as they reviewed by me and accepts as canon". So Sinoi's lines also come from Sinoi the Fisherman's `game/data/sinoi_lines.json` and `road_lines.json` (`npm run lines -- --lore <HusbandOutWorld> --atlas <vraki-atlas> --game <Sinoi-The-Fisherman>`), with the game's own translations. Only Sinoi, and only those files.
