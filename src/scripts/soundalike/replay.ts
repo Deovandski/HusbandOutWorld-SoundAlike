@@ -3,7 +3,7 @@
 // every saved try through the same checks the page uses (cleanTry and rejectTry in voice.ts), so a change to a check is
 // tested against real AI answers, with no model, browser or graphics card. No DOM here: the tests import it too.
 import {
-  applySwaps, checkCard, cleanOutput, cleanTry, joinSentences, limitDashes, namesFor, rejectTry, selfInStory, type Mode, type Problem, type Voice,
+  applySwaps, checkCard, cleanOutput, cleanTry, dropAsides, joinSentences, limitDashes, namesFor, rejectTry, selfInStory, type Mode, type NameGroup, type Problem, type Voice,
 } from './voice.ts';
 
 /** One part of the reader's text and the AI's tries for it, as the model wrote them (before any check). */
@@ -97,23 +97,27 @@ export function replayFile(info: { input: string; model: string; mode: Mode }, p
   };
 }
 
-/** What the page's checks do with one saved try: what is left of it, and why it is thrown out ('' when it may be used). */
+/**
+ * What the page's checks do with one saved try: what is left of it, and why it is thrown out ('' when it may be used).
+ * `groups` are the story names (src/data/names.json), which the page gives its name check: without them every word with
+ * a capital counts as a name that has to be kept, and the replay throws out tries that the page uses.
+ */
 export function replayTry(
-  raw: string, part: Recorded, voice: Voice, lang = 'en', reply = false, story = false, text = part.piece,
+  raw: string, part: Recorded, voice: Voice, lang = 'en', reply = false, story = false, text = part.piece, groups?: NameGroup[],
 ): { kept: string; why: string } {
   const near = [part.before, part.after].filter((n): n is string => !!n);
-  const own = cleanTry(applySwaps(cleanOutput(raw, voice), voice.swaps), part.piece, voice, lang, reply, near, true);
+  const own = cleanTry(applySwaps(dropAsides(cleanOutput(raw, voice), part.piece), voice.swaps), part.piece, voice, lang, reply, near, true);
   let kept = joinSentences(own);
   if (voice.tics?.maxDashes !== undefined) kept = limitDashes(kept, voice.tics.maxDashes);
-  return { kept, why: rejectTry(kept, raw, part.piece, lang, reply, story, namesFor(part.piece, text), selfInStory(text, [voice.short], story)) };
+  return { kept, why: rejectTry(kept, raw, part.piece, lang, reply, story, namesFor(part.piece, text, groups), selfInStory(text, [voice.short], story)) };
 }
 
 /** The problems the replay test fails on: what the checks are meant to stop. The rest only shows in the smoke report. */
 export const HARD: ReadonlySet<string> = new Set(['refuses', 'stray bits', 'lost names', 'yes or no', 'talks back', 'book line']);
 
 /** The problems in a try the checks let through, counting only the ones they are meant to stop. */
-export function hardProblems(kept: string, part: Recorded, voice: Voice, lang = 'en', text = part.piece, story = false): Problem[] {
-  return checkCard(kept, part.piece, voice, lang, {}, namesFor(part.piece, text), selfInStory(text, [voice.short], story)).filter((p) => HARD.has(p.kind));
+export function hardProblems(kept: string, part: Recorded, voice: Voice, lang = 'en', text = part.piece, story = false, groups?: NameGroup[]): Problem[] {
+  return checkCard(kept, part.piece, voice, lang, {}, namesFor(part.piece, text, groups), selfInStory(text, [voice.short], story)).filter((p) => HARD.has(p.kind));
 }
 
 // ---- Round eleven: the Smoke test tab's lights and its log ----------------------------------------------------------
