@@ -231,10 +231,6 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "아크 1의 아루키아: 갈색 머리 젊은 여성의 두 가지 차림. 검은색과 파란색 메이드 드레스, 그리고 보라색 치마에 캐주얼한 파란 상의."
  },
- "aab5871ffe65": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
-  "t": "어떻게 작동하는지 단계별 설명은 <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">기술 사양</a> 페이지에 있어요."
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "말투에 대한 작가의 메모, 스타일 규칙, 거친 말 수준이에요. AI 모델이 여러분의 글보다 먼저 받은 그대로예요."
@@ -254,6 +250,10 @@
  "bd835e1d2c7e": {
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "히로미는 간듀에서 나고 자랐지만, 그의 마음은 어린 시절 그림책에서 본 넓고 푸른 바다를 늘 그리워했다. 세계를 탐험하기 시작하자 방랑벽이 너무 강해져서 같은 곳에서 그를 두 번 보기란 쉽지 않다!"
+ },
+ "d55bb74c8247": {
+  "en": "How it works, step by step, is on the <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "어떻게 작동하는지 단계별 설명은 <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">기술 사양</a> 페이지에 있어요."
  },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",

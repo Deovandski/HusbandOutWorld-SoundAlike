@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "大模型一次写一整段，并能看到它前后的段落；只有当没有一次尝试保留下这一段时，才会把它拆成更小的片段来写。它们最多能看到 40 句真实台词，每句都附带一点书中出处的场景，还有作者关于这个角色怎么行动的笔记。用角色自己的话说出的分句，不会再因为和你的词重合太少而被删掉；名字只有在来自故事、全部大写或由两个词组成时才必须保留。一个省掉了“不”的概括值得看一眼；把“不”说反仍然算问题。AI 还会被要求保持你的时态。"
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "这些检查有两种测试方式。GitHub 的机器没有显卡，无法运行 AI，所以每次改动都会把以前运行中保存下来的 AI 真实尝试交给同样的检查，如果通过的尝试仍然反过来跟你说话、丢掉名字或把“是”变成“不”，测试就会失败。<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">冒烟测试</a>标签页在你自己的电脑上用真正的 AI 把 13 段固定文字交给每个角色，用绿、黄、红灯标出每个回答，附上原因和可下载的日志。"
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "下一个问题"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "这个浏览器支持 WebGPU 吗？"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>，在你的显卡上运行它们的代码来自 GitHub，所以下载时这些服务会看到你的 IP 地址。其他一切都在<a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">隐私</a>页面上。"
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "再试三次"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "模型来自 <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>，在你的显卡上运行它们的代码来自 GitHub，所以下载时这些服务会看到你的 IP 地址。其他一切都在<a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">隐私</a>页面上。"
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "后面的弧还是未出版的笔记，所以从不读取：不会剧透。如果原作中的某句台词改变了，构建会停下来，直到清单重新检查过，所以改动过的台词绝不会在无人察觉的情况下出现在网站上。"
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "每个角色还有一个直接程度，由作者像设定粗俗程度一样设定，从绕着弯子说到直截了当，AI 也会被告知。长段落的一次尝试必须保留大约三分之一的内容，否则这一段会拆成更小的片段来写。当一次尝试保留了你的“不”或你的问题、另一次却省掉了，保留的那次胜出。一个在你的文字和角色真实台词里都没有、却被一遍遍重复的生造词，会让它所在的句子被删掉。"
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "这些检查有两种测试方式。GitHub 的机器没有显卡，无法运行 AI，所以每次改动都会把以前运行中保存下来的 AI 真实尝试交给同样的检查，如果通过的尝试仍然反过来跟你说话、丢掉名字或把“是”变成“不”，测试就会失败。<a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">冒烟测试</a>标签页在你自己的电脑上用真正的 AI 把 13 段固定文字交给每个角色，用绿、黄、红灯标出每个回答，附上原因和可下载的日志。"
  },
  "ff5a199d371c": {
   "en": "What you type",

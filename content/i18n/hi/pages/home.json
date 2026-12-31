@@ -231,10 +231,6 @@
   "en": "Arukia in Arc 1: two outfits of a brown-haired young woman, a black-and-blue maid dress and a casual blue top with a purple skirt.",
   "t": "आर्क 1 में अरुकिया: भूरे बालों वाली एक नौजवान औरत की दो पोशाकें, एक काली-नीली नौकरानी पोशाक और बैंगनी स्कर्ट के साथ एक आम नीला टॉप।"
  },
- "aab5871ffe65": {
-  "en": "How it works, step by step, is on the <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
-  "t": "यह क़दम-दर-क़दम कैसे काम करता है, यह <a href=\"/HusbandOutWorld-SoundAlike/tech-specs/\" data-astro-cid-clkszgye=\"\">तकनीकी विवरण</a> पेज पर है।"
- },
  "ae0fc478dca4": {
   "en": "The author's notes on how they talk, their style rules and the crudeness level, exactly as the AI model got them before your text.",
   "t": "किरदार के बोलने के ढंग पर लेखक के नोट्स, शैली के नियम और अभद्रता का स्तर, ठीक वैसे ही जैसे AI मॉडल को आपके पाठ से पहले मिले।"
@@ -254,6 +250,10 @@
  "bd835e1d2c7e": {
   "en": "Hiromi was born and raised in Gandew, but his heart longed to see the vast blue sea he saw in the picture books he had from childhood. Once he began exploring the world, his wanderlust grew so strong that you rarely see him in the same place twice!",
   "t": "हिरोमी गैंड्यू में पैदा हुआ और पला-बढ़ा, पर उसका दिल उस विशाल नीले समंदर को देखने के सपने देखता था जो उसने बचपन की चित्र-किताबों में देखा था। जब उसने दुनिया घूमना शुरू किया, तो उसकी घुमक्कड़ी की चाह इतनी बढ़ गई कि वह शायद ही कभी एक जगह दो बार दिखता है!"
+ },
+ "d55bb74c8247": {
+  "en": "How it works, step by step, is on the <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">Tech Specs</a> page.",
+  "t": "यह क़दम-दर-क़दम कैसे काम करता है, यह <a href=\"/tech-specs/\" data-astro-cid-clkszgye=\"\">तकनीकी विवरण</a> पेज पर है।"
  },
  "dba61e2e6478": {
   "en": "Eiri was recently voted the new King-maid of Sanbi, taking after her mother, Coema. She tells everyone she will not only fill the big shoes she left behind but also make them much larger for the next King-maid to fill.",

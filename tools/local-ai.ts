@@ -183,7 +183,7 @@ function send(res: http.ServerResponse, status: number, body: unknown): void {
 /**
  * The api/ handler for `serve --ai`: true when it answered the request. `models` is the offline download's folder (for
  * the matching models' copy), and `self` is this server's own address with the base path, like
- * http://127.0.0.1:4322/HusbandOutWorld-SoundAlike.
+ * http://127.0.0.1:4322.
  */
 export function aiRoutes(base: string, models: string, self: () => string) {
   const hf = (() => {

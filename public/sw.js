@@ -16,14 +16,16 @@
 // saved copy can never be an old version of a file that changed. Everything else (pages, the manifest, scripts,
 // styles and fonts in public/) is network first the same way as pages, and saved for offline use.
 // Every address the worker handles is under its scope (the site's base path), so on a shared address like
-// deovandski.github.io it never touches the other repos' sites, and its saved files are named after that path.
+// github.io it never touches the other repos' sites, and its saved files are named after that path.
 //
 // Change VERSION to throw away everything saved and start over (do it whenever this file's rules change).
 // v2: pages and unhashed files are fetched with no-cache; only hashed _astro/ files are saved first.
 // (Saving each shared file once, #23, changed no rule, so it stays v2.)
-const VERSION = 'v3';
+// v4: when an address has moved, the browser follows the move by itself. A page that a worker fetched through a
+//     redirect is refused, so whoever had been here before would only have seen an error at the old address.
+const VERSION = 'v4';
 const SCOPE = new URL(self.registration.scope);
-const PREFIX = `site${SCOPE.pathname}`;         // "site/HusbandOutWorld-SoundAlike/": one name per site on a shared origin
+const PREFIX = `site${SCOPE.pathname}`;         // "site/", or "site/<repo>/" on a shared origin: one name per site
 const CACHE = `${PREFIX}${VERSION}`;
 const HOME = SCOPE.href;
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
@@ -93,7 +95,8 @@ self.addEventListener('message', (event) => {
  *  so it is fetched again by its address. */
 async function networkFirst(request, key) {
   const cache = await caches.open(CACHE);
-  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
+  const redirect = request.mode === 'navigate' ? 'manual' : 'follow'; // a page that moved: the browser goes there itself
+  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin', redirect }).then((res) => {
     if (res.ok) cache.put(key, res.clone());
     return res;
   });

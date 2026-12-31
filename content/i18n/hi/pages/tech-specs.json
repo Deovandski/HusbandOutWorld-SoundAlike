@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "बड़े मॉडल एक बार में पूरा अनुच्छेद लिखते हैं, आसपास के अनुच्छेदों को देखते हुए, और कोई अनुच्छेद छोटे टुकड़ों में तभी लिखा जाता है जब किसी कोशिश ने उसे बनाए नहीं रखा। वे 40 तक असली पंक्तियाँ देखते हैं, हर एक के साथ किताब के उस दृश्य का थोड़ा हिस्सा जहाँ से वह आई है, और लेखक के नोट्स कि पात्र कैसे बर्ताव करता है। पात्र के अपने शब्दों वाला वाक्यांश अब इसलिए नहीं काटा जाता कि उसमें आपके शब्द कम हैं, और कोई नाम तभी बना रहना ज़रूरी है जब वह कहानी का हो, बड़े अक्षरों में हो या दो शब्दों का हो। जिस सारांश में \"नहीं\" छूट जाए, उसे एक बार देख लेना चाहिए; उसे उलट देना अब भी समस्या है। AI से आपके काल को बनाए रखने को भी कहा जाता है।"
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "इन जाँचों को दो तरह से टेस्ट किया जाता है। GitHub AI नहीं चला सकता, क्योंकि उसकी मशीनों में ग्राफ़िक्स कार्ड नहीं है, इसलिए हर बदलाव पिछले रन से सेव की गई AI की असली कोशिशों को उन्हीं जाँचों से गुज़ारता है, और अगर पास होने वाली कोई कोशिश अब भी आपको पलटकर जवाब दे, कोई नाम छोड़ दे या हाँ को ना बना दे, तो टेस्ट फ़ेल हो जाता है। <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">स्मोक टेस्ट</a> टैब तेरह तय टेक्स्ट को आपके अपने कंप्यूटर पर असली AI से हर किरदार से गुज़ारता है, और हर जवाब को वजह के साथ हरा, पीला या लाल दिखाता है, साथ में डाउनलोड करने के लिए लॉग भी।"
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "अगला सवाल"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "क्या इस ब्राउज़र में WebGPU है?"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "मॉडल <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> से आते हैं, और उन्हें आपके ग्राफ़िक्स कार्ड पर चलाने वाला कोड GitHub से, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। बाक़ी सब <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">निजता</a> पेज पर है।"
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "तीन और कोशिशें"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "मॉडल <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> से आते हैं, और उन्हें आपके ग्राफ़िक्स कार्ड पर चलाने वाला कोड GitHub से, इसलिए डाउनलोड करते समय ये सेवाएँ आपका IP पता देखती हैं। बाक़ी सब <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">निजता</a> पेज पर है।"
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "बाद के आर्क अप्रकाशित नोट्स हैं, इसलिए उन्हें कभी पढ़ा नहीं जाता: कोई स्पॉइलर नहीं। अगर मूल में किताब की कोई पंक्ति बदलती है, तो सूची दोबारा जाँचे जाने तक बिल्ड रुक जाता है, ताकि कोई बदली हुई पंक्ति बिना ध्यान में आए साइट तक न पहुँचे।"
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "हर पात्र का एक स्पष्टवादिता स्तर भी है, जिसे लेखक उसकी अशिष्टता की तरह तय करता है, घुमा-फिराकर कहने से लेकर सीधे-सीधे कहने तक, और AI को यह बताया जाता है। किसी लंबे अनुच्छेद की कोशिश को उसका लगभग एक-तिहाई हिस्सा बनाए रखना होता है, वरना वह अनुच्छेद छोटे टुकड़ों में लिखा जाता है। जब एक कोशिश आपका \"नहीं\" या आपका सवाल बनाए रखे और दूसरी उसे छोड़ दे, तो बनाए रखने वाली जीतती है। कोई गढ़ा हुआ शब्द, जो बार-बार दोहराया जाए और न आपके टेक्स्ट में हो न पात्र की असली पंक्तियों में, अपने वाक्य को हटवा देता है।"
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "इन जाँचों को दो तरह से टेस्ट किया जाता है। GitHub AI नहीं चला सकता, क्योंकि उसकी मशीनों में ग्राफ़िक्स कार्ड नहीं है, इसलिए हर बदलाव पिछले रन से सेव की गई AI की असली कोशिशों को उन्हीं जाँचों से गुज़ारता है, और अगर पास होने वाली कोई कोशिश अब भी आपको पलटकर जवाब दे, कोई नाम छोड़ दे या हाँ को ना बना दे, तो टेस्ट फ़ेल हो जाता है। <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">स्मोक टेस्ट</a> टैब तेरह तय टेक्स्ट को आपके अपने कंप्यूटर पर असली AI से हर किरदार से गुज़ारता है, और हर जवाब को वजह के साथ हरा, पीला या लाल दिखाता है, साथ में डाउनलोड करने के लिए लॉग भी।"
  },
  "ff5a199d371c": {
   "en": "What you type",

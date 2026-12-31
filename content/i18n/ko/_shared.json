@@ -119,6 +119,10 @@
   "en": "Text %n% of %total%: %name%. Now writing: %character%.",
   "t": "글 %n%/%total%: %name%. 지금 쓰는 캐릭터: %character%."
  },
+ "4d8a52eec7ab": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/privacy/\">Privacy</a>.",
+  "t": "작가의 원작을 바탕으로 AI의 도움을 받아 만들었습니다: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI 공개</a>. <a href=\"/privacy/\">개인정보</a>."
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "메뉴"
@@ -166,10 +170,6 @@
  "754b1602d353": {
   "en": "The voice check",
   "t": "말투 검사"
- },
- "79603a54e89b": {
-  "en": "Want the live numbers for this exact build? That's <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
-  "t": "지금 이 빌드의 실시간 숫자가 궁금한가요? <a href=\"/HusbandOutWorld-SoundAlike/debug/\" data-astro-cid-mlhdqss3=\"\">전문가용 통계</a>에 있어요."
  },
  "7a596e51e00a": {
   "en": "Pressing the button downloads a small matching model (about 23 MB) into this browser.",
@@ -222,6 +222,10 @@
  "aa908a40ba51": {
   "en": "characters",
   "t": "캐릭터"
+ },
+ "b0135586d1bf": {
+  "en": "Want the live numbers for this exact build? That's <a href=\"/debug/\" data-astro-cid-mlhdqss3=\"\">Stats for nerds</a>.",
+  "t": "지금 이 빌드의 실시간 숫자가 궁금한가요? <a href=\"/debug/\" data-astro-cid-mlhdqss3=\"\">전문가용 통계</a>에 있어요."
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -354,10 +358,6 @@
  "f17c1f9f1c23": {
   "en": "%n% of the %total% parts of your text are left out, because no try said them in %name%'s words. Press the button to try again.",
   "t": "글의 %total% 부분 중 %n% 부분은 뺐어요. %name%의 말로 말한 시도가 없었기 때문이에요. 다시 하려면 버튼을 누르세요."
- },
- "f18f99ccf3e0": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">Privacy</a>.",
-  "t": "작가의 원작을 바탕으로 AI의 도움을 받아 만들었습니다: <a href=\"https://github.com/Deovandski/HusbandOutWorld-SoundAlike/blob/main/AI-DISCLOSURE.md\">AI 공개</a>. <a href=\"/HusbandOutWorld-SoundAlike/privacy/\">개인정보</a>."
  },
  "f29dbf8432f0": {
   "en": "The AI is busy. Wait for it to finish, then press the button again.",

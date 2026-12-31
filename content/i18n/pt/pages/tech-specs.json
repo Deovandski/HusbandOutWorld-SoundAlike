@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "Os modelos Grande escrevem um parágrafo inteiro de cada vez, vendo os parágrafos ao redor, e um parágrafo só é escrito em pedaços menores quando nenhuma tentativa o manteve. Eles veem até 40 falas reais, cada uma com um pedacinho da cena dos livros de onde vem, e as anotações do autor sobre como o personagem age. Uma parte da frase nas palavras do próprio personagem não é mais cortada por ter poucas palavras suas, e um nome só precisa ficar quando é da história, está em maiúsculas ou tem duas palavras. Um resumo que deixa um \"não\" de fora vale uma olhada; inverter um ainda é um problema. A IA também é orientada a manter o seu tempo verbal."
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "Essas checagens são testadas de dois jeitos. O GitHub não consegue rodar a IA, porque as máquinas dele não têm placa de vídeo, então cada mudança passa tentativas reais da IA, salvas de rodadas anteriores, pelas mesmas checagens, e falha se alguma que passa ainda responde para você, perde um nome ou transforma um sim em não. A aba <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Teste rápido</a> passa treze textos fixos por todos os personagens com a IA de verdade no seu próprio computador e acende cada resposta em verde, amarelo ou vermelho, com o motivo e um registro para baixar."
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "Próxima pergunta"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "Este navegador tem WebGPU?"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "Os modelos vêm do <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, e o código que os roda na sua placa de vídeo vem do GitHub, então esses serviços veem o seu endereço IP quando você baixa. Todo o resto está na página <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacidade</a>."
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "Mais três tentativas"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "Os modelos vêm do <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, e o código que os roda na sua placa de vídeo vem do GitHub, então esses serviços veem o seu endereço IP quando você baixa. Todo o resto está na página <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacidade</a>."
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "Os arcos seguintes são anotações não publicadas, então nunca são lidos: sem spoilers. Se uma fala dos livros muda no original, a build para até a lista ser conferida de novo, então uma fala alterada nunca chega ao site sem ninguém perceber."
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "Cada personagem também tem um nível de franqueza, definido pelo autor como a grosseria, de falar com rodeios a ser direto ao ponto, e a IA é informada dele. Uma tentativa para um parágrafo longo tem de manter cerca de um terço dele, senão o parágrafo é escrito em pedaços menores. Quando uma tentativa mantém o seu \"não\" ou a sua pergunta e outra os deixa de fora, a que mantém vence. Uma palavra inventada dita várias vezes, que não está no seu texto nem nas falas reais do personagem, tira a frase em que está."
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "Essas checagens são testadas de dois jeitos. O GitHub não consegue rodar a IA, porque as máquinas dele não têm placa de vídeo, então cada mudança passa tentativas reais da IA, salvas de rodadas anteriores, pelas mesmas checagens, e falha se alguma que passa ainda responde para você, perde um nome ou transforma um sim em não. A aba <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Teste rápido</a> passa treze textos fixos por todos os personagens com a IA de verdade no seu próprio computador e acende cada resposta em verde, amarelo ou vermelho, com o motivo e um registro para baixar."
  },
  "ff5a199d371c": {
   "en": "What you type",

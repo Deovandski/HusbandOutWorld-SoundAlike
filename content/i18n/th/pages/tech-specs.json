@@ -75,10 +75,6 @@
   "en": "The Large models write a whole paragraph at a time, with the paragraphs around it in view, and a paragraph is written in smaller pieces only when no try kept it. They see up to 40 real lines, each with a bit of the scene it comes from in the books, and the author's notes on how the character acts. A clause in the character's own words is no longer cut for sharing few of yours, and a name only has to stay when it's from the story, in capitals or two words long. A summary that leaves out a \"no\" is worth a look; turning one around is still a problem. The AI is also told to keep your tense.",
   "t": "โมเดลขนาดใหญ่เขียนทีละทั้งย่อหน้า โดยเห็นย่อหน้ารอบ ๆ ด้วย และจะแบ่งย่อหน้าเป็นชิ้นเล็กลงก็ต่อเมื่อไม่มีครั้งไหนที่รักษาย่อหน้านั้นไว้ได้ โมเดลเห็นบทพูดจริงได้สูงสุด 40 บท แต่ละบทมีฉากในหนังสือที่บทนั้นมาจากติดมาด้วยเล็กน้อย และบันทึกของผู้เขียนว่าตัวละครทำตัวอย่างไร วลีที่เป็นคำของตัวละครเองจะไม่ถูกตัดอีกต่อไปเพราะใช้คำของคุณน้อย และชื่อต้องคงไว้เฉพาะเมื่อเป็นชื่อจากเรื่อง เขียนเป็นตัวพิมพ์ใหญ่ หรือมีสองคำ บทสรุปที่ทิ้งคำว่า \"ไม่\" ไว้ควรลองดู ส่วนการกลับความหมายยังถือเป็นปัญหา และ AI ยังถูกบอกให้คงกาลเวลาของข้อความคุณไว้"
  },
- "2c9870c43439": {
-  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
-  "t": "การตรวจเหล่านี้ถูกทดสอบสองแบบ GitHub รัน AI ไม่ได้ เพราะเครื่องของมันไม่มีการ์ดจอ ทุกการเปลี่ยนแปลงจึงนำสิ่งที่ AI เคยเขียนจริงซึ่งบันทึกไว้จากการรันครั้งก่อนมาผ่านการตรวจเดียวกัน และจะล้มเหลวถ้าสิ่งที่ผ่านไปได้ยังพูดตอบโต้คุณ ทำชื่อหาย หรือเปลี่ยนใช่เป็นไม่ใช่ ส่วนแท็บ<a href=\"/HusbandOutWorld-SoundAlike/smoke-test/\" data-astro-cid-mlhdqss3=\"\">การทดสอบแบบเร็ว</a>จะส่งข้อความที่กำหนดไว้ 13 ชิ้นให้ทุกตัวละครด้วย AI จริงบนคอมพิวเตอร์ของคุณเอง แล้วให้ไฟแต่ละคำตอบเป็นสีเขียว เหลือง หรือแดง พร้อมเหตุผลและบันทึกให้ดาวน์โหลด"
- },
  "2cc42c6ef156": {
   "en": "Next question",
   "t": "คำถามถัดไป"
@@ -134,6 +130,10 @@
  "4254bb64d9d2": {
   "en": "Does this browser have WebGPU?",
   "t": "เบราว์เซอร์นี้มี WebGPU ไหม?"
+ },
+ "4352e7265295": {
+  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
+  "t": "โมเดลมาจาก <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> และโค้ดที่รันโมเดลบนการ์ดจอของคุณมาจาก GitHub บริการเหล่านั้นจึงเห็นที่อยู่ IP ของคุณตอนดาวน์โหลด เรื่องอื่นๆ ทั้งหมดอยู่ในหน้า<a href=\"/privacy/\" data-astro-cid-mlhdqss3=\"\">ความเป็นส่วนตัว</a>"
  },
  "43955e81951b": {
   "en": "Show the closest one",
@@ -355,10 +355,6 @@
   "en": "Three more tries",
   "t": "อีกสามแบบ"
  },
- "bf6ff56fa7d6": {
-  "en": "The models come from <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a>, and the code that runs them on your graphics card from GitHub, so those services see your IP address when you download. Everything else is on the <a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">Privacy</a> page.",
-  "t": "โมเดลมาจาก <a href=\"https://huggingface.co/\" data-astro-cid-mlhdqss3=\"\">Hugging Face</a> และโค้ดที่รันโมเดลบนการ์ดจอของคุณมาจาก GitHub บริการเหล่านั้นจึงเห็นที่อยู่ IP ของคุณตอนดาวน์โหลด เรื่องอื่นๆ ทั้งหมดอยู่ในหน้า<a href=\"/HusbandOutWorld-SoundAlike/privacy/\" data-astro-cid-mlhdqss3=\"\">ความเป็นส่วนตัว</a>"
- },
  "c26f56bfa133": {
   "en": "The later arcs are unpublished notes, so they are never read: no spoilers. If a book line changes in the original, the build stops until the list is checked again, so a changed line never reaches the site unnoticed.",
   "t": "ภาคหลังๆ เป็นบันทึกที่ยังไม่ตีพิมพ์ จึงไม่ถูกอ่านเลย: ไม่มีสปอยล์ ถ้าบทในหนังสือต้นฉบับเปลี่ยน การบิลด์จะหยุดจนกว่าจะตรวจรายการอีกครั้ง บทที่เปลี่ยนจึงไม่มีทางหลุดขึ้นเว็บไซต์โดยไม่มีใครสังเกต"
@@ -506,6 +502,10 @@
  "fa4823a9430f": {
   "en": "Each character also has a directness level, set by the author like their crudeness, from talking around the point to blunt, and the AI is told it. A try for a long paragraph has to keep about a third of it, or the paragraph is written in smaller pieces. When one try keeps your \"no\" or your question and another leaves it out, the one that keeps it wins. A made-up word said again and again, that's in neither your text nor the character's real lines, takes its sentence out.",
   "t": "ตัวละครแต่ละตัวยังมีระดับความตรงไปตรงมา ซึ่งผู้เขียนตั้งไว้เหมือนระดับความหยาบ ตั้งแต่พูดอ้อมไปจนถึงพูดตรง ๆ และ AI ก็ได้รับการบอกด้วย ความพยายามเขียนย่อหน้ายาวต้องคงไว้ราวหนึ่งในสามของย่อหน้า ไม่อย่างนั้นย่อหน้านั้นจะถูกเขียนเป็นชิ้นเล็กลง เมื่อความพยายามหนึ่งคงคำว่า \"ไม่\" หรือคำถามของคุณไว้ แต่อีกความพยายามทิ้งไป อันที่คงไว้จะชนะ คำที่แต่งขึ้นซึ่งพูดซ้ำแล้วซ้ำอีก และไม่มีทั้งในข้อความของคุณและในบทพูดจริงของตัวละคร จะทำให้ประโยคนั้นถูกตัดออก"
+ },
+ "fe4407f2390c": {
+  "en": "These checks are tested two ways. GitHub can't run the AI, since its machines have no graphics card, so every change replays tries the AI really wrote, saved from earlier runs, through the same checks, and fails if one that gets through still talks back, loses a name or turns a yes into a no. The <a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">Smoke test</a> tab runs thirteen set texts through every character with the real AI on your own computer, and lights each answer green, yellow or red, with the reason and a log to download.",
+  "t": "การตรวจเหล่านี้ถูกทดสอบสองแบบ GitHub รัน AI ไม่ได้ เพราะเครื่องของมันไม่มีการ์ดจอ ทุกการเปลี่ยนแปลงจึงนำสิ่งที่ AI เคยเขียนจริงซึ่งบันทึกไว้จากการรันครั้งก่อนมาผ่านการตรวจเดียวกัน และจะล้มเหลวถ้าสิ่งที่ผ่านไปได้ยังพูดตอบโต้คุณ ทำชื่อหาย หรือเปลี่ยนใช่เป็นไม่ใช่ ส่วนแท็บ<a href=\"/smoke-test/\" data-astro-cid-mlhdqss3=\"\">การทดสอบแบบเร็ว</a>จะส่งข้อความที่กำหนดไว้ 13 ชิ้นให้ทุกตัวละครด้วย AI จริงบนคอมพิวเตอร์ของคุณเอง แล้วให้ไฟแต่ละคำตอบเป็นสีเขียว เหลือง หรือแดง พร้อมเหตุผลและบันทึกให้ดาวน์โหลด"
  },
  "ff5a199d371c": {
   "en": "What you type",
