@@ -3,9 +3,10 @@
 // src/data/lines/<id>.json, which the site serves. Nothing is copied by hand.
 //
 //   git clone --depth 1 https://github.com/Deovandski/HusbandOutWorld ../HusbandOutWorld
-//   node tools/linebank.ts --lore ../HusbandOutWorld                     write src/data/lines/<id>.json for every voice
-//   node tools/linebank.ts --lore ../HusbandOutWorld --candidates eiri   every quote the script thinks is Eiri's, for review
-//   node tools/linebank.ts --lore ../HusbandOutWorld --check             fail if a written file is out of date
+//   git clone --depth 1 https://github.com/Deovandski/vraki-atlas ../vraki-atlas        (how each name is spelled)
+//   node tools/linebank.ts --lore ../HusbandOutWorld --atlas ../vraki-atlas              write src/data/lines/<id>.json for every voice
+//   node tools/linebank.ts --lore ../HusbandOutWorld --atlas ../vraki-atlas --candidates eiri   every quote the script thinks is Eiri's, for review
+//   node tools/linebank.ts --lore ../HusbandOutWorld --atlas ../vraki-atlas --check             fail if a written file is out of date
 //   add --game ../Sinoi-The-Fisherman                                     Sinoi's lines from the game as well (see below)
 //
 // How a line gets in
@@ -349,21 +350,23 @@ export function translatedBank(
   return out;
 }
 
-/** Story names made only of everyday English words: real names, but too common to use as a sign of drift. */
+/**
+ * Story names made only of everyday English words: real names, but too common to use as a sign of drift. Rakuja is food,
+ * so a good answer may well call them "them" (tests/replays has two that do).
+ */
 const COMMON_NAMES = new Set([
   'Ball', 'Body Heal', 'Body Restore', 'Fake Eye', 'Fanged Love', 'Fishing Tree', 'Mind Enabler', 'My', 'No Breath', 'Old Wharf',
-  'Royal', 'Sapphire', 'Smooth Gut', 'Soul Send Away', 'Sweet', 'Time Slower', 'Tree', 'Water Breath', 'Waterfall',
+  'Rakuja', 'Royal', 'Sapphire', 'Smooth Gut', 'Soul Send Away', 'Sweet', 'Time Slower', 'Tree', 'Water Breath', 'Waterfall',
 ]);
 
 /**
- * The story names the page watches for (src/data/names.json): every name in HusbandOutWorld's glossaries that the
+ * The story names the page watches for (src/data/names.json): every name in Vraki Atlas's glossaries that the
  * site's characters say in their lines, plus the characters themselves, each with its spelling in every language.
  * The page takes them out of the lines the model sees, and drops an answer's sentence that brings one in.
  */
-export function storyNames(lore: string, languages: string[], lineTexts: string[], characters: string[]): Record<string, string[]> {
+export function storyNames(atlas: string, languages: string[], lineTexts: string[], characters: string[]): Record<string, string[]> {
   const glossaries = languages.map((lang) => {
-    const file = path.join(lore, 'content/i18n', lang, 'glossary.json');
-    if (!fs.existsSync(file)) return {} as Record<string, string>;
+    const file = path.join(atlas, 'translations/glossary', `${lang}.json`);
     const g = JSON.parse(fs.readFileSync(file, 'utf8')) as { names?: Record<string, string>; landmarks?: Record<string, string> };
     return { ...(g.landmarks ?? {}), ...(g.names ?? {}) };
   });
@@ -389,7 +392,12 @@ function main() {
   const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   const lore = opt('--lore');
   if (!lore || !fs.existsSync(path.join(lore, NOVEL_DIR))) {
-    console.error('usage: node tools/linebank.ts --lore <HusbandOutWorld checkout> [--game <Sinoi-The-Fisherman checkout>] [--candidates <id>] [--check]');
+    console.error('usage: node tools/linebank.ts --lore <HusbandOutWorld checkout> --atlas <vraki-atlas checkout> [--game <Sinoi-The-Fisherman checkout>] [--candidates <id>] [--check]');
+    process.exit(2);
+  }
+  const atlas = opt('--atlas');
+  if (!atlas || !fs.existsSync(path.join(atlas, 'translations/glossary'))) {
+    console.error('--atlas: a checkout of https://github.com/Deovandski/vraki-atlas, for how each name is spelled (translations/glossary/)');
     process.exit(2);
   }
   const gameDir = opt('--game');
@@ -450,7 +458,7 @@ function main() {
     .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/lines', f), 'utf8')) as { text: string }[]).map((l) => l.text));
   const characters = fs.readdirSync(path.join(ROOT, 'content/characters')).filter((f) => f.endsWith('.json'))
     .map((f) => String(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/characters', f), 'utf8')).short));
-  const names = storyNames(lore, languages, lineTexts, characters);
+  const names = storyNames(atlas, languages, lineTexts, characters);
   const namesText = `{\n${Object.entries(names).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`;
   if (!write('src/data/names.json', namesText)) stale++;
   else if (!args.includes('--check')) console.log(`names: ${Object.keys(names).length}`);
