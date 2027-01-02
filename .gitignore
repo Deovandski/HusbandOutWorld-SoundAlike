@@ -4,6 +4,8 @@ _site/
 .astro/
 node_modules/
 work*.json
+tests.xml
+coverage.lcov
 
 # OS and editors
 .DS_Store

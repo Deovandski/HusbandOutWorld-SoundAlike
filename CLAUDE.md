@@ -37,6 +37,7 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 - **Labels:** anything the model writes is shown as "AI-written, not from the books". Real lines are shown with their volume and chapter, and voice notes as "Deovandski's voice notes".
 - **No download without a button.** The page downloads a model only after the reader presses a button that says so, and PRIVACY.md lists every host a download touches. A new model or host means updating both.
 - **Tests:** `npm test` before every PR (pure logic only; it needs no model or browser).
+- **The badges in README.md** say how many tests pass and how much of `src/` and `tools/` they run. The `badges` job in `ci.yml` draws them again after each merge, with [Repo-Badges](https://github.com/Deovandski/Repo-Badges), and a file no test touches counts as 0%. The pictures are on the `badges` branch: never delete it.
 
 ## Build reusable components
 If a piece of UI could be useful twice, in this repo or in another of Deovandski's repos, build it as a reusable component instead of one-off code in a page. Examples: a clock, a counter or score card, a board, a gallery, a map, a picker.
