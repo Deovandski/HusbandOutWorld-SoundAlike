@@ -1,16 +1,51 @@
-# Dependabot (Deovandski, 2026-12-18): once a week, one pull request that moves
-# the GitHub Actions in .github/workflows/ to their newer releases. Its pull
-# requests come from dependabot[bot] and aren't outside contributions
-# (CLAUDE.md, "Outside contributions"); Deovandski reviews and merges them.
+# Dependabot (Deovandski, 2026-12-18; npm since 2027-01-02): once a month, one pull request that moves the GitHub
+# Actions in .github/workflows/ to their newer releases, and one that does the same for the npm packages in package.json.
+# Security fixes don't wait for the month: they come as soon as there is one. Why it is set up like this:
+# https://github.com/Deovandski/Deovandski-repo-template/blob/main/docs/SECURITY-STANDARD.md
+# Its pull requests come from dependabot[bot] and aren't outside contributions (CLAUDE.md, "Outside contributions");
+# Deovandski reviews and merges them.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    # A release waits a week before it's offered, so a bad or hijacked one has time to be noticed and pulled.
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:
           - "*"
     commit-message:
       prefix: "Actions"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      # Every security fix that is out goes in one pull request.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      # Small updates come together. A new major version (Astro 8, say) gets a pull request of its own.
+      packages:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Its major version is the Node version it describes, so it moves only when "engines" and the workflows do.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # "npm run check" is "astro check", which doesn't work with TypeScript 7. Take this out when the check moves to "tsc",
+      # as in Deovandski-repo-template.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "Packages"
