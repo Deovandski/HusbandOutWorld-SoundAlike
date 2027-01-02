@@ -95,7 +95,7 @@ function toMarkdown(node: Node, pageUrl: string, depth = 0): string {
     const label = kids().trim();
     const href = el.getAttribute('href');
     if (!label) return '';
-    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return label;
+    if (!href || href.startsWith('#') || /^\s*(javascript|data|vbscript):/i.test(href)) return label;
     return `[${label}](${abs(href)})`;
   }
   if (tag === 'TD' || tag === 'TH') return kids().trim() + ' · ';
