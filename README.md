@@ -1,5 +1,7 @@
 # HusbandOutWorld Sound-Alike
 
+[![Tests](https://raw.githubusercontent.com/Deovandski/HusbandOutWorld-SoundAlike/badges/tests.svg)](https://github.com/Deovandski/HusbandOutWorld-SoundAlike/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/HusbandOutWorld-SoundAlike/badges/coverage.svg)](https://github.com/Deovandski/HusbandOutWorld-SoundAlike/actions/workflows/ci.yml)
+
 Type something, pick a character from [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), and get it back the way they would say it: their tone, their wording, their crudeness. It's a static website, and the AI runs in the reader's own browser, so nothing they type is sent anywhere.
 
 This is an LLM experiment. It offers every character with at least 5 real lines in the published books, except Itanema, whom Deovandski took off the site: **Arukia**, **Aurora**, **Eiri**, **Eori**, **Gabiro**, **Harry**, **Hiromi**, **Itagiba**, **Kaiana**, **Kibe**, **Maiara**, **Neferteri**, **Nina**, **Sinoi** and **Sora**.
@@ -43,6 +45,7 @@ The site's [Tech Specs](https://soundalike.husbandoutworld.com/tech-specs/) page
 | `npm run i18n -- status` | How much of each language is translated (`todo`, `apply`, `prune`, `rehash` too) |
 | `npm run perf` | What each page costs a visitor, against `perf-budget.json` |
 | `npm test` | Unit tests for the voice logic and the line-bank tool, plus the saved AI tries replayed (no model, no browser). GitHub runs it on every pull request |
+| `npm run test:report` | The same tests, and how much of the code they run (`tests.xml`, `coverage.lcov`) |
 | `npm run replays` | How many saved tries the checks use today, and the answers the page once showed that they would throw out now (`-- --accept` keeps today's results) |
 | `npm run lines -- --lore <path> --atlas <path>` | Rebuilds `src/data/lines/` from the HusbandOutWorld repo, and `src/data/names.json` with Vraki Atlas's glossaries (see "Adding a character") |
 | `npm run portraits -- --lore <path>` | Rebuilds the picker's pictures in `src/assets/characters/` from HusbandOutWorld's character sheets (`--check` to see if they're current) |

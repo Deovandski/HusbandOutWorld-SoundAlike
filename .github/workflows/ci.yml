@@ -29,9 +29,18 @@ jobs:
           path: node_modules/.astro
           key: astro-${{ runner.os }}-${{ github.sha }}
           restore-keys: astro-${{ runner.os }}-
-      # The voice checks' tests, plus the AI tries saved from real runs (tests/replays/), replayed with no AI.
+      # npm test, and how much of the code it runs: the voice checks' tests, plus the AI tries saved from real runs (tests/replays/), replayed with no AI.
       - name: Tests, and the saved AI tries replayed (no AI needed)
-        run: npm test
+        run: npm run test:report
+      - name: Keep the results for the badges
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            tests.xml
+            coverage.lcov
+          retention-days: 5
       - name: Type check (TypeScript, .astro files, content schemas)
         run: npm run check
       - name: Build the site in every language
@@ -39,6 +48,31 @@ jobs:
       # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
+
+  # The tests and coverage badges at the top of README.md, drawn again after each merge. The only job here that may write, and
+  # only to the "badges" branch. Deovandski's own repositories share Deovandski/Repo-Badges and take its main.
+  badges:
+    name: Badges for the README
+    needs: site
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: badges
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-results
+      - uses: Deovandski/Repo-Badges@main
+        with:
+          tests: tests.xml
+          coverage: coverage.lcov
+          source: |
+            src/**/*.ts
+            tools/*.ts
 
   translations:
     name: Translations (reports only, never blocks)
